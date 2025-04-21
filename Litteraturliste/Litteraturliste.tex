@@ -1,0 +1,142 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+} 
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% \usepackage{xcharter} % Sets font to a nice one
+
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Pensum- og litteraturliste for bacheloroppgave}
+\author{Severin Gartland}
+\date{17.03.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thetitle}
+}
+\pagestyle{plain}
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+
+\renewbibmacro*{finentry}{%
+  \setunit{\space} \printfield{pagetotal}
+\finentry}
+
+\DeclareFieldFormat{pagetotal}{(\emph{sidetotal}: #1)}
+\DeclareFieldFormat{annotation}{(\emph{Notat}: #1)}
+% \DeclareFieldFormat{pages}{#1}
+
+
+\addbibresource{./faktisk-liste.bib}
+\addbibresource{./tillegg.bib}
+
+
+\usepackage{csquotes}
+\usepackage{luacode}
+
+
+\begin{document}
+% \maketitle
+
+\begin{center}
+  \Large \thetitle \small \\[0.5em]
+
+
+  \begin{luacode}
+    function countPageTotal(bibFile)
+    local total = 0
+    -- Open the bibliography file
+    for line in io.lines(bibFile) do
+    for pagetotal in string.gmatch(line, 'pagetotal%s*=%s*{(%d+)}') do
+    total = total + tonumber(pagetotal)
+    end
+    end
+    return total
+    end
+
+    totalPages = countPageTotal('faktisk-liste.bib')
+    tex.print("Antall sider i pensumlisten: " .. totalPages)
+  \end{luacode}
+\end{center}
+
+\begin{refsection}
+  \nocite{hegelConsciousness2018}
+  \nocite{hegelIntroduction2018}
+  \nocite{hegelPreface2018}
+  \nocite{hegelDDAbsoluteKnowing2018}
+  \nocite{millerIntroductionPhilosophyNature2004}
+  \nocite{millerSpaceTime2004}
+
+  \printbibliography[title={Primærlitteratur}]
+\end{refsection}
+
+
+\begin{refsection}
+  \nocite{malabouFutureHegelPlasticity2004} %% 296
+  \nocite{queneauNoteEternityTime1980} % 287
+  \nocite{blumenfeldAbolitionTimeHegels2013}
+  \nocite{lakebrinkHegelsMetaphysikZeit1966} % 10
+  \nocite{russonTemporalityFuturePhilosophy2008} % 10
+  \nocite{melamedOmnisDeterminatioEst2012}
+  \nocite{burbidgeConceptTimeHegel1973}
+  \nocite{burbidgeHegelsOpenFuture1997}
+  \nocite{kimmerleKANNZEITGETILGT2001}
+  \nocite{kolbWhatOpenWhat1991}
+
+  \printbibliography[title={Sekundærlitteratur}]
+\end{refsection}
+
+\begin{refsection}
+  \nocite{hegelScienceLogic2015}
+  \nocite{hegelEncyclopediaPhilosophicalSciences2015}
+  \nocite{millerHegelsPhilosophyNature2004}
+  \nocite{hegelPhenomenologySpirit2018}
+  \nocite{harrisHegelsLadder1997}
+  \nocite{westphalHistoryTruthHegels1982}
+
+
+  \printbibliography[title={Ekstra litteratur utenfor pensumlisten}]
+\end{refsection}
+
+
+\end{document}

@@ -1,0 +1,340 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Draft of Bachelorsthesis},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{mathptmx} % Sets times new roman as the font
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Draft of Bachelorsthesis}
+\author{Severin Gartland}
+\date{16.03.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{./Forsteutkast/skisse.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Hegel's philosophical system can be said to be a \emph{temporal} one.
+  It is inherently a philosophy of change and development. The
+  importance of temporality for Hegel is perhaps best known indirectly
+  through his theory of history. As the story goes, history is a
+  movement through which what Hegel calls \emph{Spirit} develops from
+  its abstract initial form to its fully concrete self comprehending
+  form. The theme of \emph{history} has been especially central in the
+  recent anglophone resurrection of Hegelian studies -- figuring
+  centrally in the interpretations put forwards by philosophers such as
+  Taylor, Pippin, and Pinkard.\footnote{Add citations} The centrality of
+  history and the possibility of an \emph{end of history} has been
+  further \emph{pop}ularized by Francis Fukuyama. What has largely been
+  left undiscussed is the importance of the notion of \emph{time} itself
+  in Hegel's philosophy. This neglect might be attributed to the general
+  disrepute of Hegel's \emph{Naturphilosophie} where the he most fully
+  and directly develops his account of \emph{time}. That is not to say
+  that the notion of time itself does not figure in Hegel's more popular
+  works. Towards the end of \emph{The Phenomenology of Spirit}
+  \autocite*[p.~462/GW ???]{phg} Hegel claims that time itself will be
+  \emph{erased}(\emph{getilgt}) once Spirit attains \emph{Absolute
+  Knowing}. This is a bewildering claim in an already bewildering
+  section of a generally bewildering book. If this claim is treated at
+  all in anglophone scholarship, its treatment is often short and
+  superficial. Therefore, I wish to dedicate this bachelors thesis to
+  working out a possibly intelligible reading of this claims, and how we
+  could make sense of it as a claim relating to the experience of the
+  consciousness functioning as the protagonist of the
+  \emph{Phenomenology}. Interestingly, this claim of the \emph{erasure
+  of time} appears to be closely linked to what has been termed the
+  \emph{end of history} as they are both claimed to come about through
+  Spirit's conceptual grasping of itself, i.e.~of the obtainment of
+  Absolute Knowing. This raises a whole host of metaphysical,
+  historical, and social questions. But before we dive into these
+  problems, let us first turn to explicating Hegel's initial claims
+  about time and its erasure in the end of the \emph{Phenomenology.}
+
+  \hypertarget{the-hegelian-world-negation-and-mediation}{%
+  \subsection{The Hegelian World -- Negation and
+  Mediation}\label{the-hegelian-world-negation-and-mediation}}
+
+  One of the fundamental processes of Hegel's philosophy is
+  \emph{mediation by negation}. \autocite{phg} A plain and unprecise
+  formulation could be that: something is what it is by means of what it
+  is \emph{not} -- the tree is a tree because it is not the ground, nor
+  the sky, nor the flower growing next to it. Although this is a simple,
+  and unprecise example, I hope that it can give us an initial intuition
+  of what mediation by negation implies. We can further build on this
+  example by introducing the difference between what appears as
+  \emph{immediate} and \emph{mediate}. When we encounter a tree on a
+  walk outside it might appear initially as \emph{im}mediate. That is,
+  it appears as simply given -- as \emph{there}. One of Hegel's
+  fundamental claims is that there is nothing that is simply given,
+  nothing is completely \emph{immediate} -- there is always a degree of
+  mediation operating. In the case of our tree, it is only a tree, not
+  merely through its mediation through its negation of its others -- the
+  tree, the sky, the flower -- but also through its
+  \emph{self}-mediation. The tree is posited through its internal
+  aspects negating each other and the whole, thus mediating itself. The
+  branches, the trunk, the leaves, and the roots all stand in the same
+  negative relation to each other as the tree as a whole stands in
+  towards the sky, the ground, and the flower. Furthermore, like how the
+  tree stands in a negative relation to the world as a whole, equally,
+  the parts of the tree stands in a negative, and thus mediating,
+  relation to the tree as a whole; and it these negative relations of
+  mediation that posits the tree as an identity itself. In fact, it is
+  this internal self-alienation generating an identity that gives rise
+  to time itself -- but let us return to this point in a bit.
+
+  Importantly, such a mediation by negation is a fully reciprocal
+  relation in Hegel's philosophy. Not only is the whole generated out of
+  the mutual negation between its parts, but the whole is also mediated
+  by its parts, and the parts are mediated by the whole. Thus, neither
+  the whole nor the parts exist logically prior to their mediation by
+  the other. This sets Hegel's theory of negation apart from Spinoza's
+  theory of determination of negation. In fact, one of Hegel's principal
+  criticisms of Spinoza's monism was the failure to posit the
+  \emph{absolute} -- the supreme whole -- as
+  \emph{negative}.\autocites[p.~???]{biglogic}[p.~???]{melamedOmnisDeterminatioEst2012}
+  We will return to the importance of this thoroughgoing negativity in
+  Hegel's philosophy when we return to the problem of the relation
+  between \emph{eternity} and \emph{temporality} -- as it will turn out
+  that they both mediate, and thus depend, upon each other, complicating
+  the claim of the end of temporality.
+
+  \hypertarget{temporality-in-hegel-and-three-forms-of-it}{%
+  \subsection{Temporality in Hegel and Three Forms of
+  It}\label{temporality-in-hegel-and-three-forms-of-it}}
+
+  \hypertarget{time-and-erasure-in-the-absolute-knowing-of-the-phenomenology}{%
+  \subsubsection{\texorpdfstring{Time and Erasure in the \emph{Absolute
+  Knowing} of the
+  Phenomenology}{Time and Erasure in the Absolute Knowing of the Phenomenology}}\label{time-and-erasure-in-the-absolute-knowing-of-the-phenomenology}}
+
+  Hegel's discussion of \emph{time} spans most of his \emph{oeuvre} --
+  including but not limited to the \emph{Phenomenology of Spirit},
+  \emph{The Science of Logic} \autocite*{biglogic}, and his
+  \emph{Naturphilosophie} \autocite{naturphilos}. All of which will
+  prove valuable in our discussion. However, let us first turn to
+  Hegel's discussion of time in relation to the claim of its erasure.
+  For this purpose, I will find it helpful to quote Hegel for some
+  length:
+
+  \begin{quote}
+  In the concept which knows itself as the concept, the moments thereby
+  come on the scene prior to the fulfilled whole, whose coming-to be is
+  the movement of those moments. In contrast, in consciousness the whole
+  is prior to the moments, but not as conceptually comprehended.
+  \emph{Time} is the concept itself that is there and is represented to
+  consciousness as empty intuition. Consequently, spirit necessarily
+  appears in \emph{time}, and it appears in \emph{time} as long as it
+  does not grasp its pure concept, which is to say, as long as it does
+  not \emph{erase time}. \emph{Time} is the pure self externally
+  intuited by the self but not grasped by the self; \emph{it is only the
+  intuited concep}t. As this concept grasps itself, it sublates its
+  \emph{temporal} form, conceptually comprehends the intuiting, and is
+  conceptually comprehended and conceptually comprehending intuiting. --
+  \emph{Time} thus appears as the destiny and necessity of the spirit
+  that is not yet completed within itself. \autocite[emphasis
+  mine,][p.461-2/GW 429]{phg}
+  \end{quote}
+
+  This passage sheds light on (1) what Hegel holds this \emph{time} to
+  \emph{be} and (2) what an erasure of time consists in.
+
+  Hegel makes time out to be the pure self, i.e.~the Concept, that is
+  ``externally intuited''. Bringing this out of the idiom of German
+  Idealism, we could paraphrase this claim to meaning that time is the
+  Concept \emph{sensually} presented. In other words, time is the
+  Concept presented \emph{as} immediate to consciousness.\footnote{Isn't
+    this wrong?} Hegel further claims that the Concept being presented
+  as a intuition to consciousness makes it appear as if there is a
+  ``destiny and necessity'' in the flow of time.
+
+  Now, the erasure of time supposedly comes about when consciousness
+  \emph{conceptually grasps} the pure Concept, thus conceptually
+  grasping the intuiting of the concept\footnote{It is interesting here
+    that Hegel do not seem to advocate for the erasure for neither of
+    the ordinary forms of cognition: thinking and intuiting. Rather,
+    they are preserved, and rather seemingly sublated into this third
+    moment of conceptual intuiting???} and intuiting this grasping.
+  Again, pulling this out of the idiom of German Idealism, it could be
+  paraphrased as a sort of mixing of conceptual thinking and sensible
+  impressions.\footnote{Some commentators have interpreted this new mode
+    of experience as entailing what early-modern philosophers termed an
+    intellectual intuition -- a form of cognition reserved by Kant for
+    infinite beings, i.e.~God alone. See \textcite[p.~(towards the
+    end)]{harrisHegelsLadder1997}} Interestingly, Hegel claims that such
+  a grasping results in the \emph{erasure}(\emph{tilgt}) of time, but
+  also the \emph{sublation}(\emph{Aufhebung}?) of the temporal form of
+  the pure Concept.
+
+  Thus, to summarize. Hegel appears to claim that time \emph{is} the
+  pure Concept itself externally intuited, which appears to
+  consciousness as entailing a destiny and necessity. This time is then
+  erased and simultaneously the temporal form is sublated when
+  consciousness grasps the pure Concept as a result of a historical
+  process. In grasping the pure Concept, consciousness both conceptually
+  grasps its intuition and intuits this grasping. Before explicating
+  further on what this could mean, let us first expand on Hegel's
+  account of \emph{time} by looking to his wider \emph{oeuvre}.
+
+  \hypertarget{indifferent-differences-in-the-naturphilosophie}{%
+  \subsubsection{\texorpdfstring{Indifferent Differences in the
+  \emph{Naturphilosophie}}{Indifferent Differences in the Naturphilosophie}}\label{indifferent-differences-in-the-naturphilosophie}}
+
+  Keeping with Hegel's dialectical method, it would perhaps be
+  appropriate to introduce his notion of time by starting with what it
+  is \emph{not}. Perhaps the most commonsensical understanding of time,
+  as well as space, is as \emph{empty containers} that are filled with a
+  content. Such a view is often termed a \emph{substance} view of space
+  and time. On such a view, space and time are both self-sufficient
+  entities that persist independently of their contents -- i.e.,
+  independently of extensions and durations.
+
+  Opposed to such a view, Hegel views space and time as emerging from
+  self-externality of Nature together with the fundamental negativity
+  discussed above. For Hegel, Nature is not only external to Spirit, but
+  \emph{is inherently self-external}. \autocite[§247]{naturphilos}
+  \emph{Empty space} is precisely this externality posited in the
+  abstract -- that is, Space itself is the mere possibility of
+  externality. \autocite[§258]{naturphilos} Importantly, this initial
+  determination of Nature as space is wholly indeterminate. It only
+  gains determinacy through the work of the negative. The first such
+  determination is the positing of a point through the \emph{negation}
+  of space. A point \emph{is} only by negating space itself. That is, by
+  negating self-externality. The line stands in a similar relation to
+  the point -- a line is a negation of a determinate
+  point\ldots.\footnote{This needs to be cleared up} (The point is that
+  the unity of space as both continuous and discrete is generated
+  through negation).
+
+  Just as how negativity is related to self-externality as Space and
+  generated the point, out of which the line, plane, volume, and
+  subsequent unity of space is generated. Negativity also relates itself
+  to itself in this sphere of self-externality. That is, negation is
+  external to itself, and thus negates itself. In other words, we get
+  the famous ``negation of the negation'', here posited as a part of
+  nature. And this negation of the negation in self-externality,
+  i.e.~Nature, is \emph{Time}. \autocite[§257]{naturphilos} Since time
+  is the negation of the negation, Hegel \autocite*[§258]{naturphilos}
+  claims that it is pure \emph{Becoming} itself. That is, \emph{time} is
+  \emph{change} itself. Since Time is Becoming, it is also the ``being
+  that is not, and the not that is''\footnote{copy proper quote}
+  \autocite[§???]{naturphilos} That is, Time in its indeterminate form,
+  i.e.~the negation of the negation, is the fleeting moment, as soon as
+  it is, it is also not -- it is completely \emph{momentary}.
+  \autocite[§???]{naturphilos}
+
+  We can already see how Hegel's notion of space, and more importantly,
+  time, differs from the commonsensical substantialist view. Space is
+  not an empty container which can be filled with independent
+  \emph{things}. Rather, space is itself the possibility of externality.
+  And in it lays the very possibility of external determination.
+  Similarly, time is not a container within which change can take place.
+  Rather, it is this very Becoming of being itself. Hegel himself puts
+  it as follows:
+
+  \begin{quote}
+  ``It is because things are finite that they are in time; it is not
+  because they are in time that they perish; on the contrary, things
+  themselves are the temporal, and to be so is their objective
+  determination. It is therefore the process of actual things themselves
+  which make time.'' \autocite[§???]{naturphilos}
+  \end{quote}
+
+  Interestingly, the structure of time, the negation of the negation, is
+  also the structure of the Absolute/the Concept itself. Thus, time
+  stands in a special relation to the Absolute itself by being the
+  activity through which it comes to know itself.
+
+  \hypertarget{identity-as-self-alienation}{%
+  \subsubsection{Identity as
+  Self-Alienation}\label{identity-as-self-alienation}}
+
+  \hypertarget{temporality-of-the-intert}{%
+  \subsubsection{Temporality of the
+  Intert}\label{temporality-of-the-intert}}
+
+  \hypertarget{temporality-of-the-living}{%
+  \subsubsection{Temporality of the
+  Living}\label{temporality-of-the-living}}
+
+  \hypertarget{temporality-of-the-spiritual}{%
+  \subsubsection{Temporality of the
+  Spiritual}\label{temporality-of-the-spiritual}}
+
+
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,14 +1,19 @@
 ---
 title: "Becoming Becoming: Time"
 date: 17.04.2025
+bibliography: C:\Users\sfgar\Documents\Study\Essays\Bachelor-oppgave\Andreutkast\andreutkast-bibliografi.bib
 ---
 <!--
 # 
+
+## 
+
+
 -->
 
-Hegel presents us with a philosophical system that is heavily reliant on the notion of change and development. As a popular saying goes, change is so inherent in Hegelian philosophy that even the meaning of the very terms making it up changes throughout the systems development. This developmental character of Hegelian philosophy is most often explicated through a focus on *history*. As it is laid out in Hegel's most well known work, the *Phenomenology of Spirit* [-@phg], history is a movement through which what Hegel calls *Spirit* develops from its abstract initial form to its fully concrete, self comprehending form. The theme of *history* has been especially central in the recent anglophone resurrection of Hegelian studies – figuring centrally in the popular interpretations put forwards by philosophers such as Taylor, Pippin, and Pinkard.^[Add citations] Making historical development the focal point of their interpretation has naturally raised the question: where is this development headed? A much *pop*ularized – and criticized – answer to this question was put forward by Francis Fukuyama: the historical development has *ended*, the completing act being the fall of the USSR and the ushering in of an (allegedly) restful hegemony of liberal democracy. Much have been said about this conclusion, and many answers provided; and I do not intend to join in on this exercise of repudiation. Rather, I intend to investigate this same question of *coming-to-be* – from another perspective. In being a philosophy of change and development, Hegel's philosophy is not only a philosophy of history but of *temporality*. Importantly, by making time the focal point of our investigation, we are able to expand out of the confines of Hegel's philosophy of *spirit*, into his philosophy of *nature*, and to a certain extent, his *logic*. Shifting emphasis from history to time does not entail ignoring the former. Rather, it will turn out that *time itself has a history*. And in this lies the thesis of this thesis. Namely, that time becomes itself through a temporal process for Hegel. Specifically, time becomes itself by its three moments, the past–present–future, relating to each other so to actualize the *becoming* of the *concept*. It will turn out that time itself becomes itself through the recollective and anticipatory structure of a subject. Importantly, by emphasizing time over history, the future, as a moment of time, is included – history on its own merely relates to the past. Thus, by illuminating the notion of time, we will necessarily illuminate the question of *what is coming to be*. 
+Hegel presents us with a philosophical system that is heavily reliant on the notion of change and development. As a popular saying goes, change is so inherent in Hegelian philosophy that the meaning of the very terms making it up changes throughout the systems development. This developmental character of Hegelian philosophy is most often explicated through a focus on *history*. As it is laid out in Hegel's most well known work, the *Phenomenology of Spirit* [-@phg], history is a movement through which what Hegel calls *Spirit* develops from its abstract initial being to its fully concrete, self comprehending form. The theme of *history* has been especially central in the recent anglophone resurrection of Hegelian studies – figuring centrally in the popular interpretations put forwards by philosophers such as Taylor, Pippin, and Pinkard.^[Add citations] Making historical development the focal point of their interpretation has naturally raised the question: where is this development headed? A much *pop*ularized – and criticized – answer to this question was put forward by Francis Fukuyama: the historical development has *ended*, the completing act being the fall of the USSR and the ushering in of an (allegedly) restful hegemony of liberal democracy. Much have been said about this conclusion, and many answers provided; and I do not intend to join in on this exercise of repudiation. Rather, I intend to investigate this same question of *coming-to-be* – from another perspective. In being a philosophy of change and development, Hegel's philosophy is not only a philosophy of history but of *temporality*. Importantly, by making time the focal point of our investigation, we are able to expand out of the confines of Hegel's philosophy of *spirit*, into his philosophy of *nature*, and to a certain extent, his *logic*. Shifting emphasis from history to time does not entail ignoring the former. Rather, it will turn out that *time itself has a history*. And in this lies the thesis of this thesis. Namely, that time becomes itself through a temporal process for Hegel. Specifically, time becomes itself by its three moments, the past–present–future, relating to each other so to actualize the *becoming* of the *concept*. It will turn out that time itself becomes itself through the recollective and anticipatory structure of a subject. Importantly, by emphasizing *time* over history, the future, as a moment of time, is included in the box so to speak – history on its own merely relates to the past. Thus, by illuminating the notion of time, we will necessarily illuminate the question of *what is coming to be*. 
 
-I have taken the notion of a *history of time* from the novel scholarship of Catharine Malabou, presented in her book *The Future of Hegel* [-@fh]. In my argument, I will be largely reliant on Malabou's account of this history, and I hope for the novelty of this thesis to lie in the connections and explications laid out between this history of time, and Hegel's philosophy of nature – a topic disregarded as unimportant by Malabou [-@fh, p. ???]. I, on the other hand, take it to shed light on the movement that actualized time itself. I wish to draw out this connection through the work of John Burbidge [-@burbidgeConceptTimeHegel1973], who engages with the problem of explicating Hegel's notion of time through showing the relation between time and the concepts of *becoming* and *the concept*. Interestingly, many of these diverging scholarly trajectories are tightly connected in their origin. Fukuyama, through his mentor Allan Bloom, is deeply influenced by the initial French reception of Hegel through the work of Alexander Kojeve. Kojeve, himself putting forward a interpretation of Hegel highly reliant on the work of Heidegger and Marx, put forward a similar end-of-history thesis in his notion of *the last man*. It is towards this very reception that Malabou is reacting. Burbidge is similarly arguing against Kojeve, choosing to focus on the apparent identification of *time* and *the concept* by Kojeve.^[Add that focusing on time rather than history also allows us to engage with a wider range of Hegel's writings, most importantly: philosophy of nature, thus it can also give us a better understanding of Hegel's philosophy as a whole]
+I have taken the notion of a *history of time* from the novel scholarship of Catharine Malabou, presented in her book *The Future of Hegel* [-@fh]. In my argument, I will be largely reliant on Malabou's account of this history, and I hope for the novelty of this thesis to lie in the connections and explications laid out between this history of time and Hegel's philosophy of nature – a topic disregarded as unimportant by Malabou [-@fh, p. ???]. I, on the other hand, take it to shed light on the movement that actualized time itself. I wish to draw out this connection through the work of John Burbidge [-@burbidgeConceptTimeHegel1973], who engages with the problem of explicating Hegel's notion of time through showing the relation between time and the concepts of *becoming* and *the concept*.[^scholar-conn] ^[Add that focusing on time rather than history also allows us to engage with a wider range of Hegel's writings, most importantly: philosophy of nature, thus it can also give us a better understanding of Hegel's philosophy as a whole]
 
 
 Before diving into Hegel's formulation of time in the philosophy of nature and the ensuing history of time, I wish to put down a touchstone that can guide us through this movement. As the Hegelian adage goes: the end is the beginning – let us therefore start with the end of time as it is lied out in the *Phenomenology of Spirit*.
@@ -63,11 +68,64 @@ Thus, we have seen how the end of the Greek moment has introduced a new temporal
 
 ### Modern temporality
 
-<!--
-# 
--->
+If the becoming essential of the accident was the key movement of Greek temporality, the *becoming accidental of essence* forms the key movement of modern temporality. Through the work of habit, we saw how the repetition of initially accidental events were rendered essential and necessary – Plato's moment of philosophy was not essential until it had occurred, at which point there was no turning back. Habit, the cyclical unfurling of potential and actuality, in its movements towards actualization already presupposes having been acted out. Once habituated, it could not have been any other way – the *accident* has become essential. Modern temporality is characterized by the opposite movement. Malabou explains this event through two examples: the birth and death of Jesus and the philosophy of Kant. As will it will turn out, these also mark the beginning and end of a teleological movement. For the sake of brevity, I will focus on the Kantian structure of time, and return at the end to what Malabou hold to be its its Christian origin.
 
-Whereas habit was the paradigm of giving and receiving form in the Greek moment, in the modenr/Christian moment, the new paradigm for giving and receiving form is representation and Entäußerung.
+As already discussed in relation to the Philosophy of Nature, Kant conceives of *time* as a "non-sensuous sensuous" – as a form of intuition. As such a "form of intuition", time is for Hegel a *necessary* structure of sensibility. That is, sensible impressions necessarily takes a temporal form for consciousness. This temporal form is for Kant not the form of habitual time with its potentialities and actualities, but rather a mere sequence of temporal moments, one following the other. In being a necessary form of sensibility, time itself does not *exist* as a series of moments. Instead, each temporal moment that does exist as there for consciousness carries with it the ideal necessity of being preceded and followed by other moments of time. (Time is empirically real and transcendentally ideal) Whereas the temporality of habit could be conceived of as the time of the eternal Now synthesizing the past and future – the temporality of transcendental idealism is the temporality we encountered in the philosophy of nature as abstraction from becoming. As Malabou [-@fh] writes: "From this point on, the play of appearing and disappearing is not guided teleologically by the move between act and potentiality. Instead it follows the linear movement of presence from sequence to sequence." (p. 122) Let us now turn to how this Kantian account of time figures in the movement of "the becoming accidental of essence".
+
+For the Greek moment of time, *habit* functioned as the paradigm of plasticity – the capacity to give and receive form. For the modern period, the paradigm of plasticity is *alienation* (*Entäußerung*). In transcendental idealism, this is the alienation – or externalization – of the transcendental ego – the I that think – from the *world* of sensible *representation*. Specifically, it is a capacity to give and receive form through the *activity* of the understanding and the *receptivity* of sensibility. Malabou identifies this paradigm of alienation as first arising with Descartes and his isolated cogito. However, it is Kant who brings it to its full fruition with his transcendental "I think". [@fh, p. ???] Through its conceptual activity applied to the manifold of sensation, the transcendental *I* can experience itself as an *other* in its representations. [@fh, p. ???] This is the very movement that constitutes the "becoming accidental of essence" in philosophy. Through its synthesis of the sensible manifold, this I encounters itself as contingent spatial and *temporal* events. Thus, the Greek moment was characterized by the forming of the soul through accidents, and the modern moment is characterized by the imposition and translation of form into accident through self-alienation. Importantly, through this imposition of form, temporal phenomena is not only related 
+
+According to Malabou, Hegel sees this structure of time itself being rendered possible by Christianity. The doctrine of God's birth, life, and death as an *actual* human in Jesus Christ itself marks a break with Greek temporality. ....
+
+Importantly, these representations themselves 
+
+Phenomena point both the the temporal moments that surround it, but also to the supersensible that condition it. This is both a dual signification with regard to temporality, and with regard to mediation/immediacy.
+
+---
+
+## Notes
+
+Jesus and Kant marks this moment of modern subjectivity in the religious and philosophical sphere respectively.
+
+For Kant, time is defined by the passivity of sensibility and the activity of conceptual thought.
+
+What appears is also conditions in two senses, in one it is conditioned by what preceded it, secondly, it is conditioned by the conceptual activity of the suprasensible I.
+
+Modern temporality is where the essential gets to see itself, to experience itself coming. (There is a interesting similarity here between this and the movement from logic to nature, where Hegel says something similar, that nature is where the concept gets to see itself)
+
+Whereas habit was the paradigm of giving and receiving form in the Greek moment, in the modern/Christian moment, the new paradigm for giving and receiving form is representation and Entäußerung.
+
+An example of this alienation is the Cartesianism that isolates the I from anything else thus making it completely abstract.
+
+Another good example is the isolation of  the Roman world (p. 117), ref. stoicism?
+
+So the defining moment of modernity is the positing of both a sensible world and a supersensible world? This is the Entäußerung of representation? It is both the positing of the transcendental and the empirical in Kant and the positing of the the sensible world and the supersensible heavens of Christianity! The sensible world is then tested against the supersensible world, through the judgments of Kant and God. (p. 121-2)
+
+The sequential form of time has the subject seeing itself as a being that comes into being, then passes away again. It is the subject that dies and never returns. In this, Malabou claims that the subject sees itself come as an *other*, not as itself. (p. 121-2prob, and 128ish)
+
+Given such a view of time we can see the two forms of time as they appear in the Philosophy of Nature, the Greek moment is the eternal Now that synthesizes the past and future, while the modern temporality is the abstraction of time, where time appears as a container to be filled.
+
+The turn from the time of habit to the time of representation is also the loss of power of habit over time, it is seeing the essentially forming habit as only a moment in a infinite progression.
+
+"From this point on, the play of appearing and disappearing is not guided teleologically by the move between act and potentiality. Instead it follows the linear movement of presence from sequence to sequence. It is as if an alternating current changing from one sensory moment to another has replaced the mode of appearing controlled by the different intensities of light frequencies." (p. 122)
+
+The other of subjectivity through which it sees itself coming is the phenomenal world. This is clear in Kant as the I is absolutely isolated from the phenomenal world, and the passing of time is the passing of sensibility opposed to subjectivity.
+
+"On the contrary: this end reveals, in the process of becoming-fluid, a more fundamental mode of occurrence (structure de l’advenir plus originaire) than the rigid and fixed way in which the subject distanced itself from its own determinations, its own accidents" (p. 157)
+
+
+"Hegel shows that a philosophical tradition refers to two things at once: to the movement through which a particular accident (for example, something that arises in its own place and time, like the birth of philosophy in Greece) becomes essential (i.e. it becomes fate), and to the way a destiny, standing for the essential, then actualizes itself in its accidents, i.e. in its epochs and stages. Whether one is prior to the other is not something that can be known. This is what Absolute Knowledge knows. Hegelian philosophy assumes as an absolute fact the emergence of the random in the very bosom of necessity and the fact that the random, the aleatory, becomes necessary." (p. 163)
+
+
+### Conclusion/Absolute Knowing
+
+Absolute knowing is the actualizing of becoming in that it is the unity of opposites. Whereas in the beginning becoming was only abstract, it was the being that was instantly self-sublating, passing into a merely ideal form of being, in absolute knowing these contradictions is possible due to the fluidity of this philosophy.
+
+In absolute knowing, the contingency is made necessary and the necessary contingent. The lack of a possibly other starting-point is also what renders the beginning the end, the end presuposes itself.
+
+In the modern temporality, the habitual subjectivity can see itself passing, it is no longer the cyclical play of possibility and actuality, rather, it is different from itself?
+
+The Greek moment sees itself coming as itself, it is the realization of its own potential, in the modern time it sees itself coming as another, there is the I and the world through representation. Then it comes together in absolute knowledge in the syllogism. Thus, they are the concept, judgment, and syllogism.
+
 
 <!--
 # 
@@ -97,7 +155,7 @@ Habit is not fully *present*, it is a presence that has no time - it shapes time
 
 
 
-
+[^scholar-conn]: Interestingly, many of these diverging scholarly trajectories discussed are tightly connected in their origin. Fukuyama, through his mentor Allan Bloom, is deeply influenced by the initial French reception of Hegel through the work of Alexander Kojeve. Kojeve, himself putting forward a interpretation of Hegel highly reliant on the work of Heidegger and Marx, put forward a similar end-of-history thesis in his notion of *the last man*. It is towards this very reception that Malabou is reacting. Burbidge is similarly arguing against Kojeve, choosing to focus on the apparent identification of *time* and *the concept* by Kojeve.
 
 
 
@@ -160,5 +218,4 @@ This foregrounding of *historicity* has led to a rather selective engagement of 
 The Hegelian progression of history has also received its own place of residence in the popular imagination through the widely received work of Francis Fukuyama. In positing a historical development also posits the question of where this development is headed?
 
 -->
-
 

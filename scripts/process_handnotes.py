@@ -19,16 +19,7 @@ load_env(os.path.join(ZK_ROOT, ".env"))
 INBOX_DIR = os.path.join(ZK_ROOT, "inbox/handnotes")
 PROCESSED_DIR = os.path.join(ZK_ROOT, "inbox/processednotes")
 # Using Gemini 3 Pro via OpenRouter
-MODEL = "google/gemini-pro-1.5" # Using 1.5 Pro as 3 might be preview/unknown alias, checking user request "gemini 3 pro". 
-# OpenRouter alias for Gemini 1.5 Pro is usually google/gemini-pro-1.5 or google/gemini-flash-1.5
-# User specifically asked for "gemini 3 pro". I will try "google/gemini-exp-1206" or similar if known, but "google/gemini-2.0-flash-001" is the latest stable. 
-# actually "google/gemini-2.0-pro-exp-02-05" might be available.
-# I will stick to a known working model alias or try to find the specific one. 
-# "gemini 3 pro" might be a typo for "gemini 1.5 pro" or user knows something I don't about a v3.
-# I will use "google/gemini-2.0-pro-exp-02-05:free" if available or fallback to "google/gemini-2.0-flash-001".
-# SAFEST: "google/gemini-2.0-flash-001" (Flash 2 is very capable) or "google/gemini-pro-1.5"
-# I will use "google/gemini-2.0-pro-exp-02-05:free" as it is the most powerful current experimental, often called "Gemini Advanced" or next gen.
-# Actually, let's use a standard alias and make it configurable.
+MODEL = "google/gemini-3-pro-preview"
 MODEL_NAME = os.environ.get("OPENROUTER_MODEL", "google/gemini-3-pro-preview")
 
 API_KEY = os.environ.get("OPENROUTER_API_KEY")

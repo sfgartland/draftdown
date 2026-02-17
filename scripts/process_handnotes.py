@@ -390,6 +390,7 @@ def main():
         5. Extract the DATE written in the note (e.g. "Oct 27, 2023" or "27/10/23"). Format strictly as YYYY-MM-DD. If NO date is written in the note itself, return null.
         6. Generate a sanitized title for the filename.
         7. Identify the 'upstream' class or event this note belongs to based on the provided Schedules/Context. If none matches or context is missing, return null or empty string.
+        8. Extract the Speaker/Author of the lecture/content if explicitly mentioned. Default to "Unknown".
         
         Return JSON:
         {{
@@ -400,7 +401,8 @@ def main():
             "date": "YYYY-MM-DD" or null,
             "title": "Title of Note",
             "sanitized_title": "title-of-note",
-            "upstream": "[[Course Name]]" or null
+            "upstream": "[[Course Name]]" or null,
+            "author": "Speaker Name"
         }}
         """
         
@@ -449,48 +451,135 @@ def main():
         # 5. Create ZK Note
         # Prepare data for YAML dump
         
-        final_tags = []
-        for t in metadata.get('tags', []):
-            t = t.strip()
-            if not t.startswith('#'):
-                t = f"#{t}"
-            final_tags.append(t)
-            
-        # Wikilinks
-        final_refs = []
-        for w in metadata.get('wikilinks', []):
-            w = w.strip()
-            if not w.startswith('[['): w = f"[[{w}]]"
-            final_refs.append(w)
-            
-        # Date logic: extracted > today
-        note_date = metadata.get('date')
-        if not note_date:
-            note_date = datetime.now().strftime('%Y-%m-%d')
-            
-        # Construct dict for safe dump
-        frontmatter_data = {
-            "title": metadata.get('title'),
-            "date": note_date,
-            "tags": final_tags,
-            "type": metadata.get('type'),
-            "description": metadata.get('description'),
-            "mentioned_thinkers": final_refs,
-            "upstream": metadata.get('upstream'),
-            "raw": [f"[[{pdf_filename}]]"]
-        }
+        # 5. Create ZK Note using nlecture.py
+        # Prepare arguments for nlecture.py
         
-        yaml_frontmatter = safe_yaml_dump(frontmatter_data)
+        # Tags: comma separated string
+        # metadata.get('tags') returns a list.
+        tags_arg = ", ".join(metadata.get('tags', []))
         
-        md_filename = f"{sanitized_title}.md"
-        md_path = os.path.join(PROCESSED_DIR, md_filename)
+        # Wikilinks (Mentioned Thinkers): comma separated
+        # nlecture.py now accepts --mentioned-thinkers as strings (wikilinks)
+        thinkers_arg = ", ".join(metadata.get('wikilinks', []))
         
-        final_content = f"{yaml_frontmatter}\n\n{content}\n"
+        # Date
+        date_arg = metadata.get('date') or datetime.now().strftime('%Y-%m-%d')
         
-        with open(md_path, 'w') as f:
-            f.write(final_content)
+        # Upstream
+        upstream_arg = metadata.get('upstream') or ""
+        
+        # Title
+        title_arg = metadata.get('title')
+        
+        # Type (subtype)
+        type_arg = metadata.get('type', 'Lecture') # Default to Lecture
+        
+        # Author? Handnotes imply *I* (Severin) am the author usually, or the speaker?
+        # "nlecture.py" usually expects the Speaker/Author of the content.
+        # But we don't extract "Author" from the note metadata explicitly (Pass 2 prompt doesn't ask for Author field).
+        # We might need to ask for "Author/Speaker" in Pass 2.
+        # PROMPT REFINEMENT: Explicitly ask for Speaker/Author?
+        # Or just use "Unknown" or the User.
+        # User said "type of lecture: seminar, conference, lecture". 
+        # Usually lecture notes have a speaker.
+        # For now, I'll default to "Unknown" or explicitly add Author extraction to Pass 2 if needed.
+        # But wait, `nlecture.py` requires an author.
+        # I'll add "author" to Pass 2 metadata extraction quickly or default to "Unknown".
+        # Better: I will assume the user (Severin Gartland) is the author of the *note*, but the content is by someone else?
+        # nlecture usually tracks the source author.
+        # Let's add "author" to the prompt, defaulting to "Unknown".
+        
+        # Updated prompt gets 'author'
+        author_arg = metadata.get('author', 'Unknown')
+        
+        # Description -> Abstract? nlecture doesn't seem to have description flag in my refactor?
+        # I added basic flags. I should check if I missed description.
+        # nlecture.py refactor didn't explicit description flag. 
+        # I can append it to the content?
+        
+        # raw images -> nlecture doesn't handle images flag explicitly, but I can append them to content.
+        # nlecture logic: "lines = f.readlines() ... new_lines ... final_content ... with open(path, 'w')".
+        # I can write the content myself AFTER nlecture creates the file?
+        # nlecture supports `--no-edit`.
+        
+        # Strategy:
+        # 1. Call nlecture.py to create the skeleton note in PROCESSED_DIR
+        # 2. Append the actual transcription content + description + images manually + extracted fields not supported by nlecture CLI.
+        
+        # raw images (PDF)
+        raw_arg = f"[[{pdf_filename}]]"
+        
+        # description
+        description_arg = metadata.get('description', '')
+        
+        nlecture_script = os.path.join(ZK_ROOT, "scripts", "nlecture.py")
+        cmd = [
+            "python3", nlecture_script,
+            "--no-edit",
+            "--subtype", type_arg,
+            "--title", title_arg,
+            "--date", date_arg,
+            "--tags", tags_arg,
+            "--output-dir", PROCESSED_DIR,
+            "--author", author_arg,
+            "--raw", raw_arg,
+            "--description", description_arg
+        ]
+        
+        if upstream_arg:
+            cmd.extend(["--upstream", upstream_arg])
             
-        print(f"Saved note to: {md_path}")
+        if thinkers_arg:
+            cmd.extend(["--mentioned-thinkers", thinkers_arg])
+            
+        print(f"Calling nlecture.py for '{title_arg}'...")
+        if args.dry_run:
+            print(" ".join(cmd))
+            # Simulate creation for dry run content append?
+            md_filename = f"{sanitized_title}.md"
+            md_path = os.path.join(PROCESSED_DIR, md_filename)
+            print(f"[DRY RUN] Would append content to {md_path}")
+        else:
+            result = subprocess.run(cmd, capture_output=True, text=True, cwd=ZK_ROOT)
+            if result.returncode != 0:
+                print(f"Error calling nlecture.py: {result.stderr}")
+                continue
+                
+            # Parse output to find created file path
+            # nlecture prints "Created: /path/to/file.md" and optionally "Moved to: /new/path"
+            # We must prefer "Moved to" if it exists.
+            
+            match_moved = re.search(r'Moved to: (.+)', result.stdout)
+            match_created = re.search(r'Created: (.+)', result.stdout)
+            
+            note_path = None
+            if match_moved:
+                note_path = match_moved.group(1).strip()
+            elif match_created:
+                note_path = match_created.group(1).strip()
+                
+            if note_path:
+                print(f"Note created/moved at: {note_path}")
+                
+                # Append Transcription Content
+                try:
+                    with open(note_path, 'r') as f:
+                        existing_content = f.read()
+                    
+                    # Construct append content
+                    # Note: raw images link AND description are now in frontmatter.
+                    additional_content = f"\n\n## Content\n{content}\n"
+                    
+                    with open(note_path, 'a') as f:
+                        f.write(additional_content)
+                        
+                    print("Appended content.")
+                    
+                except Exception as e:
+                    print(f"Error appending content: {e}")
+            else:
+                 print("Could not determine created file path from nlecture output.")
+                 print(result.stdout)
         
     print("\nProcessing Complete.")
 

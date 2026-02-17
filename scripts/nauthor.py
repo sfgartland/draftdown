@@ -84,47 +84,56 @@ def create_author_note(name):
     except Exception as e:
         print(f"Error creating note: {e}")
 
-def main():
-    # 1. Get List
-    authors = get_zk_authors()
-    
-    # 2. Fuzzy Selection
-    # iterfzf crashes on empty list, so we provide a placeholder if needed
-    # user can still type a new name via print-query
-    fzf_list = authors if authors else ["Type a new author name..."]
-    
-    # We use print_query=True to allow the user to type a NEW name that isn't in the list
-    # expecting (query, selection) tuple return
-    selection = iterfzf(fzf_list, 
-                        print_query=True,
-                        __extra__=[
-                            "--header", "Select an author or type a new name (ENTER to confirm)",
-                            "--layout=reverse", 
-                            "--height=40%",
-                            "--border"
-                        ])
-    print(selection) if os.environ.get("DEBUG") else None
-    
-    # Check for cancellation
-    if not selection or selection == (None, None):
-        print("Cancelled.")
-        return
+import argparse
 
-    # iterfzf with --print-query returns a tuple: (query, selected_line)
-    target_author = ""
-    if isinstance(selection, tuple):
-        query, match = selection
-        # If match is the placeholder, ignore it and use query
-        if match == "Type a new author name..." and not authors:
-             target_author = query
-        else:
-             target_author = match if match else query
+def main():
+    parser = argparse.ArgumentParser(description="Manage author notes.")
+    parser.add_argument("--name", help="Author name to create/open directly")
+    args = parser.parse_args()
+
+    if args.name:
+        target_author = args.name.strip()
     else:
-        # Fallback
-        target_author = str(selection)
-        if target_author == "Type a new author name..." and not authors:
-            target_author = "" 
-            pass
+        # 1. Get List
+        authors = get_zk_authors()
+        
+        # 2. Fuzzy Selection
+        # iterfzf crashes on empty list, so we provide a placeholder if needed
+        # user can still type a new name via print-query
+        fzf_list = authors if authors else ["Type a new author name..."]
+        
+        # We use print_query=True to allow the user to type a NEW name that isn't in the list
+        # expecting (query, selection) tuple return
+        selection = iterfzf(fzf_list, 
+                            print_query=True,
+                            __extra__=[
+                                "--header", "Select an author or type a new name (ENTER to confirm)",
+                                "--layout=reverse", 
+                                "--height=40%",
+                                "--border"
+                            ])
+        print(selection) if os.environ.get("DEBUG") else None
+        
+        # Check for cancellation
+        if not selection or selection == (None, None):
+            print("Cancelled.")
+            return
+    
+        # iterfzf with --print-query returns a tuple: (query, selected_line)
+        target_author = ""
+        if isinstance(selection, tuple):
+            query, match = selection
+            # If match is the placeholder, ignore it and use query
+            if match == "Type a new author name..." and not authors:
+                 target_author = query
+            else:
+                 target_author = match if match else query
+        else:
+            # Fallback
+            target_author = str(selection)
+            if target_author == "Type a new author name..." and not authors:
+                target_author = "" 
+                pass
 
     target_author = target_author.strip()
     if not target_author:
@@ -150,7 +159,16 @@ def main():
         print(f"Error checking for existing note: {e}")
 
     if existing_path:
-        open_author_note(existing_path)
+        # If running via CLI flag, maybe we just want to ensure it exists?
+        # But if it exists, opening it is the default behavior.
+        # If used in automation, we probably just want to ensure it's there.
+        # The prompt said "so that my process handout script can use it to create notes".
+        # If it exists, nauthor probably shouldn't open editor if called non-interactively?
+        # But for now, let's keep it simple. If --name is passed, we might assume
+        if args.name:
+            print(f"Author note already exists: {existing_path}")
+        else:
+            open_author_note(existing_path)
     else:
         create_author_note(target_author)
 

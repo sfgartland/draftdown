@@ -273,7 +273,9 @@ def main():
         "--extra", f"tags={escape_zk_arg(tags_str)}",
         "--extra", f"slug_title={slug_title}",
         "--extra", f"upstream={escape_zk_arg(upstream)}",
-        "--extra", f"mentioned_thinkers={escape_zk_arg(mentioned_thinkers)}",
+        "--extra", f"upstream={escape_zk_arg(upstream)}",
+        "--extra", "mentioned_thinkers=", # Post-processed later
+        "--extra", f"raw={escape_zk_arg(raw_files)}",
         "--extra", f"raw={escape_zk_arg(raw_files)}",
         "--extra", f"description={escape_zk_arg(description)}",
         "--extra", f"bibkey={escape_zk_arg(bibkey)}",
@@ -306,6 +308,29 @@ def main():
                     new_lines.append(f"subtype: {subtype.lower()}\n")
                 elif line.startswith("literature:") and lit_val:
                     new_lines.append(f"literature: {lit_val}\n")
+                elif line.startswith("mentioned_thinkers:"):
+                    # Process mentioned_thinkers into a block list
+                    if mentioned_thinkers:
+                        # Split by comma
+                        thinkers = [t.strip() for t in mentioned_thinkers.split(',') if t.strip()]
+                        if thinkers:
+                            new_lines.append("mentioned_thinkers:\n")
+                            for thinker in thinkers:
+                                # Clean brackets if present to normalize
+                                clean_thinker = thinker.replace("[[", "").replace("]]", "")
+                                # Form wikilink
+                                link_str = f"[[{clean_thinker}]]"
+                                
+                                # Escape checks
+                                # If it contains @, quote it to be safe
+                                if "@" in link_str:
+                                    new_lines.append(f'  - "{link_str}"\n')
+                                else:
+                                    new_lines.append(f"  - {link_str}\n")
+                        else:
+                             new_lines.append(line)
+                    else:
+                        new_lines.append(line)
                 else:
                     new_lines.append(line)
             

@@ -2,6 +2,7 @@
 import os
 import sys
 import json
+import re
 import typer
 import subprocess
 from rich.console import Console
@@ -9,7 +10,14 @@ from rich.markdown import Markdown
 from typing import Optional, List
 from openai import OpenAI
 import bibtexparser
-from zk_utils import ZK_ROOT, SOURCES_DIR
+from zk_utils import (
+    ZK_ROOT,
+    format_wikilinks_for_frontmatter, 
+    format_author_string, 
+    escape_zk_arg, 
+    sanitize_filename_part,
+    normalize_authors
+)
 
 # --- Configuration ---
 app = typer.Typer()
@@ -149,6 +157,61 @@ def create_lecture_note(subtype: str, author: str, title: str,
         return f"Lecture note process for '{title}' completed."
     except subprocess.CalledProcessError as e:
         return f"Error creating lecture note: {e}"
+    except Exception as e:
+        return f"Error: {e}"
+
+def create_literature_note(title: str, author: str, year: str, 
+                          key: str = "", tags: str = "", 
+                          shorttitle: str = "") -> str:
+    """Creates a new literature note using zk new directly."""
+    try:
+        # Normalize and format authors
+        authors_clean = normalize_authors(author)
+        authors_list = [a.strip() for a in authors_clean.split(' and ')]
+        
+        formatted_author_full = format_wikilinks_for_frontmatter(authors_list)
+        author_name_string = format_author_string(authors_list)
+        
+        # Extract last name for filename
+        primary_author = authors_list[0]
+        author_last = sanitize_filename_part(primary_author.split(' ')[-1].strip())
+        
+        # Prepare slug
+        slug_base = shorttitle or title
+        slug_title = re.sub(r'[^a-z0-9]+', '-', slug_base.lower()).strip('-')
+
+        # Format tags
+        if tags:
+            tags_list = [t.strip() for t in tags.split(',')]
+            tags_str = ", ".join([f'\\"#{t}\\"' for t in tags_list])
+        else:
+            tags_str = ""
+
+        # Construct zk new command
+        cmd = [
+            "zk", "new", "sources",
+            "--no-input",
+            "--notebook-dir", ZK_ROOT,
+            "--template", "literature.md",
+            "--extra", f"author_full={escape_zk_arg(formatted_author_full)}",
+            "--extra", f"author_name_string={escape_zk_arg(author_name_string)}",
+            "--extra", f"author_last={escape_zk_arg(author_last)}",
+            "--extra", f"year={escape_zk_arg(year)}",
+            "--extra", f"year_filename={escape_zk_arg(sanitize_filename_part(year))}",
+            "--extra", f"key={escape_zk_arg(key)}",
+            "--extra", f"slug_title={slug_title}",
+            "--extra", f"tags={tags_str}",
+            "-t", title
+        ]
+        
+        console.print(f"[dim]Running zk new for '{title}'...[/dim]")
+        
+        result = subprocess.run(cmd, cwd=ZK_ROOT, capture_output=True, text=True)
+        
+        if result.returncode != 0:
+            return f"Error creating literature note: {result.stderr}"
+            
+        return f"Literature note created successfully.\nOutput: {result.stdout}"
     except Exception as e:
         return f"Error: {e}"
 
@@ -444,8 +507,7 @@ def run_restricted_command(cmd: str, content: str = None) -> str:
             
             # Add remaining args
             for a in args[2:]:
-                if a not in new_args:
-                    new_args.append(a)
+                new_args.append(a)
             args = new_args
 
         # Log for debugging (User sees this in terminal)
@@ -588,6 +650,25 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "create_literature_note",
+            "description": "Creates a new literature note using nlit.py. Use this for books, papers, articles.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "title": {"type": "string", "description": "Title of the work."},
+                    "author": {"type": "string", "description": "Author name(s)."},
+                    "year": {"type": "string", "description": "Year of publication."},
+                    "key": {"type": "string", "description": "Citation key (optional)."},
+                    "tags": {"type": "string", "description": "Comma-separated tags (optional)."},
+                    "shorttitle": {"type": "string", "description": "Short title for filename slug (optional)."}
+                },
+                "required": ["title", "author", "year"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "add_note_content",
             "description": "Appends content to a note. Use this to fill in details (e.g. course overview, reading list) after creating a note with `zk new`.",
             "parameters": {
@@ -640,6 +721,36 @@ def make_clickable(text: str) -> str:
 
 # --- Main Logic ---
 
+def execute_tool(fn_name: str, args: dict) -> str:
+    """Execute a tool by name with arguments."""
+    try:
+        if fn_name == "search_notes":
+            return search_notes(**args)
+        elif fn_name == "read_note":
+            return read_note(**args)
+        elif fn_name == "open_note":
+            return open_note(**args)
+        elif fn_name == "search_bibliography":
+            return search_bibliography(**args)
+        elif fn_name == "run_restricted_command":
+            return run_restricted_command(**args)
+        elif fn_name == "update_memory":
+            return update_memory(**args)
+        elif fn_name == "create_author_note":
+            return create_author_note(**args)
+        elif fn_name == "create_lecture_note":
+            return create_lecture_note(**args)
+        elif fn_name == "create_literature_note":
+            return create_literature_note(**args)
+        elif fn_name == "add_note_content":
+            return add_note_content(**args)
+        elif fn_name == "get_schedule":
+            return get_schedule(**args)
+        else:
+            return f"Error: Unknown tool {fn_name}"
+    except Exception as e:
+        return f"Error executing {fn_name}: {e}"
+
 @app.command()
 def chat(
     message: Optional[str] = typer.Argument(None, help="Initial message to the AI"),
@@ -666,10 +777,22 @@ GUIDELINES:
 1. Use `search_notes` for quick searches.
 2. Use `run_restricted_command` to execute specific `zk` commands (e.g., `zk new`, `zk tag`, complex `zk list`).
 3. Use `update_memory` to save successful command patterns or user preferences for future use.
-4. When asking to create notes:
-    - Use `create_author_note` for new authors.
-    - Use `create_lecture_note` for lectures, seminars, or conferences via `nlecture.py`.
-    - Use `run_restricted_command` with `zk new` for everything else (projects, claims, etc.).
+4. When asking    2. **Folder Structure**:
+        - `sources/`: Literature, lectures, seminars, and other source materials.
+        - `main/`: Core Zettelkasten notes, ideas, and concepts.
+        - `projects/`: Specific projects like thesis, class notes, term papers.
+        - `admin/`: Schedules, todo lists, administrative tasks.
+        - `logs/`: Worklogs and daily logs.
+        - `attachments/`: Images, PDFs, and other non-text files.
+        - `inbox/`: New items waiting to be processed and filed.
+
+    3. **Note Creation**:
+        - Use the specific tools provided for creating different types of notes.
+        - **Literature Notes** (`sources/`): Use `create_literature_note` for books, papers, articles.
+        - **Author Notes** (`sources/authors/`): Use `create_author_note`.
+        - **Lecture Notes** (`sources/`): Use `create_lecture_note`.
+        - **Project/Main/Other**: Use `run_restricted_command` with `zk new` and appropriate flags/templates.
+ for everything else (projects, claims, etc.).
         - **Preferred:** Pass `content` to `run_restricted_command` to create and fill note in one step.
           Example: `run_restricted_command(cmd="zk new ...", content="# My Content...")`
         - Alternative: Use `zk new` to create, then `add_note_content(path, content)` to fill.
@@ -741,28 +864,7 @@ GUIDELINES:
                     console.print(f"[dim]Running {fn_name}({args})...[/dim]")
                     
                     result = ""
-                    if fn_name == "search_notes":
-                        result = search_notes(**args)
-                    elif fn_name == "read_note":
-                        result = read_note(**args)
-                    elif fn_name == "open_note":
-                        result = open_note(**args)
-                    elif fn_name == "search_bibliography":
-                        result = search_bibliography(**args)
-                    elif fn_name == "run_restricted_command":
-                        result = run_restricted_command(**args)
-                    elif fn_name == "update_memory":
-                        result = update_memory(**args)
-                    elif fn_name == "create_author_note":
-                        result = create_author_note(**args)
-                    elif fn_name == "create_lecture_note":
-                        result = create_lecture_note(**args)
-                    elif fn_name == "add_note_content":
-                        result = add_note_content(**args)
-                    elif fn_name == "get_schedule":
-                        result = get_schedule(**args)
-                    else:
-                        result = f"Error: Unknown tool {fn_name}"
+                    result = execute_tool(fn_name, args)
                     
                     messages.append({
                         "role": "tool",

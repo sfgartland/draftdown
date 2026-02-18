@@ -204,6 +204,8 @@ def main():
     # Tag Selection
     if args.tags:
          final_tags = [t.strip() for t in args.tags.split(',')]
+    elif args.title:
+         final_tags = []
     else:
          final_tags = select_tags()
          
@@ -267,6 +269,7 @@ def main():
     try:
         subprocess.run([
             "zk", "new", "sources",
+            "--no-input",
             "--notebook-dir", ZK_ROOT,
             "--template", "literature.md",
             "--extra", f"author_full={formatted_author_full_escaped}",

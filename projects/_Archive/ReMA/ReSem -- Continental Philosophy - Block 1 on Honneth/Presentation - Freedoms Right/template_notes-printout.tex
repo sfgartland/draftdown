@@ -1,0 +1,111 @@
+
+% PANDOC PHILOSOPHY NOTES TEMPLATE
+% Save this file as 'philo-template.tex'
+%
+% This template includes:
+% 1. Wide right margin (5.5cm) for handwritten notes.
+% 2. Tight lists (using enumitem) to save paper.
+% 3. Clean, readable font (Linux Libertine).
+% 4. Standard Pandoc variables for metadata.
+
+\documentclass[a4paper, 11pt]{article}
+
+% Use Pandoc's 'lang' variable to set hyphenation rules
+% E.g., add 'lang: de' or 'lang: no' to your YAML block
+\usepackage[american,german]{babel}
+
+% Using Linux Libertine - a very clear and professional serif font
+% \usepackage{libertine}
+% \usepackage[T1]{fontenc}
+
+$if(biblatex)$
+\usepackage[$if(biblio-style)$$biblio-style$,$endif$$for(biblatexoptions)$$biblatexoptions$$sep$,$endfor$]{biblatex}
+$for(bibliography)$
+\addbibresource{$bibliography$}
+$endfor$
+$endif$
+
+% --- Page Layout (Wide Right Margin for Notes) ---
+% Sets a wide 5.5cm margin on the right for annotations.
+\usepackage[
+    a4paper,
+    left=1.5cm,     % Standard left margin
+    right=6.5cm,    % Extra-wide right margin for notes
+    top=2.5cm,      % Standard top margin
+    bottom=2.5cm    % Standard bottom margin
+]{geometry}
+
+% --- Typography ---
+% Improves justification and hyphenation
+\usepackage{microtype} 
+% Use a small space between paragraphs instead of first-line indentation
+\usepackage[skip=2em]{parskip} 
+
+\setcounter{secnumdepth}{0}
+
+
+% --- Tight Lists (Key Requirement) ---
+\usepackage{enumitem}
+\setlist{nosep}
+\def\tightlist{}
+
+
+% --- Hyperlinks (Good to include as Pandoc uses it) ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,  % Keep internal links (like ToC) black
+    urlcolor=blue,    % Make external URLs blue
+    citecolor=black,  % Keep citation links black
+    pdftitle={$title$},
+    pdfauthor={$author$}
+}
+
+% --- Pandoc Metadata Variables ---
+% These are filled by Pandoc from your YAML metadata block
+$if(title)$
+    \title{$title$}
+$else$
+	\title{$input-file$}
+$endif$
+\author{Severin Gartland}
+$if(date)$
+    \date{$date$}
+$endif$
+
+% Set page numbering style to be at the bottom-center
+\usepackage{fancyhdr}
+\pagestyle{fancy} % Use the 'fancy' page style
+\fancyhf{} % Clear all header and footer fields
+\fancyfoot[L]{\thepage} % Put the page number (\thepage) in the Left of the Footer
+\fancyfoot[R]{SFG}
+$if(title)$
+	\fancyhead[C]{$title$}
+$endif$
+
+\renewcommand{\headrulewidth}{0pt} % Remove the horizontal line in the header
+\renewcommand{\footrulewidth}{0pt} % Remove the horizontal line in the footer
+
+% Also apply this style to 'plain' pages (like the title page)
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% --- Document Start ---
+\begin{document}
+
+% Optional: Add a Table of Contents if 'toc: true' is in YAML
+$if(toc)$
+    {
+        \hypersetup{linkcolor=black} % Keep ToC links black
+        \tableofcontents
+        \newpage
+    }
+$endif$
+
+% The main content from your Markdown file goes here
+$body$
+
+\end{document}

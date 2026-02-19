@@ -1,0 +1,326 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Beauvoir's Ethics: Social Dependence of the Individual and its Future},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Beauvoir's Ethics: Social Dependence of the Individual and its
+Future}
+\author{Student: 3039698287}
+\date{15.03.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS190}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In her \emph{Ethics of Ambiguity} (henceforth \emph{EA}), Simone de
+  Beauvoir \autocite*{beauvoirEthicsAmbiguity2000} argues that ``my
+  freedom, in order to fulfill itself, requires that it emerge into an
+  \emph{open future}: it is \emph{other men} who open the future to me''
+  (emphasis mine, p.~82) That is, for me to realize my freedom, I
+  require an ``open future'' whose openness is in some way socially
+  dependent. In this paper, I will reconstruct Beauvoir's main argument
+  for such a need for an open future, and expand on what such an open
+  future would consist in. In expanding on the notion of an open future,
+  I will give an argument as to why Beauvoir believes that the openness
+  of the future is socially dependent. This dependence on others also
+  brings out an interesting tension in Beauvoir's philosophy as she also
+  argues for the independence of the individual from its collectivity.
+  By comparing her discussion of oppression in the \emph{EA} with her
+  discussion of violence in her previous work ``Pyrrhus and Cineas''
+  \autocite*{beauvoirPyrrhusCineas2004}, I hope to use this tension to
+  illuminate the question of the individuals dependence and independence
+  from its social groups. Let us first turn to her view of human
+  existence, and work out how we can define an open future in relation
+  to such an existence.
+
+  The fundamental notion in Beauvoir's ethics is the \emph{ambiguous}
+  nature of human existence. Man\footnote{I have chosen to keep some
+    aspects of the gendered language simply in order to have continuity
+    with the quoted passages.} ``asserts himself as a \emph{pure
+  internality} against which no external power can take hold, and he
+  also \emph{experiences himself as a thing}{[}.{]}'' \autocite[emphasis
+  mine,][p.~7]{beauvoirEthicsAmbiguity2000} That is, humans experience
+  themselves as a \emph{thing} in the world. We experience ourselves as
+  being in the world; for instance, we are a body, we are in certain
+  relations to others, etc. At the same time, we experience ourselves as
+  ``pure internality''. Beauvoir identifies such a ``pure internality''
+  as a consciousness having two basic intentional characteristics.
+  Firstly, it is oriented towards being as a \emph{lack of being}, it
+  desires to be something which it is not. Another way of putting this
+  is that the individual \emph{transcends} themselves by aiming to be
+  something they are not. I might not be a doctor today, but I might
+  desire myself to be one in the future. if I am successful in becoming
+  a doctor, I have changed part of my being. I have gone beyond
+  something I was before and become something different; in other words,
+  I have \emph{transcended} myself. Secondly, in making itself a lack of
+  being consciousness has allowed being to disclose itself, and
+  consciousness ``desires this disclosure.''
+  \autocite[p.~12]{beauvoirEthicsAmbiguity2000} Thus, the human
+  individual as pure internality has the twofold \emph{desire for being}
+  and \emph{desire for disclosing being}. On Beauvoir's
+  \autocite*[pp.~7-11]{beauvoirEthicsAmbiguity2000} account of human
+  existence, neither our existence as this internality nor
+  thing/externality can be reduced to the other; thus, our existence is
+  both, it is \emph{ambiguous}.
+
+  Beauvoir claims that it is assuming such an ambiguous existence that
+  is the aim of ethical action. By assuming one's failure to satisfy
+  one's desire for being, man ``makes himself exist as man, and if he is
+  satisfied with this existence, \emph{he coincides exactly with
+  himself}.'' \autocite[emphasis
+  mine,][pp.~12-3]{beauvoirEthicsAmbiguity2000} He ``coincides exactly
+  with himself'' since he would exist ambiguously and thus live up to
+  his nature. If ethical action is aimed at preserving human ambiguity,
+  then ethical action must aim at allowing the individual not to
+  collapse into being, it must be able to keep transcending. Such a
+  continuous transcendence would entail having a desire for being that
+  is continuously left unsatisfied.
+
+  There are two ways in which the desire for being could be left
+  unsatisfied in manner. Either having a desire for a being that is not
+  achievable \emph{or} by having a continuous creation of new desires
+  faced with the satisfaction (or dissolution) of old desires. Beauvoir
+  will claim that the first option fails in other ways to preserve human
+  ambiguity.\footnote{In short, Beauvoir argues that a desire for being
+    that is not realizable in any present for the individual reduces the
+    individual to a thing. Due to space constraints in this paper, I
+    will not go further into her argument for this. For more see her
+    discussion in the sub-chapter \emph{2. Freedom and Liberation} in
+    \emph{EA}} Thus we are left with the creative alternative:
+  continuous creation.
+
+  This view of humans as engaging in a creative desire production leads
+  us to the third aspect of humans as internality, our \emph{freedom}.
+  Beauvoir \autocite*{beauvoirEthicsAmbiguity2000} characterized this
+  freedom as ``refusing to set up as absolutes the ends toward which my
+  transcendence thrusts itself{[}.{]}'' (p.~14) These ends are the being
+  that we desire to attain, and Beauvoir is saying that we are not to
+  treat these desires as ``absolutes'', they are not unchangeable.
+  Rather, we should relate to them as contingent. If the subject as
+  freedom is inherently creative in its relation to its desires for
+  being, it raises the question of how this creative process unfolds.
+  Beauvoir will not answer that it is a creation \emph{ex nihilo},
+  rather, our desires are deeply rooted in the externality -- in the
+  being -- it is oriented towards, and thus, the creation of desires is
+  also rooted in being. To see how, let us turn to the second, and so
+  far undiscussed, \emph{desire for disclosure of being}.
+
+  To disclose being is to seek a ``transformation of the thing into an
+  instrument{[}.{]}'' \autocite[p.~80]{beauvoirEthicsAmbiguity2000} That
+  is, to disclose being is for Beauvoir to transform being-as-inert to
+  being-as-\emph{instrument}. To be an instrument is to stand in a
+  relation of usefulness to something else; it exists as an instrument
+  in virtue of its ability to be used for some goal, or project. Thus,
+  in being transformed into an instrument, it enters into a structure of
+  usefulness in relation to an overarching project. Things can enter
+  into such a relation \emph{only if} there is an overarching project.
+  And such a project can only come about through the subject making
+  itself a lack of being, that is, by the subject existing as a desire
+  for being. Thus, the \emph{desire for disclosure of being} is
+  dependent on the \emph{desire for being}. However, in transforming
+  mere things into instruments, thus disclosing being, we are also
+  aiming ``at the opening of ever new possibilities for man.''
+  \autocite[p.~80]{beauvoirEthicsAmbiguity2000} Beauvoir seems here to
+  be saying something along the lines of the instruments we have at hand
+  determining what desires for being we are able to project into the
+  future. Thus, the dependence between the desires appears to be
+  bidirectional; one cannot have one without the other.
+
+  If the individual's \emph{disclosure of being} sets the limits to what
+  \emph{desires for being} are imaginable by the individual, then we
+  could claim that the act of creating desires for being to preserve our
+  ambiguity is grounded in the \emph{disclosure of being}. This will
+  allow us to provide an answer to our initial question of what Beauvoir
+  means by an open future. An \emph{open future} denotes engaging in a
+  disclosure of being that allows for the the continuous production of
+  new desires for being. That is, an \emph{open future} is a future that
+  allows for continuous transcendence. As the disclosure of being also
+  depends upon our desires for being, an open future entails choosing to
+  engage in desires for being that are conducive to such disclosure of
+  being.
+
+  Having explained the term open future, let us now see how the openness
+  of this future is dependent on others. Unfortunately, Beauvoir herself
+  was only clear on the openness of the future being socially dependent,
+  but not on \emph{why} it was so. However, I believe the answer is to
+  once again be found in the notion of disclosure of being.
+
+  As I have argued, an open future is rooted in being through the
+  intentional desire for being and desire for disclosure of being. Thus,
+  to claim that this open future is \emph{socially dependent} would
+  presuppose the claim that these two desires are socially dependent in
+  some way. Beauvoir \autocite*{beauvoirEthicsAmbiguity2000}
+  characterized the individual's future as dependent on others by them
+  ``setting up the world of tomorrow'' and thus ``define my {[}the
+  individuals{]} future{[}.{]}'' (p.~82) That is, the social dependence
+  of an open future is on Beauvoir's account a dependence of an open
+  future in the present on some prior action by someone else. An open
+  future is the possibility of continuously desiring being. As argued,
+  desires for being are not created \emph{ex nihilo}, they require
+  disclosed being. Given the bidirectional dependence of the two
+  desires, the disclosure of being requires a desire for being to
+  disclose it in relation to. Thus, it appears that one cannot create an
+  open future ex nihilo, there needs to be a point of departure. This
+  point of departure cannot be simply given as a inert thing, as
+  Beauvoir \autocite*[p.~14]{beauvoirEthicsAmbiguity2000} rejects all
+  kinds of desires for being that is given as a thing. One possible
+  solution here is to accept these means to create an open future --
+  determinate desires for being and disclosure of being -- to be
+  socially given; that is, to be provided to the individual through some
+  social process, e.g.~through the socialization taking place in
+  childhood.
+
+  If the individuals existence as ambiguous is dependent on the
+  individuals social group, their collectivity, how are we to make sense
+  of Beauvoir's \autocite*[p.~124]{beauvoirEthicsAmbiguity2000} claim
+  that the individual cannot be reduced to its collectivity? Such a view
+  presupposes an individual who exists regardless of their social
+  situation. Such a view of the individual is clearly articulated by
+  Beauvoir \autocite*{beauvoirPyrrhusCineas2004} in her discussion of
+  violence, that is, the capacity of humans to harm others, in her
+  earlier work ``Pyrrhus and Cineas''. ``Violence can act only upon the
+  facticity of man, upon his exterior. Even when it stops him in his
+  élan toward his goal, violence does not reach him in his heart because
+  he is still free in the face of the goal that he proposed to
+  himself.'' \autocite[p.~124]{beauvoirPyrrhusCineas2004} That is,
+  others cannot harm an individual's internality. I hold that we can
+  find a modified version of this thesis in her later work \emph{EA}.
+  Specifically in her discussion of oppression.
+
+  What defines oppression for Beauvoir
+  \autocite*{beauvoirEthicsAmbiguity2000} in the \emph{EA} is a
+  situation where an individual's ``transcendence is condemned to fall
+  uselessly back upon itself because it is cut off from its goals.''
+  (p.~81) In other words, an individual is oppressed if they are denied
+  an open future, that is, denied the possibility of \emph{disclosing
+  being} and creating new desires for being. Furthermore, it is denied
+  any \emph{desire for being}; and without desire, there is no distance
+  from being. Thus, the oppressed individual no longer exists as an
+  ambiguous existence, \emph{it exists only as being}. However, there is
+  still a sense in which there is something that has not been
+  eliminated, namely, \emph{freedom}. The subject still exists as
+  freedom, but this is deprived freedom as it has no possible
+  \emph{desires for being} to choose from; it is what Beauvoir
+  \autocite*{beauvoirEthicsAmbiguity2000} refers to as ``pure
+  contingency{[}.{]}'' (p.~25) ``Its movement was not justified by this
+  result which had not been chosen. \emph{It remained absurd.}''
+  \autocite[emphasis mine,][p.~25]{beauvoirEthicsAmbiguity2000} Beauvoir
+  keeps her idea of our internal freedom being \emph{inalienable},
+  others cannot rob the individual of it. However, by separating
+  different aspects of internality, she also allows for aspects of this
+  internality to be dependent on others, and thus also vulnerable to
+  harm by others. Importantly, in the absence of the twofold desires of
+  internality, this freedom remain absurd and unrealized. Thus, the
+  individual is \emph{independent} from its collectivity, but only as an
+  absurd individual, this individual is \emph{dependent} on the
+  collectivity for its realization.
+
+  Given the short nature of this paper, I do not wish to reiterate what
+  I have argued in the form of a summary, however, I would like to end
+  with some reflections about what has been argued. Firstly, I have
+  argued that our desires for being and disclosure of being have to be
+  socially given. However, my attempted reconstruction of the argument
+  for this only necessitates an \emph{initial} giving, it does not
+  explain why Beauvoir holds that they are dependent on others
+  throughout the individual's existence. Thus, there is still some
+  explanatory work needed to understand why Beauvoir claims such a
+  dependence. Secondly, I have argued that the individual is irreducible
+  to its collectivity in the sense of its freedom preceding its
+  collectivity. However, one could pull into question to which extent
+  such a freedom could count as a human individual; absurd freedom as
+  the criterion of individuality seems to expand the terms extension
+  beyond only humans.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

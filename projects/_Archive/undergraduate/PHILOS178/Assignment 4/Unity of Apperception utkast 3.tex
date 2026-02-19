@@ -1,0 +1,315 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Unity of Apperception and the Conditions of Knowledge in Kant},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Unity of Apperception and the Conditions of Knowledge in Kant}
+\author{Student: 3039698287}
+\date{14.12.2023}
+
+% TODO add a nocite option
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS178}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In §16 of the B-deduction of the First Critique,
+  \textcite{kantImmanuelKantCritique2007} claims that ``The principle of
+  {[}\emph{the unity of}{]} \emph{apperception} is the highest principle
+  in the whole sphere of \emph{human} knowledge.'' (emphasis added,
+  B133) \textcite[B134]{kantImmanuelKantCritique2007} makes this claim
+  based on his conclusion that \emph{all} of our representations
+  necessarily fall under an initial \emph{synthesis} which gives rise to
+  the \emph{unity of apperception}. If all of our representations are
+  subject to an initial \emph{synthesis}, that means that all judgments
+  made with these representations are subject to the \emph{conditions}
+  of this initial synthesis. Thus, if Kant's conclusion of all of our
+  representation being subject to this initial synthesis is correct, it
+  means that we can know by necessity that a set of conditions must
+  apply to all judgments, to all knowledge. In this paper, I will
+  present a reconstruction of Kant's argument for such an initial
+  synthesis applying to \emph{all} of our representations. I will do so
+  in a two-step manner. First, I will argue why Kant claims that the
+  analytical unity of apperception is a requirement for the possibility
+  of employing representations in thought. Given that we are able to
+  employ our representations in thought, it would entail that we must
+  have analytical unity of apperception. Second, I will give an account
+  of why Kant claims that such an analytic unity presupposes a synthetic
+  unity. In the process off arguing for this presupposition I will show
+  how Kant rejects alternative ways of explaining the analytic unity of
+  apperception.
+
+  In §16, \textcite{kantImmanuelKantCritique2007} starts off his
+  argument with the claim that ``it must be possible for the `I think'
+  to accompany all my representations'' (B131). Kant is here pointing
+  out that there must be something in \emph{my} representations that
+  allows me to identify them as \emph{mine}; this he refers to as the
+  \emph{analytical unity of apperception}.
+  \textcite{kantImmanuelKantCritique2007} continues by pointing out that
+  if this was not the case ``something would be represented in me that
+  could not be thought at all, and that is equivalent to saying that the
+  representation would be impossible, or at least would be nothing to
+  me'' (B131-2). Let us now turn to see why Kant makes this claim of a
+  representation being impossible to think if it was not for the
+  \emph{analytical unity of apperception}.
+
+  For a bunch of representations to have \emph{analytical unity}, is for
+  them to have a relation of identity with each other by sharing a
+  common property. For instance, our representations of a \emph{red}
+  apple, a \emph{red} car, a \emph{red} house, etc. all share the common
+  property of \emph{redness}. More specifically, they are all contained
+  under the same concept of \emph{red}. In being conscious of our
+  representation of the apple, we do not necessarily need to be
+  conscious of it being red, however, we must have the possibility of
+  being conscious of it. When Kant claims that the concept \emph{I
+  think} must be able to accompany all my representations, he is
+  claiming that all of my representations must have such an
+  \emph{analytical unity} through being contained under the concept of
+  \emph{I think}. Let us now turn to why Kant believes that such an
+  \emph{analytical unity of apperception} is a prerequisite for forming
+  representations/thinking.
+
+  Kant provides an example of how thinking -- the activity of synthesis
+  -- would be impossible without the \emph{analytical unity of
+  apperception} in the A-deduction. ``If in counting, I forget that the
+  units, which now hover before me, have been added to one another in
+  succession, I should never know that a total is being produced through
+  this successive addition of unit to unit''
+  \autocite[A103]{kantImmanuelKantCritique2007}. Kant is here pointing
+  out that we would not be able to synthesize any representation if
+  there was no way for us to relate the representations to each other
+  prior to the synthesis; there has to be a unity of the manifold of
+  representation. This unity is what the \emph{analytic unity of
+  apperception} describes. In this example from the A-deduction, Kant
+  emphasizes the need for unity across time, however, the point also
+  holds for the argument in the B-deduction.\footnote{A more opaque
+    argument for the same conclusion of synthesis of diverse
+    representations presupposing an analytical unity can be found in
+    footnote a of B134 in the B-deduction.} Synthesis presupposes a
+  united manifold of representation, without it, we would not be able to
+  relate one representation to another, be it over time or in the
+  moment. Thus, thinking requires a united manifold of representation,
+  such a unity consists in the \emph{analytic unity of apperception}.
+
+  \textcite{kantImmanuelKantCritique2007} will claim that ``the manifold
+  representations, which are given in an intuition {[}\ldots{]} would
+  not be all and one \emph{my} representations if they did not all
+  belong to \emph{one}{[}emphasis added{]} self-consciousness'' (B132).
+  That is, the \emph{analytical unity of apperception} requires the
+  \emph{I} in the \emph{I think} to be \emph{numerically identical}; it
+  is not enough that an \emph{I think} can accompany all my
+  representations, for thought to be possible the I that thinks must be
+  the same I across all these representations. I will refer to this
+  requirement as the \emph{numerical identity requirement}(\emph{NIR}).
+  The \emph{NIR} would be satisfied by any claim establishing the unity
+  of the manifold of representation as it is by virtue of belonging to
+  the same, numerically identical, subject that the manifold has unity.
+
+  Thus far, I have given an account of Kant's argument for there being
+  an \emph{analytical unity of apperception} on the grounds that such a
+  unity is required for us to think; that is, to carry out the act of
+  synthesizing our representations. I will now move on to his further
+  claim that this analytic unity of apperception presupposes a synthetic
+  unity. In showing how Kant argues for this thesis, I will present two
+  alternatives to Kant's thesis of presupposition and explain how Kant
+  finds them both insufficient. I term the two alternatives the
+  \emph{bundle view} and \emph{intuitive view}.
+
+  The \emph{bundle view} holds that the \emph{I} that accompanies all my
+  representations is \emph{reducible} to the representations that I
+  refer to as mine having a certain relation of similarity and
+  regularity in succession.\footnote{A historical proponent of such a
+    view was David Hume.} Thus, the \emph{bundle view} claims that our
+  representations as they are given to us prior to any form of synthesis
+  by the understanding have a common property that gives them an
+  analytic unity of apperception; this would be equal to claiming that
+  the \emph{unity} of apperception is given through sensibility. In
+  other words, it requires there to be some unity in the manifold of
+  intuitions given by sensibility to the understanding. However,
+  \textcite{kantImmanuelKantCritique2007} asserts that ``combination
+  does not {[}\ldots{]} lie in the objects, and cannot be borrowed from
+  them {[}\ldots{]}. On the contrary, it is an affair of the
+  understanding alone'' (B134-5) Thus, on Kant's view, the analytical
+  unity of apperception can only be achieved through the faculty of
+  understanding as the sensibility cannot provide such unity on its own.
+  In other words, the \emph{bundle view} fails to satisfy the \emph{NIR}
+  because representations given through sensibility cannot provide the
+  unity required to have a numerical identical self that can accompany
+  all of its representations.
+
+  As we have seen in Kant's rejection of the \emph{bundle view}, the
+  \emph{NIR} cannot be satisfied by any representation given in the
+  manifold of sensibility as there can be no unity of representations
+  without the understanding. The representation of the \emph{I think},
+  which explains the analytical unity of apperception must therefore be
+  given through the understanding.
+  \autocite[B134-5]{kantImmanuelKantCritique2007} One way of explaining
+  this representation of the \emph{I think} would be that it is given
+  through the understanding as a singular representation, that is, as an
+  intellectual intuition.\footnote{\textcite[B132-4]{kantImmanuelKantCritique2007}
+    also considers the possibility of a sensible intuition, what he
+    terms \emph{empirical consciousness}, to function as the numerically
+    identical self, however, as I have already argued that \emph{any}
+    representation given through sensibility would fail to satisfy the
+    \emph{NIR}, I will not consider this alternative any further here.}
+  Such a view can be referred to as the \emph{intuitive view} of the
+  self.\footnote{A historical proponent of the view that we have a
+    non-sensible intuition of the self is Descartes.} Kant rejects this
+  possibility because we are finite intellectual beings. As finite
+  intellectual beings, ``our understanding can only \emph{think}''
+  \autocite[B135]{kantImmanuelKantCritique2007}, that is, our
+  understanding is limited to performing synthesis, it can not provide
+  intuitions. Neither is it clear that such an intellectual intuition of
+  the self could provide the unity of the given manifold of sensibility
+  simply by being given through the understanding. The manifold given
+  through sensibility would still lack unity on the same grounds as it
+  did without the intellectual intuition of the self. Only if the
+  manifold of my representations were given with the intellectual
+  intuition of the self could such an intuition solve the problem of
+  unity and satisfy \emph{NIR}. Thus, to satisfy the \emph{NIR} we must
+  give an account of a representation given through the understanding
+  that is able to also unify the manifold given through sensibility.
+
+  As the representation of \emph{I think} must be given through the
+  understanding, and our understandings are limited to the activity of
+  synthesis, the only possibility as Kant sees it is for the
+  representation to be generated through \emph{synthesis}. ``the
+  identity of the subject {[}\ldots{]} comes about {[}\ldots{]} but only
+  in so far as I \emph{conjoin} one representation with another, and am
+  conscious of the synthesis of them.''
+  \autocite[B133]{kantImmanuelKantCritique2007} Only by the activity of
+  the understanding synthesizing all my representations can we get the
+  representation of an \emph{I} that thinks that can satisfy the
+  \emph{NIR}; ``the \emph{analytic} unity of apperception is possible
+  only under the presupposition of a certain synthetic unity''
+  \autocite[B133]{kantImmanuelKantCritique2007}. This \emph{certain}
+  synthetic unity is the synthesis of all my representations with the
+  general representation, the concept, of \emph{I think}. Such an
+  account of the unity of apperception is able to satisfy \emph{NIR} as
+  ``I am conscious of the self as identical in respect of the manifold
+  of representations that are given to me in an intuition because I call
+  them one and all \emph{my} representations, and so apprehend them as
+  constituting \emph{one} intuition.''
+  \autocite[B135]{kantImmanuelKantCritique2007} In other words, the
+  \emph{NIR} is satisfied on this account by the fact that my
+  representations form a unified manifold, this unified manifold of all
+  my representations is the \emph{I} that thinks.
+
+  Starting from the analytical unity of apperception, Kant has argued
+  that such a unity can only be explained by presupposing a synthetic
+  unity through the concept of \emph{I think}. He dismisses the
+  alternatives that try to give an account of how the \emph{I think} can
+  accompany all my representations either through a relation of the
+  given representations \emph{as} they are given, as in the \emph{bundle
+  view}; or through the self being given as a singular representation,
+  as on the \emph{intuitive view}. He rejects these accounts on the
+  grounds that they fail to provide a \emph{numerically identical} self
+  that can accompany all my representations as they are given through
+  \emph{sensibility}. Given our finite nature, our unity of apperception
+  -- and with it the possibility of thought -- can only be accounted for
+  through an initial synthesis of the representations given to me and
+  the concept of \emph{I think}. Thus, ``the \emph{analytic} unity of
+  apperception is possible only under the presupposition of a certain
+  synthetic unity'' \autocite[B133]{kantImmanuelKantCritique2007}.
+  Furthermore, as \emph{all} my representations necessarily are subject
+  to this initial synthesis, all my representations are necessarily
+  subject to the conditions of this initial synthesis. Thus, as space
+  and time are the conditions of all representations given through
+  sensibility, the conditions of the initial synthesis of apperception
+  apply to all representations of the understanding.
+  \autocite[B136]{kantImmanuelKantCritique2007} This is the ground on
+  which \textcite{kantImmanuelKantCritique2007} makes the claim that
+  ``the principle of {[}\emph{the unity of}{]} \emph{apperception} is
+  the highest principle in the whole sphere of \emph{human} knowledge.''
+  (emphasis added, B133)
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

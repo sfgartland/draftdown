@@ -1,0 +1,137 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The End of Art},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[skip=5pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{The \emph{End of Art}}
+\author{Severin Gartland}
+\date{26.03.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{(Lecture 10) Hegel's Aesthetics II}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\Large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Art is for Hegel one of the domains -- along with philosophy and
+  religion -- through which absolute Spirit unfolds itself.
+  \autocite[§341?]{hegelElementsPhilosophyRight2012} Art is the
+  expression of the Concept in sensuous form.
+  \autocites[p.~7-10]{hegelAesthetics1988}{pippinAbsenceAestheticsHegel2008}
+  As the Concept evolves throughout history to become further
+  articulate, the content that art is to express differs throughout
+  history. \autocite{pippinAbsenceAestheticsHegel2008} This evolution of
+  the content of art leads Hegel to classify art into three categories:
+  symbolic, classical, and romantic.
+  \autocite[p.~104]{speightArtAestheticsLiterary2008} The \emph{end of
+  art} that Hegel supposedly asserts in his ``end of art-thesis''
+  happens in the transition from classical to romantic art.
+
+  \hypertarget{what-is-classical-art}{%
+  \subparagraph{\texorpdfstring{What is \emph{classical
+  art}?}{What is classical art?}}\label{what-is-classical-art}}
+
+  Classical art is when the Concept is able to be fully articulated in
+  the medium. \autocite[p.~104]{speightArtAestheticsLiterary2008} An
+  example Hegel uses is that of the Greek gods.
+  \autocite[p.~9]{hegelAesthetics1988} Homer was able to fully capture
+  the Greek gods in his poetry because the Concept, here the gods, took
+  sensual forms, here as humans, and could thus be presented in the
+  medium of poetry. \autocite[p.~112]{speightArtAestheticsLiterary2008}
+  This ``perfect'' match of content and medium in classical art lets the
+  Concept, the truth, be fully present in the artwork; this allows the
+  artworks to be objects of worship.
+  \autocite[p.~10]{hegelAesthetics1988}
+
+  \hypertarget{romantic-art}{%
+  \subparagraph{Romantic art}\label{romantic-art}}
+
+  At some point the Concept evolves to a point where it is no longer
+  possible to give it a complete sensuous form, this is when we move to
+  what Hegel calls \emph{romantic art}.
+  \autocites[p.~20]{hegelAesthetics1988}[p.~104-105]{speightArtAestheticsLiterary2008}
+  Historically Hegel believes this to have happened with the
+  Christianity, thus it can also be called \emph{post-christian art}.
+  Examples of such truths are maxims, laws etc.
+  \autocite[p.~10]{hegelAesthetics1988}
+
+  \hypertarget{what-is-the-problem-that-romantic-art-introduces}{%
+  \subparagraph{What is the problem that romantic art
+  introduces}\label{what-is-the-problem-that-romantic-art-introduces}}
+
+  Art for Hegel is one of the ways that Spirit unfolds itself. The way
+  it does this is through human consciousness, which encounters the
+  artwork and gains access to the truth expressed in it through the
+  artwork's sensuous form. In \emph{classical art} the truths are fully
+  articulated in a sensuous form, in \emph{romantic art} the truths can
+  not be fully articulated. In the sense that art can no longer fully
+  articulate the truth \emph{it has reached an end}. However, Hegel
+  still believes that art has a role in the unfolding of Spirit in that
+  it can invite to reflection about the Concept.
+  \autocite[p.~10-11]{hegelAesthetics1988} In this sense, of inviting to
+  reflection about truth, \emph{art has not reached an end}.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,0 +1,264 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Nihilism and Eternal Recurrence},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Nihilism and Eternal Recurrence}
+\author{Student: 3039698287}
+\date{05.04.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS184}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \footnote{Bring up the stuff about the will to power and the stone
+    tablets here in the introduction} In the notes that was later
+  published as \emph{The Will to Power} \autocite*[henceforth,
+  \emph{WP}]{nietzscheWillPower1968}, Nietzsche gives us an outline of
+  what he conceived of as the problem of nihilism. It is this problem of
+  nihilism that humans face that is the main problem that the main
+  character of \emph{Thus Spoke Zarathustra} \autocite*[henceforth,
+  \emph{TSZ}]{nietzscheThusSpokeZarathustra2006} also struggles with. I
+  will argue that the solution to the problem of nihilism pursued by the
+  main character, Zarathustra, is a re-evaluation of our values; only by
+  thoroughly uprooting our old ways of valuing can we overcome the
+  problem of nihilism. Essential to the possibility of such an
+  overcoming of nihilism is an affirmation of the thought experiment of
+  the eternal recurrence of the same (henceforth, ER). In short, I will
+  argue that Nietzsche's solution to the problem of nihilism is a
+  restructuring of the will, away from the will affirming some beyond
+  state of the world, and towards the affirmation of the past, present,
+  and future. It is such an affirmation that the ER is to describe. To
+  make this argument I will first expand on what the problem of nihilism
+  amounts to for Nietzsche in \emph{WP}. Then I will explain the kind of
+  restructuring of the will that Nietzsche argues for, and how it solves
+  the problem of nihilism. In so arguing I will explain what Nietzsche
+  means by the ER, basing my reconstruction of the thought experiment on
+  remarks made in both the \emph{TSZ} and \emph{Gay Science}
+  \autocite*[henceforth, \emph{GS}]{nietzscheGaySciencePrelude2001}.
+
+  We get a rather clear statement of what the problem of nihilism is in
+  \emph{WP}: ``What does nihilism mean? That the highest values
+  devaluate themselves. The aim is lacking{[}.{]}'' (p.~9, \emph{WP})
+  That is, nihilism is a devaluation of values, however, it is not
+  necessarily the devaluation of all values, rather, the problem of
+  nihilism simply pertains to the devaluation of the ``highest values''.
+  These ``highest values'' can be thought of as the unconditioned value,
+  that condition the value of all other values. Thus, if the ``highest
+  values'' is lost, all other values will also eventually lose their
+  value as they lack any grounding. This devaluation of all values,
+  however, is not necessarily a instantaneous happening. For instance,
+  in discussing the \emph{death of God}, that is, the devaluation of the
+  highest value of the Christian system of values, Nietzsche claims
+  ``God is dead; but given the way people are, there may still for
+  millennia be caves in which they show his shadow.'' (p.~109,
+  \emph{GS}) In other words, with the devaluation of the highest values,
+  the conditioned values still stay around as residue, they are not
+  instantly wiped out. This mean that we will not feel the consequences
+  of the onset of nihilism right away. That, however, does not mean that
+  there will not be any substantial consequences. As is clear from the
+  metaphor of God's shadow, the shadow will wane; that is, our value
+  systems will eventually collapse in the absence of any ``highest
+  values'' to ground them. Nietzsche gives us an image of what such an
+  collapse would look like in his description of \emph{the last man} in
+  \emph{TSZ}. The system of values exhibited by \emph{the last man} is a
+  minimal set of values, that importantly never goes beyond what the
+  last man is. That is, the last man does not reach for any beyond, what
+  he values is what allows for the continuance of his way of live. As
+  Zarathustra describes him in his speech: ``one has one's little
+  pleasure for the day and one's little pleasure for the night: but one
+  honors health.'' (p.~10, \emph{TSZ}) Thus, we can say that the problem
+  of nihilism is the problem of the devaluation of the highest values,
+  and if the state of nihilism is allowed to play out into its
+  consequence, it will result in \emph{the last man}, a type of human
+  being that only sustains himself but never extends his grasp on the
+  world outside of himself. Let us now turn to how one can possibly deal
+  with the problem of nihilism.
+
+  Firstly, Nietzsche rejects all attempts at finding a replacements for
+  God in our valuation system. In his own words: nihilism comes with
+  ``the realization that we lack the least right to posit a beyond or an
+  in-itself of things that might be''divine'' or morality incarnate.''
+  (p.~9, \emph{WP}) As a consequence of this rejection of the old
+  structure of valuation, Nietzsche is committed to a new structure of
+  valuation. Faced with nihilism, this seems to either be to allow the
+  consequences of nihilism to play out, i.e.~to wait for \emph{the last
+  man}, or to restructure our valuation, and such our way of willing, in
+  a way that allows for a affirmation of the act of willing.\footnote{I
+    need to introduce this desired structure earlier in the text, and
+    then use it throughout} As the figure of the last man embodies the
+  problematic nature of the problem nihilism, it is clear that Nietzsche
+  is looking for a way to realize the latter option.
+
+  For there to be a restructuring of our ways of valuing, there must
+  also be the possibility of the creation of new values. This creator of
+  new values will for Nietzsche be the will. (cite??) An important
+  question then becomes: what are the conditions of possibility for the
+  will assuming such a creative role?
+
+  In the chapter ``On Redemption'' in \emph{TSZ}, Zarathustra
+  characterizes the will as a prisoner of time. ``The will cannot will
+  backward; that it cannot break time and time's greed that is the
+  will's loneliest misery.'' (p.~111, \emph{TSZ}) This inability to
+  affect the past makes the will ``it rolls stones around out of wrath
+  and annoyance, and wreaks \emph{revenge} on that which does not feel
+  wrath and annoyance as it does.'' (p.~111, TSZ) In other words, it
+  engages in futile behavior as it has no productive ends to focus its
+  activity against. Thus, in the will's inability to will the past it is
+  also condemned to engage in futile activity. What is needed to deal
+  with the emptiness of nihilism is a structure of the will that is not
+  condemned to such futile willing. Or in Nietzsche's words, what is
+  needed is a \emph{redemption} of the will. ``To redeem those who are
+  the past and to recreate all `it was' into `thus I willed it!' -- only
+  that would I call redemption!'' (p.~110, \emph{TSZ}) This liberated
+  will that can will the past into ``thus I willed it!'' is itself a
+  ``liberator and joy bringer{[}.{]}'' (p.~110, \emph{TSZ}) Thus, the
+  solution to the emptiness of nihilism lays for Nietzsche in such a
+  restructuring of the will. I will now argue that the thought
+  experiment of ER is a explanation of exactly what such a restructuring
+  involves, and thus a blueprint for what such a structure of the will
+  would look like. Before discussion how the ER describes such a will,
+  let us first describe what Nietzsche sees the ER as entailing.
+
+  \footnote{This has been copied from \emph{utkast 2}} The situation the
+  Nietzsche calls ER which he wants us to imagine is that every single
+  thing that has ever happened will happen again. In GS, Nietzsche
+  starts out his description of the ER by focusing on our lives. We are
+  to imagine that ``this life as you now live it and have lived it you
+  will have to live once again and innumerable times again{[}.{]}''
+  (p.~194, \emph{GS}) And this recurrence of our lives is so thorough
+  that ``everything unspeakably small or great in your life must return
+  to you, all in the same succession and sequence{[}.{]}'' (p.~194,
+  \emph{GS}) Interestingly, Nietzsche seems to shift the focus from our
+  lived lives to existence in general in the ending sentence of this
+  description of the ER: ``the eternal hourglass of existence is turned
+  over again and again, and you with it, speck of dust!'' (p.~194,
+  \emph{GS}) Here what is eternally recurring seems to be
+  \emph{existence in general}. That is, here we seem to be asked to
+  imagine that we are asked to imagine the eternal recurrence not only
+  of our lives, but of \emph{all} existence.\footnote{Should I emphasis
+    that this means the whole world?} In TSZ, Nietzsche seems to have
+  dropped the focus affirming our lives in the ER, and rather focus on
+  the ER of all existence. This is for instance exemplified in the
+  chapter ``On the Vision and the Riddle'' where Zarathustra talks of
+  the ER as ``must not whatever \emph{can} happen, already have
+  happened, been done, passed by before?'' (p.~126, TSZ)\footnote{Isn't
+    there also a focus on life in TSZ, rather, it is that the weights
+    have been swapped?} I believe that both of these emphasizes are
+  important in understanding the ER. The affirmation of the ER of our
+  lives is important in that the goal of the ER is to find a way to deal
+  with the life-denying and suffocating consequences of nihilism.
+  However, the emphasis on the ER of \emph{all} existence is as crucial
+  as the life-affirming outcome of a successful confrontation with the
+  ER comes as the will affirming \emph{everything}, even that which the
+  will appears to have no agency over; namely, the \emph{it was}.
+
+  What is important in the ER, besides the acceptance of the past as
+  willed by us, is the fact that it is affirmed so strongly that we not
+  only accept the past as having been as it is, but make it a matter of
+  necessity, we would not have willed the past to be any other way. That
+  is, ``that will which is the will to power must will something higher
+  than any reconciliation{[}.{]}'' (p.~112, \emph{TSZ}) In other words,
+  to liberate the will from the futility of revenge, we must not only
+  accept the past as it has unfolded, this would be to still see the
+  past as accidental. What is required for the will to assume the role
+  of creator is to affirm the past as willed by itself, that is, to see
+  the past as a necessity following from \emph{our} will. Only by such
+  an affirmation of the world will the will be able to assume the role
+  of creator. It is exactly such a necessity that the ER describes, if
+  everything happens just as we have willed it for eternity, then there
+  is no room for any accidents not willed by our will.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

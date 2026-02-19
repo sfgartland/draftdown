@@ -1,0 +1,907 @@
+\documentclass[
+    12pt
+    ]{report}
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% \usepackage{microtype}
+
+\usepackage{changepage} % Allows for the adjustwidth environment
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+% \newcommand{\sectionbreak}{\phantomsection} % Needed for titlesec and hyperef compatibility
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+\setcounter{tocdepth}{2}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+\usepackage{needspace} % For keeping sections together
+\usepackage[main=danish,norsk,english]{babel}
+
+
+%Fix section spacing
+\usepackage[]{titlesec}
+\titlespacing{\section}{0pt}{70pt}{\parskip}
+\titleformat{\chapter}{\Large\bfseries}{}{0pt}{} % formats chapters
+
+
+
+\usepackage[skip=0pt, indent=10pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Coursework Overview}
+\author{Severin Gartland}
+\date{27.02.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Beskrivelse af relevante kurser}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+\usepackage{subfiles}
+  
+\begin{document}
+
+% This document is an overview of all of the coursework I have completed at a university level that is relevant for possible master studies in philosophy at the University of Copenhagen. This includes classes in philosophy, sociology, German, rethoric, inter-diciplinary studies, and required classes for students in the humanities. The list includes all my coursework except my, rather extensive, coursework in psychology as I do not see it as directly relevant to my studies in philosophy.
+
+% I have attempted to include all relevant information. For the most part, the information has been copied from the universities' websites. Therefore, the information is in either Norwegian or English depending on the class and institution. I have also included some clarifying notes where necessary.
+
+% I have organized the classes by subject-area and institution, and organized the classes chronologically from the oldest to the most recent.
+
+Dette dokument er en oversigt over al det kursusarbejde, jeg har gennemført på universitetsniveau, som er relevant for mulige kandidatstudier i filosofi ved Københavns Universitet. Dette inkluderer fag i filosofi, sociologi, tysk, retorik, tværfaglige studier og obligatoriske fag for studerende inden for humaniora. Listen inkluderer alt mit kursusarbejde undtagen mit, ret omfattende, kursusarbejde i psykologi, da jeg ikke ser det som direkte relevant for mine studier i filosofi.
+
+Jeg har forsøgt at inkludere alle relevante oplysninger. For det meste er informationen kopieret fra universiteternes hjemmesider. Derfor er informationen enten på norsk eller engelsk afhængigt af faget og institutionen. Jeg har også inkluderet nogle afklarende noter, hvor det er nødvendigt.
+
+Jeg har organiseret fagene efter fagområde og institution og organiseret dem kronologisk fra de ældste til de nyeste.
+
+\tableofcontents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Filosofi}
+
+\phantomsection
+\section{Taget ved Universitetet i Oslo}
+
+\subfile{overviews/uio-philosophy}
+
+\section{Taget ved UC Berkeley}
+
+\phantomsection
+\subsection{PHILOS25A – Ancient Philosophy}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Fall 2023                   \\
+    \textbf{Course Level}: & Lower division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+This course is an introduction to ancient Greek philosophy–and, for the uninitiated, to philosophy itself. We will spend almost all of our time on the three most important Greek philosophers–Socrates, Plato, and Aristotle–with a passing glance at pre-Socratic and Hellenistic philosophers. Our primary goal will be to understand these philosophers’ characteristic methods and views, and (more importantly) their reasons for holding these views. It is often said that we should study ancient Greek philosophy because it is the intellectual basis for all later western philosophy and natural science. That is true, but it is only half the story. We should also study ancient Greek philosophy to become familiar with a worldview so alien that it throws our own into sharp relief. As you are outraged by some of the things these philosophers say, you will come to see more clearly what your own views are, and you will be forced to ask what justifies them. You will not just be studying the history of philosophy; you will be doing philosophy.
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of one in-class midterm, 2 short papers, and one in-class exam.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PHILOS133 – Philosophy of Language}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Fall 2023                   \\
+    \textbf{Course Level}: & Upper division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+An advanced introduction to the philosophy of language. We will consider questions like: What is distinctive of language as a system of representation and communication? In virtue of what can pieces of language be true or false? How do we model the way the meaning of a whole sentence depends on the meanings of its parts? What is information? How can we model its transfer in conversation? How does language-specific knowledge interact with general reasoning in communication and action? How do meaning and communication depend on context? What is it, in general, to know a language? What kind of limits, if any, does language place on our conception of reality?
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of one in-class midterm, 2 short papers, and one in-class exam.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{PHILOS178 – Kant}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Fall 2023                   \\
+    \textbf{Course Level}: & Upper division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+In this course we will examine some of the major metaphysical and epistemological themes of Kant’s Critique of Pure Reason. We will be focusing particularly on Kant’s views on the following topics: a priori knowledge and how it is possible, space and time, objectivity and experience, self-knowledge, and transcendental idealism and the contrast between appearances and things in themselves.
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of two short papers and two long papers.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PHILOS25B – Modern Philosophy}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Spring 2024                 \\
+    \textbf{Course Level}: & Lower division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+In this course, we will study works by central figures in 17th and 18th century philosophy, including Descartes, Elisabeth, Spinoza, Locke, Conway, Leibniz, Hume, and Kant. Topics will include the relation of the self to the world, the possibility and extent of one’s knowledge, the nature of bodies and causation, and the relationship of theology to philosophy.
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of two short papers, one in-class midterm, and one in-class exam.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PHILOS184 – Nietzsche}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Spring 2024                 \\
+    \textbf{Course Level}: & Upper division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+The course will focus on key ideas in Nietzsche’s philosophy, such as his theory of drives, perspectivism, analysis of nihilism, revaluation of values, ‘will to power’, art, and the ‘affirmation of life’. We will discuss, among other works, The Birth of Tragedy, Thus Spoke Zarathustra, Genealogy of Morals, and extensive excerpts from Nietzsche’s late notes.
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of 4 papers.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PHILOS190 – 	Proseminar: The Philosophy of Simone de Beauvoir}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Spring 2024                 \\
+    \textbf{Course Level}: & Upper division              \\
+    \textbf{ECTS}:         & equivalent to 6 (3 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Simone de Beauvoir is an important and influential twentieth century philosopher, but her contributions are often neglected and rarely taught. Our aim in this seminar is to take Beauvoir seriously as a philosopher in her own right and to take her philosophical project on its own terms. In particular, we will examine how her phenomenology, moral philosophy, and feminist philosophy informed one another. Our focus will be on “Pyrrhus and Cineas”, Ethics of Ambiguity, as well as her feminist classic The Second Sex (selections). Since Beauvoir was also a celebrated novelist, we will read and discuss some of Beauvoir’s literary writings, such as her newly published and translated novella, the Inseparables.
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of one short paper and one long term paper.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+% TODO Fill inn
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Sociologi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\phantomsection
+\subsection{SOS1100 – Sosiologisk teori}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Spring 2023        \\
+    \textbf{ECTS}:        & 10                 \\
+    \textbf{Course type}: & Sociology          \\
+    \textbf{Institution}: & University of Oslo \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+Kurset gir en innføring i de mest sentrale sosiologiske teoriene og perspektivene. Emnet presenterer de viktigste sosiologiske ideene om hva som kjennetegner dagens samfunn og utviklingstrekk - fra fagets klassikere og fram til i dag. Kurset presenterer også de viktigste perspektivene i sosiologi, det vil si, ulike forståelser av hva sosialt liv er og hvordan det bør forstås og studeres.
+
+Kurset tar opp sosiologiens klassiske spørsmål - om det moderne, kapitalisme, arbeidsdeling, rasjonalisering - fram til «nyere» spørsmål om ulikhet, rase og kolonialisme, likestilling, kjønn og seksualitet og nye former for makt. Gjennom dette blir en kjent med de viktigste teoretiske tendensene i faget: marxisme, fortolkende perspektiver, funksjonalisme, kritisk teori, mikrointeraksjonisme, fenomenologi, etnometodologi og rasjonell aktørteori, feministisk teori, postkoloniale perspektiver og tenkningen til Foucault og Bourdieu.
+
+Slik blir du kjent med et bredt spekter av de aller mest sentrale sosiologiske teorier og perspektiver. Dette vil gjøre deg i stand til å kunne forstå en rekke ulike sosiale fenomener, men også å betrakte «de samme» fenomenene på ulike måter.
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Etter endt kurs skal du:
+\begin{itemize}
+  \item Kjenne hovedtrekkene i de klassiske sosiologiske teoriene\\ til Marx, Weber og Durkheim.
+  \item Kjenne de karakteristiske ideene i funksjonalistisk sosiologi
+  \item Kjenne WEB Du Bois nøkkelbegrep
+  \item Kjenne til hovedtrekkene i interaksjonistisk tenkning og Goffmans dramaturgiske perspektiv på sosialt liv.
+  \item Kjenne hovedtrekkene i fenomenologisk sosiologi.
+  \item Kjenne grunnideene i rasjonell valgteori og hvordan disse (ikke) videreføres i analytisk sosiologi.
+  \item Kjenne til hovedtrekk i Frankfurterskolens kritiske teori samt hvordan dette videreføres av Habermas, Honneth og Illouz.
+  \item Kjenne hovedinnholdet i Foucaults tenkning, herunder om formasjonen av subjektet og det karakteristiske ved moderne former for makt.
+  \item Kjenne hovedposisjonene i feministisk tenkning om samfunnsliv.
+  \item Kjenne grunnideer i postkolonial kritikk.
+  \item Kjenne hovedtrekk i sosiologisk teori om rasisme.
+  \item Kjenne hovedtrekk i Bourdieus sosiologiske teori og hvordan de kommer til uttrykk i studiet av klassedistinksjoner.
+\end{itemize}
+
+Ferdigheter:
+\begin{itemize}
+  \item Kunne benytte relevante begreper og sosiologiske teorier.
+  \item Kunne problematisere sosiologiske teorier.
+  \item Kunne redegjøre for forskjeller og likheter mellom ulike teoretiske perspektiv.
+  \item Kunne drøfte styrker og svakheter, fordeler og ulemper med de ulike perspektivene.
+  \item Kunne presentere dette i skriftlige arbeider og følge akademisk henvisningsskikk.
+\end{itemize}
+
+Generell kompetanse:
+\begin{itemize}
+  \item Kunne tenke analytisk om sosiale fenomener.
+  \item Oppøve evne til akademisk redelighet og faglig fremstilling.
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+Eksamen består av en 4-timers skriftlig skoleeksamen.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{SOS2001 – Anvendt sosiologisk teori}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Fall 2024          \\
+    \textbf{ECTS}:        & 10                 \\
+    \textbf{Course type}: & Sociology          \\
+    \textbf{Institution}: & University of Oslo \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+Kurset er orientert mot nyere bidrag til sosiologisk teori, kritisk teori, akselerasjons- og resonansteori, poststrukturalisme, feminisme og nymaterialisme. Teoriretningene som presenteres er mangfoldige når det gjelder spørsmål, begreper og drøftingspunkter. Kurset vil søke å se sammenhenger mellom disse nye teoriretningene, men også forsøke å forstå ulike retninger innen utviklingslinjer, kontinuiteter og brudd.
+
+Kurset leder videre fra SOS1100 – Sosiologisk teori og forutsetter en visst kjennskap til sosiologisk teori, men introduserer også nye teoretiske problemstillinger. Kurset har også en anvendt dimensjon som peker mot SOS2000 – Sosiologisk teoretisering. Denne dimensjon speiles også i kursets valg av eksamensform. Pensum vektlegger original litteratur, men studentene vil også bli presentert for tekster og diskusjoner hvor teoriene blir konkret anvendt.
+
+Deltakerne bør være innstilt på å lese filosofisk eller teoretisk krevende tekster
+
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Studentene vil lære å
+\begin{itemize}
+  \item forstå sentrale spørsmål, temaer og diskusjoner i nyere sosialteori, kritisk og politisk teori.
+  \item forholde seg reflektert til teoridiskusjon og teoretiske valg og konsekvenser av slike valg for valg av metode og empirisk tilnærming.
+  \item kreativt å tenke sosiologisk empirisk på basis av utvalgte teorier.
+\end{itemize}
+
+Studenten vil utvikle
+\begin{itemize}
+  \item sine evner for å lese, fortolke og kontekstualisere sentrale teoretiske bidrag i for\-hold til en empirisk dimensjon.
+  \item et overblikk over bredden i nyere teoriretninger.
+  \item evne til å orientere seg i vesentlige teoretiske spørsmål knyttet til egen sosiologisk refleksjon og senere oppgaveskriving.
+\end{itemize}
+
+Studenten vil
+\begin{itemize}
+  \item få trent opp og utviklet både teoretisk overblikk og empirisk sensibilitet.
+  \item utvikle sine evner til å syntetisere, diskutere og dra innsikter fra begreps- og teoriorientert stoff, på egen hånd.
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+3500 word term paper.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{SOS2650 – Makt og motstand: Innføring i politisk sosiologi}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Fall 2024          \\
+    \textbf{ECTS}:        & 10                 \\
+    \textbf{Course type}: & Sociology          \\
+    \textbf{Institution}: & University of Oslo \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Hva er makt, hvordan er den fordelt og hva innebærer det for mulighetene for å påvirke vårt eget liv? Politisk sosiologi studer disse spørsmålene i en bredere sammenheng enn de mer formelle institusjonene vi forbinder med politikk og demokrati. Mens forskere i mange år har funnet at deltakelse i valg og interessen for politiske partier har gått nedover, er mange unge i dag engasjert i politiske spørsmål knyttet til klasse, klima, rasisme, kjønn og seksualitet. Engasjementet i politiske spørsmål kan arte seg på mange måter: alt fra deltagelse i organisasjoner og partier til mediedebatter, eller til mer uformelle diskusjoner og samtaler. Framfor å bestemme på forhånd hva politikk «er», anerkjenner vi på dette emnet at nettopp det er et stridsspørsmål.
+
+I dette emnet tar vi opp sosiologiske perspektiver på politikk og politisk deltagelse i «tradisjonell» forstand , men tar også opp en bredere forståelse av politikk fundert i hverdagsliv, sosiale bevegelser, offentlig debatt og sentrale ulikhetsdimensjoner og utfordringer. Emnet tar opp overordnede diskusjoner om hvordan makt og politikk forstås; historiske perspektiv på ulike typer politiske regimer; ulike muligheter for å bli hørt i de formelle politiske prosessene; de sosiale betingelsene for å omsette misnøye til organisering for sosial endring; og transnasjonalitet og endringer av politikk på tvers av grenser.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+\begin{itemize}
+  \item Grunnleggende innsikter i ulike forståelser av makt.
+  \item Kjennskap til ulike forståelser av hva som forstås med «politikk» og «politisk».
+  \item Grunnleggende innsikt i historiske og transnasjonale forutsetninger for politiske systemer.
+  \item Kjennskap til sentrale forklaringer av ulikhet i deltagelse i politiske prosesser.
+  \item Innsikt i hvordan sosiale bevegelser og sivilsamfunn er arenaer for motmakt
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+4-timers skriftlig skoleeksamen.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{SOS2100 – Ulikhet, klasse og lagdeling}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & \emph{Spring 2025} \\
+    \textbf{ECTS}:        & 10                 \\
+    \textbf{Course type}: & Sociology          \\
+    \textbf{Institution}: & University of Oslo \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Emnet gir en teoretisk og empirisk innføring i hva sosial ulikhet er, hvordan det skapes, opprettholdes og får konsekvenser for samfunnslivet. Teoretiske innfallsvinkler utdypes med bidrag fra nyere forskning på området.
+
+Tematisk tar kurset utgangspunkt i klassebegrepet og klasseanalysen, og nærmer seg sosial ulikhet mellom etniske grupper og kjønn i relasjon til klasseproblematikk. Slik sett vil pensum gi et bredt empirisk bilde av sosial ulikhet. Vi stiller spørsmål om for eksempel hva som menes med samfunnsklasser, og hvordan klasseforskjeller "virker". Hvordan kan en beskrive og forstå ulikhet knyttet til etnisitet? Hvordan virker kjønnsforskjeller i forhold til klasse?
+
+Sosial mobilitet og reproduksjon av sosial ulikhet er andre viktige tema i kurset. Dette omhandler spørsmål om ulikhetens stabilitet, og om hvordan og hvorfor sosiale posisjoner ofte "går i arv", slik at barn havner i lignende sosiale posisjoner som foreldrene sine. En teoretisk rød tråd i kurset er forholdet mellom "objektive", strukturelle, perspektiver og mer kulturelle perspektiver på ulikhet. I hvilken grad kan ulikhet forstås som økonomisk-materiell, og i hvilken grad er den symbolsk-kulturell, og hva er forholdet mellom det materielle og det kulturelle?
+
+I arbeidslivet vil innsikt i hvordan samfunnets ulikhetsstrukturer utarter seg være av stor verdi i offentlig, så vel som privat sektor. Forståelse av ulikhet kan anvendes i en rekke arbeidssituasjoner slik som eksempelvis administrasjon, organisasjonsliv, samfunnsplanlegging, formidling eller utredning og analysearbeid.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+
+Du skal:
+\begin{itemize}
+  \item lære om årsaker til og konsekvenser av sosial ulikhet i moderne samfunn
+  \item tilegne deg konkret kunnskap om ulikhet i det norske samfunnet i dag
+  \item gjøre rede for sentrale teorier om sosial ulikhet
+  \item kjenne til sentrale faglige skillelinjer i forklaringer av sosial ulikhet
+  \item kunne benytte relevante begreper, teorier og empiri i analyser av sosial ulikhet
+  \item kunne presentere dette i skriftlige arbeider og følge akademisk henvisningsskikk
+  \item kunne vurdere fremstillinger av sosial ulikhet i et faglig perspektiv
+  \item kunne tenke analytisk om sosiale fenomener
+  \item oppøve evne til akademisk redelighet og faglig fremstilling
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Skriftelig hjemmeeksamen
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{SOSGEO2800 – Migrasjon, integrasjon og ulikhet}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   &                              \\
+    \textbf{ECTS}:        & 10                           \\
+    \textbf{Course type}: & Sociology (Social Geography) \\
+    \textbf{Institution}: & University of Oslo           \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Kurset gir en teoretisk og empirisk introduksjon til studiet av migrasjonsmønstre, integrasjonsprosesser og migrasjonsrelatert ulikhet i komparativt perspektiv. Selv om migrasjon bestandig har vært et kjennetegn ved menneskelige samfunn, er dagens situasjon i en særklasse både når det gjelder omfang, betydning og kompleksitet knyttet til etnisk og religiøst mangfold. Internasjonale menneskerettighetskonvensjoner står i et spenningsforhold til regionale og nasjonalstatlige hensyn i innvandringspolitikk, velferdspolitikk og i integrasjonspolitikk. Offentlig debatt preges av dyp uenighet om migrasjon, integrasjon, diskriminering og rasisme. Og spørsmål om innvandring og integrasjon representerer en sentral politisk konfliktlinje.
+
+Dette kurset gir innsikt i årsaker til og konsekvenser av migrasjon, forståelse for hvordan integreringsprosesser utfolder seg på både kort og lang sikt, oversikt over forskningen på rasisme og diskriminering, og nye perspektiver på hvorfor og hvordan økende mangfold gir opphav til politisk konflikt og nye sosiale bevegelser. Det empiriske fokuset vil veksle mellom globale forhold, den særlige situasjonen i Europa og dypdykk i den norske virkeligheten. Teorier om etnisitet, nasjonalisme, transnasjonalisme og rasisme vil bidra til å kaste lys over hvilken sprengkraft et økende mangfold representerer i dagens samfunn.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Etter endt kurs skal du:
+
+\begin{itemize}
+  \item Ha oversikt over historiske og geografiske trender i internasjonale migrasjonsmønstre
+  \item Ha oversikt over de viktigste formene og motivasjonene for migrasjon, og hvordan disse er kategorisert og regulert i internasjonal og nasjonal lovgivning
+  \item Ha innsikt i de sentrale teoriene og begrepene i forskningen på migrasjon, integrasjon og migrasjonsrelatert ulikhet
+  \item Ha forståelse for hvilke nasjonalstatlige hensyn, velferdspolitiske dilemmaer og politiske responser som oppstår i møte med internasjonal migrasjon
+  \item Ha oversikt over hovedfunn i den empiriske forskningen på integreringsprosesser, holdningsutvikling og diskrimineringspraksis
+  \item Ha innsikt i hvordan personer og grupper som er utsatt for rasisme og diskriminering responderer gjennom utviklingen av individuelle strategier og sosial organisering
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+4-timers skriftelig skoleeksamen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Tværfaglige kurser}
+
+\phantomsection
+\subsection{HON1000 – Tverrfaglig tema for honours-studenter}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Spring 2023                \\
+    \textbf{ECTS}:        & 10                         \\
+    \textbf{Course type}: & Cross-diciplinary(Honours) \\
+    \textbf{Institution}: & University of Oslo         \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Emnet gir perspektiver fra flere fagområder på et bestemt aktuelt tverrfaglig tema. Hensikten er å gi deg som honours-student en innføring i et aktuelt tema som du blir kjent med gjennom honours-programmet, og inspirere deg til videre arbeid med dette temaet. Temaet belyses ved at aktive forskere og inviterte foredragsholdere gir ulike perspektiver fra sine fagdisipliner. Emnet skal gi deg en praktisk innføring i akademiske tradisjoner for læring og diskusjon, og et nytt perspektiv både på eget fag, andre fag og vekselvirkningen mellom disse. Gjennom arbeid i tverrfaglige grupper får du en første erfaring fra tverrfaglig arbeid. Undervisningen er basert på aktiv deltagelse i en faglig diskusjon med ledende fagpersoner. Du lærer å analysere og utvikle vitenskapelige resonnementer og å gjenkjenne og anvende vitenskapelige prinsipper i analyse og diskusjon.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Du skal:
+\begin{itemize}
+  \item kjenne de grunnleggende problemstillingene rundt ett tverrfaglig tema og temaets relasjon til din egen fagbakgrunn og minst en annen fagbakgrunn.
+  \item kjenne de grunnleggende prinsippene for vitenskapelig arbeid og diskusjon både i eget fagområde, og i møte med andre fagområder.
+  \item ha forståelse for kompleksiteten i en tverrfaglig problemstilling på bakgrunn av din egen fagkompetanse, forelesninger og diskusjoner.
+  \item kunne sette deg inn i relevant faglitteratur innen et tverrfaglig tema, utvikle og stille kritiske spørsmål til en presentasjon, delta aktivt i diskusjoner, samarbeide med fagpersoner og studenter, og kunne reflektere omkring disse aktivitetene.
+  \item kunne orientere deg i nye faglige temaer og i hvordan en problemstilling kan belyses fra flere fagområder.
+  \item utvikle evne, interesse og forståelse for å se din kunnskap i sammenheng med andres kunnskap.
+  \item kunne arbeide effektivt med og kommunisere effektivt omkring en faglig problemstilling med personer med en annen fagbakgrunn.
+\end{itemize}
+
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Innleveringsoppgaver i form av refleksjonsnotater fra samlingene.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\phantomsection
+\subsection{HON2110 – Innføring i algoritmisk tenkning for honours-studenter}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Fall 2023                  \\
+    \textbf{ECTS}:        & 5                          \\
+    \textbf{Course type}: & Cross-diciplinary(Honours) \\
+    \textbf{Institution}: & University of Oslo         \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Emnet gir en innføring i grunnleggende statistikk og programmering i en faglig kontekst som er relevant for honours-studentene og det tverrfaglige temaet for kullet. Du vil introduseres til metoder som er viktig for å kunne forstå og adressere de tverrfaglige problemstillingene i honours-programmet og som er nødvendige for å kunne arbeide med data-drevne og tverrfaglige prosjekter. Grunnleggende programmering innføres i en faglig kontekst, gjennom en serie faglig motiverte problemstillinger som løses og analyseres ved å skrive programmer. Elementer i programmering slik som variable, lister, løkker, betingelser, funksjoner innføres, og du lærer feilsøking og å visualisere data og resultater. Eksempler og metoder vil kunne tilpasses det tverrfaglige temaet og sammensetningen av studentgruppen.
+
+
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Du skal
+\begin{itemize}
+  \item kjenne grunnleggende strukturer og metoder i vitenskapelige programmer.
+  \item kjenne til anvendelser av programmering til å forstå humanistiske og samfunns\-vitenskapelige problemstillinger.
+  \item ha fortrolighet med Python-programmering og kunne bruke datastrukturer, funk\-sjoner og moduler, løkker og betingelsestester til å belyse problemstillinger i en faglig relevant sammenheng.
+  \item kunne bruke programmering til å modellere og analysere faglig relevante data og prosesser.
+  \item kunne dokumentere, presentere og formidle modeller, programmer og resultatet av programmer i en faglig sammenheng.
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Mappevurdering bestående av innleveringer av prosjektoppgavene.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{HON2200 – Data-drevne prosjekter}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Spring 2024                \\
+    \textbf{ECTS}:        & 5                          \\
+    \textbf{Course type}: & Cross-diciplinary(Honours) \\
+    \textbf{Institution}: & University of Oslo         \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Emnet begynner med en gjennomgang av sentrale konsepter innenfor statistikk, data\-behandling i Python og digital etikk. Eksempler på tematikk er lineær og logistisk regresjon, statistiske tester, visualisering av datasett og rettferdighet og innovasjon i et samfunn preget av kunstig intelligens (KI).
+
+Hoveddelen av emnet er et tverrfaglig prosjekt forankret i databehandling, der innsamling og analyse av data informerer en etisk og samfunnsvitenskapelig diskusjon. For å svare på utfordringen, vil studenter fra forskjellige studieretninger settes sammen i team.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Etter å ha fullført emnet kan du:
+\begin{itemize}
+  \item forstå og anvende sentrale konsepter innenfor statistikk.
+  \item forstå, bearbeide, analysere og visualisere datasett av moderat størrelse på en informert måte, samt trekke etterprøvbare konklusjoner.
+  \item vurdere etiske utfordringer med bruk av ulike typer KI-algoritmer på en systematisk og stringent måte.
+  \item se hvordan opprinnelsen til et datasett legger føringer og begrensninger på hva man kan bruke datasettet til.
+  \item jobbe med prosjekter i et tverrfaglig team og kommunisere arbeidet og kon\-klusjo\-nene skriftlig/digitalt og muntlig.
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+Mappeeksamen bestående av en prosjektoppgave som skal leveres i to omganger samt  presenteres muntlig.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Generelle krav}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\phantomsection
+\subsection{EXPHIL03 – Examen philosophicum}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   & Fall 2021                       \\
+    \textbf{ECTS}:        & 10                              \\
+    \textbf{Course type}: & General Requirement(Philosophy) \\
+    \textbf{Institution}: & University of Oslo              \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Exphil gir en innføring i grunnleggende filosofiske spørsmål om viten og etikk. Emnet består av tre hoveddeler som tilsvarer begrepsområdene: ‘vite’, ‘være’ og ‘gjøre’. Del én handler om hva det vil si å vite noe, og særlig hva det vil si å ha vitenskapelig viten. Del to dreier seg om virkeligheten og det man kan ha viten om. Del tre behandler hva som er godt eller rett, hva som har verdi, hvordan vi bør handle og hvordan vi kan ha viten om disse spørsmålene.
+
+Exphil trekker frem viktige bidrag fra filosofi- og vitenskapshistorien som er særlig egnet til å belyse den vitenskapelige tenkemåtens grunnlag og vitenskapens filosofiske forutsetninger. Teorier om normativ etikk og spørsmål i metaetikk og anvendt etikk blir behandlet. Etiske dilemmaer knyttet til menneskets eksistens, spørsmål om hvordan man legitimerer staten og om hva som utgjør et kulturelt verdifelleskap, blir tatt opp til diskusjon. Studentene introduseres for tema som gir verktøy for å forstå og kontekstualisere problemer felles for hele universitetet. I tillegg til perspektiver fra klassiske og samtidige tenkere, sees temaene også i lys av kjønns- og miljøperspektiv.
+
+I alle tre deler blir pensum presentert gjennom både originaltekster og introduksjonstekster.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Gjennom studier av tekstene skal studentene ved gjennomført emne kunne redegjøre for sentrale problemstillinger hos tenkere i filosofi- og vitenskapstradisjonen, særlig i tilknytning til vitenskap, erkjennelse og etikk. Dette gir grunnlag for å reflektere over vitenskapsteoretiske og vitenskapsetiske problemer man kan støte på i universitetssammenheng og i samfunnet for øvrig. Formålet er å utvikle studentenes evne til å forholde seg reflektert til vitenskapene i dag.
+
+For alle pensumdelene skal studentene:
+\begin{itemize}
+  \item kunne gjenkjenne, sammenlikne og diskutere ulike posisjoner innen de forskjellige områder som blir tatt opp
+  \item kunne identifisere standpunkter, argumenter og strukturer i en vitenskapelig tekst
+  \item vise ferdigheter i å strukturere stoffet og presentere det skriftlig i henhold til vanlige akademiske normer for fremstilling og kildebruk
+\end{itemize}
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Eksamen består av en to og en halv timers hjemmeeksamen og en 3-siders semesteroppgave.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\phantomsection
+\subsection{EXFAC03-HUM – Examen facultatum - Humanistiske grunnlagsproblemer}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:   &                                 \\
+    \textbf{ECTS}:        & 10                              \\
+    \textbf{Course type}: & General Requirement(Philosophy) \\
+    \textbf{Institution}: & University of Oslo              \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Humanvitenskapene undersøker det menneskelige og det menneskeskapte. Men hva innebærer det? Emnet gir deg studieforberedende innføring i hva humanister studerer, hvilke metoder som brukes og om humanioras rolle gjennom fokus på:
+
+\begin{itemize}
+  \item aktuelle forskningsperspektiver og vitenskapsteoretiske debatter
+  \item sentrale teorier og metoder
+  \item humanioras røtter og historie
+  \item ferdighetsøvelser
+\end{itemize}
+
+Emnet gjennomgår de mest sentrale debattene om humanioras innhold og særtrekk. Emnet bidrar til å gi deg et bredere perspektiv på dine fagstudier, øke din forståelse for humanioras betydning i samfunnet og til å skjerpe den kritiske sansen din i møte med ulike former for humanistiske studier.
+
+
+%%%
+\subsubsection*{Learning Objectives}
+%%%
+
+Etter å ha bestått eksamen i emnet vil du
+\begin{itemize}
+  \item ha overblikk over humaniora og humanvitenskapenes faghistorie med sentrale begreper (dannelse, humanisme, historisme, positivisme) og aktuelle forskningsdebatter
+  \item ha overblikk over humanvitenskapenes studieobjekter (tenkning, språk, historie, tekster, kunstverk og medier)
+  \item ha kjennskap til ulike vitenskapsteorier, med aktuelle perpektiver
+  \item ha kjennskap til hermeneutisk metode
+  \item vite hvordan man leser en kilde med kritisk blikk
+  \item vite hvordan du strukturerer et argument i et paper
+\end{itemize}
+
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+3-dagers skriftlig hjemmeeksamen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Andre relevante kurser}
+
+\phantomsection
+\subsection{RETOR170 – Rethoric of Social Science}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Fall 2023                   \\
+    \textbf{Course Level}: & Upper division              \\
+    \textbf{ECTS}:         & equivalent to 8 (4 credits) \\
+    \textbf{Course type}:  & Philosophy                  \\
+    \textbf{Institution}:  & UC Berkeley                 \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+Analysis of the ways in which political scientists, sociologists, anthropologists, econom\-ists and psychologists establish the authoritativeness of their claims. Focus is on the presentation of data as fact, the use of quantitative methods, and other "strategies" through which social knowledge is transformed into objective information. The course pays particular attention to disputes in the application and interpretation of mathematical methods, with an eye towards debates in history of science and science and technology studies on the nature of mathematical consensus.
+
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+Weighted score of one in-class midterm, and one term paper in the form of an annotated bibliography of the course readings.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{GERMAN1 – Elementary German}
+\vspace{0pt}
+\begin{tabular}{r l}
+  \hline
+  \textbf{Completed}:    & Spring 2024                  \\
+  \textbf{Course Level}: & Lower division               \\
+  \textbf{ECTS}:         & equivalent to 10 (5 credits) \\
+  \textbf{Course type}:  & German                       \\
+  \textbf{Institution}:  & UC Berkeley                  \\
+  \hline
+\end{tabular}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+This introduction to the German language focuses on the development of basic communicative competencies (spoken and written) while sensitizing students to the links between language and culture. Students will be able to understand and use high frequency vocabulary and basic grammatical structures and engage with a broad variety of texts from various genres, including poetry, news reports, songs, and the visual arts.
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+
+Weighted score of one in-class midterm, one in-class exam, handins, and participation.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{German Language and Culture – Intensive German Language Beginner A2}
+
+\begin{table}[h]
+  \begin{tabular}{r l}
+    \hline
+    \textbf{Completed}:    & Summer 2024       \\
+    \textbf{Course Level}: & Lower division    \\
+    \textbf{ECTS}:         & 11                \\
+    \textbf{Course type}:  & German            \\
+    \textbf{Institution}:  & FUBiS (FU Berlin) \\
+    \hline
+  \end{tabular}
+\end{table}
+%%%
+\subsubsection*{Course Description}
+%%%
+
+This course focuses on encounters with various written, spoken, and audio-visual texts and exchanges with other course participants. You will continue to develop and expand basic competencies in listening, speaking, reading, and writing, and your understanding of German culture while being enabled to learn reflectively and strategically. The course addresses cultural, political, and historical aspects of the city of Berlin and the German-speaking countries, which you will analyze and compare with your own background and experiences. At the end of the course, you will be able to:
+
+\begin{itemize}
+  \item deal with various everyday situations (in a German-speaking environment) and engage in simple conversations.
+  \item successfully use reading strategies to understand short newspaper articles and literary texts.
+  \item write short texts on various topics and revise and correct them independently.
+  \item understand, in some detail, features of conversations and lectures dealing with familiar topics.
+\end{itemize}
+
+
+%%%
+\subsubsection*{Exam Information}
+%%%
+Weighted score for participation and two in-class exams.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\end{document}

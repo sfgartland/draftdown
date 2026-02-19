@@ -1,0 +1,329 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Nihilism and Eternal Recurrence},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Nihilism and Eternal Recurrence}
+\author{Student: 3039698287}
+\date{02.04.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS184}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \hypertarget{what-is-nihilism}{%
+  \subparagraph{What is Nihilism}\label{what-is-nihilism}}
+
+  Use WP outline and p1
+
+  ``What does nihilism mean? That the highest values devaluate
+  themselves. The aim is lacking{[}.{]}'' (p.~9, \emph{WP}) This is a
+  rather clear statement of what nihilism is for Nietzsche; it is the
+  lack of a highest value. That is, the general condition of nihilism is
+  not necessarily the lack of all values, rather, it is the lack of a
+  \emph{highest value}. In Nietzsche's words: ``the aim is
+  lacking;''why?'' finds no answer.'' (p.~9, \emph{WP}) Characteristic
+  of the state of nihilism is that the question ``why?'' will not lead
+  to some unconditioned value that grounds our values -- and by
+  extension our actions. In arriving at this point of nihilism --
+  lacking highest values -- Nietzsche also claims that we have ``the
+  realization that we lack the least right to posit a beyond or an
+  in-itself of things that might be''divine'' or morality incarnate.''
+  (p.~9, \emph{WP}) In other words, in the arrival of nihilism, we also
+  come to inhabit a skepticism regarding morality. And such a skepticism
+  reaches beyond the current moral interpretation of the world that has
+  gone under, and extends to \emph{all} moral interpretations; viz.~the
+  moral skepticism accompanying nihilism spells the impossibility of all
+  future moral interpretations of the world as well. The nihilism
+  ensuing the collapse of the Christian world cannot be mended by
+  another moral interpretation of the world.\footnote{Change to make it
+    clear that there is not clear in what order N claims these two
+    things to happen. If anything, it seems more reasonable to think
+    that it is in the opposite order than I put it here} \footnote{Add
+    the death of God in here somewhere}
+
+  As will be important for my discussion later, Nietzsche does not see
+  ````social distress'' or ``physiological degeneration'' or, worse,
+  corruption'' as causes of nihilism. (p.~7, \emph{WP}) That is, it is
+  not the \emph{lack} of some desired state that causes nihilism. In
+  fact, the danger Nietzsche sees in nihilism is the possibility of a
+  situation where there is a no lack; that is, where there is a lack of
+  a lack.
+
+  \hypertarget{what-is-the-eternal-recurrence}{%
+  \subparagraph{What is the Eternal
+  Recurrence}\label{what-is-the-eternal-recurrence}}
+
+  The idea of the eternal recurrence of the same is posited by Nietzsche
+  multiple times. Every time as a hypothetical situation; as a
+  hypothetical confrontation with a demon or spirit of gravity in GS and
+  ``On the Vision and Riddle'' in TSZ, and as a dream in ``The
+  Soothsayer'' and ``The Convalescence'' in TSZ. I will here focus on
+  the presentation of the ER in GS, then employ its exhibits in TSZ to
+  explore how the idea of the ER could help us deal with the appearance
+  of nihilism.
+
+  The situation the Nietzsche calls ER which he wants us to imagine is
+  that every single thing that has ever happened will happen again. In
+  GS, Nietzsche starts out his description of the ER by focusing on our
+  lives. We are to imagine that ``this life as you now live it and have
+  lived it you will have to live once again and innumerable times
+  again{[}.{]}'' (p.~194, \emph{GS}) And this recurrence of our lives is
+  so thorough that ``everything unspeakably small or great in your life
+  must return to you, all in the same succession and sequence{[}.{]}''
+  (p.~194, \emph{GS}) Interestingly, Nietzsche seems to shift the focus
+  from our lived lives to existence in general in the ending sentence of
+  his description of the ER: ``the eternal hourglass of existence is
+  turned over again and again, and you with it, speck of dust!''
+  (p.~194, \emph{GS}) Here what is eternally recurring seems to be
+  existence in general. That is, here we seem to be asked to imagine
+  that we are asked to imagine the eternal recurrence not only of our
+  lives, but of \emph{all} existence. In TSZ, Nietzsche seems to have
+  dropped the focus affirming our lives in the ER, and rather focus on
+  the ER of all existence. This is for instance exemplified in the
+  chapter ``On the Vision and the Riddle'' where Zarathustra talks of
+  the ER as ``must not whatever \emph{can} happen, already have
+  happened, been done, passed by before?'' (p.~126, TSZ) I believe that
+  both of these emphasizes are important in understanding the ER. The
+  affirmation of the ER of our lives is important in that the goal of
+  the ER is to find a way to deal with the life-denying and suffocating
+  consequences of nihilism. However, the emphasis on the ER of
+  \emph{all} existence is as crucial as the life-affirming outcome of a
+  successful confrontation with the ER comes as the will affirming
+  \emph{everything}, even that which it has no agency over; namely, the
+  \emph{it was}.
+
+  The situation the Nietzsche calls ER which he wants us to imagine is
+  that every single thing that has ever happened will happen again. In
+  the GS, this is phrased in the terms of our lives; we are to imagine
+  that ``this life as you now live it and have lived it you will have to
+  live once again and innumerable times again{[}.{]}'' (p.~194,
+  \emph{GS}) And this recurrence of our lives is so thorough that
+  ``everything unspeakably small or great in your life must return to
+  you, all in the same succession and sequence{[}.{]}'' (p.~194,
+  \emph{GS}) Put simply, in the GS presentation of the ER, Nietzsche is
+  asking us to imagine our lives as re-occurring identically
+  indefinitely, down to every single minute detail. Interestingly,
+  towards the end of description of the ER, Nietzsche\footnote{Rewrite
+    to be the demon?} sums it up with the phrase: ``the eternal
+  hourglass of existence is turned over again and again, and you with
+  it, speck of dust!'' (p.~194, \emph{GS})
+
+  Interestingly, this emphasis on it being our \emph{lives} that
+  recurred eternally seems not to be present in the TSZ presentations of
+  the idea. Rather, the ER seems to be put forward as a hypothesis of
+  \emph{everything} eternally returning. ``Must not whatever \emph{can}
+  already have passed this way before? Must not whatever \emph{can}
+  happen, already have happened, been done, passed by before?'' (p.~126,
+  \emph{TSZ}) \footnote{In fact GS 341 also seem to be talking about a
+    ER of all things, as evident from the hourglass-speck-of-dust
+    metaphor}
+
+  Following his presentation of the thought experiment in GS, Nietzsche
+  sketches two possible reactions to it: (1) rejecting the offer of the
+  ER and (2) embracing the ER. The latter option is clearly favored by
+  Nietzsche as he describes someone embracing the ER as ``well disposed
+  {[}\ldots{]} to yourself and life'' (p.~194-5, \emph{GS}) I will argue
+  that such a life affirming embrace of the ER is for Nietzsche the only
+  possible solution to the ER. However, this solution does not take on
+  the form of a simple doctrine that can be taught to humanity, and by
+  extension, Zarathustra is thus not an ordinary prophet exposing a
+  message of salvation. Rather, the struggles Zarathustra faces
+  throughout his dealings with the ER in TSZ is a struggle with avoiding
+  the pitfalls of language and herd mentality.
+
+  Since nihilism was also the rejection of the possibility of a moral
+  justification of the world, what we seem to need is another way of
+  justifying the world; i.e.~what can serve as a possibility of the
+  meaningfulness of the world faced with the impossibility of a highest
+  value assuming such a role. Nietzsche's solution will be that it is
+  the individual's will itself that grounds the world; things are the
+  way they are because my will thus willed it. If we are able to affirm
+  every happening in the world, down to the minutest happening, down to
+  the most secretive happening of our minds, then the world would also
+  be grounded.\footnote{I can bring in the love your deeds as a mother
+    loves her children, make them fully yours} Now it is one thing to
+  affirm what we are currently doing, and will in the future do, we can
+  see ourselves in these actions as we act. However, the problematic
+  part of such a grounding with the will is when it comes to the ability
+  to ground what \emph{was} as being willed by us.\footnote{There are
+    some sources that can be used here on p.~158, TSZ} What was is
+  seemingly stuck, it is set in stone. One way to answering the question
+  of being able to affirm what \emph{was} as being willed by our will is
+  to ask if you would want to do the same again. In other words, to
+  imagine the ER.
+
+  Grounding the world in our will does not mean that we relinquish
+  valuation, what we do relinquish is treating any value of set of
+  values as the \emph{highest values}; we do not set our values into
+  tablets of stone. How to communicate this teaching them becomes a
+  problem as such communication is mediated by language; and language
+  equally sets things. This is a problem Zarathustra struggles with
+  throughout TSZ; as evident from his multiple rejections of
+  interpretations of his dreams about the ER.\footnote{Look to
+    e.g.~p3\#9 for quotes for the language stuff} \footnote{P3\#11 ``the
+    spirit of gravity'' seem to deal with the problem of why creativity
+    is not possible in ``the marketplace'' due to the resentiment based
+    structure of the will}
+
+  \hypertarget{christianity-as-the-tensioner-of-the-bow-or-the-need-for-nihilism-for-the-overman}{%
+  \subparagraph{Christianity as the tensioner of the bow (or: the need
+  for nihilism for the
+  overman)}\label{christianity-as-the-tensioner-of-the-bow-or-the-need-for-nihilism-for-the-overman}}
+
+  The life affirming force of
+
+  \hypertarget{the-last-man-and-the-overman-as-responses-to-nihilism}{%
+  \subparagraph{The Last man and the Overman as responses to
+  nihilism}\label{the-last-man-and-the-overman-as-responses-to-nihilism}}
+
+  \hypertarget{the-problem-last-man-and-overman}{%
+  \subparagraph{The problem: Last man and
+  Overman}\label{the-problem-last-man-and-overman}}
+
+  Use Z P2\#19 beginning
+
+  The problem that Zarathustra is responding to in ``Thus Spoke
+  Zarathustra'' is how to deal with the ensuing nihilism that follows
+  the death of God. This becomes apparent in ``The Soothsayer'' in part
+  2, and in ``On the Vision and the Riddle'' and ``The Convalecence'' in
+  Part 3. The initial introduction of the problem in ``The Soothsayer''
+  have Zarathustra confront the idea that ``everything was'', that we
+  only live among death. This section also hints at the solution to come
+  to the problem of nihilism: to confront it with the laughter of a
+  child.
+
+  \hypertarget{the-rejected-interpretations}{%
+  \subparagraph{The rejected
+  interpretations}\label{the-rejected-interpretations}}
+
+  \hypertarget{section}{%
+  \subparagraph{1}\label{section}}
+
+  The Soothsayer, Zarathustra as historical figure, as the one two open
+  the gates to the laughing future
+
+  \hypertarget{section-1}{%
+  \subparagraph{2}\label{section-1}}
+
+  The Dwarf, time is a circle. Z rejects this, but does not seem to
+  reject that everything still recurs.
+
+  \hypertarget{section-2}{%
+  \subparagraph{3}\label{section-2}}
+
+  The birds, a metaphysical thesis of becoming and being that always
+  returns for us to enjoy
+
+  Conclusion
+
+  Seems like Nietzsche will claim that we can choose no single one of
+  these thesis, rather there is no fixed doctrine, only maskes to be put
+  on and movement to be had.
+
+  \hypertarget{what-is-the-eternal-recurrence-1}{%
+  \subparagraph{What is the eternal
+  recurrence}\label{what-is-the-eternal-recurrence-1}}
+
+  \hypertarget{the-last-mans-response}{%
+  \subparagraph{The last mans response}\label{the-last-mans-response}}
+
+  \hypertarget{the-animal-response}{%
+  \subparagraph{The animal response}\label{the-animal-response}}
+
+  \hypertarget{zs-response}{%
+  \subparagraph{Z's response}\label{zs-response}}
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

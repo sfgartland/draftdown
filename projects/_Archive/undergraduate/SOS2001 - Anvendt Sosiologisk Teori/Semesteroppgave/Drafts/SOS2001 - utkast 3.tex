@@ -1,0 +1,511 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={What makes a body?},
+        pdfauthor={Kandidat: 13},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{What makes a body?}
+\author{Kandidat: 13}
+\date{23.11.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{SOS2001}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Emphasize (dis)continuity in my theory discussion
+  \end{itemize}
+
+  \textbf{Abstract:} In this paper, I explore the role popular podcasts
+  such as ``The Joe Rogan Experience'' play in articulating and
+  perpetuating masculine gender identities by employing Actor-Network
+  Theory. Instead of attempting to peer behind the phenomena of gender
+  in an attempt at revealing hidden social structures producing the
+  phenomena, my analysis will approach the phenomena of the gendered
+  body as \emph{articulated} through a series of interactions between
+  actors; both human and non-human. Thus, the global structures claimed
+  to produce the gendered man is localized in a windows-less podcast
+  studio in Austin, Texas, while the local phenomena of the individual
+  man is redistributed throughout its paraphernalia; thus, explaining
+  both the structure and individual as a part of the same
+  \emph{continuous} plane.\footnote{Is this last part too abstract?}
+
+  The idea that our relations to our own bodies are socially mediated is
+  not a new thought. In her seminal paper ``Throwing Like a Girl'',
+  feminist philosopher Iris Marion Young
+  \autocite*{youngThrowingGirlPhenomenology1980} argues that women's
+  bodies are maimed by the constant demands of passivity and fragility
+  enacted through social structures the bodies of women from early
+  childhood onwards. It is evident that this idea of our the socially
+  mediated nature of our relations to our own bodies have proliferated
+  by the frequent discussions of the effect of the internet and social
+  media on the bodies of teenagers and young adults; where oft cited
+  actors are those of body-images and social pressure.\footnote{source
+    needed???} Faced with such accounts, two questions come to mind.
+  Firstly, where is this \emph{social}-stuff that gets between us and
+  our bodies located? Secondly, how would we experience our own bodies
+  if we succeeded in escaping if not all of this social-stuff, at least
+  the negative aspects of it? For Young, this \emph{social}-stuff seems
+  to follow us around as a part of our shadow, in the photo of you
+  climbing a tree as a child it is supposedly present in the mannerisms
+  by which you grapple with the branches, and as an adult it supposedly
+  present in the mannerism of sitting down on a chair to have
+  lunch.\footnote{footnote with references to these examples} In other
+  words, it is everywhere all at once, however, it is never in the
+  foreground, rather it acts from behind, or constricts the movement of
+  the visible by enclosing it with\emph{in}; however, the cage is never
+  present enough to be \emph{directly} pointed at. Thus, to understand
+  our relations to our bodies we need to make a (conceptual) \emph{jump}
+  from the world of bodies to the world of social structures. For the
+  worried parent, the internet appears as a floodgate left wide open
+  between their teenage son and this world of social structures;
+  flooding their retinas with images of muscly men who have everything.
+  In this paper, I will describe the experience of listening to a
+  podcast episode of ``The Joe Rogan Experience'', one of the most
+  popular voices online among young men, where Joe Rogan and Dr.~Shawn
+  Baker discuss healthcare, diets, and exercise. By employing two of the
+  moves necessary to \emph{reassemble the social} according to the
+  French sociologist and philosopher Bruno Latour
+  \autocite*{latourReassemblingSocialIntroduction2005} in his book
+  carrying the same name, I wish to present an account of the mediation
+  of bodies that does not require such a conceptual jump from the
+  visible to the invisible. Rather, ever-present social structures are
+  \emph{localized} to a picture painted by Rogan and Baker in the
+  podcast-studio. But this does not amount to a reduction of the global
+  to the local, rather, the local is similarly redistributed into
+  diverse objects spanning time and space. In this manner, I hope to
+  draw a continuous map of our mediated bodies that do not require any
+  jumping between levels.
+
+  I will present my exposition in two main parts mirroring the two
+  moves; first, I will present the theoretical core of \emph{localizing
+  the global} as presented by Latour, followed by a description of the
+  particular picture painted in Rogan's studio. Having localized the
+  global we can proceed to \emph{redistribute} it by showing how its
+  components are all distributed across both space and time, extending
+  far beyond the two hours spent in that small room in Austin that
+  functions as their studio. This second part will follow the same
+  disposition as the first, beginning with a theoretical exposition
+  followed by a tracing of the distribution. Importantly, this second
+  part will focus on the experience of the listening individual, and
+  tracing the connection enabling him to relate to his body.\footnote{blaaaah}
+
+  \hypertarget{articulating-a-context}{%
+  \subsubsection{Articulating a context}\label{articulating-a-context}}
+
+  In explaining so-called \emph{social} phenomenon, the sociologist has
+  posited ``the existence of a specific sort of phenomenon variously
+  called `society', `social order', `social practice', `social
+  dimension', or `social structure'.''
+  \autocite[p.~3]{latourReassemblingSocialIntroduction2005} Latour
+  remarks that these phenomena ar to be found both everywhere and
+  nowhere at the same time; they influence all particular phenomena,
+  however, they are also not to be found in any of them.
+  \autocite[p.~2]{latourReassemblingSocialIntroduction2005} As
+  illustrated by similar appeals in explaining teenagers troubled by
+  their own bodies, ``this version of social theory has become the
+  default position of our mental software that takes into consideration
+  the following: there exists a social `context' in which non-social
+  activities take place; it is a specific domain of reality{[}.{]}''
+  \autocite[p.~3-4]{latourReassemblingSocialIntroduction2005} According
+  to Latour \autocite*{latourReassemblingSocialIntroduction2005}, such
+  explanations ``have simply confused what they should explain with the
+  explanation. They begin with society or other social aggregates,
+  whereas one should end with them.'' (p.~8) Instead of explaining
+  phenomena by appealing to a \emph{global} context -- such as the
+  ever-present structures employed by Young -- Latour argues that we
+  need to trace out the assemblies of agents interacting to
+  create\footnote{create??} this so called context. Furthermore, such a
+  tracing ought not to be carried out by appealing to objects so big and
+  complex as the internet, but rather, traced through the concrete
+  interactions of human and non-human actors.\footnote{source\ldots???}
+  I will argue that Rogan and Baker, through their conversation,
+  provides the means for such a contextualizing through painting what
+  Latour \autocite*[p.~???]{latourReassemblingSocialIntroduction2005}
+  terms a \emph{panorama}.
+
+  \emph{Panoramas} are pictures -- communicated by a television
+  broadcast, fitted together in a philosophical work, folded out in a
+  political pamphlet, or talked through in a podcast episode -- that
+  purport to give the full story, omitting nothing and accounting for
+  everything. As Latour
+  \autocite*{latourReassemblingSocialIntroduction2005} puts it:
+
+  \begin{quote}
+  ``Panoramas, as etymology suggests, see everything. But they also see
+  nothing since they simply show an image painted (or projected) on the
+  tiny wall of a room fully closed to the outside. {[}\ldots{]}
+  Panoramas gives the impression of complete control over what is being
+  surveyed, even though they are partially blind and that nothing enters
+  or leaves their walls except interested or baffled spectators.''
+  (p.~187-8)
+  \end{quote}
+
+  When we put on our earbuds and close out the world to listen in on
+  Rogan and Baker's conversation, we enter into just such a closed off
+  room, where Baker sits ready to dismantle what he terms the mainstream
+  health industry. And with the help of Rogan, we are shown a freshly
+  painted picture of our own bodies, and how \emph{it} can be
+  \emph{contextualized}. Confronted with such a picture, Latour asks us
+  to incessantly ask the questions: ``in which movie theatre, in which
+  exhibit gallery is {[}the panorama{]} shown? Through which optics is
+  it projected?'' (p.~187) Let us now turn to answer these questions.
+
+  \footnote{==I should add that stuff about panoramas creating many
+    global contexts from many locations==}
+
+  \hypertarget{the-studio}{%
+  \paragraph{The studio}\label{the-studio}}
+
+  Since its first episode in December of 2009, ``The Joe Rogan
+  Experience'' (henceforth, \emph{JRE}) has amassed a total of 5.6
+  billion plays on its Youtube channel alone, spread out over the shows
+  more than 2000 episodes. The show is produced as a long-form
+  conversation podcast, where the atmosphere reminds the listener of
+  listening in on two friends catching up. This is also reflected in the
+  title's given to episodes when they are published, consisting simply
+  of the episode number and the name of the guest, no mention is made of
+  the topics covered or any guiding question. In fact, simply giving the
+  guest a platform to have conversations that would not be tolerated
+  elsewhere is a guiding premise of the show; which is also evident from
+  the long list of controversial themes covered on the podcast. This
+  also appears to be the reasoning behind the episodes lengths, usually
+  extending for 2 to 3 hours with minimal editing, Rogan attempts to
+  create a space where nothing is left unsaid. That is, where nothing is
+  left out. This format plays into the changing consumption patterns
+  made possible by the podcast format. Compared to traditional
+  television or radio broadcasts, podcasts are both \emph{asyncronic}
+  and \emph{interuptable}. By distributing it as pre-recorded audio or
+  video, and allowing for picking up from anywhere by saving the
+  playback position, the podcast placed few limitations on the length of
+  the content both from the perspective of producers and listeners. I
+  can listen in on half a episode on my commute to work, and pick up
+  where I left off on my way home. Let us now step into the bubble
+  generated by the podcast by putting in our earpods and hitting play,
+  and let Dr.~Shawn Baker tell us the full, uncensored story of the
+  healthy body in episode number 2069 of the JRE-podcast; and in the
+  process, paint a picture of how we can relate to it ourselves.
+  \footnote{This can be compressed a bit}
+
+  The podcast opens up with the guest Dr.~Shawn Baker thanking Joe
+  Rogan: ``Hey, Joe, before we get started, I just want to say thank you
+  for {[}\ldots{]} just having the conversations that other people are
+  not willing to have. I see where they try to cancel you and all the
+  BS.'' \autocite[00:??:??]{roganEpisode2069Dr2024} In other words, from
+  the very beginning we are being told that we are in a space where what
+  is not being told elsewhere is revealed. It is, so to speak, a
+  safe-space from those out to control the public space by canceling
+  controversial points of view.\footnote{Add something about
+    controversial guests generally???} In the case of Baker, what he
+  aims to speak up against is the health care industry in America more
+  generally, and more specifically the USDA, the government body
+  responsible for regulating food production and dietary guidelines.
+
+  Baker and Rogan's skepticism is not rooted in a distrust in scientific
+  knowledge as such, nor the idea that this knowledge should inform
+  health policy. Rather, the distrust lies in the aberrations disturbing
+  the conversion of scientific knowledge into public health policy.
+  Specifically, Baker asks the question Latour
+  \autocite*{latourReassemblingSocialIntroduction2005} insisted that we
+  ask, namely, ``in which movie theatre, in which exhibit gallery is
+  {[}the panorama{]} shown? Through which optics is it projected?''
+  (p.~187)
+
+  \begin{quote}
+  ``The guys that go there leave USDA and they go sit on the board of
+  directors at Nabisco and PepsiCo. {[}\ldots{]} So 95\% of the people
+  that sit on the US dietary guidelines panel today for this next one,
+  when they're going to come up for 2025 guidelines, all have financial
+  ties to processed food companies.''
+  \autocite[00:38:00]{roganEpisode2069Dr2024}
+  \end{quote}
+
+  Suspending the veracity of Bakers claim, we can see that he has
+  identified the locale that produces health policy as the boards of
+  processed food companies; such as Nabisco and PepsiCo. In other words,
+  the lense that dietary science is projected through to result in
+  public policy is the balance sheets of PepsiCo and the rest of the
+  processed food industry. Having asked the question once of what where
+  the global is produced, we face a choice: are we to be satisfied in
+  uncovering the true picture of reality, or are we to keep insisting on
+  our question? Baker chose the former, let us follow Latour and choose
+  the latter.\footnote{??Rephrase} Let us now turn to the alternative
+  panorama that Baker and Rogan paints and the question of where and by
+  what means it is painted.
+
+  Rogan and Baker's own picture of the healthy body begins with their
+  discussion of Baker's advocacy for a carnivorous diet. To create a
+  context for the body, Baker presents us with a thought experiment
+  early on in the episode:
+
+  \begin{quote}
+  ``I didn't say humans are carnivores, I said humans are opportunistic
+  omnivores. If we were living in the {[}Ice{]} Ages and we came across,
+  we're out hunting mammoths and all of a sudden, you know, and we came
+  across a tree full of Twinkies, I mean, we'd be like, oh shit, I'm
+  gonna eat that, you know, we'd try, we'd eat it, right? Because you
+  know we would. But {[}\ldots{]} there's obviously people that eat
+  plants that aren't dead and are doing okay, so we're omnivores, but
+  from a disease {[}\ldots{]} mitigation standpoint, {[}\ldots{]} a
+  therapeutic carnivore diet is tremendously effective, I mean, it's one
+  of the more effective things I've seen across the board.''
+  \autocite[00:07:10]{roganEpisode2069Dr2024}
+  \end{quote}
+
+  We are invited to reflect on how we, as ice age hunters, would react
+  to coming upon a tree growing twinkies\footnote{??explain}. This
+  question is of course rhetorical, and by situating us 10 000 some odd
+  years in the past, and further pre-empting our answer by referring to
+  us humans as ``opportunistic omnivores'', Baker is drawing a clear
+  picture of the incentives shaping human choice formed through
+  evolutionary processes on such a grand scale that the differences
+  between us and our ice age companions are practically insignificant.
+  Besides casting the human as a machine\footnote{machine?} carefully
+  tuned by nature, Baker is also drawing up a difference between the
+  efficacy aimed for from a evolutionary perspective, and the efficacy
+  one seeks in individual health decisions. The individual and its body
+  is explained as a result of evolutionary processes, but they are also
+  individualized from this background as autonomous.\footnote{rephrase}
+  It is along this balance between pre-formed aspects of the body, and
+  the autonomy afforded to the individual that we can, so to speak,
+  adjust the zoom, and focus in on the individual in its contemporary
+  context, still without leaving the panorama projection room we inhabit
+  with Rogan and Baker.
+
+  \footnote{==I can phrase this evolutionary stuff to be the backdrop in
+    the photo they paint, and the details being their individual
+    experiences (a bit like a hiking photo on instagram, the individual
+    is the focus, but contextualized through a grand background==}
+
+  Before we can ask how this picture manages to fit together without
+  revealing the seams, we can ask of what it consists. The answer being,
+  among other things, a series of name brand exercise equipment and
+  wellness products; named the \emph{Iron Neck}, the \emph{Assault Air
+  Runner}, and the \emph{Blue Cube}. Let us focus on the \emph{Iron
+  Neck}, a weightlifting apparatus aimed at strengthening the neck, and
+  the \emph{Blue Cube}, a ice bath with added features making it colder
+  than a regular ice bath. Common to the employment of this equipment,
+  as Rogan \autocite*{roganEpisode2069Dr2024} puts it, is that they play
+  an essential role in practices that ``elevates your human potential''
+  (01:18:25). In the case of the \emph{Iron Neck}, it does this by
+  allowing the individual, in this case, Baker himself, to isolate a
+  part of the body and to develop this part into something that can be
+  subsumed under his larger goal of becoming a good martial arts
+  fighter. \autocite[??:??:??]{roganEpisode2069Dr2024} Similarly, in
+  Rogan's \autocite*{roganEpisode2069Dr2024} description of the
+  \emph{Blue Cube} machine, it is described as a tool that ``is getting
+  your body to adapt to this insane environment, making more brown fat,
+  elevating your cold shock proteins and also ramping up your dopamine
+  in a significant manner.'' (01:19:50) Thus, in interacting with both
+  of these objects, the body is seen as quartered up into isolated
+  pieces that are affected in different manners; be it the muscles in
+  the neck or the production of brown fat. Moreover, this picture of the
+  individual surrounded by his fitness paraphernalia is tied into the
+  evolutionary framing by the notion of \emph{discipline}. Rogan
+  describes his daily face-off with his ice bath as a inner struggle
+  where his opportunistic ``bitch ass brain tries to find a way to
+  overrule my discipline.'' \autocite[01:19:00]{roganEpisode2069Dr2024}
+
+  We can now answer the question of how the individual and its body is
+  placed in a context. By invoking a ice age hunter coming across a
+  twinkie-tree, Rogan and Baker draws a direct connection between humans
+  living over 10,000 years ago and us. In fact, the only difference
+  between us is the choices we face in meeting the modern world, had the
+  ice age hunter faced the same objects of choice as us, they would be
+  just as tempted to pluck with them a basket full of twinkies. This
+  evolutionary frame surrounds the autonomous modern individual capable
+  of choosing their own way in life, thus also generating new demands on
+  their health. The tension between this wide-angle evolutionary
+  determinism and the autonomy of the individual is relieved through the
+  notion of discipline; and specifically this discipline is acted out
+  through surrounding oneself with specially designed exercise and
+  wellness equipment. Thus, we have assembled the russian doll that
+  makes up the global context of the JRE-podcast listener; in the core
+  we find the individual and his body, nested within a layer of
+  equipment choosen for its function, which in turn is isolates the
+  individual from the modern world with its enticing offers of highly
+  processed foods making our monkey-brains fire all its neurons all at
+  once. Before concluding this paper, let us now shortly turn to the
+  experience of the listener after it has unplugged its earbuds and
+  stepped out of the viewing room of the JRE podcast.\footnote{add
+    something about the body being a machine that can be divided into
+    pieces}
+
+  \hypertarget{leaving-the-panorama}{%
+  \subsubsection{Leaving the Panorama}\label{leaving-the-panorama}}
+
+  Having left the panorama, we can ask the question: what gives
+  JRE-podcast the power to \emph{affect} our bodies? If the structures
+  that is supposed to constrain us can be reduced to a picture of the
+  world painted in a podcast studio, which can be escaped by simply
+  unplugging our earbuds, we seem to need a new explanation of their
+  affective power. If we follow our line of argument by localizing the
+  global, we might be tempted to align with the micro-sociologist in
+  proclaiming that it is all local, and attempting to show how these
+  structures emerge in, and is enacted through, everyday face-to-face
+  interactions. With a reference to the seemingly fully local nature of
+  Baboon communities, Latour warns us of the problem of accounting for
+  permanence through such modes of explanation. It is not that the
+  baboons with their toolbox limited to social skills alone are not able
+  to construct social structures, rather, without the help of objects to
+  stabilize these structures, they require constant work to keep them
+  from decaying.
+  \autocite[p.~68-70]{latourReassemblingSocialIntroduction2005} Rather
+  than social ties, Latour
+  \autocite*{latourReassemblingSocialIntroduction2005} claims that it is
+  ``the power exerted through entities that don't sleep and associations
+  that don't break down that allow power to last longer and expand
+  further and, to achieve such a feat, many more materials than social
+  compacts have to be devised.'' (p.~70) That is, to understand the
+  permanence of social relations and power we must expand our view to
+  include objects. We can do this by commiting Latour's
+  \autocite*[p.~195]{latourReassemblingSocialIntroduction2005} second
+  move of redistributing the local by accounting for how the placed of
+  face-to-face interactions are \emph{placed}.
+
+  We can come closer to such an account by treating the JRE-episode not
+  as a vehicle for a social relation between us, Rogan and Baker, but as
+  a object that can be interacted with; after all, once recorded it is
+  placed online for anyone to access on-demand. However, this object
+  seems much to ephemeral to play such a stabilizing role on its
+  own.\footnote{expand?} Rather, we require a more comprehensive account
+  of the \emph{placing} of the place where we relate to our body.
+  Perhaps the prime example of such a place is the modern gym -- with
+  its myriad of specialized machines, which enacts the surroundings of
+  the individual as we saw it in the panorama. Let us take a specific
+  example of an object found in most gyms, the curling machine.
+
+  A curling \emph{machine} is designed to force the user into executing
+  a normal bicep curl with the correct form. In performing a bicep curl,
+  one aims to isolate a single muscle in the arm, the bicep, in an
+  effort to strengthen it. However, since it is usually carried out with
+  free weights, unless it is preformed with correct technique, one can
+  employ other muscles in the body to complete the exercise, and so fail
+  to develop one's bicep to its full potential, and possibly face
+  injuries. What the curling machine does is restrict the movement of
+  the user by means of a series of cushioned plates, machine joints, and
+  a pulley system connected to adjustable weights, thus forcing the user
+  into the correct movement that only employes this one very specific
+  muscle in the body. The resistance of the machine is also adjustable
+  in marked increments, allowing for easy tracking of progress in the
+  development of the bicep muscle. In other words, it is a machine aimed
+  at allowing one to carefully isolate aspects of the body and carefully
+  work on tuning it towards a measurable goal, and it is easily
+  accessible to members of the public. In fact, it is often pushed upon
+  individuals, as is evident for students who receive heavily discounted
+  membership deals, or employees who can run down to the basement
+  weight-room in their lunchbreak. Thus, these places are \emph{placed}
+  in a manner that renders the body into a composite of individual
+  pieces, each an isolate piece of which we can measure the performance.
+  It is as if the machines has disassembled the body itself; and in
+  figuring out how to put it back together, Baker and Rogan can come to
+  the rescue.
+
+  \hypertarget{conclusion}{%
+  \subparagraph{Conclusion}\label{conclusion}}
+
+  \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

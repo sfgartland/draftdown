@@ -1,0 +1,159 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Master-Slave dialectic},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+%\usepackage{xcharter} % Sets font
+\usepackage{mathptmx}
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For word spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{The Master-Slave dialectic}
+\author{Severin Gartland}
+\date{26.02.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Referansestil: APA 7}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    {\emph{What are the stages and the significance of the lord-bondsman
+dialectic?} \par}
+    \vskip 1em
+  \end{center}
+  
+  \hypertarget{starting-point}{%
+  \subparagraph{Starting point:}\label{starting-point}}
+
+  The starting point of the master-slave dialectic is the results of the
+  life-and-death struggle between the two consciousness. At the end of
+  this struggle the losing consciousness, the one about to be destroyed
+  by the other, realizes that death would lead to the destruction of
+  itself, it would destroy the object that it is trying to establish as
+  self-sufficient. \autocite[§189]{hegelSelfConsciousness2018} Because
+  of this realization it yields and submits to the will of the other,
+  making it the slave, and the other the master. The master's will is
+  thus directing the slave's actions; the slave is doing the doings of
+  the master. \autocite[§191]{hegelSelfConsciousness2018}
+
+  \hypertarget{the-masters-attempt-at-self-sufficiency}{%
+  \subparagraph{The master's attempt at
+  self-sufficiency}\label{the-masters-attempt-at-self-sufficiency}}
+
+  From my reading it seems like I can interpret the initial master-slave
+  relation in two directions: (1) the master's domination of the slave
+  acts as a constant negation of the slave which here functions as a
+  object. Or alternatively, (2) given that the actions of the slave
+  really are the actions of the master acting through the slave the
+  master can satisfy his desire through the slave's actions.
+  \autocite[§190-§191]{hegelSelfConsciousness2018}
+
+  Luckily, these two differing interpretations yield the same result for
+  the next aspect of the master-slave dialectic. Both interpretations
+  make the master's satisfaction fallible to the same problems that
+  self-consciousness encounters through \emph{desire}. This is because
+  on both interpretation (1) and (2) the master is still satisfied
+  through desire. That is, the destruction of the otherness of the
+  object. \autocite[§174]{hegelSelfConsciousness2018}
+
+  \hypertarget{the-masters-failure-at-self-sufficiency}{%
+  \subparagraph{The masters failure at
+  self-sufficiency}\label{the-masters-failure-at-self-sufficiency}}
+
+  Through subjugation, the slave affirms its dependence on life.
+  \autocite[§189]{hegelSelfConsciousness2018} This affirmation means
+  that the slave can not affirm itself as a being-for-itself, thus
+  lacking essence. Since the master gets its truth from the slave, its
+  truth becomes that of ``not that of being-for-itself as the truth;
+  instead, his truth is the inessential consciousness and the
+  inessential doing of that inessential consciousness.''
+  \autocite[§192]{hegelSelfConsciousness2018}
+
+  \hypertarget{the-slaves-development-of-self-sufficiency}{%
+  \subparagraph{The slave's development of
+  self-sufficiency}\label{the-slaves-development-of-self-sufficiency}}
+
+  Having shown how the role of the master turned out without an essence,
+  Hegel moves to show how the role of the slave leads it to go beyond
+  desire. \autocite[p.~112]{sternRoutledgeGuidebookHegel2013} Given that
+  it is desire that leads to the problems for self-consciousness and
+  later the master it might suggest that it is here we find a turning
+  point to how self-consciousness finally can find a stable source of
+  self-sufficiency.
+
+  \hypertarget{the-significance}{%
+  \subparagraph{The significance}\label{the-significance}}
+
+  The significance of the master-slave dialectic is that is gives
+  self-consciousness a way out of the sisyphean activity of deriving
+  certainty of itself as pure \emph{being-for-itself} through uncovering
+  the nullity of the objects it encounters.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

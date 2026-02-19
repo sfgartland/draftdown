@@ -1,0 +1,338 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Tentative title},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+%\usepackage{xcharter} % Sets font
+\usepackage{mathptmx}
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For word spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Tentative title}
+\author{Severin Gartland}
+\date{17.05.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Referansestil: APA 7}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    {\emph{What is the relation between self-consciousness and
+historical development? Analyze and discuss one or two cases of the
+progress of self-consciousness from Hegel's work (e.g., the
+master-bondsman dialectic, the development of the state, nations or
+art).} \par}
+    \vskip 1em
+  \end{center}
+  
+  What characterized the relation between self-consciousness and
+  historical development for Hegel is a search for self-sufficiency.
+  Modern scholarship is split on what kind of self-sufficiency is in
+  question. The non-metaphysical interpretation of Hegel holds that he
+  makes an argument for the possibility of self-sufficient
+  \emph{knowledge} -- knowledge about the world that can bear it's own
+  weight, thus opposing skepticism. On the other side we have the
+  metaphysical interpretation of Hegel that holds that Hegel advances an
+  argument for self-sufficient objects -- i.e.~making an ontological
+  claim. I will not pick sides in the following pages, and hope to
+  advance an argument that is agnostic to the dispute. I will however
+  draw mainly on secondary sources from the non-metaphysical side of the
+  debate, simply because of a closer personal acquaintance with these
+  sources. What I wish to argue is that we can see the relation between
+  self-consciousness and historical development stated above -- as
+  self-consciousness movement towards self-sufficiency in the world --
+  in the master-slave dialectic.
+
+  \hypertarget{what-is-self-sufficiency-for-hegel}{%
+  \subsubsection{\texorpdfstring{What is self-sufficiency for Hegel
+  }{What is self-sufficiency for Hegel }}\label{what-is-self-sufficiency-for-hegel}}
+
+  Before diving into the development of self-consciousness in history, I
+  wish to flesh out exactly what Hegel means by self-sufficiency, and
+  \emph{why} it is important.
+
+  For an object to be self-sufficient is for it to be its own reason for
+  existing. In the sense-certainty stage of consciousness, one assumed
+  that the external objects have such a self-sufficiency, we need not
+  appeal to some other explanation of these objects than that they
+  exist. If objects have such self-justifying reasons for existing Hegel
+  would say that they have an \emph{in-itself}, if they lack this
+  self-justifying reason for existing they would simply be
+  \emph{for-another}, e.g., self-consciousness.
+
+  The reason \emph{why} this is important is that it is the search for
+  an absolute reason for thing being that drives the development of
+  consciousness, to self-consciousness, and further to \emph{Geist}. I
+  hope to elucidate this point through analyzing the master-slave
+  dialectic.
+
+  \hypertarget{the-way-traveled-to-the-master-slave-dialectic}{%
+  \subsubsection{The way traveled to the master-slave
+  dialectic}\label{the-way-traveled-to-the-master-slave-dialectic}}
+
+  At the beginning of the master-slave dialectic, we encounter a
+  self-consciousness that has abandoned the attempts of gaining certain
+  true knowledge of the world from a \emph{gods-eye} perspective, namely
+  the stages of sense-certainty, perception, and understanding. It has
+  realized that it can not gain knowledge of independent objects as
+  self-sufficient entities in the world because these ways of knowing
+  the world are self-defeating. Their own assumptions undermine their
+  conclutions. This has driven consciousness to become
+  \emph{self}-conscious, it has shifted it's focus away from regarding
+  external objects as self-sufficient, and rather sees itself as
+  self-sufficient. This awareness of itself as the stable point in
+  reality has given self-consciousness an awareness that it has a
+  perspective on the world, it sees it from a subjective point of view
+  as Pinkard (p.~47) would put it. This gives self-consciousness a point
+  from which to judge objects \emph{as} they are -- e.g.~truth \emph{as}
+  truth etc.
+
+  Having shown the impossibility of external objects having a
+  self-sufficient ground of existence -- lacking an \emph{in-itself} --
+  and realizing that itself is a ground for self-sufficient existence,
+  self-consciousness now sees that the external objects as being there
+  for it. The objects become means for self-consciousness to satisfy its
+  own desires. The world now being \emph{for} self-consciousness creates
+  a doubling of the object of self-consciousness. On the one hand it has
+  itself, the pure unmoving I as it's object, this is its essence, it's
+  \emph{in-itself}. This \emph{in-itself} can thus function as the point
+  of view from which everything is \emph{for}. On the other hand, it has
+  the external objects which it can use to satisfy its desires. (P §?)
+  These desires arise as a means for the organism to self-maintain. This
+  is a part of what Hegel calls the process of \emph{Life}. The goal of
+  life is to maintain it's own existence, in a sense working towards
+  self-sufficiency, and it does this through \emph{desires}. The problem
+  for self-consciousness \emph{as life} arise because of the fluid
+  nature of the process of life: it is a continuous process of change
+  that aims at perserving the whole. This continuous dependence on the
+  environment leads to a seeming conflict with how self-consciousness
+  understands itself. For self-consciousness it is itself an unmoving
+  point for which everything else is for. It is not determined by
+  anything, it determines what is in the world, it is the authority.
+  Thus, self-consciousness wants to distance itself from \emph{life}; it
+  wants to show that life is for self-consciousness, and not
+  self-consciousness for life.
+
+  This doubling of the object of self-consicousness creates a problem
+  for it's search for self-sufficiency. It does indeed see itself as the
+  authoritive reason for what \emph{is}, external objects are there
+  \emph{for} the self-consciousness. However, these reasons only come
+  into play through working to satisfy the desires of
+  self-consciousness, and these desires appear as simply given to
+  self-consciousness from life; self-consciousness have no control in
+  which desires come to it. In this sense, self-consciousness is still
+  dependent on life, thus hindering its independence and hampering its
+  self-sufficiency. What self-consciousness needs to assert its
+  self-sufficiency is a desire that is not given as an external command
+  like the desires of life which originate in organic life's need for
+  self-maintainance. Rahter, this desire is a desire for being affirmed
+  as the independent entity that self-consciousness views itself.
+  (Pinkard, 52)
+
+  The desire for recognition is different from previous desires in that
+  it requires an action on part of the object of desire. As what
+  self-consciousness needs is an affirmation that it really is the
+  ground from which everything else springs, it can not gain this by
+  engaging with a passive object to satisfy the desire, it would not
+  solve the problem of desires being given. Rather, the object itself
+  must provide the affirmation of the independence of
+  self-consciousness, it needs to acknowledge the self-consciousness as
+  the ground from which everything else springs; be it objects in a
+  metaphysical interpretation, or legitimate knowledge-claims in a
+  non-metaphysical interpretation. The only object that could provide
+  this affirmation is another self-consciousness. At this stage we are
+  confronted by two problems: (1) since the needed object is another
+  self-consciousness there is a tension in that both subject and object
+  will desire the same, and both can not affirm the other's
+  point-of-view as authoritative. (2) By the object giving the
+  affirmation, renouncing its own independence, it is plunged back into
+  the state of passive object, it is no longer its own subject, thus it
+  can not provide the affirmation that the subject needs. The first
+  problem will be with us through the next section -- the life and death
+  struggle -- and be resolved, whilst the second problem will play a
+  part through the whole of the master-slave dialectic.
+
+  \hypertarget{life-and-death-struggle}{%
+  \subparagraph{\texorpdfstring{Life-and-death struggle
+  }{Life-and-death struggle }}\label{life-and-death-struggle}}
+
+  Now we have entered into the stage of self-consciousnesses development
+  that is often called the \emph{life-and-death struggle}. Here, the
+  problems sketched above play out. Both self-consciousnesses wants the
+  other to recognize it as the authoritative point from which the world
+  springs. However, it encounters problems both conceptually in how an
+  object can be able to confer this recognition without destroying
+  itself, and in the conflicting desires of the two self-consciousness.
+  It is this last problem that takes the leading role in the
+  life-and-death struggle. There exists differing opinions on how
+  exactly this fight for recognition plays out. Stern (p.~95-6) sketches
+  three possible interpretations: {[}{[}Pasted image
+  20230426140422.png\textbar500{]}{]} The two first interpretations -- A
+  and B -- are the most straight forward: the subject imposes its will
+  on the other, the object, and the resulting tension results in a
+  life-and-death struggle. These interpretations leads to a view of the
+  life-and-death struggle as a fight for \emph{domination}. The last
+  interpretation -- C -- rather views the subject as trying to prove its
+  status as a self-sufficient entity for the other, in this case,
+  through playing lucky-loose with its own life to show its independence
+  from it. I believe -- in line with Pinkard -- that interpretation C
+  holds the most water. The crucial point at this stage in the dialectic
+  is for self-consciousness to be recognized as the point from which the
+  world springs, simply reducing the other to a passive object by
+  imposing one's will on it will not suffice. In that case, all that has
+  been done is metaphorically causing the death of the other, reducing
+  it to a mere object. As I pointed out above, the desire for
+  recognition requires its satisfaction to happen in the object itself
+  and not the subject -- the object here being the other
+  self-consciousness. The other self-consciousness needs to retain its
+  status as a subject, and only simply transfer its view of what is the
+  in-itself that the rest of the world springs from to the point of view
+  of the other. Now, at this stage of the dialectic, this will show
+  itself to not be possible. However, not seeing this as the aim misses
+  the point of the dialectic, missing the aim at which it is moving
+  towards.
+
+  The two self-consciousnesses now engages in this dance of risking
+  their own life to prove to the other that they are not determined by
+  their \emph{life}. Since they are both playing the same game, there
+  seems to be no hope for an end; each wants the other to recognize
+  their view as the authority. Each self-consciousness is thus left with
+  a choice: death, carry on with this life-and-death struggle until one
+  of them dies; or yield, give the other what it wants and keep on
+  living. Hegel sees the end of this struggle to be that one of the
+  self-consciousness gives up and chooses life over death. This
+  self-consciousness has realized that it is in fact dependent on life.
+  As Hegel puts it, death is the \emph{natural negation} of life. (PH,
+  §?) Thus, one of them decides to yield to the demand of the other, it
+  recognizes the other as the authoritative reason for things being. The
+  one that yields becomes the slave, the other, the master.
+
+  \hypertarget{master-bondsman-dialectic}{%
+  \subsubsection{Master-bondsman
+  dialectic}\label{master-bondsman-dialectic}}
+
+  The slave now acknowledges the masters as pure being-for-self, the
+  world exist \emph{for} the master. In Pinkard's term, the slave
+  acknowledges the master's point of view as the authority for what
+  counts as truth. The slave now starts working on the natural world
+  \emph{for} the master. It manipulates objects so that they will fit
+  into the project of the master. In this sense, the slave now appears
+  to have no \emph{in-itself}, it exists only as the tool of the master;
+  it is a \emph{being-for-another}. Hegel calls this state of a
+  consciousness being \emph{for} another consciousness: \emph{servile
+  consciousness}.
+
+  The master now gets recognition as an independent \emph{in-itself} by
+  the slave working on the world \emph{for} the master. The slave
+  affirms that the world is \emph{for} the master. The master can now
+  get his desires satisfied in a more comprehensive manner by the slave
+  mediating between the master and the world. By the process of the
+  world being mediated through the slave, the master is now able to
+  fully destroy the objects of its desires. The master's dependence on
+  the slave for its conception of itself as \emph{being-for-self} will
+  be important for the further development of the master-slave
+  dialectic.
+
+  The reason for the slave's submission to the master was the fear of
+  death. This fear is characterized by Hegel as different from the
+  normal type of fear encountered by consciousness. Normal fear, say
+  fear of encountering a lion, can be overcome by overcoming the object.
+  In a sense, it is external, and can be dealt with in an external
+  manner. The slave however, encountered a fear of death -- a fear so
+  complete that it shock the slave to its core. It was such a complete
+  feeling of fear that the slave was willing -- by submitting to the
+  master -- to give up all its principles, its thoughts of what was
+  true. In Hegel's words, when faced with this fear, everything became
+  fluid for the slave, it had to give up on the \emph{being-for-self}
+  that it wished to assert in the life-and-death struggle. If we were to
+  put it in the vocabulary of Pinkard we could say that the slave lost
+  its subjective point of view. This loss of its stable grounds is
+  crucial for the emergence of a new, more objective point of view. This
+  new more objective point of view will be constructed through the
+  activity of \emph{work}.
+
+  \emph{Work} is for Hegel the activity of shaping objects into what
+  they should be \emph{for} consciousness. In the case of the slave, he
+  shapes the objects into what the perspective of the master demands.
+  Since the slave acknowledges the master's perspective as
+  authoritative, he is also shaping the objects into what they should be
+  for himself. However, since the perspective is external to the slave
+  himself he has to show restrain, and by doing so the objects gain a
+  sense of \emph{permanence}. Since the objects are not there just for
+  the satisfaction of the slaves own desires, he doesn't simply aim to
+  destroy the objects. By giving objects permanence, the slave is
+  raising himself out of his natural condition. Here we can find the
+  kernel from which the slave gains his new point-of-view from. Since
+  the slave is the one which brings objects into being, objects that has
+  a value from the perspective of the master, and thus value for the
+  slave himself too, then objects of value seem to be dependent on the
+  slave himself also.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,0 +1,349 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Unity of Apperception},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Unity of Apperception}
+\author{Student: 3039698287}
+\date{12.12.2023}
+
+% TODO add a nocite option
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS178}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In §16 of the B-deduction of the First Critique,
+  \textcite{kantImmanuelKantCritique2007} claims that ``The principle of
+  {[}\emph{the unity of}{]} \emph{apperception} is the highest principle
+  in the whole sphere of \emph{human} knowledge.'' (emphasis added,
+  B133) \textcite[B134???]{kantImmanuelKantCritique2007} makes this
+  claim based on his conclusion that \emph{all} of our representations
+  necessarily fall under an initial \emph{synthesis} which gives rise to
+  the \emph{unity of apperception}. If all of our representations are
+  subject to an initial \emph{synthesis}, that means that all judgements
+  made with these representations are subject to the \emph{conditions}
+  of this initial synthesis. Thus, if Kant's conclusion of all of our
+  representation being subject to this initial synthesis is correct, it
+  means that we can know by necessity that a set of conditions must
+  apply to all judgments, to all knowledge.\footnote{expand with saying
+    that this is because all concepts entering into them is subject to
+    the synthesis} In this paper, I will present a reconstruction of
+  Kant's argument for such a initial synthesis applying to \emph{all} of
+  our representations. I will do so in a two-step manner. First, I will
+  give a overarching reconstruction of Kant's argument and clarify the
+  terms \emph{analytic unity} and \emph{synthetic unity} both in
+  themselves, and as they relate to \emph{apperception}. Second, I will
+  employ these terms to show how they yields Kant's conclusion.
+
+  \footnote{==Overview of the argument 2 premises and conclusion==} In
+  §16, \textcite[B131]{kantImmanuelKantCritique2007} starts of by
+  pointing out that the concept ``I think'' have to accompany all my
+  representations. Kant is here pointing out the tautology of \emph{my}
+  representations being \emph{mine}. If there where representation in
+  \emph{me} that was not \emph{mine}, there would be a representation in
+  me that could not be thought.
+  \autocite[B131-2]{kantImmanuelKantCritique2007} For us to be able to
+  think in general -- to carry out synthesis of representations -- we
+  must be able to ascribe the representations as \emph{ours}. In other
+  words, the activity of thinking presupposes a thinking subject, and
+  for a representation to be employable in thinking, it must belong to
+  the subject thinking.\footnote{Can I cite Allison here} \textcite[B133
+  footnote \emph{a}]{kantImmanuelKantCritique2007} himself uses the
+  example of the (general) concept of \emph{red}. If I could not claim
+  any other representations as mine, there would not be able to relate
+  this general representation to any particular representations; if I
+  could not claim that representations are \emph{mine} my concepts would
+  be left empty. It is this tautology of \emph{my} representations being
+  \emph{mine} that Kant refers to as the \emph{analytic unity of
+  apperception}. Before moving on in Kant's argument\footnote{Does one
+    of my sections give us Kant's argument or does it spread out across
+    the sections?} I would like to flesh out what it means for
+  representations to have \emph{analytical unity}, and how it is applied
+  in the case of \emph{apperception}.\footnote{I can also use the
+    example of math in the A deduction here}
+
+  \footnote{==What is analytic unity==} For representations to have
+  \emph{analytical unity} is for them to have relation of identity
+  through sharing some common property.
+  \autocite[???]{kantImmanuelKantCritique2007} Take a bunch of red
+  things as an example. A \emph{red} apple, a \emph{red} car, a
+  \emph{red} carpet all have the property of \emph{red} in common. In
+  virtue of having the property of red in common, they have analytical
+  unity. \textcite[??]{kantImmanuelKantCritique2007} claims that all of
+  our representations have \emph{analytical unity} by having the common
+  property of being \emph{ours}; by all belonging to \emph{one
+  numerically identical consciousness}. We are not necessarily conscious
+  of the redness of a red object when we represent it. Neither are we
+  necessarily conscious of the fact that \emph{my} representations are
+  \emph{mine}.\footnote{This part about ``conscious of'' needs a bit of
+    work to merge into the rest} The analytical unity of apperception
+  does not require the ``I think'' to always consciously accompany all
+  of our representation. Rather, there must be the \emph{possibility} of
+  it, as the property of belonging to the thinking subject is already
+  present in all of our representations.
+  \autocite[???]{kantImmanuelKantCritique2007}
+
+  \footnote{==How the presuppositions of synthetic unity will make the
+    synthesis the supreme principle==} Kant's
+  \autocite*[???]{kantImmanuelKantCritique2007} claim is that the
+  \emph{analytical unity of apperception} presupposes what can be termed
+  the \emph{synthetic unity of apperception}. Thus, by arguing that we
+  have \emph{analytic unity of apperception}, and that this unity
+  presupposes the \emph{synthetic unity of apperception}, he is able to
+  ground\footnote{I could be more specific than saying that we
+    ``ground'' it} all of our representations in the initial synthesis
+  and its conditions. Since the analytical unity of apperception
+  encompass \emph{all} representations, if his argument is successful,
+  he will have established this initial synthesis as the first
+  principle\footnote{Sync this word-use with the one in the introduction}
+  of all thought as its conditions would be applicable to all
+  representations. To show how Kant argues that the analytic unity of
+  apperception presupposes a synthetic unity I will first expand on what
+  Kant means by representations having synthetic unity.\footnote{This
+    paragraph is a bit soupy}
+
+  \footnote{==What is synthetic unity==} We can start by defining
+  \emph{synthetic unity} in negative terms. For representations to have
+  synthetic unity is for them not to have unity through a relation of
+  identity as is the case with analytic unity; if it was otherwise,
+  there would be no difference between synthetic and analytic unity.
+  This negative definition of synthetic unity tells us that there is
+  nothing in the representations that brings about the unity. For
+  instance, there is no common property which all the representations
+  share as in the example I used when discussing analytic unity. Rather,
+  the synthetic unity is brought about through the activity of
+  synthesizing, carried out by the subject doing the representing.
+  Synthetic unity is brought about by the conjoining of different
+  representations into a single complex representation.
+  \autocite[???]{kantImmanuelKantCritique2007} Importantly, it is this
+  synthesis of individual representations that allow us to see different
+  representations as representing the same object.
+  \autocite[???]{kantImmanuelKantCritique2007} For the unity of
+  apperception, this object in which the different representations are
+  synthesized is the self-consciousness of \emph{pure apperception}; the
+  \emph{I} in \emph{I think}.
+  \autocite[B132]{kantImmanuelKantCritique2007} Having expanded on the
+  concept of \emph{synthetic unity} and what it means in the context of
+  the \emph{unity of apperception}, let us turn to why Kant thinks that
+  the analytical unity of apperception presupposes its synthetic unity.
+
+  \footnote{==Presupposing==} As we have seen, the \emph{analytical
+  unity of apperception} means that every representation belongs to an
+  \emph{I}; the \emph{I think} must be able to accompany all of them.
+  \textcite[B132-3]{kantImmanuelKantCritique2007} acknowledges that
+  every representation must be accompanied by an \emph{I} by virtue of
+  being an representation; this I he refers to as \emph{empirical
+  consciousness}. In other words, there is no need for a synthesis for a
+  representation to be accompanied by an I. However, what Kant is
+  claiming in the \emph{analytical unity of apperception} is that the I
+  must be numerically identical across all my representations. The
+  \emph{empirical consciousness} that accompanies my representations
+  does not satisfy Kant's requirement of numerical identity as it is
+  ``itself diverse and without relation to the identity of the
+  subject.'' \autocite[B133]{kantImmanuelKantCritique2007} This fleeting
+  nature of \emph{empirical consciousness} is due to it being given
+  through the faculty of sensibility. It is an inner intuition.
+  \autocite[???]{kantImmanuelKantCritique2007} What is given through
+  sensibility prior to thought has no unity, it is only a flux of
+  intuitions.\footnote{Flux of intuitions?}
+  \autocite[???]{kantImmanuelKantCritique2007} Due to this disunity of
+  the manifold of intuition something else is needed to provide the
+  numerical identity necessitated by the analytical unity of
+  apperception; this something else is for Kant the understanding.
+  ``That relation {[}numerical identity{]} comes about not simply
+  through my accompanying each representation with consciousness, but
+  only in so far as I \emph{conjoin} one representation with another,
+  and am conscious of the synthesis of them.''
+  \autocite[B133]{kantImmanuelKantCritique2007} What Kant is referring
+  to here as conjoining is the act of synthesis, the activity of the
+  understanding. Thus, Kant claims that ``the \emph{analytic} unity of
+  apperception is possible only under the presupposition of a certain
+  \emph{synthetic} unity.''
+  \autocite[B133]{kantImmanuelKantCritique2007}
+
+  I will now consider two alternative views of how could account for the
+  \emph{unity of apperception}\footnote{should I define this earlier in
+    my paper?}, and argue why Kant sees them as insufficient. The first
+  alternative is the \emph{bundle view}(\emph{BV})\footnote{Can I
+    explain this view in connection to empirical consciousness to?},
+  which holds that the apparent unity of our representations is only a
+  matter of said representations being associated by similarity and
+  regularity of succession. The \emph{BV} is associated with a Humean
+  view of the self. The second alternative is the \emph{intuitive
+  view}(\emph{IV}), which holds that we have an intuitive representation
+  of the numerically identical self. This would be similar to the
+  Kantian notion of \emph{empirical consciousness}, but differ in that
+  the intuition did provide an numerically identical self that could
+  explain the \emph{analytical unity of apperception}. A historical
+  proponent of a variant of the \emph{IV} was Descartes. Let me first
+  turn to the \emph{BV}.
+
+  \footnote{I can use this stuff to for the analytical unity of
+    apperception} Rendered in the terms of Kant, the \emph{BV} can be
+  defined as the \emph{empirical consciousness} that accompany each of
+  my representations being related to each other by similarity and
+  regularity of succession. Defenders of \emph{BV} could claim that such
+  a relation would be sufficient for a subject to be able to be aware of
+  the \emph{I think} to accompany all of these representations. Kant
+  would reject such an conception of the self on the ground that it
+  would not fulfill the requirement of numerical identity argued for in
+  the \emph{analytical unity of apperception}. All the defenders of
+  \emph{BV} could claim is that the distinct empirical consciousnesses
+  accompanying each representation is related to each other, they could
+  not guarantee that these consciousnesses would be numerically
+  identical. Thus, they would not be able to provide sufficient grounds
+  for explaining how are able to synthesis distinct representations into
+  knowledge.\textsuperscript{{[}I should define that this is the grounds
+  from which Kant argues that we have analytical unity in the first
+  place{]}}{[}Should I also add that there is no real analytical unity
+  on this view? Yes I think I should{]} Let us now turn to the
+  \emph{IV}.
+
+  \footnote{I can use this stuff to argue for the need of synthetic
+    unity to explain analytic unity} \footnote{Should I argue why the
+    self on the IV have to be an intuition?}On the \emph{IV}, we have a
+  intuition\footnote{change to ``representation''?} -- singular
+  representation\footnote{is this relevant} -- of the numerically
+  identical self that is necessitated by the \emph{analytical unity of
+  apperception}. The \emph{IV} is able to provide an explanation of the
+  \emph{analytical unity of apperception}, however, it's defenders would
+  run into trouble when giving an account of what sort of representation
+  this self is. The synthesis of the self is required to bring unity to
+  the manifold of intuition.
+  \autocite[???]{kantImmanuelKantCritique2007} Thus, the self can not be
+  an sensible intuition as this would preclude it from providing said
+  unity.
+
+  \footnote{Is all i need a conlusion???}
+
+  \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+  In the \emph{synthetic unity of apperception} it is the
+  \emph{transcendental subject}\footnote{Is this the correct word?} that
+  is brought to awareness through uniting all its representations as
+  belonging to it. By carrying out the act of conjoining the ``I think''
+  to all its representations, the subject brings about unity to all of
+  these representation. This unity is what allows for the possibility of
+  recognizing all my representations as mine; it is what brings about
+  the \emph{analytical unity of apperception}.
+
+  \syllogism{(P1) We have \emph{analytic unity of apperception}; All \emph{my} representations are \emph{mine}.\\
+  (P2) The analytic unity of apperception presupposes synthetic unity.}{(C) There is synthetic unity of apperception}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    All representation that can be given before thought belong to the
+    faculty of sensibility, however, the ``I think'' does not, it
+    belongs to the faculty of understanding, thus we have the problem of
+    how the I think can belong to all my representations.
+  \end{itemize}
+
+  \footnote{==How the two kinds of unity relate to apperception==}
+
+  \hypertarget{why-does-analytic-unity-presuppose-synthetic-unity}{%
+  \paragraph{Why does analytic unity presuppose synthetic
+  unity}\label{why-does-analytic-unity-presuppose-synthetic-unity}}
+
+  \footnote{==Alternative: There is no self (Hume)==} - I can use the
+  many colored self quote here, furthermore, nothing would be thinkable
+  - I can also use the identity in the subject quote.
+
+  \footnote{==Alternative?: We can have direct intuitions of the self==}
+  Are these(\(\updownarrow\)) the same??? \footnote{==Alternatives:
+    there is something in the object that gives them unity==}
+
+  \footnote{==Conc: there has to be something that adds the \emph{I} to
+    the representation==}
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

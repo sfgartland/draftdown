@@ -1,0 +1,759 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global}
+    \entry{anderssonChapter16Race2017}{inbook}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d50e559ec609cbad0c3c36f208af9a5b}{%
+           family={Andersson},
+           familyi={A\bibinitperiod},
+           given={Mette},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=ba1fd66a31827acc3f3aa7fe1b706408}{%
+           family={Leiulfsrud},
+           familyi={L\bibinitperiod},
+           given={H{å}kon},
+           giveni={H\bibinitperiod}}}%
+        {{hash=e9e8107dc05c8dd075605b48ace0652f}{%
+           family={Sohlberg},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Leiden}%
+      }
+      \list{publisher}{1}{%
+        {Brill}%
+      }
+      \strng{namehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{fullhash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{bibnamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authorbibnamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authornamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authorfullhash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{editorbibnamehash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \strng{editornamehash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \strng{editorfullhash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Concepts in Action : Conceptual Constructionism}
+      \field{isbn}{978-90-04-31419-1 978-1-60846-157-8}
+      \field{title}{Chapter 16: {{Race}}: {{A Contested}} and {{Travelling Concept}}}
+      \field{year}{2017}
+      \field{pages}{284\bibrangedash 301}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1163/9789004314207_017
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Leiulfsrud et al._2017_Chapter 16 Race A Contested and Travelling Concept\Brill\2017\Leiulfsrud et al._2017_Chapter 16 Race A Contested and Travelling Concept.pdf
+      \endverb
+    \endentry
+    \entry{anensenMyterOmDet2021}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=df40ed18763960596b26010c8efee41d}{%
+           family={{Å}nensen},
+           familyi={Å\bibinitperiod},
+           given={Rebecca\bibnamedelima Dyer},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Universitetsforlaget}%
+      }
+      \strng{namehash}{df40ed18763960596b26010c8efee41d}
+      \strng{fullhash}{df40ed18763960596b26010c8efee41d}
+      \strng{bibnamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authorbibnamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authornamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authorfullhash}{df40ed18763960596b26010c8efee41d}
+      \field{sortinit}{Å}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Norsk sosiologisk tidsskrift}
+      \field{month}{11}
+      \field{number}{6}
+      \field{title}{Myter Om Det Homogene {{Norge}}}
+      \field{urlday}{9}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{5}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{1\bibrangedash 8}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Ånensen_2021_Myter om det homogene Norge\_\2021\Ånensen_2021_Myter om det homogene Norge.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.idunn.no/doi/full/10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \verb{url}
+      \verb https://www.idunn.no/doi/full/10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \keyw{Ikke lest}
+    \endentry
+    \entry{childishgambinoThatPower2011}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e349c6b04078d3d271dc953ea17e2eb}{%
+           family={{Childish Gambino}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{fullhash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{bibnamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authorbibnamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authornamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authorfullhash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{title}{That {{Power}}}
+      \field{year}{2011}
+    \endentry
+    \entry{fribergPolishWorkerNorway2013}{thesis}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9adec9f94d8d1c559097e2d78407237f}{%
+           family={Friberg},
+           familyi={F\bibinitperiod},
+           given={Jon\bibnamedelima Horgen},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{fullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{bibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorbibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authornamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorfullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \field{extraname}{1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{In 2004, Poland's accession to the EU triggered what is now considered to be the largest migration flow to Norway in history. In the next seven to eight years, well over a hundred thousand Polish workers were recruited to work in construction, manufacturing, low-skilled services and agriculture. This thesis explores the ways in which Polish migrant workers have adapted to and become incorporated into Norwegian society during these initial years of an emerging migration system. The main research questions are: {$<$}ul{$>$} {$<$}li{$>$} What factors and processes lead some Polish labour migrants to settle down in Norway and others to return to Poland? In a context of free movement, how do these migrants adapt and make decisions about length of stay, settlement and return migration?{$<$}/li{$>$} {$<$}li{$>$}Under what conditions and to what extent are Polish migrant workers incorporated into the regular Norwegian labour market? What opportunities do they have to improve their position over time? What kinds of barriers do they face in the Norwegian labour market?{$<$}/li{$>$} {$<$}li{$>$}Are Polish migrant workers likely to remain employed or do they risk exclusion from the labour market over time? How does structural change in the labour market in the wake of migration interact with processes of labour market exclusion?{$<$}/li{$>$} {$<$}/ul{$>$} Drawing on different theoretical concepts derived from economic sociology and the sociology of immigration (including segmented labour market theory, social network theory and embeddedness), this thesis addresses a central theme: the complex relationship between large-scale labour migration and structural changes in the labour market and the ways in which these changes shape the opportunity structures that face migrant workers. The analysis is based primarily on two methodologically innovative surveys conducted using Respondent Driven Sampling (RDS) to study Polish migrants in Oslo in 2006 and 2010 and qualitative interviews with Polish migrants and Norwegian employers.{$<$}br{$><$}br{$>$} The study finds that although many migrants return home after a period of temporary work, many others go through a gradual process of settlement (often despite their original intentions) that can be conceptualized as three stages of migration. Although their freedom of movement as EU citizens provides an opportunity to extend the open-ended phase of migration for much longer than in the past, a gradual settlement process often occurs, shaped by family life and social networks and by opportunity structures in the labour market. I argue that because the migrant workers are recruited to satisfy a permanent need for labour and because family life and social obligations place considerable constraints on transnational and circular adaptations over time, a substantial share of them will most likely end up settling permanently in Norway. The analyses thus suggest that some contemporary accounts emphasizing the fluidity and transience of today's intra-European East-West mobility may be slightly premature. In the wake of large-scale recruitment of migrant workers, migrant-intensive sectors have gone through extensive structural changes involving casualization of labour relations, ethnic segmentation and the rise of new forms of labour-market inequality between native and immigrant workers. In their efforts to access stable employment, Polish migrants face several obstacles, including cultural constructions of otherness and employers' notions of nationally ascribed suitability for different kinds of work, typically framed in terms of different ``work cultures''. Often used by the migrants themselves when competing for jobs and assignments, such stereotyped notions become self-fulfilling prophesies which shape labour demand and help migrants access peripheral parts of the labour market, while restricting their opportunities for upward mobility. The study found that atypical and precarious employment substantially increased the risk of unemployment in a period of labour-market uncertainty and lowered demand after the international financial crisis. Combined with the gradual process of settlement, the establishment of new precarious and substandard immigrant niche employment segments, and the barriers migrants face when trying to access more stable employment, the analyses suggest that Polish labour migrants may risk facing more traditional ``integration problems'' related to labour-market exclusion and short employment careers.}
+      \field{annotation}{Accepted: 2013-08-01T10:30:44Z}
+      \field{langid}{english}
+      \field{shorttitle}{The {{Polish}} Worker in {{Norway}}}
+      \field{title}{The {{Polish}} Worker in {{Norway}} : Emerging Patterns of Migration, Employment and Incorporation after {{EU}}'s Eastern Enlargement}
+      \field{type}{Doctoral Thesis}
+      \field{urlday}{19}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{year}{2013}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\HHUIBQZX\Friberg_2013_The Polish worker in Norway emerging patterns of migration, employment and incorporation after EU'.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.duo.uio.no/handle/10852/34925
+      \endverb
+      \verb{url}
+      \verb https://www.duo.uio.no/handle/10852/34925
+      \endverb
+    \endentry
+    \entry{fribergWhoWantsBe2021}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9adec9f94d8d1c559097e2d78407237f}{%
+           family={Friberg},
+           familyi={F\bibinitperiod},
+           given={Jon\bibnamedelima Horgen},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{fullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{bibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorbibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authornamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorfullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{We explore identity formation among adolescents, using the first wave of the Children of Immigrants Longitudinal Study in Norway (CILS-NOR). The results show that immigrant origin youth gradually adopt a stronger self-identity as Norwegians, regardless of regional origins and religious affiliation. However, while adolescents of European immigrant origin report that others see them as being even more ``Norwegian'' than they identify themselves, children of immigrants from Africa and Asia report that others see them as being far less ``Norwegian'' than how they identify themselves. Non-recognized national identity -- the product of an asymmetrical relationship between self-identity and ascription -- is most common among well-established minority groups, and we show that both ethno-racial origins and religious affiliation are major hurdles for acceptance. Ethnic identities associated with the parental homeland, which are closely related to religion, are more stable, and only very weakly related to the formation of a national identity.}
+      \field{issn}{0141-9870}
+      \field{journaltitle}{Ethnic and Racial Studies}
+      \field{month}{12}
+      \field{number}{16}
+      \field{shorttitle}{Who Wants to Be {{Norwegian}} -- Who Gets to Be {{Norwegian}}?}
+      \field{title}{Who Wants to Be {{Norwegian}} -- Who Gets to Be {{Norwegian}}? {{Identificational}} Assimilation and Non-Recognition among Immigrant Origin Youth in {{Norway}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{44}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{21\bibrangedash 43}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.1080/01419870.2020.1857813
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\HTSUS37W\Friberg_2021_Who wants to be Norwegian – who gets to be Norwegian Identificational assimilation and non-recognit.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1080/01419870.2020.1857813
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1080/01419870.2020.1857813
+      \endverb
+      \keyw{assimilation,National identity,recognition}
+    \endentry
+    \entry{lentinEuropeSilenceRace2008}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2a4185d1d9a1b88e75009903849a1a36}{%
+           family={Lentin},
+           familyi={L\bibinitperiod},
+           given={Alana},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Ltd}%
+      }
+      \strng{namehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{fullhash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{bibnamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authorbibnamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authornamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authorfullhash}{2a4185d1d9a1b88e75009903849a1a36}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This article argues that, despite the efforts to expunge race from the European political sphere, racism continues to define the sociality of Europe. The post-war drive to replace race with other signifiers, such as culture or ethnicity, has done little to overcome the effects of the race idea, one less based on naturalist conceptions of hierarchical humanity, and more on fundamental conceptions of Europeanness and non-Europeanness. The silence about race in Europe allows European states to declare themselves non-racist, or even anti-racist, while at the same time continuing to imply an inherent European superiority, which determines both international relationships and relationships with those seen as `in but not of Europe' within its domestic spheres. The article concludes by asking what the repercussions of this are in the context of the contemporary discourse on cohesion and integration that replaces multiculturalism as a possible way of living together in a Europe always less homogeneous in reality than it is commonly imagined to be.}
+      \field{issn}{1368-4310}
+      \field{journaltitle}{European Journal of Social Theory}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{number}{4}
+      \field{title}{Europe and the {{Silence}} about {{Race}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{11}
+      \field{year}{2008}
+      \field{urldateera}{ce}
+      \field{pages}{487\bibrangedash 503}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1177/1368431008097008
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Lentin_2008_Europe and the Silence about Race\_\2008\Lentin_2008_Europe and the Silence about Race.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1177/1368431008097008
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1177/1368431008097008
+      \endverb
+    \endentry
+    \entry{midtboenDiskrimineringAvSamer2015}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d9cc2ed902d0fc072665d24eab35eeb8}{%
+           family={Midtb{ø}en},
+           familyi={M\bibinitperiod},
+           given={Arnfinn\bibnamedelima Haagensen},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{fullhash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{bibnamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authorbibnamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authornamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authorfullhash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{I denne rapporten gjennomg{å}r vi den eksisterende forskningen p{å} likestillings- og diskrimineringsutfordringer som samer, nasjonale minoriteter og innvandrere st{å}r overfor i Norge i dag. Forskningen dokumenterer at innvandrere opplever diskriminering p{å} de fleste samfunnsomr{å}der, og studier av selvopplevd diskriminering antyder at menn opplever mer diskriminering enn kvinner; yngre mer enn eldre; og enkelte innvandrergrupper mer enn andre. N{å}r det gjelder samer og nasjonale minoriteter er det f{æ}rre studier. Erfaringsbaserte unders{ø}kelser viser riktignok at mellom en fjerdedel og en tredjedel av samiske respondenter oppgir {å} ha opplevd diskriminering knyttet til sin samiske bakgrunn, men her skilles det i liten grad mellom ulike arenaer. Studier som direkte unders{ø}ker diskriminering av nasjonale minoriteter er generelt mangelvare, men det finnes noe forskningsbasert dokumentasjon p{å} forekomst av diskriminering mot j{ø}der, rom og romani}
+      \field{annotation}{Accepted: 2016-02-25T09:45:25Z}
+      \field{isbn}{978-82-7763-454-8}
+      \field{langid}{nor}
+      \field{shorttitle}{{Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge}}
+      \field{title}{{Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge : En kunnskapsgjennomgang}}
+      \field{urlday}{9}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\VL6DLVRF\Midtbøen_2015_Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge En kunnskapsgjennomgang.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://samfunnsforskning.brage.unit.no/samfunnsforskning-xmlui/handle/11250/2440432
+      \endverb
+      \verb{url}
+      \verb https://samfunnsforskning.brage.unit.no/samfunnsforskning-xmlui/handle/11250/2440432
+      \endverb
+      \keyw{Ikke lest}
+    \endentry
+    \entry{murphyJusticeHumanGenome1994}{book}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d1b97e3279e67664297f4c9626154820}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Timothy\bibnamedelima F.},
+           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2ff6fcf373a6b9b9899f55c1fd14f65e}{%
+           family={Lappé},
+           familyi={L\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {University of California Press}%
+      }
+      \strng{namehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{fullhash}{947594f6876db155cb2fa327110bfc35}
+      \strng{bibnamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authorbibnamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authornamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authorfullhash}{947594f6876db155cb2fa327110bfc35}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The Human Genome Project is an expensive, ambitious, and controversial attempt to locate and map every one of the approximately 100,000 genes in the human body. If it works, and we are able, for instance, to identify markers for genetic diseases long before they develop, who will have the right to obtain such information? What will be the consequences for health care, health insurance, employability, and research priorities? And, more broadly, how will attitudes toward human differences be affected, morally and socially, by the setting of a genetic \&quot;standard\&quot;?The compatibility of individual rights and genetic fairness is challenged by the technological possibilities of the future, making it difficult to create an agenda for a \&quot;just genetics.\&quot; Beginning with an account of the utopian dreams and authoritarian tendencies of historical eugenics movements, this book\&\#39;s nine essays probe the potential social uses and abuses of detailed genetic information. Lucid and wide-ranging, these contributions will provoke discussion among bioethicists, legal scholars, and policy makers. The Human Genome Project is an expensive, ambitious, and controversial attempt to locate and map every one of the approximately 100,000 genes in the human body. If it works, and we are able, for instance, to identify markers for genetic diseases long before they develop, who will have the right to obtain such information? What will be the consequences for health care, health insurance, employability, and research priorities? And, more broadly, how will attitudes toward human differences be affected, morally and socially, by the setting of a genetic \&quot;standard\&quot;?The compatibility of individual rights and genetic fairness is challenged by the technological possibilities of the future, making it difficult to create an agenda for a \&quot;just genetics.\&quot; Beginning with an account of the utopian dreams and authoritarian tendencies of historical eugenics movements, this book\&\#39;s nine essays probe the potential social uses and abuses of detailed genetic information. Lucid and wide-ranging, these contributions will provoke discussion among bioethicists, legal scholars, and policy makers.}
+      \field{isbn}{978-0-520-08363-9}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{title}{Justice and the {{Human Genome Project}}}
+      \field{year}{1994}
+      \keyw{Philosophy / Ethics & Moral Philosophy}
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global}
+    \entry{anderssonChapter16Race2017}{inbook}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d50e559ec609cbad0c3c36f208af9a5b}{%
+           family={Andersson},
+           familyi={A\bibinitperiod},
+           given={Mette},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=ba1fd66a31827acc3f3aa7fe1b706408}{%
+           family={Leiulfsrud},
+           familyi={L\bibinitperiod},
+           given={H{å}kon},
+           giveni={H\bibinitperiod}}}%
+        {{hash=e9e8107dc05c8dd075605b48ace0652f}{%
+           family={Sohlberg},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Leiden}%
+      }
+      \list{publisher}{1}{%
+        {Brill}%
+      }
+      \strng{namehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{fullhash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{bibnamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authorbibnamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authornamehash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{authorfullhash}{d50e559ec609cbad0c3c36f208af9a5b}
+      \strng{editorbibnamehash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \strng{editornamehash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \strng{editorfullhash}{26db49ceb17abc0edd10ebaf40ba052c}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Concepts in Action : Conceptual Constructionism}
+      \field{isbn}{978-90-04-31419-1 978-1-60846-157-8}
+      \field{title}{Chapter 16: {{Race}}: {{A Contested}} and {{Travelling Concept}}}
+      \field{year}{2017}
+      \field{pages}{284\bibrangedash 301}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1163/9789004314207_017
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Leiulfsrud et al._2017_Chapter 16 Race A Contested and Travelling Concept\Brill\2017\Leiulfsrud et al._2017_Chapter 16 Race A Contested and Travelling Concept.pdf
+      \endverb
+    \endentry
+    \entry{anensenMyterOmDet2021}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=df40ed18763960596b26010c8efee41d}{%
+           family={{Å}nensen},
+           familyi={Å\bibinitperiod},
+           given={Rebecca\bibnamedelima Dyer},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Universitetsforlaget}%
+      }
+      \strng{namehash}{df40ed18763960596b26010c8efee41d}
+      \strng{fullhash}{df40ed18763960596b26010c8efee41d}
+      \strng{bibnamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authorbibnamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authornamehash}{df40ed18763960596b26010c8efee41d}
+      \strng{authorfullhash}{df40ed18763960596b26010c8efee41d}
+      \field{sortinit}{Å}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Norsk sosiologisk tidsskrift}
+      \field{month}{11}
+      \field{number}{6}
+      \field{title}{Myter Om Det Homogene {{Norge}}}
+      \field{urlday}{9}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{5}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{1\bibrangedash 8}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Ånensen_2021_Myter om det homogene Norge\_\2021\Ånensen_2021_Myter om det homogene Norge.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.idunn.no/doi/full/10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \verb{url}
+      \verb https://www.idunn.no/doi/full/10.18261/issn.2535-2512-2021-06-03
+      \endverb
+      \keyw{Ikke lest}
+    \endentry
+    \entry{childishgambinoThatPower2011}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e349c6b04078d3d271dc953ea17e2eb}{%
+           family={{Childish Gambino}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{fullhash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{bibnamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authorbibnamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authornamehash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \strng{authorfullhash}{8e349c6b04078d3d271dc953ea17e2eb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{title}{That {{Power}}}
+      \field{year}{2011}
+    \endentry
+    \entry{fribergPolishWorkerNorway2013}{thesis}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9adec9f94d8d1c559097e2d78407237f}{%
+           family={Friberg},
+           familyi={F\bibinitperiod},
+           given={Jon\bibnamedelima Horgen},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{fullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{bibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorbibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authornamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorfullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \field{extraname}{1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{In 2004, Poland's accession to the EU triggered what is now considered to be the largest migration flow to Norway in history. In the next seven to eight years, well over a hundred thousand Polish workers were recruited to work in construction, manufacturing, low-skilled services and agriculture. This thesis explores the ways in which Polish migrant workers have adapted to and become incorporated into Norwegian society during these initial years of an emerging migration system. The main research questions are: {$<$}ul{$>$} {$<$}li{$>$} What factors and processes lead some Polish labour migrants to settle down in Norway and others to return to Poland? In a context of free movement, how do these migrants adapt and make decisions about length of stay, settlement and return migration?{$<$}/li{$>$} {$<$}li{$>$}Under what conditions and to what extent are Polish migrant workers incorporated into the regular Norwegian labour market? What opportunities do they have to improve their position over time? What kinds of barriers do they face in the Norwegian labour market?{$<$}/li{$>$} {$<$}li{$>$}Are Polish migrant workers likely to remain employed or do they risk exclusion from the labour market over time? How does structural change in the labour market in the wake of migration interact with processes of labour market exclusion?{$<$}/li{$>$} {$<$}/ul{$>$} Drawing on different theoretical concepts derived from economic sociology and the sociology of immigration (including segmented labour market theory, social network theory and embeddedness), this thesis addresses a central theme: the complex relationship between large-scale labour migration and structural changes in the labour market and the ways in which these changes shape the opportunity structures that face migrant workers. The analysis is based primarily on two methodologically innovative surveys conducted using Respondent Driven Sampling (RDS) to study Polish migrants in Oslo in 2006 and 2010 and qualitative interviews with Polish migrants and Norwegian employers.{$<$}br{$><$}br{$>$} The study finds that although many migrants return home after a period of temporary work, many others go through a gradual process of settlement (often despite their original intentions) that can be conceptualized as three stages of migration. Although their freedom of movement as EU citizens provides an opportunity to extend the open-ended phase of migration for much longer than in the past, a gradual settlement process often occurs, shaped by family life and social networks and by opportunity structures in the labour market. I argue that because the migrant workers are recruited to satisfy a permanent need for labour and because family life and social obligations place considerable constraints on transnational and circular adaptations over time, a substantial share of them will most likely end up settling permanently in Norway. The analyses thus suggest that some contemporary accounts emphasizing the fluidity and transience of today's intra-European East-West mobility may be slightly premature. In the wake of large-scale recruitment of migrant workers, migrant-intensive sectors have gone through extensive structural changes involving casualization of labour relations, ethnic segmentation and the rise of new forms of labour-market inequality between native and immigrant workers. In their efforts to access stable employment, Polish migrants face several obstacles, including cultural constructions of otherness and employers' notions of nationally ascribed suitability for different kinds of work, typically framed in terms of different ``work cultures''. Often used by the migrants themselves when competing for jobs and assignments, such stereotyped notions become self-fulfilling prophesies which shape labour demand and help migrants access peripheral parts of the labour market, while restricting their opportunities for upward mobility. The study found that atypical and precarious employment substantially increased the risk of unemployment in a period of labour-market uncertainty and lowered demand after the international financial crisis. Combined with the gradual process of settlement, the establishment of new precarious and substandard immigrant niche employment segments, and the barriers migrants face when trying to access more stable employment, the analyses suggest that Polish labour migrants may risk facing more traditional ``integration problems'' related to labour-market exclusion and short employment careers.}
+      \field{annotation}{Accepted: 2013-08-01T10:30:44Z}
+      \field{langid}{english}
+      \field{shorttitle}{The {{Polish}} Worker in {{Norway}}}
+      \field{title}{The {{Polish}} Worker in {{Norway}} : Emerging Patterns of Migration, Employment and Incorporation after {{EU}}'s Eastern Enlargement}
+      \field{type}{Doctoral Thesis}
+      \field{urlday}{19}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{year}{2013}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\HHUIBQZX\Friberg_2013_The Polish worker in Norway emerging patterns of migration, employment and incorporation after EU'.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.duo.uio.no/handle/10852/34925
+      \endverb
+      \verb{url}
+      \verb https://www.duo.uio.no/handle/10852/34925
+      \endverb
+    \endentry
+    \entry{fribergWhoWantsBe2021}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9adec9f94d8d1c559097e2d78407237f}{%
+           family={Friberg},
+           familyi={F\bibinitperiod},
+           given={Jon\bibnamedelima Horgen},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{fullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{bibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorbibnamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authornamehash}{9adec9f94d8d1c559097e2d78407237f}
+      \strng{authorfullhash}{9adec9f94d8d1c559097e2d78407237f}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{We explore identity formation among adolescents, using the first wave of the Children of Immigrants Longitudinal Study in Norway (CILS-NOR). The results show that immigrant origin youth gradually adopt a stronger self-identity as Norwegians, regardless of regional origins and religious affiliation. However, while adolescents of European immigrant origin report that others see them as being even more ``Norwegian'' than they identify themselves, children of immigrants from Africa and Asia report that others see them as being far less ``Norwegian'' than how they identify themselves. Non-recognized national identity -- the product of an asymmetrical relationship between self-identity and ascription -- is most common among well-established minority groups, and we show that both ethno-racial origins and religious affiliation are major hurdles for acceptance. Ethnic identities associated with the parental homeland, which are closely related to religion, are more stable, and only very weakly related to the formation of a national identity.}
+      \field{issn}{0141-9870}
+      \field{journaltitle}{Ethnic and Racial Studies}
+      \field{month}{12}
+      \field{number}{16}
+      \field{shorttitle}{Who Wants to Be {{Norwegian}} -- Who Gets to Be {{Norwegian}}?}
+      \field{title}{Who Wants to Be {{Norwegian}} -- Who Gets to Be {{Norwegian}}? {{Identificational}} Assimilation and Non-Recognition among Immigrant Origin Youth in {{Norway}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{44}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{21\bibrangedash 43}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.1080/01419870.2020.1857813
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\HTSUS37W\Friberg_2021_Who wants to be Norwegian – who gets to be Norwegian Identificational assimilation and non-recognit.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1080/01419870.2020.1857813
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1080/01419870.2020.1857813
+      \endverb
+      \keyw{assimilation,National identity,recognition}
+    \endentry
+    \entry{lentinEuropeSilenceRace2008}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2a4185d1d9a1b88e75009903849a1a36}{%
+           family={Lentin},
+           familyi={L\bibinitperiod},
+           given={Alana},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Ltd}%
+      }
+      \strng{namehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{fullhash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{bibnamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authorbibnamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authornamehash}{2a4185d1d9a1b88e75009903849a1a36}
+      \strng{authorfullhash}{2a4185d1d9a1b88e75009903849a1a36}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This article argues that, despite the efforts to expunge race from the European political sphere, racism continues to define the sociality of Europe. The post-war drive to replace race with other signifiers, such as culture or ethnicity, has done little to overcome the effects of the race idea, one less based on naturalist conceptions of hierarchical humanity, and more on fundamental conceptions of Europeanness and non-Europeanness. The silence about race in Europe allows European states to declare themselves non-racist, or even anti-racist, while at the same time continuing to imply an inherent European superiority, which determines both international relationships and relationships with those seen as `in but not of Europe' within its domestic spheres. The article concludes by asking what the repercussions of this are in the context of the contemporary discourse on cohesion and integration that replaces multiculturalism as a possible way of living together in a Europe always less homogeneous in reality than it is commonly imagined to be.}
+      \field{issn}{1368-4310}
+      \field{journaltitle}{European Journal of Social Theory}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{number}{4}
+      \field{title}{Europe and the {{Silence}} about {{Race}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{volume}{11}
+      \field{year}{2008}
+      \field{urldateera}{ce}
+      \field{pages}{487\bibrangedash 503}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1177/1368431008097008
+      \endverb
+      \verb{file}
+      \verb C:\Users\sfgar\Documents\zotfile\Lentin_2008_Europe and the Silence about Race\_\2008\Lentin_2008_Europe and the Silence about Race.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1177/1368431008097008
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1177/1368431008097008
+      \endverb
+    \endentry
+    \entry{midtboenDiskrimineringAvSamer2015}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d9cc2ed902d0fc072665d24eab35eeb8}{%
+           family={Midtb{ø}en},
+           familyi={M\bibinitperiod},
+           given={Arnfinn\bibnamedelima Haagensen},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{fullhash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{bibnamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authorbibnamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authornamehash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \strng{authorfullhash}{d9cc2ed902d0fc072665d24eab35eeb8}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{I denne rapporten gjennomg{å}r vi den eksisterende forskningen p{å} likestillings- og diskrimineringsutfordringer som samer, nasjonale minoriteter og innvandrere st{å}r overfor i Norge i dag. Forskningen dokumenterer at innvandrere opplever diskriminering p{å} de fleste samfunnsomr{å}der, og studier av selvopplevd diskriminering antyder at menn opplever mer diskriminering enn kvinner; yngre mer enn eldre; og enkelte innvandrergrupper mer enn andre. N{å}r det gjelder samer og nasjonale minoriteter er det f{æ}rre studier. Erfaringsbaserte unders{ø}kelser viser riktignok at mellom en fjerdedel og en tredjedel av samiske respondenter oppgir {å} ha opplevd diskriminering knyttet til sin samiske bakgrunn, men her skilles det i liten grad mellom ulike arenaer. Studier som direkte unders{ø}ker diskriminering av nasjonale minoriteter er generelt mangelvare, men det finnes noe forskningsbasert dokumentasjon p{å} forekomst av diskriminering mot j{ø}der, rom og romani}
+      \field{annotation}{Accepted: 2016-02-25T09:45:25Z}
+      \field{isbn}{978-82-7763-454-8}
+      \field{langid}{nor}
+      \field{shorttitle}{{Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge}}
+      \field{title}{{Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge : En kunnskapsgjennomgang}}
+      \field{urlday}{9}
+      \field{urlmonth}{10}
+      \field{urlyear}{2024}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb C:\Users\sfgar\Zotero\storage\VL6DLVRF\Midtbøen_2015_Diskriminering av samer, nasjonale minoriteter og innvandrere i Norge En kunnskapsgjennomgang.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://samfunnsforskning.brage.unit.no/samfunnsforskning-xmlui/handle/11250/2440432
+      \endverb
+      \verb{url}
+      \verb https://samfunnsforskning.brage.unit.no/samfunnsforskning-xmlui/handle/11250/2440432
+      \endverb
+      \keyw{Ikke lest}
+    \endentry
+    \entry{murphyJusticeHumanGenome1994}{book}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d1b97e3279e67664297f4c9626154820}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Timothy\bibnamedelima F.},
+           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2ff6fcf373a6b9b9899f55c1fd14f65e}{%
+           family={Lappé},
+           familyi={L\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {University of California Press}%
+      }
+      \strng{namehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{fullhash}{947594f6876db155cb2fa327110bfc35}
+      \strng{bibnamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authorbibnamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authornamehash}{947594f6876db155cb2fa327110bfc35}
+      \strng{authorfullhash}{947594f6876db155cb2fa327110bfc35}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The Human Genome Project is an expensive, ambitious, and controversial attempt to locate and map every one of the approximately 100,000 genes in the human body. If it works, and we are able, for instance, to identify markers for genetic diseases long before they develop, who will have the right to obtain such information? What will be the consequences for health care, health insurance, employability, and research priorities? And, more broadly, how will attitudes toward human differences be affected, morally and socially, by the setting of a genetic \&quot;standard\&quot;?The compatibility of individual rights and genetic fairness is challenged by the technological possibilities of the future, making it difficult to create an agenda for a \&quot;just genetics.\&quot; Beginning with an account of the utopian dreams and authoritarian tendencies of historical eugenics movements, this book\&\#39;s nine essays probe the potential social uses and abuses of detailed genetic information. Lucid and wide-ranging, these contributions will provoke discussion among bioethicists, legal scholars, and policy makers. The Human Genome Project is an expensive, ambitious, and controversial attempt to locate and map every one of the approximately 100,000 genes in the human body. If it works, and we are able, for instance, to identify markers for genetic diseases long before they develop, who will have the right to obtain such information? What will be the consequences for health care, health insurance, employability, and research priorities? And, more broadly, how will attitudes toward human differences be affected, morally and socially, by the setting of a genetic \&quot;standard\&quot;?The compatibility of individual rights and genetic fairness is challenged by the technological possibilities of the future, making it difficult to create an agenda for a \&quot;just genetics.\&quot; Beginning with an account of the utopian dreams and authoritarian tendencies of historical eugenics movements, this book\&\#39;s nine essays probe the potential social uses and abuses of detailed genetic information. Lucid and wide-ranging, these contributions will provoke discussion among bioethicists, legal scholars, and policy makers.}
+      \field{isbn}{978-0-520-08363-9}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{title}{Justice and the {{Human Genome Project}}}
+      \field{year}{1994}
+      \keyw{Philosophy / Ethics & Moral Philosophy}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,428 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={On the Division Between Histories of Humanity and Histories of Nature},
+        pdfauthor={Candidate 8924},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+%\usepackage{xcharter} % Sets font
+\usepackage{mathptmx}
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For word spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{On the Division Between Histories of Humanity and Histories of
+Nature}
+\author{Candidate 8924}
+\date{25.05.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{Citation style: APA 7}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{EXFAC03-HUM}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  It has been, and still is, common to make a distinction between
+  histories of humanity and histories of nature. On one side we have
+  histories about humans and their actions; kings who lived and died,
+  nations that rose and fell, etc. On the other, histories of how nature
+  has developed; continents that moved apart, melting ice caps, etc.
+  This divide has often been bridged by historians. However, inclusions
+  of the opposing kind of history have been limited to secondary roles,
+  feeding into the bigger distinct projects of each side. Two thinkers
+  that have tried to erase the division in a more fundamental sense has
+  been \textcite{chakrabartyClimateHistoryFour2009} and
+  \textcite{smailVarerOgMennesker2012}. They have both argued, on
+  differing grounds, that the division between histories of humanity and
+  histories of nature can not be maintained. In this paper, I will give
+  an account of both of their arguments. Then considering what role they
+  can play in the construction of histories that can better equip us to
+  deal with the challenges that face humanity.
+
+  \hypertarget{i}{%
+  \section{I}\label{i}}
+
+  \textcite{chakrabartyClimateHistoryFour2009} claims that climate
+  change leads to the age-old division between histories of humanity and
+  histories of nature to become untenable. To understand why, I first
+  find it necessary to give an account of how Chakrabarty understands
+  each of the two types of histories, and what makes them distinct from
+  each other.
+
+  Firstly, there are histories of humanity.
+  \textcite[p.~220]{chakrabartyClimateHistoryFour2009} characterizes
+  this kind of history as aiming to ``produce meaning through an appeal
+  to our capacity not only to reconstruct but, (\ldots) to reenact in
+  our own minds the experience of the past.'' Thus, histories of
+  humanity attempt to make sense of what it was like to be a free acting
+  subject during another historical period. In other words, to make
+  sense of how humans in another time made sense of the world.
+  Furthermore, these types of histories are guided by some principle
+  that historical events have revolved around. A common such principle
+  from the middle of the 18th century, and up to today, has been
+  ``freedom''. The meaning behind this principle of ``freedom'' have
+  been quite empty, and has been filled by a wide variety of meanings by
+  different historians.
+  \autocite[pp.~207-208]{chakrabartyClimateHistoryFour2009} However, the
+  point is that these histories were interpreting events based on some
+  underlying principle. They made the story of the historian about
+  \emph{something}; in many cases about ``freedom''. Such motivating
+  principles as ``freedom'' also gave us humans a way of understanding
+  ourselves, and thus, propelling us towards what we should be; in this
+  case, a society built on ``freedom''.
+  \autocite[p.~208]{chakrabartyClimateHistoryFour2009}
+
+  Secondly, there are histories of nature. Based on Chakrabarty's
+  writings we can delineate this category further into two types of
+  histories. Chakrabarty does not operate with these categories himself,
+  but I believe they will be useful to understand his view on the
+  division of histories of nature and histories of humanity. First,
+  there are the histories of humanity \emph{as} natural entities, that
+  is, not as the free acting subjects that we find in histories of
+  humanity, but rather as entities governed by nature. An example of
+  this first category -- history of humans \emph{as} natural entities --
+  would be the histories of humanity as first and foremost biological
+  creatures before, e.g., cultural or religious creatures.
+  \autocite[p.~205]{chakrabartyClimateHistoryFour2009} Second, we have
+  histories of nature \emph{sans} humans. An example of this second
+  category can be found in the field of geology. It is not that the
+  field of geology does not recognize humans as existing. Rather,
+  geology operates on a scale so large that human agency has normally
+  been deemed irrelevant.
+  \autocite[pp.~205-207]{chakrabartyClimateHistoryFour2009} Human
+  actions have normally not been able to affect geological events, thus
+  humans have not played a role in such histories. The first kind of
+  histories of nature will play a role in Chakrabarty's solution to the
+  collapse of histories of nature and histories of humanity. The second
+  kind will help us understand why the division is stumbling in the
+  first place.
+
+  \textcite[p.~201]{chakrabartyClimateHistoryFour2009} lays out his
+  claim of a collapse of the division of histories of humanity and
+  histories of nature in the form of a thesis: ``Anthropogenic
+  explanations of climate change spell the collapse of the age-old
+  humanist distinction between natural history and human history.'' Let
+  us unpack this thesis. By ``anthropogenic explanation'' Chakrabarty
+  means an explanation which sees humans as the original cause of the
+  change. Given the current consensus among climate scientists,
+  \textcite[pp.~200-201]{chakrabartyClimateHistoryFour2009} finds it
+  safe to assume that climate change indeed originates from humanities
+  emissions. Changes in climate have long been so stable that historians
+  writing histories based on human agencies -- histories of humanity --
+  have considered the climate to be an independent phenomenon, not
+  influenced by human agency.
+  \autocite[pp.~204-205]{chakrabartyClimateHistoryFour2009} An example
+  of this would be the geological history discussed above. This view of
+  climate change has allowed histories of humanity to view the changing
+  of the climate as an area best studied by another field; histories of
+  nature. However, with humans now playing an active role in shaping the
+  climate, both histories of nature and histories of humanity will have
+  to take both climate and humanity into their historical narratives in
+  order to make sense of the events playing out. \autocite[p.~201,
+  206-207]{chakrabartyClimateHistoryFour2009}
+
+  If we are now forced to integrate histories of nature and histories of
+  nature, the question of what kind of history should replace them
+  arise. \textcite[p.~212]{chakrabartyClimateHistoryFour2009} suggests a
+  history of humans \emph{as species}. This would be an example of the
+  second kind of histories of nature that I outlined above: histories of
+  humanity as biological creatures. Histories of humanity \emph{as
+  species} will help us deal with the threat of climate change because
+  it can both make sense of why there is a climate change, and how to
+  deal with it. It is the emissions from humanity \emph{as species} that
+  have brought about climate change.
+  \autocite[p.~206]{chakrabartyClimateHistoryFour2009} Thus, writing
+  histories of humanity \emph{as species} can help us make sense of how
+  we got here. This claim can, and have been, critiqued for placing the
+  responsibility on all of humanity, when in reality most emissions have
+  been brought about by the industrialized west.
+  \autocite[p.~216]{chakrabartyClimateHistoryFour2009} However, this is
+  not a debate I will enter into here. In addition to making sense of
+  how we got here, histories of humanity \emph{as species} could help us
+  to find a solution to the problem of climate change, since it
+  emphasizes our species' dependence on other species for our survival.
+  ``For, ultimately, what the warming of the planet threatens is not the
+  geological planet itself but the very conditions, both biological and
+  geological, on which the survival of human life as developed in the
+  Holocene period depends.''
+  \autocite[p.~213]{chakrabartyClimateHistoryFour2009} Thus we can see
+  that histories of humanity \emph{as species} can serve a similar
+  function to what histories of ``freedom'' have. It can give us a way
+  of understanding ourselves that allows us to solve the problems we
+  encounter. For histories of ``freedom'' it was building better
+  societies, for histories of humanity \emph{as species} it is ensuring
+  our survival. \autocite[p.~208,213]{chakrabartyClimateHistoryFour2009}
+
+  \hypertarget{ii}{%
+  \section{II}\label{ii}}
+
+  \textcite{smailVarerOgMennesker2012} challenges the divide between
+  histories of nature and histories of humanity from a different angle.
+  Where \textcite{chakrabartyClimateHistoryFour2009} sees new
+  developments challenging old divisions, Smail sees a dependence
+  between humans and the \emph{things} they surround themselves with
+  that runs as far back as the existence of both humans and
+  \emph{things}. For Smail, this dependence takes the form of a
+  co-evolutionary relationship. Thus, what Smail presents is a
+  \emph{deep history} -- a history that goes beyond the written record
+  -- of humanity \emph{as} biological creatures. I will now expand on
+  what the argument Smail provides for considering the evolution of
+  humans and their \emph{things} as entangled. Then moving on to Smail's
+  considerations of how his approach to history provides better
+  explanations of historical phenomena than other alternatives.
+
+  \textcite[pp.~73-74]{smailVarerOgMennesker2012} challenges our common
+  sense way of thinking of ourselves as masters over our \emph{things}
+  by pointing out how the \emph{things} we surround ourselves with are
+  as integral to our way of living as our mitochondria -- the part of
+  cells making energy for the human body. Smail explains this through
+  the concept of evolutionary niche construction. In older evolutionary
+  theory, the niche that an organism evolved within was seen as a static
+  entity which the organism adapted to. Similar to how nature was
+  regarded in histories of humanity; as a stable backdrop.
+  \autocite[p.~204]{chakrabartyClimateHistoryFour2009} In more modern
+  theories, however, the niche is seen as maluable by the organism
+  through both intentional and non-intentional action.
+  \autocite[p.~78]{smailVarerOgMennesker2012} Humans construct their own
+  evolutionary niche through the things we surround ourselves with.
+  Through culture, we create things such as tools, jewelry etc. which
+  becomes a part of the environment which influences the further
+  evolution of human beings. This response of humans to their
+  constructed environment again influences the \emph{things} they
+  produce. Thus, there is a bidirectional dependency between humans and
+  their \emph{things}. \textcite[p.~75]{smailVarerOgMennesker2012}
+  claims that through being a part of this bidirectional relationship
+  with humans, \emph{things} are also shaped through an evolutionary
+  process; at least in an abstract sense, as \emph{things} lacks DNA.
+
+  To see how this conception of humans and their environment co-evolving
+  can break down the division between histories of humanity and
+  histories of nature, let us examine two historical phenomena on which
+  Smail employs his perspective. The first one being violence in
+  different societies. The second, consumerism in modern capitalist
+  societies.
+
+  \textcite[pp.~76-78]{smailVarerOgMennesker2012} claims that historical
+  explanations of violence often ends up resorting to inherent violent
+  tendencies in human beings; historically, violence has occurred
+  because of a tendency towards violence innate to human beings. An
+  example of such an explanation could be an appeal to neural modules
+  that causes this inherent tendency towards violence.
+  \autocite[p.~78]{smailVarerOgMennesker2012} However, Smail finds this
+  explanation lacking as it explain neither why there are differences
+  between societies in the rate of violence, nor why there is this
+  innate tendency towards violence in the first place. By instead
+  viewing the human neural system as existing in a constant state of
+  adaptation towards its environment, i.e., not drawing a hard boundary
+  between the individual and the environment,
+  \textcite[pp.~76-78]{smailVarerOgMennesker2012} argues, we can make
+  more sense of the phenomena of violence as emerging from the
+  interaction between individual and environment. Furthermore, it
+  removes the need to attribute the violence to an individual and their
+  innate dispositions. \autocite[p.~78]{smailVarerOgMennesker2012}
+  Violence can rather be seen as a response to the environment by the
+  neural system of the individual.
+  \autocite[p.~78]{smailVarerOgMennesker2012} Thus, Smail has provided a
+  history of violence which provides an explanation by viewing the
+  individual and its environment as intrinsically linked. We can not
+  make sufficient sense of the phenomena of violence without accounting
+  for \emph{both} the individual and the environment surrounding it.
+
+  In addition to seeing a need to incorporate both the individual and
+  its environment into history to provide sufficient explanations, Smail
+  also sees the individual as a dynamic entity which, through being
+  interwoven with its environment, constantly changes with it. An
+  example of this dynamic nature of the individual can be seen in the
+  effects of modern capitalist societies on individuals.
+  \textcite[p.~79]{smailVarerOgMennesker2012} claims that the amount of
+  consumer articles, and the way in which they are presented to us, have
+  created new evolutionary niches for humans to adapt to. We can see
+  this play out in the pathological hoarding behavior we see in some
+  humans. Hoarding of this kind did not take place in earlier societies.
+  \autocite[p.~76]{smailVarerOgMennesker2012} By being presented with
+  this new evolutionary niche of capitalist society -- which humans
+  themselves constructed -- human neural systems have adapted, thus
+  changing the individual and its innate dispositions.
+  \autocite[p.~79]{smailVarerOgMennesker2012} Thus, we not only need to
+  incorporate both individuals and their environments into history to
+  get sufficient explanations, we need to take into account our
+  environments to understand who the individuals of history are.
+
+  \hypertarget{iii}{%
+  \section{III}\label{iii}}
+
+  What stance we should take towards the visions of history put forward
+  by \textcite{chakrabartyClimateHistoryFour2009} and
+  \textcite{smailVarerOgMennesker2012} depends on what we believe
+  history should be. Should it have a normative component, generating
+  imperatives for action, or should it keep to the descriptive, only
+  providing explanations for historical events. What stance we take
+  towards this question of what history \emph{should be}, will also
+  inform what strengths and weaknesses these two theories have. The two
+  accounts of history differ in their considerations of the normative
+  component of history. I will proceed to discuss strengths and
+  weaknesses of the two theories with regard to the question of
+  normativity. Closing with a remark on how we can make use of the two
+  theories in constructing a normative history that can help us solve
+  problems we as humans will face.
+
+  Let us assume that all we want from history is to make sense of the
+  past; we take a descriptive approach to history. In such a case, both
+  the theories of Chakrabarty and Smail provide important new insights
+  into whom the actors of history are, and what shapes them. Chakrabarty
+  has shown us how we no longer can regard nature as a stable background
+  to historical events. Smail, on the other hand, has shown us how the
+  environment of things that individuals and society construct is an
+  intrinsic part of who they are. Both of these perspectives provide
+  reasons to reconsider our approach to explaining historical events.
+  Without taking into play the interplay between histories of humanity
+  and histories of nature, we can not provide complete explanations of
+  historical events.
+
+  Both the theories of Chakrabarty and Smail are based on histories of
+  humanity as biological creatures. I believe that the biological
+  account of humans are important to take into account for history to be
+  able to provide complete explanations of historical events. However,
+  viewing humans as biological creatures risks leaving behind the
+  normative component of history. By choosing a specific way of viewing
+  human beings in our historical accounts, we also choose a way to
+  understand their agency. If we give an account of historical events
+  orbiting around ``freedom'', we see human agency as free. If we, on
+  the other hand, view human beings as biological creatures, we instead
+  get a view of human agency as driven by natural drives. As
+  \textcite[pp.~197-198]{chakrabartyClimateHistoryFour2009} points out:
+  histories are also tools for changing the world we live in.
+  \textcite{smailVarerOgMennesker2012} does not provide any normative
+  arguments in favor of his account of history. Thus, Smail's account of
+  history can not fill the need for a normative theory of history.
+  \textcite[p.~217]{chakrabartyClimateHistoryFour2009}, on the other
+  hand, incorporates a normative component into his histories of
+  humanity \emph{as species} by arguing that it is the best way of
+  ensuring our continued existence. If we do not act to ensure our
+  continued existence \emph{as species}, there will be no value in our
+  other normative projects, e.g., ``freedom''. We might of course
+  disagree with Chakrabarty, perhaps understanding ourselves \emph{as
+  species} is not the most efficient way of dealing with climate change.
+  \textcite[p.~217]{chakrabartyClimateHistoryFour2009} himself mentions
+  such a criticism being possible from the perspective of histories
+  based on critiquing capitalism. Given that industrialization which
+  have taken place through capitalism is the main cause of climate
+  change, it might make as much sense to construct histories
+  \emph{against capitalism} instead of histories \emph{as species}. I
+  will not pick sides in the debate over what caused climate change, but
+  I hope to have shown how the question of whom and what to center our
+  histories around is not so clear-cut.
+
+  Chakrabarty himself acknowledges that different perspectives on what
+  humans are can provide valuable insights. It is not the case that
+  acknowledging the importance of histories of humanity \emph{as
+  species} entails abandoning histories of humanity such as those
+  centered around ``freedom''. Rather,
+  \textcite[p.~212]{chakrabartyClimateHistoryFour2009} believes that
+  these histories should be put into dialog. We can not make sense of
+  ourselves as freely acting agents without acknowledging ourselves
+  \emph{as species}, nor can we completely make sense of human
+  experience simply through viewing ourselves \emph{as species}, we also
+  need other notions of what it means to be human. However, overlooking
+  one aspect of human existence in favor of another will leave us with
+  an incomplete history. Therefor, we need to integrate different
+  perspectives that together can help humans to face the challenges we
+  are up against. One such perspective that could provide useful
+  insights into a history of humans \emph{as species} would be Smail's
+  account of how our species also encompasses the \emph{things} that we
+  produce.
+
+  \hypertarget{conclusion}{%
+  \section{Conclusion}\label{conclusion}}
+
+  \textcite{chakrabartyClimateHistoryFour2009} and
+  \textcite{smailVarerOgMennesker2012} provide different perspectives on
+  how the division between histories of humanity and histories of nature
+  can not be maintained. Chakrabarty holds that the collapse of the
+  division is a recent development stemming from the appearance of
+  climate change caused by humans. Smail, on the other hand, holds that
+  the division always has been untenable since humans exists in a
+  co-evolutionary relation to their environment. As historical accounts
+  also entail a way of understanding ourselves, they carry with them a
+  normative aspect. I have argued that Smail's account is not capable of
+  standing on its own as it only regards humans as biological creatures,
+  thus excluding many other aspects of human existence. Focusing on
+  humans as only biological creatures can not provide a sufficient
+  notion of where we are going \emph{as humans}; it stumbles in the
+  normative realm. However, it can play an important role in building
+  out a more comprehensive historical narrative. An example of this
+  could be Chakrabarty's history of humans \emph{as species}.
+  Chakrabarty argues for why we should act out history \emph{as
+  species}, and by integrating his perspective with other perspectives
+  providing valuable insights, such as critiques of capitalism, and
+  Smail's co-evolutionary account of history, we stand a better chance
+  at solving the problems heading our way.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

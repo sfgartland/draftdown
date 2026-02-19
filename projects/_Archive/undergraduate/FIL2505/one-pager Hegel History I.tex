@@ -1,0 +1,137 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={What is Philosophical History?},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[skip=5pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{What is Philosophical History?}
+\author{Severin Gartland}
+\date{14.04.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{(Lecture 11) Hegel on History}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\Large \thetitle \par}
+    {\emph{What, according to Hegel, is philosophical history, and how
+is it different from original and reflective history?} \par}
+    \vskip 1em
+  \end{center}
+  
+  For Hegel \autocite*[p.~14]{hegelPhilosophyHistory2001} a
+  \emph{philosophical history} is a history that deals with Universal
+  History itself. By Universal History, Hegel means the supposed process
+  through which Absolute Spirit unfolds itself in a rational process,
+  with the end of actualizing the Absolute Idea. This vision of
+  Universal History is juxtaposed with the study of history as a
+  collection of recorded events.
+  \autocite[p.~14]{hegelPhilosophyHistory2001} Hegel
+  \autocite*[p.~14]{hegelPhilosophyHistory2001} characterizes his own
+  method of philosophical history as one of three general methods -- the
+  other two being \emph{original history} and \emph{reflective history}.
+  I will now argue that these two latter methods history both have
+  different aims that philosophical history, and are poised with
+  problems, which Hegel seeks to solve with the method of philosophical
+  history.
+
+  Original history are histories where the historian is themselves
+  either participants or obervers to the events taking place.
+  \autocite[p.~15-16]{hegelPhilosophyHistory2001} Since the historian is
+  themselves a part of the nation where the events are playing out, they
+  are also immersed in the same \emph{national spirit} as the events
+  play out in. \autocite[p.~15-16]{hegelPhilosophyHistory2001} This
+  immersion means that original histories can not reflect over their
+  history; there is simply no distance to reflect from. This same lack
+  of distance leads to original histories being restricted to a narrow
+  point of view. However, what original histories can provide, and can
+  do so well, are capturing their own nations spirit as it is.
+  \autocite[p.~16]{hegelPhilosophyHistory2001} Original histories do
+  however fall short in capturing the movements of Absolute Spirit.
+
+  Reflective histories are histories written after the events have taken
+  place, and by someone who are situated outside the nation Spirit of
+  where the events originally took place.
+  \autocite[p.~17]{hegelPhilosophyHistory2001} Thus, these histories are
+  not immersed in the spirit of where it took place, giving them a
+  distance from which to reflect. What Hegel finds problematic with this
+  approach to history is that it tends to be over-zeaulus in human's
+  ability to distance \emph{themselves} from their time's Spirit.
+  \autocites[p.~439-440]{sedgwickPhilosophyHistory2015}[p.~18]{hegelPhilosophyHistory2001}
+  Reflective historians consider themselves to take a
+  view-from-no-where. However, Hegel sees them as being engrossed in the
+  Spirit of their time, and treating subjective -- a priori -- notions
+  as historical data. \autocite[p.~440]{sedgwickPhilosophyHistory2015}
+
+  Hegel claims that his approach to history, philosophical history,
+  solves the blind-spots of reflective history. No inquiry is possible
+  without pre-existing concepts -- Hegel illustrates this with the
+  example of Kepler -- this also holds for history.
+  \autocite[p.~440-441]{sedgwickPhilosophyHistory2015} The original
+  historian uses the concepts of his time to interpret history, as does
+  the reflective historian. What sets the philosophical historian apart
+  is that he is aware of this fact. He can carry with him his a priori
+  concepts into his inquiry and apply them to the empirical records of
+  history. \autocite[p.~24?]{hegelPhilosophyHistory2001} Thus, the
+  philosophical historian can reflect over history using his concepts,
+  but does not mistake his a priori concepts for empirical data.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

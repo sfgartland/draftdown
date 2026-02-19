@@ -1,0 +1,113 @@
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Dialectic's Neglected Side: Temporality and Nature},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+\usepackage[normalem]{ulem} % strikeout support
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{%  the preset of fancyhdr
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+\addbibresource{/home/sfgartland/windows/Users/sfgar/Documents/Study/_KU Leuven/KU Leuven Classes Notes/Lec - Rousseau, Hegel, Marx - Social Cohesion/Term Essay on Hegel, Populism, and the Rabble/hegel-term-essay.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+
+\usepackage{epigraph}
+\setlength\epigraphwidth{0.4\textwidth}
+\setlength\epigraphrule{0pt}
+
+\begin{document}
+
+\begin{center}
+	{\large \thetitle \par}
+
+	\vskip 1em
+\end{center}
+
+
+$body$
+
+\newpage
+% \printshorthands
+\printbibliography[title={Bibliography}]
+
+\end{document}

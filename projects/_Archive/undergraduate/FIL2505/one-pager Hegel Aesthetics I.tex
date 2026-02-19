@@ -1,0 +1,125 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Universal Need for Art},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+
+\usepackage[skip=5pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{The Universal Need for Art}
+\author{Severin Gartland}
+\date{20.03.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{(Lecture 9) Hegel's Aesthetics I}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \vspace*{15pt}
+    \begin{center}
+    {\Large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+    \vspace*{10pt}
+  
+  \hypertarget{what-drives-the-subject}{%
+  \subparagraph{What drives the subject}\label{what-drives-the-subject}}
+
+  To answer the question of why we need art, we should understand
+  Hegel's basic view of what drives the subject. Without getting into
+  the weeds, we can say, in short, that the subject seeks
+  self-knowledge.
+
+  Self-knowledge, we can only know ourselves through the encounter of
+  external objects. E.g. in the phenomenology through destruction, then
+  other subjects etc. What we then find in art is the externalization of
+  our self in sensuous objects, be it paintings, sculptures etc. We can
+  understand ourselves through experiencing these objects, as they
+  contain something of us in them.
+
+  \hypertarget{what-is-being-externalized}{%
+  \subparagraph{\texorpdfstring{What is being externalized
+  }{What is being externalized }}\label{what-is-being-externalized}}
+
+  This view of art as externalizing something within us in order to
+  understand it raises the question: is art primarily created for the
+  artist himself to enjoy? I believe Hegel would not believe so. Art is
+  the externalization of something \emph{universal}, it is not only the
+  externalization of what is internal to the subject, but the
+  externalization of some truth. For the Greeks, this was for instance
+  the externalization of the \emph{ideal} human in sculptural form.
+
+  \hypertarget{art-in-hegels-system}{%
+  \subparagraph{\texorpdfstring{Art in Hegel's system
+  }{Art in Hegel's system }}\label{art-in-hegels-system}}
+
+  Art as the externalization of some universal truth brings us into the
+  role of art in Hegel's overall system. Hegel sees art, philosophy, and
+  ethics as the three domains through which absolute spirit unfolds
+  itself. As the unfolding of absolute spirit is a historical process,
+  what is/ought to be expressed though art changes throughout history.
+  The concepts==(truths?) ==that art is to express becomes increasingly
+  complex, which has interesting consequences for what art is for. If
+  art can fully grasp the truths that are to be expressed, it functions
+  as a direct transmitter of these truths to its audience. However, if
+  the truths are not suitable to be expressed in the available mediums
+  of art, then art becomes rather an invitation to reflection rather
+  than a direct expression of the truth.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

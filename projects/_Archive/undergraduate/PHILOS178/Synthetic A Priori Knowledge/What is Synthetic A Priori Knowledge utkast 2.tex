@@ -1,0 +1,240 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={What is Syntethic A Priori Knowledge?},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{What is Syntethic A Priori Knowledge?}
+\author{Student: 3039698287}
+\date{26.09.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{Citation style: APA 7}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS178}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  The possibility of knowledge that Kant terms \emph{synthetic a priori}
+  is central for his endeavor of finding a grounding for metaphysics
+  that can transform it into a science on equal footing with sciences
+  such physics and metaphysics -- sciences he saw as exhibiting a
+  successive \footnote{successive??} progress that metaphysics lacked.
+  \autocite[???]{kantImmanuelKantCritique2007} In this paper I wish to
+  explicate what Kant refers to as \emph{synthetic a priori knowledge}
+  by explaining the distinction between \emph{synthetic--analytic} and
+  \emph{a priori--a posteriori}. Having dealt with each of the two
+  distinctions in isolation, I wish to end my paper by explaining how
+  these two distinctions come together to form \emph{synthetic a priori}
+  knowledge.
+
+  \hypertarget{distinction-i-a-priori-a-posteriori}{%
+  \subsubsection{Distinction I: A Priori -- A
+  Posteriori}\label{distinction-i-a-priori-a-posteriori}}
+
+  \footnote{Check the citations of this paragraph} The distinction
+  between \emph{a priori} and \emph{a posteriori} knowledge can be,
+  crudely, put as the difference between knowledge that is,
+  respectively, \emph{independent} and \emph{dependent} on experience.
+  \autocite[???]{kantImmanuelKantCritique2007} Let us introduce two
+  examples to explain what kind of \emph{(in)dependence} Kant has in
+  mind: \emph{(1.1)} ``Triangles have three sides'' (\emph{a priori}),
+  and \emph{(1.2)} ``This wall is green'' (\emph{a posteriori}). We
+  could argue that a person could not know these judgments\footnote{Having
+    knowledge is for Kant knowing judgments.
+    \autocite[???]{kantImmanuelKantCritique2007}} without having some
+  sort of experience. Thus, the relation of \emph{(in)dependence} that
+  Kant has in mind can not be that of what \emph{causes} a particular
+  person to have a particular piece of knowledge. \footnote{Expand using
+    examples here if I got space} In other words, the
+  \emph{(in)dependence} is not founded on its \emph{psycho-causal}
+  nature, or what
+  \textcite[B2-3]{kantImmanuelKantCritique2007}\footnote{Check this
+    citation} terms as the \emph{beginning} of the knowledge. Rather,
+  \textcite[??]{kantImmanuelKantCritique2007} turns to general
+  properties of the judgments -- i.e.~not properties of the particular
+  person knowing them.
+  \textcite[B2-3]{kantImmanuelKantCritique2007}\footnote{Check this
+    citation} terms this the aspect of where the knowledge \emph{arises}
+  -- in modern terms it would be what we refer to as
+  \emph{justification}. Without experience the particular individual
+  could not have knowledge of neither \emph{(1.1)} nor \emph{(1.2)}.
+  However, we do not appear to need to appeal to experience to hold that
+  \emph{(1.1)} is true, thus we can label it as \emph{a
+  priori}.\footnote{My argumentation for the \emph{a priority} of
+    \emph{(1.1)} is far from rigorous here.
+    \textcite[??]{kantImmanuelKantCritique2007} does give us the strict
+    criteria of \emph{generality} and \emph{necessity} for identifying a
+    priori judgments. However, these are more appropriately regarded as
+    symptoms of \emph{a priority} rather than what it \emph{is}.
+    Therefore I have not included them in my discussion.} On the other
+  hand, we would not be able to verify \emph{(1.2)} without appealing to
+  experience, the object in question is after all a object found in
+  \emph{experience}, a particular wall in this case. In short, the
+  \emph{a priori--a posteriori} is made based on the
+  \emph{justification} for making the judgment, it is a
+  \emph{epistemological distinction}; judgments justified without appeal
+  to experience are \emph{a priori}, appealing to experience makes them
+  \emph{a posteriori}.
+
+  \hypertarget{distinction-ii-synthetic-analytic}{%
+  \subsubsection{Distinction II: Synthetic --
+  Analytic}\label{distinction-ii-synthetic-analytic}}
+
+  In the sense that the~\emph{a priori--a posteriori}~distinction can be
+  labeled a~\emph{epistemological distinction},
+  the~\emph{synthetic--analytic}~distinction can be labeled
+  a~\emph{logical distinction}.\footnote{I have not brought up the
+    logical distinction part in my paper} Let us again start with a
+  crude sketch of what Kant has in mind with this distinction: for
+  knowledge to be~\emph{analytical}~is for the predicate of the
+  judgement to be contained in the concept of the subject, it is on the
+  other hand~\emph{synthetic}~if what is being predicated appeal to
+  something laying outside of the
+  concept.~\autocite[A6-A7/B10-B11]{kantImmanuelKantCritique2007}
+  \textcite[??]{kantImmanuelKantCritique2007} clarifies what he mean by
+  a concept containing what is being predicated by the notion
+  of~\emph{identity}. For a predicate to be contained in the subject is
+  for there to exists a relation of \emph{identity}\footnote{Clarify
+    that there is some ambiguity in Kant's use of the term identity
+    here.} between them. As the distinction concerns the relation of
+  identity between subject and predicate, it is possible to discern
+  between synthetic and analytical judgments using the principle
+  \footnote{``principle'' of contradiction?} of contradiction.
+  \autocite[???]{kantImmanuelKantCritique2007} Again, let us turn to two
+  examples: \emph{(2.1)} ``All bodies are heavy''
+  (\emph{synthetic})\footnote{change this to also be a priori so that I
+    can give an example in the footnotes}, and \emph{(2.2)} ``All bodies
+  are extended'' (\emph{analytic}). If we negate the predicate of
+  \emph{(2.2)}, producing ``All bodies are \emph{not} extended'', we
+  would struggle to argue for it being true -- no bodies exist that are
+  not extended, a aspect of being a body is to be extended. Example
+  \emph{(2.2)} thus appears to be an \emph{analytic} judgment. If we
+  make the same maneuver on \emph{(2.1)}, producing ``All bodies are
+  \emph{not} heavy'', we would struggle to find physical examples of
+  such bodies. However, we can cognize bodies that would have no weight,
+  e.g.~a geometrical sphere. Thus, example \emph{(2.1)} appears to be a
+  \emph{synthetic} judgment as the concept of \emph{body} does not
+  appear to have a relation of identity\footnote{Sync the use of
+    ``relation of identity'' and ``contains'' in these examples} with
+  the concept of \emph{weight}.\footnote{Finish this paragraph in the
+    same way as the paragraph above}
+
+  \hypertarget{the-case-of-judgments-that-are-both-synthetic-and-a-priori}{%
+  \subsubsection{\texorpdfstring{The Case of Judgments that are Both
+  \emph{Synthetic} and \emph{A
+  Priori}}{The Case of Judgments that are Both Synthetic and A Priori}}\label{the-case-of-judgments-that-are-both-synthetic-and-a-priori}}
+
+  In the \emph{a priori/a posteriori} distinction we find a
+  epistemological distinction; a distinction based on the source of
+  justification for the judgment. In the \emph{synthetic/analytic}
+  distinction we find a logical distinction; a distinction based on the
+  relation of concepts internal to the jugement. Thus, in denoting a
+  judgment as \emph{synthetic a priori} we specify both epistemological
+  as well as logical properties of the judgment. A \emph{synthetic a
+  priori} judgment would have the following two properties: \emph{(a)}
+  have no relation of identity between its subject and predicate
+  concepts, \emph{(b)} be justified without appeal to any
+  experience.\footnote{should I remove the word ``concepts'' here?}
+  Having already illustrated each of the categories, I will not spend
+  more space dissecting an example of a \emph{synthetic a priori}
+  judgment as it would not expand on my explanation. Rather, I would
+  like to end on the implications of combining the categories of
+  \emph{synthetic} and \emph{a priori}. By virtue of being \emph{a
+  priori}, the judgment would not depend upon experience for its
+  validity; thus it transcends experience. By virtue of being
+  \emph{synthetic}, the judgment informs us about the relations between
+  objects that the concepts entering into the judgment applies to --
+  these relations in addition being necessary by virtue of the judgment
+  \emph{a priori}. These properties of \emph{synthetic a priori}
+  judgments means that they can inform us of the necessary conditions of
+  experience. This is opposed to merely \emph{analytical} judgments that
+  inform us of nothing but the contents of our concepts, and \emph{a
+  posteriori} judgments that inform us only of the contents of
+  experience, not the conditions underlying it.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,0 +1,235 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Aristotle on the Human Good},
+        pdfauthor={Student 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{mathptmx} % Sets times new roman as the font
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Aristotle on the Human Good}
+\author{Student 3039698287}
+\date{13.11.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{Citation style: APA 7}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS25A}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \hypertarget{introduction}{%
+  \subparagraph{Introduction}\label{introduction}}
+
+  In the \emph{Nicomachean Ethics},
+  \textcite{aristotleNichomacheanEthics1996} argues that the highest
+  human good is \emph{eudaimonia}\footnote{Although ``happiness'' is the
+    orthodox translation of the Aristotelian concept of ``eudaimonia'',
+    what Aristotle has in mind differs significantly from what we often
+    associate with the concept of ``happiness'' today. (cite???) For
+    this reason, I have chosen to refer to ``eudaimonia'' by its
+    transliterated form. \#\#\# Happiness as the highest good (400
+    words)} -- happiness. He reaches this conclusion in a two-stage
+  argument. Firstly, he gives an analysis of the structure of the good
+  aimed at by human action. Based on this analysis, Aristotle derives
+  that there must be a highest good and which criteria it must have.
+  Then, secondly, he applies these criteria to show that the
+  \emph{eudaimonia} is the highest good. In this paper, I will
+  reconstruct this argument. I will begin by expanding on Aristotle's
+  initial assumptions about human action and the human good. Then I will
+  bring into relief the structure Aristotle sees these assumptions as
+  entailing. Ending my exposition of Aristotle's argument, I will show
+  how Aristotle sees happiness to fit into this structure as the highest
+  human good. Having reconstructed Aristotle's argument I will end my
+  paper by objecting to Aristotle's argument which contends the
+  structure of the good that Aristotle claims follows from his initial
+  assumptions about action and the good. \footnote{Should I qualify
+    calling eudaimonia the human good here by saying that it is the
+    highest good aimed at in human action?}
+
+  \textcite[1094a0]{aristotleNichomacheanEthics1996} opens his
+  discussion of the good by asserting that ``every action and decision,
+  seems to aim at some good''. In other words, the good in question is
+  what motivates our actions. However, as there are many actions, there
+  also appears to be as many goods -- there is one good of doing
+  exercise, health; another good for studying, knowledge; etc.
+  \autocite[1094a5-10]{aristotleNichomacheanEthics1996} This
+  \emph{multiplicity} of goods raises a seeming problem for Aristotle's
+  conclusion of having found \emph{the} human good. However, this is
+  only seemingly, as
+  \textcite[1094a10-15]{aristotleNichomacheanEthics1996} sees these
+  concrete goods as being subordinate to the goods aimed at by what he
+  terms \emph{ruling sciences}. \footnote{Why goods have this structure
+    of being subordinate to higher goods is not immediately clear. Use
+    this in the objection?}Thus, the goods aimed at in action form a
+  branching hierarchy, with lesser goods subsumed into the good of their
+  respective ruling science. The assumption is then that there is some
+  highest good at the top of this hierarchy that all our actions are
+  aimed at.
+
+  At this point, we could agree with Aristotle's observation that action
+  is carried out \emph{for} some other good, and at the same time reject
+  his assertion of there having to be \emph{a} highest good. We could
+  rather say that actions are carried out for some other good, which we
+  again desire for some other good; thus, forming a never-ending chain.
+  \textcite{aristotleNichomacheanEthics1996} responds to this very
+  possibility by pointing out that our desires (for what is good) in
+  this case would be both ``empty and futile''. (1094a20) Thus, there
+  appears to be a need for a good that can confer value on other goods,
+  and in this way fill our desires with content; this is \emph{the human
+  good}. \footnote{should I add a footnote on what makes it distinct
+    from animal goods?}
+
+  As I pointed out in the opening sentence of this paper,
+  \textcite[??]{aristotleNichomacheanEthics1996} concludes that this
+  human good is \emph{eudaimonia} -- happiness. He does this based on
+  the criteria of \emph{completeness}\footnote{Aristotle also brings up
+    the criteria \emph{self-sufficiency}, however, as it follows from
+    \emph{completeness} (1097b5) I will not discuss it explicitly. It
+    is, however, interesting in its own right as it sheds light on
+    Aristotle's view of the human good as \emph{social}.} that follow
+  from the character of the \emph{human good} outlined above.\footnote{I
+    do not substantiate this final claim}
+  \textcite[1097a30]{aristotleNichomacheanEthics1996} defines a good as
+  \emph{complete} if it is always choice-worthy
+  in-and-for-itself\footnote{word}, that is, not for some other end.
+  Happiness appears to be complete in this sense; we choose it for
+  itself, and never to attain some other end. We also choose other goods
+  -- for instance, mental health -- for the sake of happiness, but never
+  the other way around -- we do not choose happiness for the sake of
+  good mental health. \emph{Eudaimonia} being the human good is further
+  supported by a simple thought experiment Aristotle introduces. If we
+  can make a good better by adding the smallest good to it, it would not
+  be the highest good as it apparently could be made better. Aristotle
+  asserts that no addition could improve \emph{eudaimonia}; thus, it is
+  \emph{the human good}.
+
+  \hypertarget{objection}{%
+  \paragraph{Objection}\label{objection}}
+
+  Aristotle's argument that eudaimonia is the highest human good, and
+  his more general argument for there being such a highest good, pivots
+  on his argument for human goods partaking in a hierarchical structure.
+  It is the necessity of this structure I wish to contend. Specifically,
+  I want to challenge the claim that lacking a highest good would leave
+  our desires -- and by extension, human actions\footnote{is this clear?}
+  -- ``empty and futile''. A workable alternative to desires gaining
+  their content from some absolute good would be for goods to mutually
+  support each other. Rather than goods being arranged into a hierarchy
+  of goods, we could see them as entering into a \emph{web}.\footnote{This
+    idea of a \emph{web of good} is in many ways analogous to the
+    metaphor of the \emph{web of science} presented by
+    \textcite{quineTwoDogmasEmpiricism1951}} What becomes crucial in
+  this refashioned structure is the coherence of the web as a whole. In
+  Aristotle's hierarchical view we are ensured that we are aiming at
+  something completely choice-worty in-itself by everything eventually
+  aiming at the highest good. In this new view of goods as entering into
+  a web what becomes important to ensure that human action can remain
+  substantial is that the interrelations of goods can function without
+  contradiction -- our conception of human goods should not lead us to
+  be trapped in catch-22 type situations. Thus, we could say that the
+  criteria of \emph{completeness} has been replaced by the criteria of
+  \emph{coherence}.\footnote{Why though, I need to expand!} \footnote{I
+    need to motivate this objection in some way!} Given the
+  compatibility of both the hierarchical and web structures with
+  Aristotle's original assumptions, we can say that the structure of
+  human goods is \emph{underdetermined}; further arguments would be
+  needed to fully determine it and carry forwards Aristotle's argument
+  for \emph{eudaimonia} being the highest human good.
+
+  Aristotle could accept the claim of underdetermination, but still
+  contend that this raises issues for his argument for \emph{eudaimonia}
+  being the end of all human action, thus being possibly being
+  characterized as the \emph{human good}. He could point to the fact
+  that \emph{coherence} takes the role of the end of all actions; thus
+  functioning in a similar fashion as the highest good in the
+  hierarchical view. Furthermore,
+  \textcite{aristotleNichomacheanEthics1996} argues that
+  \emph{eudaimonia} being the human good follows form the fact ``that
+  the human function is the soul's activity that expresses reason''.
+  (1098a5) \emph{Eudaimonia} includes fulfilling our function well, to
+  act in accordance with reason. A hallmark of acting with reason is to
+  act in a \emph{coherent} way, for ones actions to be intelligible.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

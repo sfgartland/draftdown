@@ -1,0 +1,289 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global}
+    \entry{beauvoirEthicsAmbiguity2000}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0806a7f30f904f1610898e4181877ca0}{%
+           family={Beauvoir},
+           familyi={B\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=52bae9a5bee5da3ab1bfb404a0fb9f7c}{%
+           family={Frechtman},
+           familyi={F\bibinitperiod},
+           given={Bernard},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {The Citadel Press}%
+      }
+      \strng{namehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{fullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{bibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorbibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authornamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorfullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{translatorbibnamehash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \strng{translatornamehash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \strng{translatorfullhash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \field{extraname}{1}
+      \field{sortinit}{d}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-8065-0160-X 978-0-8065-0160-4}
+      \field{origyear}{1948}
+      \field{title}{The Ethics of Ambiguity}
+      \field{year}{2000}
+      \field{origdateera}{ce}
+      \verb{file}
+      \verb G\:\\Andre datamaskiner\\My Laptop\\zotfile\\2000\\de Beauvoir_2000_The ethics of ambiguity.pdf;G\:\\Andre datamaskiner\\My Laptop\\zotfile\\2000\\de Beauvoir_2000_The ethics of ambiguity3.pdf
+      \endverb
+    \endentry
+    \entry{beauvoirPyrrhusCineas2004}{inbook}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0806a7f30f904f1610898e4181877ca0}{%
+           family={Beauvoir},
+           familyi={B\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=1d2f4df42f9ce56dca6911d9b3677b2c}{%
+           family={Simons},
+           familyi={S\bibinitperiod},
+           given={Margaret\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=cc4d94cda8d03ebcea54addbf4468690}{%
+           family={Timmermann},
+           familyi={T\bibinitperiod},
+           given={Marybeth},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e37803f742c3e1e761df5a69a6acb1d6}{%
+           family={Mader},
+           familyi={M\bibinitperiod},
+           given={Mary\bibnamedelima Beth},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=cc4d94cda8d03ebcea54addbf4468690}{%
+           family={Timmermann},
+           familyi={T\bibinitperiod},
+           given={Marybeth},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {University of Illinois Press}%
+      }
+      \strng{namehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{fullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{bibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorbibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authornamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorfullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{editorbibnamehash}{518c2f6f58775a44b6c07c138e7a2e01}
+      \strng{editornamehash}{1b2ccf44f65b8d175f82afef1ff7ba8c}
+      \strng{editorfullhash}{518c2f6f58775a44b6c07c138e7a2e01}
+      \strng{translatorbibnamehash}{cc4d94cda8d03ebcea54addbf4468690}
+      \strng{translatornamehash}{cc4d94cda8d03ebcea54addbf4468690}
+      \strng{translatorfullhash}{cc4d94cda8d03ebcea54addbf4468690}
+      \field{extraname}{2}
+      \field{sortinit}{d}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{One of the essential goals proposed by children's education is to make the child lose the sense of his presence in the world. Ethics teaches him to renounce his subjectivity, to give up the privilege of affirming himself as ``I'' when faced with others. He must consider himself as a human person among others, subjected, like the others, to universal laws written in an anonymous heaven. Science enjoins him to escape out of his own consciousness, to turn away from the living and meaningful world that this consciousness disclosed to him, and for which science tries to substitute a universe}
+      \field{booktitle}{Philosophical {{Writings}}}
+      \field{eprinttype}{jstor}
+      \field{origyear}{1944}
+      \field{title}{Pyrrhus and {{Cineas}}}
+      \field{urlday}{12}
+      \field{urlmonth}{1}
+      \field{urlyear}{2024}
+      \field{year}{2004}
+      \field{origdateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{89\bibrangedash 150}
+      \range{pages}{62}
+      \verb{eprint}
+      \verb 10.5406/j.ctt13x1m38.11
+      \endverb
+      \verb{file}
+      \verb G:\Andre datamaskiner\My Laptop\zotfile\University of Illinois Press2004\Timmermann et al_2004_Pyrrhus and Cineas.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/10.5406/j.ctt13x1m38.11
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/10.5406/j.ctt13x1m38.11
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global}
+    \entry{beauvoirEthicsAmbiguity2000}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0806a7f30f904f1610898e4181877ca0}{%
+           family={Beauvoir},
+           familyi={B\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=52bae9a5bee5da3ab1bfb404a0fb9f7c}{%
+           family={Frechtman},
+           familyi={F\bibinitperiod},
+           given={Bernard},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {The Citadel Press}%
+      }
+      \strng{namehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{fullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{bibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorbibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authornamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorfullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{translatorbibnamehash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \strng{translatornamehash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \strng{translatorfullhash}{52bae9a5bee5da3ab1bfb404a0fb9f7c}
+      \field{extraname}{1}
+      \field{sortinit}{d}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-8065-0160-X 978-0-8065-0160-4}
+      \field{origyear}{1948}
+      \field{title}{The Ethics of Ambiguity}
+      \field{year}{2000}
+      \field{origdateera}{ce}
+      \verb{file}
+      \verb G\:\\Andre datamaskiner\\My Laptop\\zotfile\\2000\\de Beauvoir_2000_The ethics of ambiguity.pdf;G\:\\Andre datamaskiner\\My Laptop\\zotfile\\2000\\de Beauvoir_2000_The ethics of ambiguity3.pdf
+      \endverb
+    \endentry
+    \entry{beauvoirPyrrhusCineas2004}{inbook}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0806a7f30f904f1610898e4181877ca0}{%
+           family={Beauvoir},
+           familyi={B\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=1d2f4df42f9ce56dca6911d9b3677b2c}{%
+           family={Simons},
+           familyi={S\bibinitperiod},
+           given={Margaret\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=cc4d94cda8d03ebcea54addbf4468690}{%
+           family={Timmermann},
+           familyi={T\bibinitperiod},
+           given={Marybeth},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e37803f742c3e1e761df5a69a6acb1d6}{%
+           family={Mader},
+           familyi={M\bibinitperiod},
+           given={Mary\bibnamedelima Beth},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=cc4d94cda8d03ebcea54addbf4468690}{%
+           family={Timmermann},
+           familyi={T\bibinitperiod},
+           given={Marybeth},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {University of Illinois Press}%
+      }
+      \strng{namehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{fullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{bibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorbibnamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authornamehash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{authorfullhash}{0806a7f30f904f1610898e4181877ca0}
+      \strng{editorbibnamehash}{518c2f6f58775a44b6c07c138e7a2e01}
+      \strng{editornamehash}{1b2ccf44f65b8d175f82afef1ff7ba8c}
+      \strng{editorfullhash}{518c2f6f58775a44b6c07c138e7a2e01}
+      \strng{translatorbibnamehash}{cc4d94cda8d03ebcea54addbf4468690}
+      \strng{translatornamehash}{cc4d94cda8d03ebcea54addbf4468690}
+      \strng{translatorfullhash}{cc4d94cda8d03ebcea54addbf4468690}
+      \field{extraname}{2}
+      \field{sortinit}{d}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{One of the essential goals proposed by children's education is to make the child lose the sense of his presence in the world. Ethics teaches him to renounce his subjectivity, to give up the privilege of affirming himself as ``I'' when faced with others. He must consider himself as a human person among others, subjected, like the others, to universal laws written in an anonymous heaven. Science enjoins him to escape out of his own consciousness, to turn away from the living and meaningful world that this consciousness disclosed to him, and for which science tries to substitute a universe}
+      \field{booktitle}{Philosophical {{Writings}}}
+      \field{eprinttype}{jstor}
+      \field{origyear}{1944}
+      \field{title}{Pyrrhus and {{Cineas}}}
+      \field{urlday}{12}
+      \field{urlmonth}{1}
+      \field{urlyear}{2024}
+      \field{year}{2004}
+      \field{origdateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{89\bibrangedash 150}
+      \range{pages}{62}
+      \verb{eprint}
+      \verb 10.5406/j.ctt13x1m38.11
+      \endverb
+      \verb{file}
+      \verb G:\Andre datamaskiner\My Laptop\zotfile\University of Illinois Press2004\Timmermann et al_2004_Pyrrhus and Cineas.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/10.5406/j.ctt13x1m38.11
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/10.5406/j.ctt13x1m38.11
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

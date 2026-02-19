@@ -1,0 +1,21 @@
+[1] Config.pm:306> INFO - This is Biber 2.18
+[1] Config.pm:309> INFO - Logfile is 'Seminaroppgave utkast 2.blg'
+[375] biber-MSWIN64:340> INFO - === 
+[535] Biber.pm:418> INFO - Reading 'Seminaroppgave utkast 2.bcf'
+[1067] Biber.pm:978> INFO - Found 8 citekeys in bib section 0
+[1133] Biber.pm:4401> INFO - Processing section 0
+[1181] Biber.pm:4592> INFO - Looking for bibtex file 'C:/Users/sfgar/Desktop/Mitt bibliotek.bib' for section 0
+[1552] bibtex.pm:1713> INFO - LaTeX decoding ...
+[15678] bibtex.pm:1518> INFO - Found BibTeX data source 'C:/Users/sfgar/Desktop/Mitt bibliotek.bib'
+[17018] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[17019] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[17020] Biber.pm:4221> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[17020] Biber.pm:4227> INFO - No sort tailoring available for locale 'en-US'
+[17167] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[17168] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[17168] Biber.pm:4221> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[17168] Biber.pm:4227> INFO - No sort tailoring available for locale 'en-US'
+[17277] bbl.pm:654> INFO - Writing 'Seminaroppgave utkast 2.bbl' with encoding 'UTF-8'
+[17347] bbl.pm:757> INFO - Output to Seminaroppgave utkast 2.bbl
+[17349] Biber.pm:130> WARN - ISBN '978-90-04-31419-1 978-1-60846-157-8' in entry 'anderssonChapter16Race2017' is invalid - run biber with '--validate_datamodel' for details.
+[17350] Biber.pm:132> INFO - WARNINGS: 1

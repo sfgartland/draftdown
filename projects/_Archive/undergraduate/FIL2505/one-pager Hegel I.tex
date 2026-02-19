@@ -1,0 +1,153 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Self-Consciousness' Recognition Through Another Self-Consciousness},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+%\usepackage{xcharter} % Sets font
+\usepackage{mathptmx}
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For word spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Self-Consciousness' Recognition Through Another
+Self-Consciousness}
+\author{Severin Gartland}
+\date{19.02.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Referansestil: APA 7}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    {\emph{What does Hegel mean when he claims that ``self-consciousness
+attains its satisfaction only in another self-consciousness'' (Hegel,
+2018, §175)?} \par}
+    \vskip 1em
+  \end{center}
+  
+  \hypertarget{from-consciousness-to-self-consciousness}{%
+  \subparagraph{\texorpdfstring{From \emph{consciousness} to
+  \emph{self-consciousness}}{From consciousness to self-consciousness}}\label{from-consciousness-to-self-consciousness}}
+
+  The problem Hegel is emerging out from in our assigned reading
+  \autocite[§166-196]{hegelPhenomenologySpirit2018} is the disconnect
+  between certainty and truth in \emph{consciousness}. The
+  \emph{consciousness} can be certain of an object, but this certainty
+  does not necessarily produce truth. With the emergence of
+  \emph{self-consciousness} this problem seems to be solved, the
+  certainty of ``I am I'' is also true
+  \autocite[§166-167?]{hegelPhenomenologySpirit2018}, the reason for
+  this is not quite clear for me, but I will not dwell on this for now.
+
+  \hypertarget{differentiation-where-there-is-no-difference}{%
+  \subparagraph{Differentiation where there is no
+  difference}\label{differentiation-where-there-is-no-difference}}
+
+  For \emph{consciousness,} the object is obtained by a negation of the
+  subject. In a (slightly) more gentle wording, the object is
+  understood(?) from how it is different from the subject, in this case
+  \emph{consciousness}. This is the same for \emph{self-consciousness}.
+  However, herein lies the problem, for \emph{self-consciousness} the
+  object is itself. Self-consciousness tries to differentiate itself
+  from itself, it tries to differentiate where there is no difference.
+  \autocite[§167]{hegelPhenomenologySpirit2018} It seems to like it is
+  this problem that leads Hegel to claim that \emph{self-consciousness}
+  needs to experience its own \emph{self-sufficiency} through
+  \emph{experience}. \autocite[§168]{hegelPhenomenologySpirit2018} What
+  exactly Hegel means by \emph{experience} here is not clear to me, but
+  let us again move on.
+
+  \hypertarget{a-sufficient-other-another-self-consciousness}{%
+  \subparagraph{A sufficient other: another
+  self-consciousness}\label{a-sufficient-other-another-self-consciousness}}
+
+  So \emph{self-consciousness} is faced with an unstable ground since it
+  can not differentiate itself from its object. Hegel's way out of this
+  seems to be for \emph{self-consciousness} to gain recognition from
+  another \emph{self-consciousness}. This \emph{other
+  self-consciousness} would be different from the
+  \emph{self-consciousness}, thus allowing it to function as a negation
+  of the subject. I believe that this is what Hegel means by
+  ``self-consciousness attains its satisfaction only in another
+  self-consciousness''.\autocite[§175]{hegelPhenomenologySpirit2018}
+
+  I believe that it is here that the problem of the master and the slave
+  arises, for the self-consciousness to know itself through its object
+  it needs to sublate it, to destroy it.
+  \autocite[§174]{hegelPhenomenologySpirit2018} But then it can no
+  longer gain recognition from it and finds itself in the same problem
+  as I sketch above. However, this part of the text I really could not
+  get a grasp of, so I hope the following seminars will elucidate what I
+  am lacking.
+
+  Also, if you have any recommendations for secondary literature which
+  follows the paragraphs closely, I would be thankful for any
+  recommendations. (severing@uio.no)
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

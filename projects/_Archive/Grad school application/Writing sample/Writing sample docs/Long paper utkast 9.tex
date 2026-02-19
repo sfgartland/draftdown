@@ -1,0 +1,614 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Immanence or Transcendence? It's a Matter of Interpretation},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Immanence or Transcendence? It's a Matter of Interpretation}
+\author{Severin Gartland}
+\date{16.01.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{4716 words}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In \emph{The Second Sex} \autocite[henceforth
+  \emph{SS},][]{beauvoirSecondSex2011}, Simone de Beauvoir argues that
+  her contemporary women have gained many civil liberties, including the
+  right to vote, freedom from male custodianship, the opportunity to
+  seek independent employment, etc. (see e.g., \emph{SS}, p.~721)
+  However, Beauvoir claims that~``such negative licenses have not
+  fundamentally changed her situation; she remains a vassal, imprisoned
+  in her condition.''~(\emph{SS}, p.~721)~To explain~the obstacles that
+  women face~in assuming a truly liberated existence, Beauvoir
+  introduced the now famous \emph{immanence-transcendence}
+  dichotomy.~Immanence is associated with repetitive activities that aim
+  at the maintenance of a form of life, a paradigmatic example being
+  housework; transcendent activity refers to activity that aims at going
+  beyond the current form of life, a paradigmatic example being artistic
+  activity. Such associations have led to the dichotomy often being
+  criticized on the~ground that with~it~Beauvoir's~existentialist
+  feminism is devaluing activities characterized as immanent and not
+  recognizing the essential part they play in human practices. In~this
+  paper, I will argue that Beauvoir's \emph{immanence--transcendence}
+  dichotomy is not a distinction she makes based on innate properties of
+  the activities it denotes, such as repetitiveness, as it often is held
+  to be;~rather, it is a distinction based upon the meaning these
+  activities take on within the social processes through which we
+  interpret the world.
+
+  In~the introduction to \emph{The Second Sex}, Beauvoir writes that her
+  analysis~is based~upon the perspective of existentialist morality.
+  (\emph{SS}, p.~16) Therefore, I find it necessary to first sketch out
+  the basics of this existentialist framework as Beauvoir lays it out in
+  her work \emph{The Ethics of Ambiguity} \autocite*[henceforth
+  \emph{EA},][]{beauvoirEthicsAmbiguity2000}. Based on the model of
+  human existence and freedom that Beauvoir develops in \emph{The Ethics
+  of Ambiguity} I will formulate a preliminary definition of the
+  immanence--transcendence dichotomy. By employing this preliminary
+  definition, I wish to show that common ways of understanding the
+  dichotomy fail to \emph{fully} explain it. Having identified this
+  shortcoming, I will employ Beauvoir's account of the difference
+  between the \emph{experience} of men and women to understand how
+  different relations to social institutions can shape our ability to
+  engage with the world. Based upon these considerations, I aim to
+  support my main claim of the \emph{immanence--transcendence} dichotomy
+  being based upon socially dependent ways of interpreting the world.
+  Let us first turn to Beauvoir's account of human existence and freedom
+  in \emph{The Ethics of Ambiguity}.
+
+  The fundamental concept in~Beauvoir's~discussion of human existence
+  and the possibility of freedom is \emph{ambiguity}.~On~the one hand,
+  Beauvoir holds human existence~to be~one of \emph{facticity}. A~human
+  individual is a determinate being in the sense that there are facts
+  that are true about them. (\emph{EA}, p.~7-9)~For example, an
+  individual might be the friend of so-and-so,~might~have such-and-such
+  a degree, be of~such-and-such~an ethnicity, etc.~Importantly~for
+  Beauvoir, these facts are imposed on the individual through existing
+  in a~certain~social situation. One~cannot simply will~one's~facts into
+  existence; thus, a genuine existence is a matter of acknowledging
+  these facts. (\emph{EA}, p.~7) On the other hand, Beauvoir holds human
+  existence to be one of \emph{pure internality}. The~defining aspect of
+  this internality is that we make ourselves a \emph{lack of being}.
+  That~is, we relate to our facticity by desiring \emph{other} facts to
+  be true of us. (\emph{EA}, pp.~14-15)~Expressed with less
+  philosophical jargon: We project attainable goals into the future, and
+  in attaining these~goals,~we change some facts about ourselves. In
+  claiming that human existence is an \emph{ambiguous} existence,
+  Beauvoir~claims~that the genuinely free human existence is one where
+  we exist both as \emph{facticity} and as a \emph{lack of being}.
+  (\emph{EA}, pp.~12-14)
+
+  Beauvoir sees the challenge of assuming such an ambiguous existence to
+  lie in the ability to assume an existence as a \emph{lack of being}
+  without barring oneself from also assuming existence as
+  \emph{facticity}, and vice versa. That~is, one has to make oneself a
+  \emph{lack of being} without leaving~one's~assumed facticity behind.
+  (\emph{EA}, pp.~24-25) Let us look at an example to illustrate this
+  point. If~I desire to change my nationality, I have successfully made
+  myself a lack of being. However, for me to simultaneously assume my
+  existence as facticity, I have to desire the change of my nationality
+  in a way that is compatible with the facticity I have previously
+  assumed in my homeland.~Suppose~I desire a change in my nationality~in
+  order to escape~the facticity I have assumed in my previous homeland.
+  In that case, I have \emph{only} assumed an existence as a pure
+  internality and failed to assume my externality.~It~is on these
+  grounds that~Beauvoir insists on the need for what we can term:
+  \emph{continuous transcendence}; that is,~the~bringing along
+  of~one's~facticity as one simultaneously surpasses this facticity, and
+  upon successful surpassing, the projection of a new \emph{lack of
+  being}. (\emph{EA}, pp.~25-32) For such a continuous transcendence to
+  take place, one must have the capacity to project a lack of being into
+  the future in a manner that allows for (1) the projection of new lacks
+  upon achieving~one's~goal and (2) the bringing along of ones
+  previously assumed facticity.\footnote{I have limited myself here to
+    describing the basic structure of a failure to assume a genuinely
+    ambiguous existence in the interest of brevity. Beauvoir herself has
+    much more to say on the matter and gives a detailed account of
+    different ways an individual can fail to assume an ambiguous
+    existence. (See \emph{EA}, pp.~37-78)} If~these conditions are in
+  place, we can say that the individual has an \emph{open future}.
+  To~explain~such a~possibility of an open future, Beauvoir brings in a
+  second aspect of \emph{pure internality}, namely, the \emph{disclosure
+  of being}.
+
+  Beauvoir rejects the idea of any aspect of reality~being simply given
+  in a determinate form.\footnote{To present a full argument for this
+    claim would take me too far astray. In brief, perception is for
+    Beauvoir an intersubjectively dependent process, influenced by the
+    projects of the individual, which it pursues in a community with a
+    finite, concrete human collectivity. For key passages, see \emph{EA}
+    pp.~17-18, 22-24, 127-128 For an insightful discussion of the
+    intersubjective nature of perception in Beauvoir and the importance
+    of embodiment in Beauvoir's account of perception, see
+    \textcite{landryDisclosureGenderedGaze2020}.}~Instead, she sees
+  being as taking on a meaning through the process of the
+  \emph{disclosure of being}. In~this process of disclosure,
+  consciousness~seeks the~``transformation of the thing into an
+  instrument{[}.{]}''~(\emph{EA}, p.~80) In other words, disclosure of
+  being is the transformation of being-as-inert to
+  being-as-\emph{instrument}. Specifically, being is interpreted into a
+  relation of \emph{usefulness} to our projected lack of being, thus
+  subordinating them to the goals we set ourselves.~Simultaneously, our
+  ability to disclose being determines the~lack~of being that we can
+  project into the future, as the instruments we have at hand determine
+  what possible projects we can pursue. In short, the disclosure of
+  being is carried out in pursuit of our projected lack of being and
+  \emph{simultaneously} determines the lack of being that we are capable
+  of projecting. Notably,~the disclosure of being must be undertaken~in
+  a manner that satisfies~the two conditions for continuous
+  transcendence described above; that is, it must allow
+  for~continuous~projections of a lack of being and the bringing along
+  of our already assumed facticity.~In~the case of a successful
+  disclosure of being, our activities can take on a meaningful character
+  in being assimilated into a continuous movement towards projected
+  goals.
+
+  A paradigmatic example of the disclosure of being is the development
+  and employment of \emph{technology}. Technology~is defined~in terms of
+  the means it serves and the new spaces of possibilities that it opens
+  up for us.~Thus, it serves the two functions required for the
+  disclosure of being: it generates means to reach the goals projected
+  by our lack of being and opens up new possibilities for us to project
+  into. Now, this is not to say that all disclosure of being falls into
+  the~category of technology. Beauvoir~also refers to science and
+  artistic creation as examples of the disclosure of being. (see
+  e.g.~\emph{EA}, pp.~79-81)~I will not~discuss~how such endeavors can
+  be considered examples of the disclosure of being.~However, I believe
+  these~examples highlight another important aspect
+  of~Beauvoir's~account of the disclosure of being.~Namely, they are all
+  social endeavors~dependent upon large, highly~organized institutional
+  support to be undertaken. The scientist depends on lab facilities,
+  research assistants, and publishing journals; the artist depends upon
+  studio spaces, galleries, and patrons. In other words, the disclosure
+  of being undertaken by the individual consciousness takes place as
+  part of large social institutions. In~this regard, the individual
+  depends~upon partaking in these institutions in order to disclose
+  being successfully.
+
+  Having described Beauvoir's account of human existence and freedom as
+  ambiguous, we have seen that such an ambiguous existence depends~on
+  forms of interpreting the world generated by social institutions. With
+  this account in mind, let us return to the main topic of the paper,
+  the \emph{immanence--transcendence} dichotomy, and explore how it
+  emerges from a failure to disclose being. First, let us examine how
+  Beauvoir defines this dichotomy in \emph{The Second Sex}.
+
+  Beauvoir brings with her the concept of \emph{continuous
+  transcendence} from \emph{The Ethics of Ambiguity} into \emph{The
+  Second Sex}, and defines the term \emph{immanence} relative to this
+  conception of transcendence. She~writes:~``Every time transcendence
+  lapses into immanence, there is degradation of existence
+  into~`in-itself',~\emph{of freedom into facticity}{[}.{]}''~(emphasis
+  mine, \emph{SS}, p.~16)~That~is, she defines immanence as a specific
+  form of failure to transcend. It~is not a failure of transcendence in
+  that it fails to bring along~one's~facticity; rather, it is a failure
+  \emph{specifically} in making oneself a lack of being and thus
+  reducing oneself into mere facticity. One~can experience such a
+  failure of making oneself a lack of being on an individual level for~a
+  multitude of~reasons. For~instance, one could \emph{freely} choose not
+  to pursue any goal. However, in \emph{The Second Sex}, Beauvoir makes
+  it clear that she is not seeking to explain the failure of
+  \emph{individual} women to escape a situation of immanence, rather she
+  is aiming to explain why the \emph{situation} imposed on women has
+  relegated them to mere immanence. (\emph{SS}, pp.~3-4, 15-16) In other
+  words, Beauvoir is using the term immanence in a structural sense to
+  describe a \emph{structural failure to project a lack of being into
+  the future}.
+
+  As I have~argued, the precondition for projecting oneself as a lack of
+  being into the future is the \emph{successful disclosure of being}.
+  Thus, the notion of \emph{immanence} could~be explained~by \emph{a
+  structural failure~to successfully disclose being}. The question then
+  becomes how this failure is constituted. Beauvoir frequently points to
+  the quality of repetitiveness of activities such as housework in
+  demarcating immanence. Perhaps it is these efforts in illustrating
+  immanence that have led many, in passing, to reduce the notion of
+  immanence to \emph{repetitiveness}. If something about repetitive
+  activities precludes disclosure, we could explain the whole
+  transcendence--immanence distinction as rooted in the structural
+  distribution of repetitive activities, seemingly reducing Beauvoir's
+  feminist project to a question of the division of labor. The problem
+  for such an interpretation is the origin of determinate qualities in
+  Beauvoir's philosophy. As already mentioned, there is nothing given
+  determinately antecedently to the disclosure of being for Beauvoir.
+  Thus, any determinate quality of an activity, such as repetitiveness,
+  cannot explain why the disclosure fails on its own, as the quality
+  itself is a result of the disclosure. Repetitiveness---or other
+  determinate qualities---might be co-extensive properties of immanence,
+  but they cannot explain immanence.
+
+  Andrea Veltman \autocite*{veltmanSisypheanTortureHousework2004} also
+  pushes back against such a reading. Rather than seeing immanence as a
+  matter of repetitiveness, Veltman
+  \autocite*[pp.~123-124]{veltmanSisypheanTortureHousework2004} argues
+  that immanence denotes activities that \emph{merely} sustain life. A
+  key feature of these activities is that their results lack durability
+  since their aim is to sustain life through the consumption of what the
+  activity produces. The meal is eaten before it goes cold, and the
+  clean home gets cluttered by its daily use. Notably, this lack of
+  durability also marks these activities as repetitive; life's constant
+  decay commands their continuous execution. However, this
+  repetitiveness itself does not mark them as immanent for Veltman, but
+  rather their reducibility to the \emph{mere} continuation of a present
+  form of life. These activities can aim at purely biological
+  requirements for life, such as sustenance and childbirth, but extend
+  to all activities necessary to reproduce the present status quo, thus
+  also including activities such as bureaucratic paper pushing.
+  \autocite[p.~123]{veltmanSisypheanTortureHousework2004}
+  \emph{Facticity} is just this status quo; it denotes the current state
+  of affairs. Thus, Veltman's readings define immanence as the kind of
+  activity that does not require the individual to make themselves a
+  lack of being through disclosure since activities of immanence solely
+  aim at sustaining what already \emph{is}. That is, we are back to
+  stating that immanence consists of a failure to disclose being by not
+  making oneself a lack of being in carrying out the activity, but
+  Veltman's account does not seem able to carry us further in answering
+  how this failure is constituted.
+
+  Whereas the common reading of immanence as demarcated repetitiveness
+  fails to square with the central tenant of disclosure as the origin of
+  determinate qualities, Veltman's reading stays compatible with
+  Beauvoir's broader project. However, Veltman's account offers limited
+  value because it rests content with a shallow definition of the
+  concept; it cannot tell us much about the origin of immanence. What
+  these two readings can provide is a set of properties that immanent
+  activities tend to possess: they are focused on \emph{maintaining} the
+  present, an endeavor that often involves \emph{repetitive} actions.
+  However, to understand the failure to disclose being that grounds the
+  immanence--transcendence dichotomy, we must turn to the
+  intersubjective nature of the disclosure of being that underly
+  Beauvoir's examples of disclosure as an institutional practice. I~wish
+  to argue that \emph{immanence} describes a failure to disclose being
+  that arises from~groups~being marginalized~from the institutional
+  processes that undertake this disclosure, resulting in these groups
+  failing to convert being into instruments that can enable them to
+  construct an open future. To~see how the dichotomy of
+  \emph{immanence--transcendence} can arise from a process of
+  marginalization, let us turn to~Beauvoir's~account of the differing
+  experiences of women and men.
+
+  To see how Beauvoir understands the experience of women, it will
+  be~helpful~to quote her at some length:
+
+  \begin{quote}
+  ~``{[}The woman{]} \emph{projects} her \emph{magic conception of
+  reality}: the flow of things seems inevitable to her, and yet anything
+  can happen; she is ready to believe anyone; {[}\ldots{]} at night,
+  half-asleep, the inert body is frightened by the nightmare images
+  reality acquires: so for the woman condemned to passivity, the
+  \emph{opaque future} is haunted by phantoms of war revolution, famine,
+  and misery; not being able to act, she worries. {[}\ldots{]}
+  She~`worries'~because she does not do anything; in imagination all
+  possibilities are equally real; {[}\ldots{]} what she vainly tries to
+  ward off in her long,~despondent~ruminations is \emph{the specter of
+  her~own~powerlessness}.''~(emphasis mine, \emph{SS}, p.~645)
+  \end{quote}
+
+  Beauvoir highlights two important aspects of~women's~experience~here.
+  Firstly, the woman experiences a world dominated by \emph{magical
+  forces}. Beauvoir characterizes magic as phenomena that are
+  ``\emph{united by secret forces} of which a docile consciousness can
+  embrace the \emph{continuous becoming} -- without understanding it.''
+  (\emph{SS}, pp.~650-651) Such an interpretation of the world as
+  governed by~``united secret forces''~represents a failed
+  \emph{disclosure of being}. While it converts being from
+  being-as-inert into something active, it fails in converting being
+  into a clear relation of usefulness, thus being remains indeterminate.
+  Secondly, such a failure to disclose being through conceptualizing it
+  as magical leads to a failure in projecting an open future. That~is,
+  it fails to be able to project determinate lacks of being into the
+  future due to the failure to disclose being. Despite~this failure,
+  there is still \emph{a} disclosure of being, and thus there is also
+  still \emph{a} future.~However,~in~Beauvoir's~words,~it is
+  an~\emph{obscure} or \emph{opaque future}.~In short,
+  the~woman's~experience can~be described~as a failed attempt at
+  disclosing being. In this failure, she~also~exhibits an inability to
+  project a lack of being into the future.~I believe that we~can
+  understand this failure based on the relation between~women's~social
+  position and the social processes through which we disclose being.
+  However, before expanding on this, let us~first look
+  at~Beauvoir's~account of~men's~experience.
+
+  Opposed to the~``magical conception of reality'' Beauvoir identified
+  with the woman, we find the~man's~experience, exemplified by the
+  engineer, described as:
+
+  \begin{quote}
+  ~``The engineer, so precise when making his plans, \emph{behaves like
+  a demigod at home}: one word and his meal~is served, his shirts
+  starched, his children silenced: procreating is an act that is as
+  quick as~Moses's~magic rod; he sees nothing surprising in these
+  \emph{miracles}.''~(emphasis mine, \emph{SS}, p.~650)
+  \end{quote}
+
+  Despite successfully disclosing being through the employment of
+  technology, aspects of the man's experience are mediated by
+  the~woman~and thus not successfully disclosed; instead, these
+  phenomena take on the form of a \emph{miracle}. In~his employment of
+  technology to project goals into the future, the engineer is a
+  paradigm case of the successful disclosure of being -- that is,
+  interpreting being into instruments -- in pursuit of open futures. As
+  Beauvoir points out, despite~carrying through such an engagement~with
+  reality outside of the home, the engineer does not directly engage
+  with the reality of the home and family. Rather, these activities~are
+  mediated~by his wife. In~the words of Beauvoir:~``There is a whole
+  region of human experience that the male deliberately chooses to
+  ignore because he fails to \emph{think} it: this experience, the woman
+  \emph{lives} it.''~(original emphasis, \emph{SS}, p.~650) In not
+  \emph{thinking of these}~phenomena,~they take on the form of
+  \emph{miracles}. That~is,~``from within a rationally
+  determined~world~a miracle posits the \emph{radical discontinuity} of
+  an event without cause against which any thinking
+  shatters.''~(\emph{SS}, p.~650)~That is, although these activities are
+  as instrumental in pursuing transcendent goals as the husband's
+  undertakings, they~are not~assimilated~into the structure of
+  usefulness that underpins the transcendent goal.~Thus,~the wife's
+  activities~fail to take on a meaning as part of his projects.
+
+  We have seen that the~woman's~experience~is characterized~by a failed
+  attempt at disclosing being that leads to a magical conception of
+  reality that fails to generate an open future.~On~the other hand, we
+  have the~man's~experience that~generates~an open future based on
+  activities undertaken outside of the house,~whilst~he is not required
+  to engage in the activities of the home since his wife mediates
+  them.~That~is,~in the~man's~disclosure of being, the~woman's~activity
+  can be \emph{treated} as \emph{simply~given}; the products of her
+  activity require no disclosure by the man.~Although Beauvoir's example
+  pertains to the marital division of labor typical of her time, the
+  core of the issue is recognizable in any institution that distributes
+  activities between individuals. Disclosure happens in the undertaking
+  of an activity. When asking my colleague to complete a task for me, I
+  treat the result of this task as \emph{simply given}; if I sought to
+  comprehend their entire undertaking, thus disclosing the being
+  involved in the task, I might as well have carried it out myself.
+  This~lack of disclosure on the individual level does not seem
+  problematic on its own; rather, it simply appears to be a feature of
+  partaking in shared projects with others and, thus, of \emph{any}
+  division of labor between interdependent individuals. Rather, this
+  failure of disclosure appears~problematic as it~is reproduced~on the
+  level of our institutional efforts to disclose being and thereby
+  barring certain groups from engaging in any form of successful
+  disclosure -- in~Beauvoir's case,~by~women~being excluded~from
+  institutional~efforts to disclose being~and~failing to construct their
+  own institutions.
+
+  Beauvoir sees women as having been historically excluded from the
+  institutional practices of disclosure due to being regarded as
+  individuals who are incapable of partaking in rational discourse.
+  ``Women -- except in certain abstract gatherings such as conferences
+  -- do not use~`we';~men say~`women',~and women adopt this word to
+  refer to themselves; but they do not posit themselves authentically as
+  Subjects.''~(\emph{SS}, p.~8) In other words, women are seen by others
+  and themselves as deviations from the rational normative
+  subject~capable of engaging in the discursive practices that make up
+  our institutional practices of disclosing being.~Because of this
+  marginalization, the results of women's activities have appeared as
+  simply given to the individuals making up the intersubjective
+  \emph{we}. Thus, from this intersubjective perspective, there has been
+  no need to disclose the being related to women's activities. Dinner
+  simply enters the man's world without hours of preparation; similarly,
+  teaching facilities enter the world of the professor without any
+  bureaucratic paper pushing or facility maintenance.
+
+  Beauvoir further argues that women have not been able to form their
+  own alternative intersubjective \emph{we} that could provide a basis
+  to facilitate the disclosure of being due to their unique social
+  situation. Beauvoir~attributes this failure to the fact~``that they
+  {[}viz.~women{]} lack the concrete means to organize themselves into a
+  unit that could posit itself in opposition. {[}\ldots{]} They live
+  dispersed among men, tied by home, work, economic interests, and
+  social conditions to certain men {[}\ldots{]} more closely than to
+  other women.''~(\emph{SS}, p.~8)~In this sense,~women's~situation~is
+  different from that~of other oppressed groups.~``They {[}viz.~women{]}
+  have no past, no history, no religion of their own; and unlike the
+  proletariat, they have no solidarity of labor or interests; they even
+  lack their own space that makes communities of American blacks, the
+  Jews in ghettos, or the workers in Saint-Denis or Renault factories.''
+  (\emph{SS}, p.~8) That is, women have had nowhere to gather \emph{as}
+  women. We could perhaps expand on this point of a lack of community by
+  revisiting Veltman's reading of immanence as marked by rapid decay.
+  What separates many of the tasks of maintaining a form of life
+  allotted to men and women is the rate at which they must be repeated
+  to keep decay at bay.
+  \autocite[pp.~131-133]{veltmanSisypheanTortureHousework2004} Whereas
+  cooking for guests might befall the man of the marriages of Beauvoir's
+  time, the daily feeding of the family would more often than not be the
+  woman's task. Although nothing in cooking keeps the activity from
+  being a source of transcendence, the constant pressure to keep the
+  decay of hunger at bay makes it hard for the activity to aim beyond
+  the mere maintenance of life. Importantly, given that the relation
+  between genders and their assigned activities take on the same form in
+  alternative communities formed by oppressed racial or economic groups,
+  the woman will face the same marginalization from the institutional
+  practices of disclosing being in these groups. Thus, we can see how
+  women's~activities have been systematically left undisclosed due to
+  her~being marginalized~from the institutions that make possible the
+  disclosure of~being~and her inability to form or take part in
+  alternative institutions aimed at ending the marginalization of
+  oppressed groups. Let~us~now return~to the original question of the
+  \emph{immanence--transcendence} dichotomy.
+
+  As I have argued, immanence is the specific failure to transcend that
+  originates in a failure to make oneself a lack of being, thus~reducing
+  oneself to~one's~facticity.~Importantly, it is a notion that is
+  employed in \emph{The Second Sex}~on a structural level to understand
+  the oppressive situation of groups of individuals; thus,~it describes
+  a structural failure that keeps individuals from making themselves a
+  lack of being. We~have seen how such a failure can arise in the case
+  of~women~whose~social position has led to their activities not being
+  sufficiently disclosed. In~being marginalized from the social
+  institutions that disclose being, the activities allocated to women
+  through the division of labor have failed to take on the required form
+  for them to generate an open future \emph{because} of this
+  marginalization. Thus, it is the failed disclosure
+  of~women's~activities that has led to their failure to make themselves
+  a lack of being; that is, women have been \emph{doomed to immanence}
+  due to their specific relation to social institutions that disclose
+  being.
+
+  Given that the \emph{immanence--transcendence} dichotomy aims to
+  describe the structural rather than the individual level, it leads~it
+  to track~precisely~such relations of groups to social institutions
+  that disclose being rather than track aspects of the activities
+  themselves. If the precondition of institutional participation is
+  satisfied, these individuals could pursue disclosure and transcendence
+  through a playful engagement with these previously immanent activities
+  or pursue transcendence in aspects of life beyond these activities
+  allocated through the division of labor altogether. For~instance,
+  a~housewife~can find chances to~pursue~transcendence in activities
+  such as cooking, or she can pursue them outside of the home if she
+  finds the spare time. Only~if a group is excluded from these
+  institutions are its members fully barred from making themselves a
+  lack of~being~and thus experiencing a situation of immanence.~Thus, in
+  describing structural conditions for the ability to make oneself a
+  lack of being, the \emph{immanence--transcendence} dichotomy addresses
+  whether the activities undertaken by a group have been rendered
+  intelligible through our collective efforts to disclose being or
+  whether they have been treated as simply given due to the
+  marginalization of said group from these collective efforts. In other
+  words, the \emph{immanence--transcendence} dichotomy describes how our
+  socially constituted ways of interpreting the world neglect the
+  activity of marginalized groups, thus barring them from assuming a
+  genuinely free existence through transcendence.
+
+  I~want~to end with two reflections on what consequences such an
+  account of the \emph{immanence--transcendence} dichotomy could have
+  for interpreting~Beauvoir's~larger~project. Firstly, such an account
+  would render critiques of~Beauvoir's~project as inherently
+  devaluing~housework and other immanent activities~void.~Housework~has
+  taken on the characteristic of immanence on this account~due to
+  it~being~carried out~by~women~who have been~marginalized~from the
+  social institutions that carry out the disclosure of being. That is
+  \emph{not} to say that there are no grounds to critique the assignment
+  of such tasks to women or other marginalized groups. Any activity that
+  would hinder an individual from partaking in the social relations
+  necessary to disclose being would hinder this activity from being
+  sufficiently disclosed and risk plunging its undertaker into
+  immanence. Isolation would be a paradigmatic example of such a
+  hindrance, perhaps best illustrated by the housewife locked up in her
+  home all day. The constant maintenance of many immanent activities
+  pointed out by Veltman would be another; leaving the undertaker
+  exhausted or otherwise too busy could hinder the activity from being
+  disclosed and risk degradation of the undertaker's existence to one of
+  mere immanence. Thus, although the problem of immanence is not
+  reducible to specific regimes of the division of labor, the division
+  of labor does play a role in drawing the boundaries of immanence by
+  determining the possibility of participating in the social practices
+  of disclosure. Secondly, and perhaps most importantly, such an account
+  of the dichotomy would allow us to envision a proper resolution to the
+  problem of immanence. If this problem is approached as a matter of the
+  distribution of activities, the problem will always lurk in the
+  corner. We could redistribute housework to appease the problem of
+  immanence. But no matter the distribution, these activities would not
+  contribute anything to human flourishing, and they would still risk
+  dooming their undertakers into immanence. However, if immanence is a
+  matter of the interpretation of being, we can approach the problem of
+  immanence as a matter of re-interpretation. By re-structuring the
+  institutions through which we disclose being, previously immanent
+  activities, such as housework, could become meaningful contributions
+  to our efforts to construct open futures. Such a re-structuring would
+  open up the plentitude of professions and situations steeped in
+  immanence to become possible sources of meaning and satisfaction for
+  the individuals occupying them.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

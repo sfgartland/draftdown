@@ -1,0 +1,133 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Selbstreflektion 2},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Selbstreflektion 2}
+\author{Severin Gartland}
+\date{03.05.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{GERMAN 1}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Looking back on the last 4 months of learning German I can confidently
+  say that I have improved. This applies both to my vocabulary and
+  mastery over the grammar, but also to my general ability to aquire
+  knowledge of new aspects of German.
+
+  Regarding the learning goals set for the GERMAN1 course I would say
+  that I have reached all of them. I have been able to read and
+  understand texts that have been written for A1-A2 language learners,
+  as well as listen to podcasts and online-videos made with the same
+  group in mind and been able to comprehend the content. What has been
+  more challenging is to express myself spontaneously in German. I have
+  experienced this for instance when I have had short conversations in
+  German with my German-speaking roommate. Now, from other foreign
+  language learners that I have spoken with, this seems to be a quite
+  common experience, and the only real way to deal with it is practicing
+  expressing oneself in the language. Specifically for me, I have felt
+  that the challenge has rested not so much in finding the vocabulary,
+  but rather using this vocabulary to construct grammatically correct
+  sentences with all the right conjugations and declensions.
+
+  This problem is something I hope I will get lots of practice with this
+  summer when I will be studying German at a university in Berlin.
+  Hopefully, this will not only give me the opportunity to continue my
+  language learning along the same course as now, but also have lots of
+  practical practice using the language in an everyday setting. And
+  perhaps more importantly it will be in an environment where people
+  will be willing to correct the errors that I make, but am not aware of
+  myself. As for my future learning more general, I aspire to start a MA
+  program in Germany in one year, so I believe that this will serve more
+  than sufficiently for future motivation in keeping up my German
+  learning.
+
+
+  
+  
+    
+\end{document}

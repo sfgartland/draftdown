@@ -1,0 +1,307 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Spatiality in the Absence of a Subject},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Spatiality in the Absence of a Subject}
+\author{Student: 3039698287}
+\date{18.11.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{Citation style: APA 7}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS178}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \hypertarget{introduction-200-words}{%
+  \subparagraph{Introduction (200 words)}\label{introduction-200-words}}
+
+  A tenant of Kant's transendental idealism is the \emph{ideality} of
+  space. For Kant, things are in themselves not spatial, rather, the
+  spatiality of appearances are contributed by the subject; in the
+  language of \textcite[??]{guyerTranscendentalIdealismForms1987},
+  spatiality is \emph{imposed} by the subject on the thing.\footnote{This
+    would be better to be moved somewhere else} Whether or not Kant is
+  justified in making such a claim -- of the non-spatiality of
+  things-in-themselves -- based on the argument he presents has been
+  debated.\footnote{Mention, Guyer, Parsons etc\ldots{} ???} One
+  objection that have been raised, discussed, and eventually rejected by
+  \textcite{parsonsTranscendentalAesthetic1992},
+  \textcite{guyerTranscendentalIdealismForms1987}, and others, is the
+  \emph{neglected alternative}(\emph{NA}); which considers the
+  possibility that Kant's argument does not rule out that
+  things-in-themselves can have spatial features. In this paper, I will
+  evaluate whether or not Parsons' and Guyer's rejection of the
+  \emph{NA} was justified, and whether a more specific version of the
+  \emph{NA}, the \emph{restriction view}(\emph{RV}), succeeds as an
+  alternative to Kant's own view. In order to evaluate NA and RV, I will
+  begin my paper by reconstructing the argument
+  \textcite[??]{kantImmanuelKantCritique2007} presents in favor of the
+  non-spatiality of things-in-themselves in the \emph{Critique of Pure
+  Reason}. \footnote{I will not defend the interpretation of Kant that
+    is presented in my reconstruction of his argument. For a thorough
+    argument in favor of this interpretation of Kant's argument see
+    \textcite[pp.~???]{guyerTranscendentalIdealismForms1987} (Rewrite
+    this for flow!!???)}
+
+  \hypertarget{analyzing-the-argument-500-words}{%
+  \subparagraph{Analyzing the argument (500
+  words)}\label{analyzing-the-argument-500-words}}
+
+  \footnote{==Initial assumptions and conclusion==} Although
+  \textcite{kantImmanuelKantCritique2007} present the argument for the
+  non-spatiality of things-in-themselves in \emph{§8.1} of ``The
+  Transcendental Aesthetic'', the arguments conclusion is more
+  succinctly expressed in \emph{§3.a}: ``space does not represent any
+  determination that attaches to the objects themselves, and which
+  remains even when abstraction has been made of all the subjective
+  conditions of intuitions''. \footnote{Add the stuff Guyer said about
+    it not being like e.g.~being a substance. ??? Also, move this
+    footnote to a nicer place} (A26/B42) In other words, our
+  representation of space does not represent any property, or relation,
+  of how things are considered in-themselves (I will henceforth refer to
+  this thesis as \emph{NS}). \textcite[??]{kantImmanuelKantCritique2007}
+  argues this after having established that, (1) our representation of
+  space is a \emph{pure intuition}, a singular a priori representation;
+  and (2) that this pure intuition is the \emph{form of our
+  sensibility}\footnote{outer sensibility?}, it is the condition under
+  which all intuitions of outer objects necessarily are
+  given.\footnote{Kant emphasizes space being only a form of sensibility
+    and not anything more in \emph{§3.b}. (Give some reason why I don't
+    emphasize this????)} It is based on these assumptions, that our
+  representation of space is a pure intuition and a form of our
+  sensibility, together with his view of (3) geometrical judgments as
+  \emph{synthetic} and \emph{a priori} that he argues that for
+  \emph{NS}.
+
+  \footnote{==The argument==} \footnote{Should I clarify here that i
+    consider the options of space \emph{either} being in the thing or in
+    us, not that it can be both, and that this will be brought up later?}
+  \footnote{citations} \textcite{kantImmanuelKantCritique2007} presents
+  a \emph{reductio ad absurdum} in favor of \emph{NS}; he attempts to
+  show that if we hold \(\neg\)\emph{NS}, we would have to reject the
+  synthetic a priori status of geometrical knowledge. Kant argues this
+  by suspending his thesis of our representation of space functioning as
+  the form of our sensibility. If spatial objects, e.g., a triangle,
+  could be considered as objects in-themselves, we would no longer be
+  able to add anything \emph{new} to our concept of triangle with the
+  certainty of necessity; that is, we would not be able to make
+  synthetic a priori knowledge claims.\footnote{Maybe I can insert a
+    quote here} This is because such procedures\footnote{use better word}
+  where supported by our \emph{pure} intuition of space functioning as a
+  \emph{condition} for all outer objects by being the form of our
+  sensibility. For us to have synthetic a priori knowledge of spatial
+  objects, their spatiality will have to depend upon conditions that can
+  be known \emph{a priori} by us. Such a priori conditions are only
+  possible if space is a form of our sensibility. Thus, if objects could
+  have spatial properties in abstraction from being observed by us -- if
+  things-in-themselves could be spatial -- we would only have synthetic
+  \emph{a posteriori} knowledge of them. Such a change in the status of
+  geometrical knowledge would be absurd to Kant, thus he asserts
+  \emph{NS}.\footnote{This all turned out a bit soupy}
+
+  \hypertarget{na-and-rv-700-words}{%
+  \subparagraph{NA and RV (700 words)}\label{na-and-rv-700-words}}
+
+  \footnote{==NA, its feasibility and circularity in Kant==} The
+  formulation of Kant's argument for \emph{NS} so far seems compatible
+  with the \emph{neglected alternative}(\emph{NA}) hypothesis. The
+  \emph{NA} can be formulated in many ways, but one general formulation
+  can be put as space being \emph{both} a form of sensibility, and that
+  it is a feature\footnote{Should I rather say determination to bring it
+    in sync with the stuff above?} of things-in-themselves. Our
+  knowledge of geometrical objects of appearance would still be
+  conditioned by our pure intuition of space, thus our knowledge of,
+  e.g., the appearance of triangles, would be synthetic and a
+  priori.\footnote{Should I add something about triangles in themselves
+    here?} If we consider the objects of knowledge to be, solely, the
+  objects of appearance, then Kant's argument does not seem to rule out
+  the \emph{NA}.\footnote{\textcite[p.~???]{guyerTranscendentalIdealismForms1987}
+    sees \emph{NA} as a attractive thesis in-itself as it allows us to
+    accept Kant's argument without embracing the strong claim of
+    \emph{NS}. However, it would create trouble for Kant's overarching
+    project as \emph{NS} is a requirement for his arguments concerning
+    \emph{God} and \emph{human freedom}. Paton (citation???see handout)
+    further criticizes \emph{NA} as a \emph{mere logical possibility},
+    it would in fact, as Guyer points out, be a easier claim to digest
+    than \emph{NS}, however, if we accept Kant's claim of space being a
+    necessary condition of outer intuitions, then we lack any epistemic
+    justification for believing that things-in-themselves would be
+    spatial in the first place.} Thus, the feasibility of \emph{NA}
+  seems to be hinge on what we consider to be the objects that synthetic
+  a priori geometrical knowledge applies to; if geometrical judgments
+  are to only apply to objects of appearance, or also to objects as they
+  are in-themselves.\footnote{By referring to ``objects as they are
+    in-themselves'' I am not implying that objects we experience as
+    appearance have a corresponding thing-in-itself, nor am I claiming
+    that we, in some way, are able to individuate things-in-themselves
+    into discrete objects. Such claims would violate the in-knowability
+    of things-in-themselves that Kant is establishing through his
+    arguments for transcendental idealism. See
+    \textcite[p.~90]{parsonsTranscendentalAesthetic1992} for further
+    discussion on this issue as it arises as a possible objection to the
+    dual-aspects interpretation of Kant (Parsons' refers to this
+    interpretation as the \emph{Intentional view}) (Is this last bit
+    about Parsons' correct?)} However, such a restriction on what
+  objects our knowledge pertains to, would introduce a presupposition of
+  the division of appearances and things-in-themselves, and the
+  unknowability of the latter, into every argument that Kant bases on
+  the existence of certain types of knowledge, most importantly,
+  synthetic a priori knowledge. As Kant bases much of his argument in
+  favor of this division on such knowledge, it would render his argument
+  circular. Therefor, we can conclude that the \emph{NA} is only
+  possible if we accept that geometrical judgments only apply to objects
+  that are conditions by our form of sensibility, i.e., the objects of
+  appearances. However, such a limiting would introduce a circularity
+  into Kant's overarching \footnote{do I really mean overarching here or
+    just the specific argument?} argument. \footnote{Add some stuff
+    about dogmatism here?} Let us now turn to an alternative formulation
+  of the \emph{NA} that attempts to remedy the problems of this more
+  general formulation of the \emph{NA}. \footnote{Add something about
+    how all forms of NA would suffer from this interjection unless they
+    are able to ``connect'' spatiality in-itself and for-us}
+
+  \footnote{==RV and how it solves the problem of synthetic a priori
+    knowledge from general \emph{NA}==} The \emph{restriction
+  view}(\emph{RV}) can be regarded as a version of the \emph{NA} in that
+  it grants space both the status of a form of sensibility and a feature
+  of things-in-themselves. It departs from the \emph{NA} formulated
+  above in holding that we do perceive objects that are spatial
+  in-themselves, but only \emph{if} they are spatial; objects that are
+  non-spatial in-themselves are not perceived.\footnote{\textcite[p.~361]{guyerTranscendentalIdealismForms1987}
+    gives us this formulation, however, does not explicitly refer to
+    this view as the \emph{restriction view} in this passage. (Rewrite
+    this???)} Thus, we can characterize our form of sensibility as
+  spatial in that it acts as a \emph{filter} for picking out objects
+  that are \emph{in-themselves} spatial. Since our form of sensibility
+  here does not impose anything on the objects we perceive, it only
+  passively lets through \emph{all}\footnote{should I take out this
+    ``all''?} spatial objects, we can be certain that any judgments made
+  based on the spatiality of the objects we perceive, the objects of
+  appearance, would also \emph{necessarily} hold for these aspects of
+  the objects as they are in-themselves.\footnote{Does the stuff
+    Parsons' said about individuation add anything interesting here for
+    a footnote?} Thus, we could be certain that our pure intuition of
+  space would be a condition for all judgments about spatiality, and we
+  would be on secure footing when claiming that we have synthetic a
+  priori knowledge of geometry. However, a similar problem to the one
+  faced by the general \emph{NA} also applies to the more specific
+  \emph{RV}. If we only perceive objects \emph{if} they conform in some
+  manner to our form of sensibility, we can only be certain of the
+  objects we perceive to conform to the conditions of our form of
+  sensibility, we have no claims to certainty about objects we do not
+  perceive. We are at a slight advantage in this situation compared to
+  the \emph{NA} as we do have synthetic a priori knowledge about the
+  spatial features of the objects that we do perceive both in their
+  in-themselves spatiality and the spatiality of their appearance to us
+  as this distinction has collapsed in the RV. However, we are still in
+  no position to rule out the possibility that there are objects
+  in-themselves, that we do not perceive, that would contradict the
+  geometers claims.
+  \textcite[p.~???]{guyerTranscendentalIdealismForms1987} makes the
+  point that all we can have on the \emph{RV} is \emph{conditional
+  necessary} knowledge: knowledge of what necessarily applies to our
+  representations who are conditional. What we need to support claims of
+  synthetic a priori knowledge is \emph{absolute necessity}: we need to
+  be certain of the necessity of all such spatial features, not just
+  those which we happen to represent. However, such \emph{absolute
+  necessity} would not be possible if be divorce spatiality from the
+  subject; as long as we allow for the possibility of spatial object
+  that do not depend on the subject, we can not endorse synthetic a
+  priori judgments concerning space.
+
+  \hypertarget{conclusion-200-words}{%
+  \subparagraph{Conclusion (200 words)}\label{conclusion-200-words}}
+
+  A difference between the NA and the RV is that the RV stipulates that
+  our form of sensibility does not impose spatiality on our perceived
+  objects by being passive, this possibility is left open in
+  NA.\footnote{Move this stuff}
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

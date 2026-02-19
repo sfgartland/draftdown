@@ -1,0 +1,121 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The digital trasnformation of aid: Digital bodies and humanitarian data in crisis},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{The digital trasnformation of aid: Digital bodies and
+humanitarian data in crisis}
+\author{Severin Gartland}
+\date{26.04.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{HON1000 -- Refleksjonsnotat}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Kristin Bergtora Sandvik}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+
+\begin{document}
+
+  \begin{center}
+    {\Large \thetitle \par}
+    \vskip 1em
+  \end{center}
+
+  \hypertarget{innhold}{%
+  \subsection{Innhold}\label{innhold}}
+
+  Foredraget handlet om problemer -- og til en hvis grad muligheter --
+  som hadde oppstått innenfor bistands-industrien med inntoget av
+  digital teknologi; i hovedsak internett og stor-skala datasamling.
+
+  Foredraget handlet i stor grad om problemene som hadde oppstått.
+  Spesielt med tanke på den store mengden data som har blitt samlet inn
+  om mennesker i sårbare situasjoner. Denne samlingen data om hver
+  person omtalte Sandvik som \emph{digital bodies}. Sammenfallet av den
+  presisjonen i dataen som var samlet, og sårbarheten til menneskene den
+  omhandlet gjorde problemet følsomt; lett å trå feil.
+
+  \hypertarget{puxe5virkning}{%
+  \subsection{Påvirkning}\label{puxe5virkning}}
+
+  Det jeg fant mest interessant var diskusjonen rundt utviklingen av
+  mengden data som ble samlet inn. Hvordan da de nye mulighetene som kom
+  med de nye digitale systemene gjorde at data innhenting ble sett på
+  som et utelukkende gode. Data og dataanalyse var full av muligheter,
+  hvordan bruken av denne dataen gjorde de den omhandlet mer sårbare ble
+  ikke felt så mange tanker, men ble heller åpenbart senere. Kanskje
+  dette kan si oss noe mer om den interne handlings logikken i bistands
+  bransjen; hvilke mål/intensiver som styrer bransjen. Kanskje det også
+  kan fortelle oss noe mer om hvilke motstridende konflikter som finnes,
+  mellom selskaper som bidrar med løsninger, ideelle organisasjoner
+  selv, myndigheter de samarbeider med osv.
+
+  \hypertarget{interaksjon}{%
+  \subsection{Interaksjon}\label{interaksjon}}
+
+  For å spinne videre på det foredraget skulle handle om, \emph{digital
+  bodies}, og den interesse-forskjellen som eksisterer mellom
+  myndigheter og bistands-organisasjonene. Bistands-organisasjoner har
+  et mål om å hjelpe mennesker i nød. Myndigheter som behandler f.eks.
+  flykningesøknader har interesser om å ha kontroll over hvem som
+  beveger seg ut og inn av deres grenser og lignende. Myndigheter har
+  åpenbart stor makt over hvorvidt bistands-organisasjoner kan få jobbet
+  mot sine mål. Spørsmålet er da lurte på var hvor langt
+  bistands-organisasjoner bør/kan bøye seg for myndigheters ønsker.
+  Finnes det en slags hard-limit her hvor man kan gå til, men ikke
+  lengre? Dette koker på en måte ned til et spørsmål om konsekvens-
+  eller handlings-etikk, rettferdiggjør målet, å yte bistand, alltid
+  middlene for å komme dit. Eller finnes det et punkt der handlingen
+  ikke kan rettferdiggjøres. I dette spørsmålet lener jeg selv mot
+  konsekvens alternativet, og spørsmålet er da kanskje mer hvor
+  \emph{føre-var} man burde være; kan man forutsi hvilke konsekvenser
+  innsamling av data vil ha?
+
+  \vskip 3em
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[12pt]{article}
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+
+\usepackage[hidelinks]{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{Øystein Linnebo -- Goedel}
+\author{Severin Gartland}
+\date{01.02.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{HON1000}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Øystein Linnebo -- Goedel}
+}
+\pagestyle{plain}
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\begin{document}
+
+  \begin{center}
+    {\Large \thetitle \par}
+    \vskip 1em
+  \end{center}
+
+  \hypertarget{innhold-50-100-ord}{%
+  \subsection{Innhold (50-100 ord)}\label{innhold-50-100-ord}}
+
+  Punkter til refleksjon: Kort sammendrag av hva foredraget handlet om.
+  Her skal du tenke deg at leser har sett foredraget.
+
+  Spørsmålet i foredraget er hvordan forholdet mellom mengende: svarene
+  til en \textbf{F}ormel maskin, Menneskelig \textbf{K}unnskap, og
+  \textbf{T}ruth.
+
+  Descartes: \(F \subsetneq K \subseteq T\)
+
+  Gødels disjunksjon
+
+  positiv vs negativ
+
+  \(F \subsetneq K \subseteq T\) vs \(F \subseteq K \subseteq T\)
+
+  \hypertarget{godels-ufullstendinghetsteorem}{%
+  \paragraph{Godel's
+  ufullstendinghetsteorem}\label{godels-ufullstendinghetsteorem}}
+
+  Enten så har man motsetninger og kan bevise alt, eller så har man
+  ingen motsetninger men kan ikke bevis alt
+
+  \hypertarget{puxe5virkning-100-150-ord}{%
+  \subsection{Påvirkning (100-150
+  ord)}\label{puxe5virkning-100-150-ord}}
+
+  Punkter til refleksjon: Er det noen deler av foredraget som
+  interesserer deg mer enn andre deler? Hva ønsker du å lære mer om
+  etter foredraget?
+
+  \hypertarget{interaksjon-150-200-ord}{%
+  \subsection{Interaksjon (150-200 ord)}\label{interaksjon-150-200-ord}}
+
+  Punkter til refleksjon: Hva spurte du foredragsholder om? Fikk du svar
+  på det du lurte på? Hvis ja, hva tenker du om svaret du fikk? Hvis
+  nei, kunne du stilt spørsmålet annerledes? Stilte du spørsmål som du
+  hadde planlagt på forhånd, eller endret du på spørsmålet underveis i
+  foredraget?
+
+  \vskip 3em
+  \printbibliography[title={Bibliography}]
+
+\end{document}

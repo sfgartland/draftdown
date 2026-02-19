@@ -1,0 +1,84 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+% \usepackage{ragged2e}
+% \RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+
+
+\title{}
+\author{Severin Gartland}
+\date{01.03.2025}
+
+\hypersetup{
+        pdfauthor={\theauthor},
+                hidelinks,
+        pdfcreator={LaTeX}
+}
+
+% \usepackage{mathptmx} % Sets times new roman as the font
+% \usepackage{XCharter}
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+% \setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+\usepackage[english,norsk]{babel}
+
+\usepackage[skip=10pt, indent=0pt]{parskip} % Sets the spacing between paragraphs
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{}
+    \fancyfoot[R]{}
+    \fancyhead[R]{\thedate}
+    \fancyhead[L]{Redegørelsen for akademisk relevans}
+}
+\pagestyle{plain}
+
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep}
+
+\begin{document}
+
+Jeg mener at min bachelorgrad i filosofi fra Universitetet i Oslo kvalifiserer meg for opptak til kandidatstudiet i filosofi ved Københavns Universitet. Iløpet av mine studier vil jeg ha fullført totalt 164 ECTS-poeng innen filosofi. Disse inkluderer også kurs tatt iløpet av det året jeg var på utveksling til UC Berkeley. Jeg tror at min høye akademiske prestasjon i denne mengden filosofikurs på bachelornivå viser meg som godt kvalifisert for videre kandidatstudier.
+
+Min hovedinteresse innen filosofi ligger innen sosialfilosofi, derfor tror jeg at mine studier innen sosiologi videre støtter under min kvalifikasjon for å gjennomføre videre kandidatstudier i filosofi.
+
+Jeg burde også nevne det danske språkkravet ved kandidatstudiet i filosofi. Siden mitt morsmål er norsk ser jeg ikke for meg at en studiehverdag på dansk vil føre til noen nevneverdige problemer, og jeg er motivert for eventuelle språkkurs som skulle være nødvendig før studiestart. Jeg er allerede godt vant til både pensum og undervisning på dansk da språket brukes hyppig innen sosiologi ved Universitetet i Oslo.
+
+
+Københavns universitet er kjent for sitt sterke filosofimiljø, og jeg håper at jeg kan få mulighet til å utvikle meg videre innen filosofifaget som en del av dette miljøet.
+
+\begin{flushright}
+  \vskip 2em
+  Med vennlig hilsen \break Severin Gartland
+\end{flushright}
+
+\end{document}

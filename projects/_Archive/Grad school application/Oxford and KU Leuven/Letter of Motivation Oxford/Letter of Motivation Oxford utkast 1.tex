@@ -1,0 +1,165 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Letter of Motivation Oxford utkast 1},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Letter of Motivation Oxford utkast 1}
+\author{Severin Gartland}
+\date{}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    %     % \fancyfoot[R]{}
+    %     \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{11.12.2024}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  An opportunity to study in the BPhil in philosophy at Oxford would
+  provide me an opportunity to continue pursuing and developing my
+  interests of social philosophy and the history of philosophy as well
+  as giving me the opportunity to develop broader academic abilities.
+  Therefore I believe that such an opportunity would be a great step in
+  my endeavor to undertake doctoral studies in philosophy.
+
+  My main interest within philosophy is that of social philosophy, with
+  a special interest in the importance of political processes in
+  theories of the social, and the role that technology and materiality
+  play in sociality.\footnote{expand on this} My secondary interest is
+  in the history of philosophy, specifically post-Kantian philosophy --
+  with an emphasis on the philosophy of Hegel and Nietzsche. This second
+  interest of mine relate back to my interest in social philosophy in
+  the importance of human sociality in much of post-Kantian philosophy.
+  The university of Oxford have a strong faculty in both of these areas.
+  And taken together with the general strength of the philosophy
+  department at Oxford, I believe that it would provide me with great
+  opportunities to further develop my knowledge in my specific areas of
+  interest, as well as develop a comprehensive and broad background in
+  all the major fields of philosophy.
+
+  I believe that I would make an excellent candidate for the BPhil in
+  philosophy due to my deep-seated motivation for pursuing philosophy,
+  demonstrated independence in pursuing my studies, great academic
+  record, and my broad base within my areas of interest.
+
+  My early choice of leaving a career I had begun within an industrial
+  trade for the pursuit of university studies demonstrates both my
+  motivation for pursuing my areas of interest and my independence in
+  undertaking such a choice. Two qualities that I have further
+  demonstrated in moving to UC Berkeley for one year as a visiting
+  student. Aside from one blemish from my time studying psychology, my
+  academic record demonstrates both academic excellence and a
+  comprehensive background that will prove invaluable in the pursuit of
+  my interests. Specifically I see my coursework on Hegel, Nietzsche,
+  Kant, and de Beauvoir as an important base both for my interests in
+  the history of philosophy and social philosophy. I believe furthermore
+  that my coursework in political philosophy, feminist philosophy, and a
+  range of sociological topics have prepared me to undertake graduate
+  level studies in social philosophy.
+
+  Of course, one can have all the motivation, capacity for independence,
+  and academic experience one could wish for, but it would not
+  depreciate the importance of a well suited academic environment. Given
+  the strengths of the department in my areas of interest and the
+  programs intellectually demanding nature, I believe that it would be a
+  perfect stepping stone from my current stage of development towards
+  the intellectual maturity needed to undertake doctoral studies in
+  philosophy.
+
+
+    \begin{flushright}
+    \vskip 2em
+    Best regards, \break Severin Gartland
+  \end{flushright}
+  
+  
+    
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=default, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+
+% Add because main language is not English (standard practice for robustness)
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% Additional packages for layout
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+
+% Formatting Titles
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries}{\thesubsection}{1em}{}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Seminar: Freedom's Right}
+\lhead{\small Honneth: Section 6.3.2}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{The Democratic Constitutional State}} \\
+    \vspace{0.2cm}
+    {\large Axel Honneth, \textit{Freedom's Right}, Section 6.3.2} \\
+    \vspace{0.2cm}
+    \textit{Handout for Graduate Seminar Presentation}
+\end{center}
+
+\vspace{0.3cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{1. The Normative Concept of the State}
+
+Honneth rejects both the \textit{liberal-representative} view (state as neutral arbiter) and the \textit{Rousseauian-plebiscitary} view (state as direct expression of will). Instead, he adopts a \textit{reflexive/functional} model influenced by Durkheim, Dewey, and Habermas.
+
+\begin{itemize}
+    \item \textbf{The Logical Reversal:} The state does not found the public; the public justifies the state.
+    \item \textbf{The State's Function:} The state is the ``intellectual organ'' charged with implementing the results of democratic will-formation. It is the \textbf{executive organ of social freedom}.
+    \item \textbf{Legitimacy Criteria:} The state must presuppose, protect, and implement the will-formation of citizens simultaneously.
+\end{itemize}
+
+\section*{2. Historical Reconstruction: Selectivity and Power}
+
+Honneth reconstructs the history of the Western constitutional state not as a linear progress, but as a struggle against \textbf{selectivity} (class bias) and \textbf{abuse of power}.
+
+\subsection*{A. The 19th Century: The Bourgeois State}
+\begin{itemize}
+    \item \textbf{Character:} Centralized bureaucracies initially served bourgeois interests.
+    \item \textbf{The Gap:} A disconnect existed between constitutional principles (universal rights) and administrative reality (class justice, exclusion of workers/women).
+    \item \textbf{Progress:} Gradual parliamentarization and the emergence of the welfare state (late 19th C.) began to give material substance to formal rights.
+\end{itemize}
+
+\subsection*{B. The Interwar Crisis: Sovereignty vs. Democracy}
+The fragility of the constitutional state was exposed by two theoretical debates and historical realities:
+\begin{itemize}
+    \item \textbf{Freud vs. Kelsen:}
+    \begin{itemize}
+        \item \textit{Freud:} The state risks becoming a ``libidinal object'' (Leader-cult), leading to unreflective mass mobilization (regression).
+        \item \textit{Kelsen:} Defended the state as a normative order (Duty) that sublimates affect into rationality.
+    \end{itemize}
+    \item \textbf{National Socialism:} Honneth treats Nazism not just as a historical accident but as the \textbf{``Other'' of the constitutional state}—the internal collapse of the state into a tool of racial exclusion rather than legal inclusion.
+\end{itemize}
+
+\section*{3. Post-War Tensions: The Two Conflicts}
+
+After 1945, the constitutional state faced two persisting structural tensions that threaten its legitimacy:
+
+\subsection*{Tension I: Nationalism vs. Republicanism}
+\begin{itemize}
+    \item The nation-state provided the cultural ``glue'' (solidarity) necessary for the welfare state.
+    \item \textbf{The Problem:} This solidarity was often ethnic/exclusionary (e.g., the Dreyfus Affair legacy).
+    \item \textbf{The Challenge:} How to decouple democratic solidarity from ethno-nationalism in an age of migration and European integration? Honneth is skeptical that ``Constitutional Patriotism'' alone provides enough emotional binding force.
+\end{itemize}
+
+\subsection*{Tension II: Capitalism vs. The State}
+\begin{itemize}
+    \item \textbf{The Legitimacy Trap:} The state must secure capitalist accumulation \textit{and} social welfare simultaneously.
+    \item \textbf{Liberal Corporatism (1960s/70s):} Attempted to solve this by bypassing parliament (negotiations between unions, business, state). While stabilizing, it de-politicized the public sphere.
+    \item \textbf{Disenchantment (Politikverdrossenheit):} Since the 1980s (neoliberal turn), the state is increasingly viewed not as a neutral implementer of public will, but as an executive organ of global capital.
+    \item \textbf{Result:} A withdrawal of citizens from the political sphere because the state is no longer seen as a reliable guarantor of social freedom.
+\end{itemize}
+
+\section*{4. Discussion Questions}
+
+\begin{enumerate}
+    \item Honneth argues the state has lost its appearance of neutrality regarding capitalist interests. Is it possible to reclaim the state as an organ of \textit{social freedom} without moving beyond the capitalist framework?
+    \item If ``Constitutional Patriotism'' is too abstract to generate solidarity, and Nationalism is too dangerous, what alternative ``cultural resources'' can bind a transnational (e.g., European) citizenry together?
+\end{enumerate}
+
+\end{document}

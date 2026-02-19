@@ -1,0 +1,254 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Necessity of Aesthetic Justification for Nietzsche},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{The Necessity of Aesthetic Justification for Nietzsche}
+\author{Student: 3039698287}
+\date{20.02.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS184}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  (\emph{1294 words})
+
+  In \emph{The Birth of Tragedy} (henceforth, \emph{BT}),
+  \textcite{nietzscheBirthTragedy2000} claims that it is ``only as an
+  \emph{aesthetic phenomenon} that existence and the world is eternally
+  \emph{justified}{[}.{]}'' (p.~52) I will elucidate what Nietzsche
+  means by \emph{aesthetic justification} by means of presenting it as a
+  contrast to the kind of justification Nietzsche holds the plays of
+  Euripides provides, namely, \emph{ethical justification}. Throughout
+  the paper I will refer to such \emph{eternal justification of
+  existence and the world} as simply either \emph{aesthetic
+  justification} or \emph{ethical justification}. I will argue that
+  Nietzsche's \emph{metaphysics of art} and his conception of the
+  \emph{aesthetic experience} render an ethical justification
+  impossible. Faced with this impossibility he presents \emph{aesthetic
+  justification} as an alternative that can be gained through either
+  artistic creation or, for the ancient Greeks, viewing Attic tragedy.
+
+  \textcite[p.~83-4,86]{nietzscheBirthTragedy2000} claims that the
+  Euripidean play is made to be fully intelligible; it is presented in
+  such a way that the spectator can fully comprehend and reflect upon
+  the action taking place on stage. Euripides ``brought the spectator on
+  stage'' by making the actors on stage into a representation of the
+  spectator himself. \autocite[p.~79]{nietzscheBirthTragedy2000} By
+  having a reflective distance to the action on stage, the spectator
+  could see his own existence as an individual playing out on stage. By
+  giving an opportunity to reflect upon his existence, the spectator was
+  also given an opportunity to see his individual existence as justified
+  \emph{qua} individual. To understand how such a justification can be
+  considered \emph{ethical}, we can turn to remarks made by Nietzsche on
+  the figure of Socrates and the god Apollo in \emph{BT}.
+
+  Nietzsche claims that the Euripidean play was an expression of the
+  Socratic drive. \textcite{nietzscheBirthTragedy2000} characterized
+  this Socratic drive as ``the unshakable faith that thought, using the
+  thread of causality, can penetrate the deepest abysses of
+  being{[}.{]}'' (p.~95) In other words, Nietzsche saw in Socrates an
+  uncompromising belief in the possibility of finding an explanation of
+  why the world is how it is; of finding a justification for why it is
+  how it is. It was this Socratic drive that drove the Euripidean play.
+  \autocite[p.~82]{nietzscheBirthTragedy2000}
+  \textcite{nietzscheBirthTragedy2000} himself characterizes Apollo as
+  the ``ethical deity'' in virtue of ``delimiting the boundaries of the
+  individual{[}.{]}'' (p.~46) The Socratic drive is ethical in the same
+  sense of explaining the ``boundaries of the individual''.\footnote{It
+    is important to note that
+    \textcite[p.~82]{nietzscheBirthTragedy2000} himself did not identify
+    Apollo and Socrates, rather Socrates took the place of Apollo in its
+    opposition to Dionysus. However, I deem Nietzsche's characters of
+    Socrates and Apollo to be similar enough that I can quote them in
+    the manner I do here.} Thus, if the Socratic drive would be
+  successful in ``penetrating the deepest abysses of being'', both
+  individual existence, and the world these individuals compromised,
+  would seem to be justified \emph{ethically}.
+
+  Having fleshed out the notion of ethical justification, let us now
+  turn to Nietzsche's metaphysics of art, and its consequences for
+  justification of existence and the world.
+
+  Nietzsche's metaphysical view -- his \emph{metaphysics of art} -- is
+  exemplified in his reading of the pre-platonic philosopher Heraclitus.
+  \textcite[p.~62]{nietzscheHeraclitus2006} characterizes the philosophy
+  of Heraclitus as a philosophy of eternal \emph{becoming}, nothing has
+  \emph{being} as in eternal existence, all is in flux. This eternal
+  becoming is seen as the play of a \emph{world child} playing with
+  itself. \autocite[p.~62]{nietzschePhilosophyTragicAge1996} As
+  \textcite{nietzscheBirthTragedy2000} puts it in \emph{BT}: ``{[}the
+  world child{]} places stones here and there and builds sand hills only
+  to overthrow them again.'' (p.~142) The ``stones'' and ``sand hills''
+  are here individuated existences which the world child creates from
+  itself. In the same manner, as the world child brings these individual
+  things into existence, it also erases them again; creation and erasure
+  hold the same value for it. Its play is not random, it follows a
+  logic, however, this logic is immanent to the play, and not
+  \emph{predetermined}. \autocite[p.~70,74]{nietzscheHeraclitus2006}
+  Thus, we can characterize the child play, as
+  \textcite[p.~22-3]{nietzscheBirthTragedy2000} does, as \emph{amoral}.
+  Since there is no predetermined logic to existence, only an immanent
+  logic ever changing with the play of the world child, there cannot be
+  an \emph{eternal} ethical justification of existence and the world;
+  the Socratic endeavor is damned from the outset. To understand
+  Nietzsche's alternative account of aesthetic justification, we must
+  first gain an understanding of how he conceptualizes
+  \emph{aesthetics}.
+
+  \textcite[p.~48-52]{nietzscheBirthTragedy2000} establishes his
+  conception of aesthetics against what he terms \emph{modern
+  aesthetics}. On the modern view, the aesthetic experience pertains to
+  the purely contemplative perspective in creating art, the perspective
+  where the \emph{I} is not present.
+  \autocite[p.~48-9]{nietzscheBirthTragedy2000} Nietzsche points to
+  Homer as an example of the creator of such art. There is no trace of
+  the artist in the Homeric epic, never does the artist cry out
+  \emph{I}. Such an artwork consists only of a set of \emph{images} that
+  can be experienced by all spectators the same. In Nietzsche's
+  \autocite*{nietzscheBirthTragedy2000} terms: they are ``objective''.
+  (p.~48) As the opposite to such ``objective'' art,
+  \textcite{nietzscheBirthTragedy2000} presents the art of Archilochus,
+  who ``is continually saying ``I''{[}.{]}'' (p.~48) The modern view
+  labels such an artist as a ``poor artist'' based on it being
+  ``subjective''. \autocite[p.~48]{nietzscheBirthTragedy2000} It is at
+  this point that Nietzsche makes his key move toward aesthetic
+  justification by asking the question: from which subjectivity is it
+  the artist Archilochus speaks? Nietzsche does not try to argue against
+  the allegations of the modern aesthetician. Rather,
+  \textcite[p.~52]{nietzscheBirthTragedy2000} claims that the subjective
+  position from which the artist speaks is also the objective position,
+  the two collapse in the act of artistic creation. The \emph{I} of the
+  artist ``is not the same as that of the waking, empirically real man,
+  but the only truly existent and eternal self resting at the basis of
+  things{[}.{]}'' \autocite[p.~50]{nietzscheBirthTragedy2000} In other
+  words, when the artist speaks \emph{qua} artist, he is speaking not as
+  his empirical \emph{self}, but rather, as the \emph{world child}.
+  Thus, the artist experiences the world as justified since all coming
+  into existence and passing away is equally justified in the immanent
+  logic of the playing world child. ``Indeed, it is said to be not the
+  ``best of all possible worlds'' but rather \emph{only a game} of
+  {[}the world child{]}.'' \autocite[emphasis
+  mine,][p.~73]{nietzscheHeraclitus2006}
+
+  The way I have laid out the aesthetic experience here, the
+  \emph{aesthetic justification} can only be visible to the artist
+  himself. However, Nietzsche thinks that \emph{Attic tragedy} provided
+  an experience of this aesthetic justification to its spectators. In
+  viewing the tragic drama, the spectator is incited by the chorus into
+  a mood where they no longer view the images unfolding on stage as
+  their \emph{empirical self}, but rather, as the world child.
+  \autocite[p.~56-7]{nietzscheBirthTragedy2000} That is, in viewing the
+  tragic drama, the spectator is put into the same aesthetic state as
+  the artist; the spectator sees the world of individuals as created as
+  created out of itself, itself here being the world child. Thus, the
+  tragic drama revealed to the ancient Greeks the eternal aesthetic
+  justification of existence and the world.
+
+  In conclusion, I wish to raise a question regarding the distinction
+  between ethical and aesthetic justification. My argument has been that
+  Nietzsche rejects ethical justification of existence based on his
+  metaphysics of art, since existence inherently is a creative act of a
+  world child, there can be no eternal ethical principle guiding
+  existence and the world. However, in positing such a metaphysics of
+  art, is Nietzsche not positing a principle along which existence is
+  guided? The difference being that it is a principle of eternal change.
+  A key to a possible solution might lie in Nietzsche's
+  \autocite*[p.~81-2]{nietzscheBirthTragedy2000} reasons for asserting
+  that the aesthetic justification of the world is unintelligible for
+  the individuated subject, whilst the ethical justification is
+  intelligible.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

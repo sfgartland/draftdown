@@ -1,0 +1,144 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Four Realms of World-History},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{The Four Realms of World-History}
+\author{Severin Gartland}
+\date{12.03.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{FIL2505 -- Continental Philosophy}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{(Lecture 7) Ethics in history. Hegel's Sittlichkeit I}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+  \begin{center}
+    {\Large \thetitle \par}
+    {\emph{Why does Hegel think that world-history so far can be
+distinguished into four realms?} \par}
+    \vskip 1em
+  \end{center}
+
+  \hypertarget{what-is-world-history}{%
+  \subparagraph{What is world-history}\label{what-is-world-history}}
+
+  For Hegel, \emph{world-history} is the necessary development of the
+  concept of freedom of spirit. I.e. it is a conceptual development
+  where the concept of freedom is fully actualized.
+  \autocite[§343]{hegelElementsPhilosophyRight2012} So what does this
+  actually mean? Pinkard \autocite*[p.~43]{pinkardDoesHistoryMake2017}
+  explains Hegel's \emph{concept of freedom} through the notion of
+  \emph{reconciliation}. Through Pinkard's interpretation,
+  reconciliation -- and by extension Hegelian freedom -- can be
+  understood as: making sense of things, as making everything fit into a
+  rational whole, to remove all contradictions within the whole. So,
+  world-history is the process through which spirit makes sense of
+  itself.
+
+  This actualization of the concept of freedom through world-history
+  happens through the particularities that instantiate the universal
+  spirit. \autocite[§341]{hegelElementsPhilosophyRight2012} The
+  \emph{spirit of a nation} is one example of such a particularity -- it
+  is also the one relevant for understanding the distinguishing of
+  world-history into four realms.
+
+  Throughout history, spirit assumes shapes of different ``immediate
+  natural principles''. Since Hegel defines these principles as natural
+  -- whatever that means -- they have to constitute separate entities.
+  It is these entities that are allotted to nations.
+  \autocite[§346]{hegelElementsPhilosophyRight2012} So in short, nations
+  have principles that they carry with them, and these principles drives
+  the development of these nations. Thus, each nation will follow a
+  different development according to the principle they possess.
+  \autocite[§347]{hegelElementsPhilosophyRight2012}
+
+  \hypertarget{why-the-four-realms}{%
+  \subparagraph{Why the four realms}\label{why-the-four-realms}}
+
+  The process of world-history can be seen as structurally similar to
+  the process of consciousness developing in the \emph{Phenomenology of
+  Spirit}. Where consciousness start out with sense-certainty as the
+  most basic conceptualization of itself, spirit start out with
+  \emph{immediate revelation} as exemplified in the oriental realm.
+
+  The Oriental realm is characterized by the individuals are fully
+  encompassed in the substantial spirit.
+  \autocite[§353]{hegelElementsPhilosophyRight2012} Individuals don't
+  really exist, they only act out the universal will, their
+  particularity of individuals is not acknowledged. Due to the lack of
+  recognition within the state, it only exists through its continuous
+  movement, it lacks self-sufficient grounds.
+  \autocite[§355]{hegelElementsPhilosophyRight2012}
+
+  The Greek realm represents a sublation of the oriental realm in that
+  it acknowledges the unity between the infinite and the finite, that
+  is, the Greeks understood that universality had to be accommodated by
+  the particular. \autocite[§356]{hegelElementsPhilosophyRight2012}
+  However, the problem in the Greek realm is that the will is located at
+  the level of the particular national spirits, i.e.~the city-states,
+  and not at the level of self-consciousness, i.e.~the individuals.
+  \autocite[§356]{hegelElementsPhilosophyRight2012} Because the
+  city-states does not have being-for-itself, ethical reflection can not
+  take place.
+
+  As I am running out of page space I will be brief about the Roman and
+  Germanic realms. In the Roman realm the particular and universal
+  aspects of the ethical life is fully differentiated.
+  \autocite[§357]{hegelElementsPhilosophyRight2012} However, these are
+  in opposition, with no integration between them. The Germanic realm is
+  where spirit attains being in-and-for-itself, allowing it to make
+  sense of itself, reconcile itself, i.e., attain freedom.
+
+  Thus, we have seen how the first three realms were necessary for the
+  conceptual development of freedom in the fourth.
+
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

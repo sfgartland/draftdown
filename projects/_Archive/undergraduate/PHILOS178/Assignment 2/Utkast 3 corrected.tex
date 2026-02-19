@@ -1,0 +1,237 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Space as Intuition: An Argument From Singularity},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Space as Intuition: An Argument From Singularity}
+\author{Student: 3039698287}
+\date{30.10.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{Citation style: APA 7}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS178}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In the ``Metaphysical Exposition'' in the \emph{Critique of Pure
+  Reason} \textcite{kantImmanuelKantCritique2007} argues for
+  \emph{space} to be what he terms a \emph{pure intuition}. In this
+  paper, I will analyze his first argument (the \emph{singularity
+  argument}) for space being an intuition and not a concept. Kant
+  concludes that our representation of space is an intuition based on
+  space being \emph{singular}\footnote{Kant provides a second argument
+    for space being an intuition based on its \emph{infinity} that
+    provides further reasons for dismissing the view that Kant is
+    implicitly arguing against, that space is an aggregate concept
+    constructed from e.g., diverse spatial regions or relations.
+    However, I will not be analyzing or referencing this argument in
+    this paper.}, that is, we can only represent \emph{one} continuous
+  space. I will begin my paper with an analysis of Kant's argument for
+  space being singular. Then I will show how space being singular
+  entails it being an intuition by pointing out two features
+  distinguishing intuitions from concepts, \emph{singularity} and
+  \emph{immediacy}, and applying them to our representation of space. In
+  applying these criteria to our representation of space I will show how
+  singularity alone fails to fully support Kant's claim of space being
+  an intuition.
+
+  When Kant claims that space is \emph{singular} he makes two connected
+  claims: (1) ``we can represent to ourselves only one space''
+  \autocite[A25/B39]{kantImmanuelKantCritique2007}, and its entailment,
+  (2) ``if we speak of diverse spaces, we mean thereby only parts of the
+  same unique space.'' \autocite[A25/B39]{kantImmanuelKantCritique2007}
+  Kant here acknowledges the fact that we can conceptualize -- ``speak
+  of'' as Kant says -- different spaces. Thus, it seems as if space is
+  not singular, rather, space here appears as \emph{multiple}. However,
+  \textcite[A25/B39]{kantImmanuelKantCritique2007} sees these multiple
+  spaces as mere partitioned regions of the singular space. We can
+  illustrate this point by attempting to investigate one of these
+  regions of space in isolation from other regions of space. It seems
+  hard -- Kant would hold it to be impossible -- to isolate the discrete
+  region of space, this discrete region of space appears to exist within
+  a larger space. Thus, discrete regions of space seem to presuppose a
+  larger space for it to exist within. This is what
+  \textcite[A25/B39]{kantImmanuelKantCritique2007} means when he claims
+  that discrete regions of space ``can be thought only as \emph{in}''
+  the all-embracing space.
+
+  Kant is here implicitly arguing against a relationist conception of
+  space which holds the all-embracing space to be an aggregate of other
+  spatial relations.
+  \autocite[p.~68]{parsonsTranscendentalAesthetic1992} Kant's argument
+  for discrete regions of space entailing a larger singular space does
+  not seem to -- at least superficially -- preclude the relationist's
+  conception of space; whether singular space is logically prior or
+  anterior to discrete regions of space is not determined by Kant's
+  argument as I have presented it so far. I will argue that space has
+  such a logical priority, but first I will have to introduce some
+  relevant features of \emph{intuitions}.\footnote{I am not giving a
+    full explication of Kant's notion of \emph{intuition} here due to
+    space constraints. Another feature specifically relevant to the
+    discussion of space as a pure intuition is the \emph{matter/form}
+    distinction \textcite[A20/B34]{kantImmanuelKantCritique2007} makes.
+    It is not immediately clear how to relate the notion of \emph{form
+    of intuition} to \emph{pure intuition}, and whether or not an
+    argument for space being a pure intuition also supports the claim
+    that space is a necessary \emph{form} of all intuitions. See
+    \textcite[p.~114]{patonChapterSpaceTime2007}}
+
+  As I mentioned in the introduction,
+  \textcite[A320/B377]{kantImmanuelKantCritique2007} holds that we have
+  two kinds of representations: \emph{intuitions} and \emph{concepts}.
+  Given his claim that space is an intuition and \emph{not} a concept, I
+  would like to introduce two features that distinguish the two
+  categories.
+
+  Firstly, intuitions are \emph{singular} whilst concepts are
+  \emph{general}.
+  \autocites[A320/B377]{kantImmanuelKantCritique2007}[p.~94]{patonChapterSenseSensibility2007}
+  Intuitions represent \emph{a} object, whilst concepts \emph{can}
+  represent multiple; an intuition of a chair is of \emph{a single
+  chair}\footnote{The example of an intuition of a chair here is but an
+    illustrative example.
+    \textcite[A20/B34]{kantImmanuelKantCritique2007} hold that the
+    object of an \emph{empirical} intuition is an \emph{appearance},
+    which is an ``undetermined object''. Thus, it appears that it does
+    not make sense to talk of having intuitions of determinate objects
+    such as chairs. What it then means for \emph{empirical} intuitions
+    to be singular is not as straightforward as it seemed at the outset.
+    The notion of singularity is further complicated in the case of
+    space as it is not a \emph{empirical} intuition, but rather a
+    \emph{pure} intuition. Does Kant want us to reason around
+    space-as-a-pure-intuition as a determinate object, an indeterminate
+    object, or some other kind of entity?}, whilst the concept of chair
+  applies to \emph{multiple/all chairs}. This criterion of singularity
+  does not seem sufficient to distinguish intuitions -- such as space --
+  from all kinds of concepts. Consider the concept of a
+  \emph{mono}theistic God. Despite being a concept, it necessarily only
+  represents a single object; the singularity criterion appears to also
+  apply to the monotheistic God. Thus, it seems we require some further
+  criteria for distinguishing intuitions from concepts.\footnote{I refer
+    to \emph{singularity} and \emph{immediacy} here as two separate
+    criteria. However, it is disputed whether these two ``criteria''
+    arise from each other, thus being the same, or if they are indeed
+    two separate criteria.
+    \autocite{senderowiczSingularityImmediacyIntuitions2005,thompsonSingularTermsIntuitions1972}}
+
+  This brings us to the second difference, intuitions are
+  \emph{immediate} whilst concepts are \emph{mediated}.
+  \autocites[A19/B33,
+  A320/B377]{kantImmanuelKantCritique2007}[p.~94]{patonChapterSenseSensibility2007}
+  As \textcite[p.~66]{parsonsTranscendentalAesthetic1992} has pointed
+  out, Kant's notion of \emph{immediacy} is hard to nail down -- Kant
+  himself does not give a clear explanation or criteria. However, we can
+  get a sense of what Kant has in mind by his use of the metaphor of
+  \emph{givenness}. Intuitions -- which are immediate -- are
+  representations of what is simply there, our access to them is
+  \emph{direct}. In the case of empirical intuitions, there is nothing
+  in-between you and the \emph{appearances} you experience; space is
+  presented in a similar fashion according to Kant. Concepts do not have
+  such a \emph{givenness} to them; for a concept to represent it needs
+  to pick out what it is to represent, thus it is mediated.
+  \autocite[A320/B377]{kantImmanuelKantCritique2007}
+
+  The concept of a monotheistic God is \emph{not} given to us in this
+  sense, we have no direct access to a representation of God. God is a
+  representation that needs to be formed, which we can talk and discuss
+  about, but we cannot directly access it. Similarly, we can form and
+  discuss representations of space, that is, we can form
+  \emph{meditated} representations of space. However, we also seem to
+  have an \emph{immediate} representation of space that precedes the
+  mediated representations of space. It is this immediate representation
+  of space Kant has in mind when he claims that a representation of
+  singular space logically precedes diverse regions of space in the
+  \emph{singularity argument}. Thus, the form of singularity that Kant
+  is arguing for in the \emph{singularity argument} differs from the
+  singularity of concepts such as the monotheistic God in that it is
+  also \emph{immediately} given. It is through conceiving space as such
+  an immediate singular representation that Kant is claiming it to be an
+  \emph{intuition}.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

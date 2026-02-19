@@ -1,0 +1,495 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Immanence or Transcendence? It's a Matter of Interpretation},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Immanence or Transcendence? It's a Matter of Interpretation}
+\author{Student: 3039698287}
+\date{28.04.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS190}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  In \emph{The Second Sex}, Simone de Beauvoir claims that women of her
+  day have gained an \emph{abstract freedom}~largely~on an equal footing
+  with men. However, such an abstract freedom has failed to materialize
+  into a \emph{concrete freedom} that many men enjoy. This gendered
+  division in freedom~is closely linked~to Beauvoir's distinction
+  between \emph{immanence} and \emph{transcendence}.
+  Another~important~tenant of the philosophy she presents in \emph{The
+  Second Sex} is the idea that reality does not exist~in the forms~we
+  think it,~rather, we interpret it. As she puts it in the introduction:
+  ``Nature is no more an immutable given than is historical reality.''
+  (\emph{SS}, p.~8) In this~paper~I will argue that no activity is
+  \emph{immutably given} as immanence nor transcendence;~but~rather, it
+  is a matter of how our activities~are interpreted~into a structure of
+  goals and instruments. Specifically, I will focus on Beauvoir's
+  account of the difference in men's and women's experience and argue
+  that these differences do not arise purely from the activities~in
+  which they respectively~engage~in,~but also due to their differing
+  relation to our collective hermeneutical resources. In doing~so~I hope
+  to show how women's lack of concrete freedom is not simply due to an
+  imbalance in the types of activities they are engaged~with,~but
+  that~the way in which~we currently interpret these tasks in relation
+  to other human activities also plays a role in inhibiting women from
+  attaining such concrete freedom.~In order to~give such an argument, I
+  will first expand on the notions of abstract and concrete freedom,~as
+  well as~immanence and~transcendence~based upon Beauvoir's discussion
+  of such topics in \emph{The Ethics of Ambiguity}.
+
+  \hypertarget{conceptual-clarification}{%
+  \paragraph{Conceptual clarification}\label{conceptual-clarification}}
+
+  \footnote{Sync the use of the word consciousness and other variations
+    of the same}
+
+  \footnote{Sync the use of the word lack of being and desire for being}
+
+  In \emph{The Ethics of Ambiguity} (henceforth, \emph{EA}), Beauvoir
+  presents an existentialist taxonomy of human existence and theorizes
+  the relation of the different elements of human existence required for
+  a genuinely free human existence. The fundamental concept in
+  Beauvoir's discussion of human existence and the possibility of
+  freedom is \emph{ambiguity}. Human existence is ambiguous in the sense
+  that we exist as a thing in the world, but that we are also not fully
+  reducible to our~thinghood,~we are~something~more that Beauvoir terms
+  ``pure internality''; we are~in~other words, \emph{ambiguous}.
+  (\emph{EA}, p.~???) In existing as a thing -- our externality if you
+  would like -- we are recognized as having certain facts being true
+  about us. (\emph{EA}, p.~???)~We have a nationality,~we~are the owner
+  of certain deeds, and~we~enter into certain relations with others.~In
+  other words, we have a determinate being. In addition to such an
+  externality, we have our internality. The defining aspect of
+  internality is that we relate to being as a \emph{lack of being}.
+  (\emph{EA}, p.~???) That is, we desire to become~something~we
+  currently are not. Put differently, humans~desire to \emph{transcend}
+  their current situation. I might have a certain nationality today, but
+  I can desire to change my nationality tomorrow.\footnote{Perhaps it's
+    a bit misleading to talk about transcending as simply changing here,
+    there~seems to be~something~more to Beauvoir's account} Importantly,
+  for Beauvoir, the genuinely free human existence is one where we~are
+  able to~assume just this ambiguous existence and not one where we
+  escape it; to be~free~we ought to never fully satisfy our lack of
+  being. Since the lack of being is also the aim to transcend our being,
+  Beauvoir requires the possibility of \emph{continuous
+  transcendence}~in order to~assume such a genuine freedom. Before
+  connecting this account of human existence and freedom to the one
+  provided in \emph{SS}, let us turn to the interpreting element of
+  human internality: the \emph{desire for the disclosure of being}.
+
+  In making itself a lack of being, consciousness has made it possible
+  for \emph{being to disclose itself}, and in it's pursuit of
+  transcendence, consciousness ``desires this disclosure.'' (\emph{EA},
+  p.~12) In the process of disclosure~consciousness~seeks the
+  ``transformation of the thing into an instrument{[}.{]}'' (\emph{EA},
+  p.~80) In other words, disclosure of being is the transformation of
+  being-as-inert to being-as-\emph{instrument}. Importantly, being can
+  only take on the form of an instrument, that is, enter into a relation
+  of~usefulness,~in relation to~some goal.~Thus,~it is~in relation
+  to~consciousness' \emph{lack of being}~that it~also discloses being by
+  interpreting being as mean towards its projected lack of being.~In
+  addition to interpreting being into instruments useful for our
+  projected lack of being, being must also be disclosed in a manner that
+  allows for the projections of new lacks of being once our current
+  desire has~been fulfilled. (\emph{EA}, p.~???) In the vocabulary of
+  \emph{EA}, the disclosure of being must generate an \emph{open
+  future}. Without~such~an open future, consciousness cannot undertake
+  the continuous transcendence required to assume a genuine
+  freedom.\footnote{Should I add~something~about disclosure of being
+    being~irreducible~to the lack of being here?}
+
+  A paradigm example of what the disclosure of being looks like is
+  \emph{technology}.\footnote{Can I find a reference in EA?}~Something~is
+  a technology only in virtue of functioning as an \emph{instrument} to
+  some other end; we usually do not conceive of technology as an
+  end-in-itself. Take the development of medicine as an example,
+  it~seems meaningless~to justify the massive resources it takes to
+  produce medicine by only appealing to medicine itself.~Rather, we
+  appeal to what medicine functions as an instrument to~produce, be it
+  health, GDP, or some other goal. Technology also has the second
+  function of opening up new possibilities for human existence. Faced
+  with the longer lifespans generated by medical technology, we~are also
+  faced~with the new~possibilities~of what to spend these extra years of
+  life on.\footnote{Should I add~something~about technology not being
+    the only type of disclosure here?}
+
+  Opposed to the human existence who finds genuine freedom in the
+  successful disclosure and desire for being, Beauvoir sees the
+  unfulfilled human. Such a human is free, but only in an abstract
+  sense. In \emph{EA}, Beauvoir describes such an abstract freedom as
+  having desires for being and carrying through actions~with the
+  intention of attaining~this being.~However, since they lack the proper
+  relation between the desire for being, the desire for its disclosure,
+  and the being they already possess, their activity remains futile.~As
+  Beauvoir puts it, their movement remains \emph{absurd}. (\emph{EA},
+  p.~25)
+
+  \emph{The Second Sex} can be seen as an investigation of women's
+  situation~in relation to~this framework of human existence and
+  freedom. As Beauvoir puts it in \emph{The Second Sex} (henceforth,
+  \emph{SS}) regarding the valuations underlying her analysis: ``The
+  perspective we have adopted is one of existentialist morality.''
+  (p.~16) In expanding on what such a morality entails, she introduces
+  the now-famous terminology of \emph{immanence} and
+  \emph{transcendence}. I have already~expanded~on what transcendence
+  means within Beauvoir's existentialist ethics, it~is the act that
+  allows us to assume genuine freedom. With regards to immanence,
+  Beauvoir introduces it as: ``Every time transcendence lapses into
+  immanence, there is degradation of existence into
+  `in-itself',~\emph{of freedom into facticity}{[}.{]}''\footnote{I
+    should adopt this language in my above exposition} (emphasis mine,
+  \emph{EA}, p.~16)~That~is, immanence is characterized by the reduction
+  of the individual to their facticity. Put differently, it~is
+  characterized~by a failure to assume the genuine freedom of continuous
+  transcendence. Thus, the situation of immanence is the situation of
+  abstract~freedom~as it~is described~in \emph{EA}. That is, it is a
+  failure of successfully desiring and disclosing being.
+
+  \footnote{Rewrite this paragraph!}
+
+  An~important~aspect of the woman's situation is that she has gained
+  some~forms of~recognition as a freedom capable of undertaking projects
+  towards transcendence. For instance: ``French law no longer includes
+  obedience among a wife's duties, and every woman citizen has become a
+  voter{[}.{]}'' (\emph{SS}, p.~721) However,~
+
+  In this specific discussion of the problem, the quote continues:
+  ``These civic liberties remain \emph{abstract} if there is no
+  corresponding economic autonomy{[}.{]}'' (emphasis mine \emph{SS},
+  p.~721)~That~is, such recognitions of women's freedom is not
+  sufficient to allow for the assumption of \emph{genuine
+  freedom}.~Here, she has, specifically,~economic autonomy in mind as
+  another such condition.~However, as she states later on the same page:
+  ``One must not think that the simple juxtaposition of the right to
+  vote and a job amounts to total liberation{[}.{]}'' (\emph{SS},
+  p.~721) I will argue that another such condition for the possibility
+  of genuine freedom regards what we can term out \emph{collective
+  hermeneutical resources}. Which~in the terminology of Beauvoir's
+  existentialist morality can be termed the collective resources through
+  which we disclose being. Let us now~turn to~see how Beauvoir's
+  description of the different ways of experiencing reality for men and
+  women exhibit problematic collective hermeneutical~resources,~and how
+  this relates to the immanence--transcendence distinction.
+
+  \hypertarget{the-experience-of-men-and-women}{%
+  \paragraph{The experience of men and
+  women}\label{the-experience-of-men-and-women}}
+
+  Beauvoir puts her views on the experience of man and woman succinctly:
+  ``Man's experience is \emph{intelligible} but \emph{full of holes};
+  that of the wife is, in its~own~limits, \emph{obscure} but
+  \emph{complete}.'' (emphasis mine, \emph{SS}, p.~651) That is, the
+  experience of the individual for whom transcendence, and thus genuine
+  freedom, is at least possible~is characterized~as \emph{intelligible},
+  but also \emph{full of holes}. On the other hand, the experience of
+  the individual~who~is~trapped~in immanence~is characterized~as
+  \emph{obscure} but also \emph{complete}.~In order to~understand how
+  these descriptions relate to men and women's~respective~ability to
+  disclose being successfully through our collective hermeneutical
+  resources and assume a genuine freedom, let us dive deeper into
+  Beauvoir's description of their respective experience.
+
+  To understand how Beauvoir understands the experience of women and
+  their~own~relation to this experience, I think it will be~useful~to
+  quote her at some length:
+
+  \begin{quote}
+  ``{[}The woman{]} \emph{projects} her \emph{magic conception of
+  reality}: the flow of things seems inevitable to her, and yet anything
+  can happen; she is ready to believe anyone; {[}\ldots{]} at night,
+  half-asleep, the inert body is frightened by the nightmare images
+  reality acquires: so for the woman condemned to passivity, the
+  \emph{opaque future} is haunted by phantoms of war revolution, famine,
+  and misery; not being able to act, she worries. {[}\ldots{]} She
+  `worries' because she does not do anything; in imagination all
+  possibilities are equally real; {[}\ldots{]} what she vainly tries to
+  ward off in her long,~despondent~ruminations is \emph{the specter of
+  her~own~powerlessness}.'' (emphasis mine, \emph{SS}, p.~645)
+  \end{quote}
+
+  Two important aspects of women's experience~are highlighted~by
+  Beauvoir here. Firstly, the woman experiences a world dominated by
+  \emph{magical forces}. Beauvoir characterizes magic as phenomena that
+  are ``\emph{united by secret forces} of which a docile consciousness
+  can embrace the \emph{continuous becoming} -- without understanding
+  it.'' (\emph{SS}, pp.~650-1) Such an interpretation of the world as
+  governed by ``united secret forces'' represents a failed
+  \emph{disclosure of being} since it has converted being from
+  being-as-\emph{inert}\footnote{Do I use this term?}, however, it has
+  failed to render it into a clear relation of usefulness; that is, it
+  has interpreted the world as~active,~but failed to interpret it as an
+  \emph{instrument}. Secondly, such a failure to disclose being through
+  conceptualizing being as magical leads to a failure in projecting an
+  open future. That is, it fails to be able to project determinate
+  desires for being due to the failure of disclosing being. Despite this
+  failure, there is still \emph{a} disclosure of being, and thus there
+  is also still \emph{a} future.~However, it is~in~Beauvoir's
+  words~a~\emph{obscure} or \emph{opaque} future.~In short, the woman's
+  experience can~be described~as a failed attempt at disclosing being,
+  and in this failure~also~exhibiting an inability to project a lack of
+  being into the future.~I believe that we~can understand this failure
+  based on the relation between women's social position and the
+  formation of our collective hermeneutical resources.\footnote{Do I
+    actually formulate it like this?} But before expanding on this, let
+  us~first also~dive deeper into Beauvoir's account of men's experience.
+
+  \footnote{Women are the paradigm case of immanence in the sense that
+    the experience that Beauvoir describes is also just a general
+    account of the failure to attain genuine freedom as she conceives of
+    it in EA}
+
+  Opposed to the ``magical conception of reality'' Beauvoir identified
+  with the woman, we find the man's experience, exemplified by the
+  engineer, described as:
+
+  \begin{quote}
+  ``The engineer, so precise when making his plans, \emph{behaves like a
+  demigod at home}: one word and his meal~is served, his shirts
+  starched, his children silenced: procreating is an act that is as
+  quick as Moses's magic rod; he sees nothing surprising in these
+  \emph{miracles}.'' (emphasis mine, \emph{SS}, p.~650)
+  \end{quote}
+
+  Despite successfully disclosing being through the employment of
+  technology, aspects of his experience,~by virtue of~being a man, are
+  mediated by the~woman,~and thus not successfully disclosed; rather,
+  these phenomena take on the form of a \emph{miracle}. In his
+  employment of technology to project goals into a future, the engineer
+  is a paradigm case of disclosing being -- interpreting being into
+  instruments -- in pursuit of open futures.\footnote{should this
+    sentence be cut?}~As Beauvoir points out, despite~carrying through
+  such an engagement~with reality outside of the house, the engineer
+  does not directly engage with the reality of the home and
+  family.~Rather, he can~simply~set up the goals of the home, be it
+  silencing children or preparing a meal, and it~is done. Rather, these
+  activities~are mediated~by his wife. In the words of Beauvoir: ``There
+  is a whole region of human experience that the male deliberately
+  chooses to ignore because he fails to \emph{think} it: this
+  experience, the woman \emph{lives} it.'' (original emphasis,
+  \emph{SS}, p.~650) In not thinking of these~phenomena~they take on the
+  form of \emph{miracles}. That is, ``from within a rationally
+  determined~world~a miracle posits the \emph{radical discontinuity} of
+  an event without cause against which any thinking shatters''
+  (\emph{SS}, pp.~650)~Thus, although these activities are as
+  instrumental in the pursuit of transcendent goals, they~aren't
+  assimilated~into the structure of usefulness that underpins the
+  transcendent goal.~Thus,~these activities of the wife~fail to take on
+  a human meaning.\footnote{I feel like this needs to be argued a bit
+    more for!}
+
+  Having described how women's and men's experience exemplify radically
+  different experiences of reality due to their~different~abilities to
+  disclose~being,~and thus to project an open future, let us now turn to
+  how these failures and successes are produced by aspects of our
+  collective hermeneutical resources.
+
+  \hypertarget{the-social-nature-of-the-disclosure-of-being}{%
+  \paragraph{The social nature of the disclosure of
+  being}\label{the-social-nature-of-the-disclosure-of-being}}
+
+  Already in the \emph{EA}, Beauvoir is~clear~on the processes through
+  which disclosing being is~a~social~one.~By such a process being
+  socially dependent, the generation of open futures,~and~by consequence
+  also~the possibility of assuming a genuine~freedom~is also socially
+  dependent.~However, Beauvoir does not present a clear argument for
+  \emph{why} the disclosure of being is a social process in \emph{EA}.
+  What she does provide in \emph{EA} are concrete examples of what
+  activities pursue a disclosure of being. I have already mentioned the
+  example of technology.~She further mentions science
+  more~broadly,~and~also~art as other processes through which we
+  disclose being.~Importantly, these are all disciplines that require a
+  high degree of coordination and collective effort for the production
+  of their~output;~be it in carrying through scientific experiments or
+  the production and judgment of works of art.\footnote{This stuff about
+    art being a social process is not so clear} \footnote{Could these
+    examples also be made a footnote?} \footnote{Should I have a
+    paragraph about how the disclosure of being produces our
+    hermeneutical resources} What Beauvoir appears to find problematic
+  with the social processes through which we disclose being and thus
+  generate our hermeneutical~resources,~is that they
+  both~currently,~and~historically,~have excluded women. This exclusion,
+  taken together with the stable division of labor between~genders~has
+  led to activities undertaken by women~being marginalized~in our shared
+  hermeneutical resources, and such also led to their failure to
+  successfully disclose being.\footnote{This last sentence could be
+    moved~to the end of the~next~paragraph?}
+
+  In \emph{SS}, Beauvoir traces such marginalization of women to the
+  failure to speak as a \emph{we}. ``Women -- except in certain abstract
+  gatherings such as conferences -- do not use `we'; men say
+  `women',~and women adopt this word to refer to themselves; but they do
+  not posit themselves authentically as Subjects.'' (\emph{SS},
+  p.~8)~That is,~in failing to form their~own~discursive community that
+  can express itself in a \emph{we}, they have been designated~as,~and
+  adopted a view of~themselves,~as outside of the community of authentic
+  subjects.~In not being part of this collective \emph{we}, they have
+  neither been able to engage in the disclosure of being that happened
+  in this community, as it is the collective \emph{we} that peer-reviews
+  scientific articles, creates and judges art, employs technology, etc.
+  Thus, women, by not partaking in a \emph{we}, have been marginalized
+  from the collective hermeneutical resources. Beauvoir attributes this
+  failure to form a \emph{we} to the fact ``that they {[}viz.~women{]}
+  lack the concrete means to organize themselves into a unit that could
+  posit itself in opposition. {[}\ldots{]} They live dispersed among
+  men, tied by home, work, economic interests, and social conditions to
+  certain men {[}\ldots{]} more closely than to other women.''
+  (\emph{SS}, p.~8)~Thus,~it is~the woman's lack of common arenas to
+  form a collective identity~that~leads to her hermeneutical
+  marginalization.
+
+  Let us now move on to see how this social nature of the disclosure of
+  being can explain the difference between the experience of men and
+  women.
+
+  Beauvoir's claim that men's experience is mediated by women,~but~not
+  vice versa, can be understood through this failure to speak as a
+  united \emph{we}.~If we are to understand the disclosure of~being,~and
+  the related hermeneutical~resources,~as occurring through the social
+  process of speaking as a \emph{we}, then it also matters who's
+  experience is~speaking~through this \emph{we}. In excluding women from
+  the we, it was also possible to treat the products of their activity
+  as \emph{given}. That is, there was no need to interpret the
+  activities themselves into the disclosure of~being,~for the sake of
+  generating open futures, it~would only be required to~interpret~the
+  products of these activities. Let us take a concrete example to
+  illustrate this point. On Beauvoir's account of the disclosure of
+  being, sociology could~be counted~as a disclosure of social facts,
+  where~these facts were interpreted~into a structure of usefulness that
+  could enable new~technologies of governance.~However,~in~treating the
+  goods produced in the home as \emph{given}, it~can fail to disclose
+  the being related to the activity of~producing~these goods.\footnote{Rewrite
+    this so it sounds less economical!~And add a footnote to Smith's
+    article!} In reality, such a failure of disclosure is only a failure
+  seen from the woman's standpoint. The subjectivities that partake in
+  the collective \emph{we} only encounter these objects as~simply~given,
+  they~are not involved in the activities that produce them. This point
+  brings us back to my original claim in the introduction: the division
+  between immanence and transcendence is a matter of how we interpret
+  our activities into the structure of goals and instruments.
+
+  As already discussed, \emph{immanence} describes~the situation
+  of~being limited to one's facticity.~In relation to~Beauvoir's account
+  of human existence as ambiguous, \emph{immanence} can also be defined
+  as the inability to transcend; faced with an interiority limited to
+  absurd activity, one is nothing more than one's externality. Although,
+  Beauvoir's presentation of immanence and transcendence often leaves
+  the impression that the notion of transcendence is limited to a simple
+  going beyond oneself.~E.g.~advancing in a career. However, in light of
+  her account of the disclosure of being as a social process, we can
+  also see the importance of shared projects for the notion of
+  transcendence. As the goals we~are able to~project into the future are
+  dependent on our disclosure of being. Thus, the goals necessarily
+  enter into a social project of the collective \emph{we} that
+  undertakes the disclosure. \emph{What now seems important in assuming
+  an ambiguous existence is that one partakes in these collective
+  movements towards collectively projected goals.} What condemns women
+  to immanence on this account is not some inherent quality of their
+  activity,~rather, it is the treatment of the products of their
+  activity as \emph{immediately given} by the collective \emph{we} in
+  virtue of women~being excluded~from this \emph{we}. If women~were able
+  to~form a collective \emph{we} capable of undertaking a successful
+  disclosure of being -- that is~a~disclosure that generated an open
+  future -- their activity would also~be interpreted~as part of the
+  collective movement towards shared projects.\footnote{Add the stuff
+    about women workers and politics}
+
+  (How these two experiences experience different relations to our
+  collective hermeneutical resources)
+
+  (How these different relations to~experience exemplify~the relations
+  of immanence and a butchered transcendence)
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

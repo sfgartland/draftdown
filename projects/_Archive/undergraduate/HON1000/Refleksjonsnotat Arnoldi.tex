@@ -1,0 +1,113 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Arnoldi -- Center for excelent research},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+
+
+\usepackage{xcharter} % Sets font
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+\title{Arnoldi -- Center for excelent research}
+\author{Severin Gartland}
+\date{26.02.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{HON1000 -- Refleksjonsnotat}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+
+\begin{document}
+
+  \begin{center}
+    {\Large \thetitle \par}
+    \vskip 1em
+  \end{center}
+
+  \hypertarget{content-50-100-ord}{%
+  \subsection{Content (50-100 ord)}\label{content-50-100-ord}}
+
+  Current Machine Learning is not sustainable, it uses huge amounts of
+  energy. A solution could be knowledge driven and data informed ML.
+  This is juxtaposed to current ML which is data-driven.
+
+  Arnoldi and his team are going to put together ML, Logic and
+  statistics to solve the above problem.
+
+  Another approach is to use ML to find new algorithms which can be used
+  to run ML.
+
+  \hypertarget{puxe5virkning-100-150-ord}{%
+  \subsection{Påvirkning (100-150
+  ord)}\label{puxe5virkning-100-150-ord}}
+
+  I found the part of the lecture discussing how knowledge-driven ML
+  could be the solution to the massive energy consumption of today's ML.
+  I.e. it would solve the sustainability problem of the current
+  generation of ML. Sadly, this was also the section of the lecture that
+  was given the least attention by Arnoldi. I would be really interested
+  in learning more about how they believe that knowledge can be
+  implemented into computers, and more broadly, non-humans.
+
+  \hypertarget{interaksjon-150-200-ord}{%
+  \subsection{Interaksjon (150-200 ord)}\label{interaksjon-150-200-ord}}
+
+  A point I would like to have asked Arnoldi about would be what he
+  meant by ``implementing knowledge into ML''. From my point of view,
+  knowledge is a social phenomenon which arises in the interplay between
+  humans working to attain a goal. This notion of knowledge seems hard
+  to transfer to computers. So what does Arnoldi mean by knowledge in
+  this context, and how does it relate to notions of knowledge used in
+  epistemology? If we were to use the classical definition of knowledge:
+  Justified-True-Belief, it seems hard to me to understand how a
+  computer can hold a belief, would it be equal to the computer simply
+  holding a given state in memory?
+
+  A closing remark that I found interesting: the idea of providing
+  explainable ML seems to map nicely onto the Justification requirement
+  of the classical definition of knowledge.
+
+  \vskip 3em
+  \printbibliography[title={Bibliography}]
+
+\end{document}

@@ -1,0 +1,137 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Selbstreflektion 1 -- A Language Learning Autobiography},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Selbstreflektion 1 -- A Language Learning Autobiography}
+\author{Severin Gartland}
+\date{18.01.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{GERMAN 1}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  As I grew up in Norway, my native language is Norwegian; more
+  specifically, the dialect found in the Namdal area of Norway. In
+  school, I primarily learned the ``Bokmål'' variant of standard written
+  Norwegian and had English lectures from a fairly young age. English is
+  the only other language besides my native Norwegian that I speak, and
+  I consider myself fluent in it. Besides the training in English I have
+  received through the Norwegian school system I have also gotten the
+  opportunity to employ and develop my skills in it considerably both
+  through extensive time spent abroad and through the use of English as
+  a teaching language in the Norwegian university system. Besides
+  English, I also took classes in Spanish in middle school (3 years
+  total), but due to the variable quality of foreign language education
+  in rural Norway, this work did not bear many fruits and I consider
+  myself to speak no Spanish today.
+
+  I would say that my previous experiences learning a foreign language
+  have borne few fruits compared to the labor, as my studies in Spanish
+  have been the only other time I have attempted to study a foreign
+  language to which I have not had a large exposure outside of the
+  classroom. I do however think this time around will be different, both
+  due to the quality of education I am receiving, and my motivation for
+  engaging more deeply with German philosophy.
+
+  At the end of this semester, I expect to be able to carry out basic
+  everyday conversations in German about concrete topics. I hope to
+  achieve this goal by attending and participating in lectures, where I
+  hopefully will have the opportunity to practice using my German
+  skills. Furthermore, I will follow along with the course material and
+  assignments, which I hope will give me some repetition training on the
+  material we are covering. I am also considering using a flashcard tool
+  such as Anki with a suitable deck of cards to expand my vocabulary. I
+  should also probably add that I have spent a considerable amount of
+  time in Germany, perhaps 6-7 months in total. I'm hoping that this
+  exposure to the language, in addition to the overlapping elements with
+  my native Norwegian will give me some help on the way.
+
+
+  
+  
+    
+\end{document}

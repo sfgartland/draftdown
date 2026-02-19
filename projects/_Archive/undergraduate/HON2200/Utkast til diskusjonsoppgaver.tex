@@ -1,0 +1,269 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{mathptmx} % Sets times new roman as the font
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{}
+\author{}
+\date{}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Kanskje den viktigste faktoren i å besvare spørsmålet om man burde
+  bruke algoritmer slik som COMPAS i rettsvesenet er hvorvidt
+  ``recidivism'' er en størrelse som er mulig å objektivt måle, og slik
+  også mulig å predikere med en tilstrekkelig nøyaktighet. Vi
+  identifiserer dette som den viktigste faktoren siden andre mulige
+  argumenter for å benytte seg av slike algoritmer nødvendigvis må
+  forutsette at prediksjonene som produseres er nøyaktige. I det
+  konkrete tilfellet med COMPAS algoritmen viser ProPublica's
+  undersøkelser at den har en treffsikkerhet på 60\%. Noe de beskriver
+  som marginalt bedre enn et myntkast. Slik deres kommentar antyder, har
+  ProPublica rett i at det kan vanskelig argumenteres for at 40\%
+  feilprediksjon er akseptabelt i slike tungtveiende beslutninger som
+  har store konsekvenser for individers livsførsel. Denne manglende
+  treffsikkerheten i dagens algorithmer innen dette feltet setter
+  kanskje en stopper for noen form for argument for deres bruk i
+  rettsvesenet. Men dette betyr dog ikke at det setter en stopper for å
+  videre utforske hvilke egenskaper slike algoritmer må kunne utvise før
+  de kan forsvares som en del av rettsvesenet. La oss derfor gå videre
+  til å utforske hvilke egenskaper en slik algoritme måtte inneha utover
+  ren treffsikkerhet.
+
+  Et viktig punkt utover den generelle treffsikkerheten til en slik
+  algoritme er hvilke sosiale strukturer denne treffsikkerheten hviler
+  på. Med andre ord, hvilke faktorer er det som \emph{sikrer
+  objektiviteten} til ``recidivism-risk''. Dette er selvsagt et spørsmål
+  som ikke kan besvares foruten grundige og kompliserte
+  sosialvitenskapelige analyser; noe som uten tvil er utenfor det
+  opptegnede terrenget til denne oppgaven. Det faktum at algoritmer slik
+  som COMPAS har en svak treffsikkerhet peker mot at slike analyser ikke
+  har lyktes; altså, vi har ikke forstått de sosiale strukturene som
+  underbygger en mulig treffsikker algoritme. Videre viser ProPublica's
+  analyse av COMPAS sine prediksjoner at nøyaktigheten til algoritmen
+  varierer sterkt\footnote{legg inn tall} med hensyn til rase. Dette kan
+  tyde på at de underliggende sosiale strukturene som underbygger COMPAS
+  sine resultater er tett sammenbundet med konseptet \emph{rase}. Dette
+  er spesielt interessant når det sees i sammenheng med historien til
+  algoritmer/måleinstrumenter slik som COMPAS. De første eksemplene på
+  slike instrumenter baserte seg eksplisitt på rase om en faktor for å
+  predikere ``recidivism''. Med de skiftende holdningene til rasisme som
+  vokste frem på 60- og 70-tallet ble dette derimot gått bort ifra. Det
+  er da interessant at man ser at algoritmer som utvikles i dag også har
+  utslag som er forklarbare med rase-begreper til tross for en høy
+  bevissthet rundt rasisme innen rettsvesenet. Et spørsmål som da
+  trenger seg frem hvorfor modeller som ikke baserer seg eksplisitt på
+  rase som en faktor fortsatt reproduserer resultater som kan forklares
+  via rasebegreper?
+
+  En mulig forklaring er at sosiale strukturer som driver individer imot
+  kriminalitet også er nært sammenvevd med rase-kategorier. Dette er
+  selvsagt ikke et argument for noen for for rase-essentialisme der
+  rase-kategorier sees som en kausal første-årsak til kriminalitet.
+  Heller er det et perspektiv som ser rase nært sammenbundet med andre
+  sosiale faktorer som kan fungere som årsaker til kriminalitet. I denne
+  forstand kan rase-biasen som ProPublica fant i resultatene fra COMPAS
+  også sees som støttende for hvordan problematiske sosiale
+  omstendigheter er nært knyttet til rase-kategorier. Med andre ord, de
+  rasistiske utfallene fra COMPAS er ikke nødvendigvis et resultat av
+  rase-biaser i selve algoritmen, men heller en speiling av en
+  gjennomgående rasisme i selve samfunnet. Det bør dog nevnes at
+  ProPublica's argumenter ikke retter seg mot dette aspektet av COMPAS,
+  men heller det som kan sees som en forsterkning av disse faktorene.
+  Altså, en faktisk rase-bias som forsterker de ulikhetene vi finner i
+  samfunnet.\footnote{Kan det sies at dette er en ``overfitting'' til
+    disse faktorene?} Når man skal diskutere rettferdighetene i disse
+  algoritmene er begge disse perspektivene viktig.
+
+  Når det gjelder problemet med at algoritmer slik som COMPAS forsterker
+  problematiske mønstre vi finner i samfunnet er dette et avvik som kan
+  måles, og slik også stenges. Det er med andre ord noe som kan konkret
+  hanskes med i utviklingsprosessen av slike algoritmer ved at man
+  konstruerer mål for f.eks. rasebiaser og korrigerer alogritmene opp
+  mot disse målene. Problemet så langt er at dette ikke har blitt gjort;
+  noe som er tydelig ut ifra ProPublica's observasjon av en nær total
+  mangel på studier som undersøker disse problematiske sidene ved
+  algoritmene. Med andre ord, det er et i den forstand at det ikke ennå
+  har blitt tatt hånd om, men ikke et problem i den forstand at det
+  stenger av mulighetene for bruken av slike algoritmer i fremtiden.
+
+  Problemstillingen i at algoritmer slik som COMPAS gjenspeiler
+  rasistiske strukturer i samfunnet er kategorisk annerledes i at den
+  ikke kan forklares ved at algoritmen avviker fra et objektivt riktig
+  mål; tvert imot, problemet ligger heller i det objektet man forsøker å
+  måle, nemlig samfunnet selv. Det er her vi møtes med de virkelige
+  problemstillingene angående mulighetene for å benytte algoritmer slik
+  som COMPAS i rettsvesenet, da denne typen problemstilling ikke er et
+  spørsmål som har en ren teknisk karakter. Denne problemstillingen kan
+  sees på som ko-ekstensiv med debatten om hvilket samfunn vi ønsker å
+  leve i. Om vi sier oss fornøyd med å regne COMPAS som rettferdig så
+  fremt den speiler samfunnet med en tilfredstillende treffsikkerhet --
+  være det 60\%, 80\% eller 95\% -- kan vi fraskrive oss dette
+  spørsmålet om hva det er vi faktisk måler. I den typen retorikk som
+  ProPublica kommer med i sin gjennomgang kan vi finne en slik avfeiing
+  av denne problemstillingen; for dem handler rettferdigheten i hovedsak
+  om hvorvidt algoritmen predikerer riktig. En slik argumentasjonslinje
+  vil dog forholde seg blindt til de underliggende forholdene som
+  produserer det fenomenet vi forsøker å måle.
+
+  Man kan argumentere at alternativet, det å ta opp denne
+  problemstillingen, vil være å blande inn en diskusjon om
+  rettferdigheten i samfunnsstrukturer inn i diskusjonen om
+  rettferdigheten i bruken av spesifikke algoritmer for å vurdere
+  prøveløslatelse; med andre ord, det ville vært å blande inn
+  rettferdighet på individnivå med rettferdighet på strukturnivå. Vi
+  mener at et slikt skille mellom disse samtalene om rettferdighet
+  skaper et kunstig inntrykk av at dette er to forskjellige
+  problemstillinger. En samtale om rettferdighet er ikke en samtale om
+  rettferdighet i dette tilfellet eller dette tilfellet, men heller en
+  samtale om hvordan våre liv utfolder seg i samfunnet i sin helhet. Med
+  andre ord, man kan ikke lage et skille i problemstillingen om
+  rettferdighet mellom individ og strukturnivå. Et slik skille er
+  kunstig i kraft av at man ikke kan tolke begreper som individ og
+  struktur i abstraksjon fra hverandre; individer skapes av
+  samfunnsstrukturene som vi lever i, og strukturene skapes av
+  individene som utgjør dem. La oss ta kriminalitet som et eksempel. Man
+  kan forklare kriminalitet på individnivået gjennom en appell til
+  strukturelle faktorer. Men disse strukturelle faktorene kan igjen kun
+  forklares igjennom en appell to individer som kontinuerlig handler
+  slik at disse strukturene opprettholdes. Slik kan vi se at man ikke
+  meningsfullt kan gripe sosiale fenomener slik som kriminalitet i sin
+  helhet på verken individ eller strukturnivå, får å forstå fenomenet i
+  sin helhet må man forstå begge. Gitt en slik gjensidig avhengighet av
+  de to nivåene av sosiale fenomener er det vanskelig å se hvordan man
+  kan redusere spørsmål om rettferdighet ned til det ene eller det andre
+  nivået. Det vil si at man ikke kan diskutere rettferdigheten til
+  algoritmer som COMPAS kun på deres nøyaktighet da dette vil redusere
+  en diskusjon om rettferdighet ned til et rent individnivå uten å ta
+  hensyn til de strukturene som former individet. En mer produktiv
+  analyse vil beleie seg på både individnivået, men også en forståelse
+  av de samfunnssturkturene som underbygger individnivået. Hva en slik
+  analyse konkret vil bestå av og hvile funn den vil gjøre der dog en
+  problemstilling som er for stor til å diskuteres i denne oppgaven.
+
+  Så langt har vi diskutert etikken rund å benytte seg av COMPAS og
+  lignende algoritmer i rettsvesenet fra en teoretisk/ideell vinkling,
+  la oss nå snu blikket til de pragmatiske faktorene som også spiller
+  inn.
+
+  Noe som er tydelig fra de tilfellene av at COMPAS og lignende
+  algoritmer har blitt implementert er at det i hovedsak er den
+  kostnadsbesparende effekten administrasjonene er ute etter.\footnote{her
+    kan det legges inn noen eksempler fra ProPublica} Dette fokuset på
+  kostnadsbesparelse, som ikke har blitt fulgt opp med grundige
+  valideringsanalyser slik ProPublica påpeker, kan tolkes som et symptom
+  på et dysfunksjonelt samfunn hvor trykket på rettssystemet er så høyt
+  at de sliter med å gi en grundig behandling av hver individuelle sak.
+  Vi kommer ikke nødvendigvis med et motargument, men vil heller påpeke
+  den positive effekten på et slikts samfunns rettssikkerhet og
+  rettferdighet bruken av f.eks. COMPAS kan ha til tross for de
+  problemene vedrørende rettferdighet som vi har drøftet tidligere i
+  oppgaven. Med andre ord, på tross av at COMPAS, og lignende
+  algoritmer, sett fra et idielt perspektiv har en negativ effekt på
+  rettferdigheten i rettssystemet, så kan implementeringen av slike
+  algoritmer ha en positiv effekt gitt spesifikke omstendigheter.
+  Spesifikt i omstendigheter hvor rettssystemet er så hardt presset at
+  det i utgangspunktet ikke har mulighet til å gi en rettferdig og
+  balansert behandling av hver individuell sak. Kort sagt, COMPAS kan
+  være mer rettferdig enn alternativet. Videre kan slike algoritmer
+  bidra til å løse opp det som i utgangspunktet hindrer rettsvesenet i å
+  fungere slik det ideelt er designet til. Nemlig, de kan frigjøre
+  ressurser som ellers ville vært bundet opp til å hanskes med
+  situasjoner der menneskelige evner slik som overveining og skjønn er
+  viktigere enn i saker om f.eks. prøveløslatelse.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

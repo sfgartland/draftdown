@@ -1,0 +1,583 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Equality and Legitimate Authority in Kant's Political Philosophy},
+        pdfauthor={Candidate 1123},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Equality and Legitimate Authority in Kant's Political Philosophy}
+\author{Candidate 1123}
+\date{09.12.2024}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    %     % \fancyfoot[R]{Citation style: APA 7}
+    %     \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{FIL2311 - Political Philosopy}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \emph{(4038 words)}
+
+  In the ``Doctrine of Right'', published as a part of the
+  \emph{Metaphysics of Morals} \autocite*[henceforth
+  \emph{MM}]{kantMetaphysicsMorals1996}, Immanuel Kant repeatedly
+  stresses the equality of human beings. In virtue of their humanity,
+  each individual possesses an innate right to freedom, which
+  encompasses an \emph{innate} \emph{equality} that guarantees
+  ``independence from being bound by others to more than one can in turn
+  bind them.'' (\emph{MM}, 6:237-8) The same individual considered as a
+  citizen of a state possesses the essential attribute of \emph{civil
+  equality} in ``not recognizing among the \emph{people} any superior
+  with the moral capacity to bind him as a matter of right in a way that
+  he could not in turn bind the other{[}.{]}'' (\emph{MM}, 6:314) In
+  fact, Kant defines citizens as those who are united for giving laws in
+  a state. (\emph{MM}, 6:314) Given this emphasis on equality, both in
+  virtue of the individual's humanity and status as a citizen, it may
+  come as a surprise that Kant does not extend this right to participate
+  in legislative processes\footnote{Kant does not make a direct claim of
+    what kind of mechanism is to facilitate the participation in
+    legislative processes, thus leaving it open to each individual
+    constitution to determine. However, his discussion does center
+    around the mechanism of \emph{voting}, therefore my discussion will
+    also treat the notion of legislative participation as synonymous
+    with a right to vote.} to women, many workers, and other groups,
+  despite their status as citizens. (\emph{MM}, 6:314) Jumbling the
+  puzzle pieces further, Kant insists on referring to these individuals
+  as citizens despite their disenfranchisement and introduces a
+  distinction between active and passive citizens to account for this
+  exclusion. (\emph{MM}, 6:314) \emph{Active} citizens with their right
+  to legislate is reserved for the citizens that Kant determines to
+  possess the attribute of \emph{independence}, while the rest are
+  termed passive citizens due to the \emph{dependent} nature of their
+  existence. (\emph{MM}, 6:314) Kant himself is aware of the apparent
+  contradiction of such a distinction between equals, noting that ``the
+  concept of a passive citizen seems to contradict the concept of a
+  citizen as such.'' (\emph{MM}, 6:314) However, Kant does no more than
+  provide a few examples of the categories of passive and active
+  citizenship to clear up the seeming contradiction; Kant's reserved
+  treatment of the distinction has generated a plethora of diverging
+  interpretations in recent scholarship. In this paper, I will attempt
+  to untie this interpretive knot by attempting to trace the distinction
+  back to the problem it is designed to solve. I hope to provide a
+  convincing account that shows how the distinction between active and
+  passive citizens is aimed at ensuring the \emph{conformity} of the
+  legislative authority within a state with an \emph{omnilateral will},
+  the a priori unified will of the people of the state. Without further
+  ado, let us first turn to fleshing out Kant's notion of citizenship
+  and its partition into active and passive categories.
+
+  As mentioned, a citizen of a state is for Kant a member of the state
+  who is united to give laws. (\emph{MM}, 6:314) These united members of
+  the state form a \emph{united will of the people}, and Kant claims
+  that ``the legislative authority can belong only to the united will of
+  the people.'' (\emph{MM}, 3:313) Thus, the question of who is
+  considered a citizen is tightly coupled with the question of what
+  constitutes legitimate legislation. Kant believes that this question
+  of legitimacy lies in the constitution of a united will of the people.
+  Let us return to this in a moment, after we have laid out his account
+  of the active and passive citizen.
+
+  Kant defines the citizen by its three essential attributes of
+
+  \begin{quote}
+  ``lawful \emph{freedom}, the attribute of obeying no other law than
+  that to which he has given his consent; civil \emph{equality}, that of
+  not recognizing among the \emph{people} any superior with the moral
+  capacity to bind him as a matter of right in a way that he could not
+  in turn bind the other; and third, the attribute of civil
+  \emph{independence}, of owing his existence and preservation to his
+  own rights and powers as a member of the commonwealth, not to the
+  choice of another among the people.'' (\emph{MM}, 6:314)
+  \end{quote}
+
+  Two of these attributes, lawful freedom and civil equality appear to
+  follow from the citizen's status as partaking in legislating. In being
+  co-author of laws passed by the legislative authority, the sole author
+  of binding laws in the state, the citizen appears to possess
+  \emph{lawful freedom} in virtue of being considered a citizen. In the
+  same manner, citizens also possess \emph{civil equality} in virtue of
+  their status as citizens, as their partaking in the legislative
+  authority places them as the highest authority. The same cannot be
+  said of the third attribute of \emph{independence} as it concerns the
+  means by which the citizen secures the needs of life. Thus, the
+  citizen's lawful freedom and civil equality appear to be
+  self-constituting through the act of bestowing citizenship while the
+  citizen's independence cannot be gained by merely being considered a
+  citizen. For Kant, it is this very attribute of independence that
+  necessitates the distinction between active and passive citizenship.
+  (\emph{MM}, 6:314)
+
+  Passive citizens are those who do not possess the attribute of
+  \emph{independence}, and therefore do not have ``the right to organize
+  {[}the state{]} or to cooperate for introducing certain laws{[}.{]}''
+  (\emph{MM}, 6:315) Importantly, Kant makes no distinction between
+  passive and active citizens regarding their protection \emph{under}
+  the law. Passive citizens are offered the same status as
+  \emph{subjects} under the state, and their designation as passive
+  citizens is ``in no way opposed to their freedom and equality \emph{as
+  human beings}{[}.{]}'' (\emph{MM}, 6:315) Thus, although active and
+  passive citizens are unequal in their rights to partake in
+  legislating, they are equally protected by and bound by these laws.
+
+  In addition to defining independence, Kant gives us a series of
+  examples to illustrate the attribute. The examples of dependent, and
+  thus passive, citizens include \emph{all} women and children,
+  apprentices, domestic servants, private tutors, landless farmers, and
+  workers who do not own the product resulting from their labor.
+  (\emph{MM}, 6:314-5) Examples of independent active citizens include
+  school teachers, civil servants, and workers who own both their means
+  of production and the products of their labor. (\emph{MM}, 6:315) To
+  bring out Kant's idea of independence, let us focus on three of the
+  examples given: servants, women, and workers.
+
+  Kant enfranchises \emph{civil} servants, while \emph{household}
+  servants are relegated to passive citizenship. (\emph{MM}, 6:314) He
+  appears to make this categorization on the grounds of the civil
+  servant being dependent on the state, whilst the household servant
+  relies on their employment by a particular individual. Similarly, Kant
+  appears to hold that all women are dependent on the choice of their
+  particular husbands in virtue of being a member of a
+  family.\footnote{Kant's disenfranchisement of women has been hotly
+    debated in recent scholarship, with some claiming that Kant was
+    motivated by his broader misogyny and that he makes the distinction
+    based on natural criteria, thus violating his core assertion of
+    human's innate right to freedom. Evidence of Kant's misogyny is
+    plenty, and Kant did argue for the disenfranchisement of women based
+    on natural criteria in his earlier essay \emph{Theory and Practice}
+    \autocite*{kantCommonSayingThat1996}. However,
+    \textcite[p.~14-7]{weinribKantCitizenshipUniversal2008} presents a
+    convincing argument that Kant's exclusion of women from active
+    citizenship is coherent with the distinction and the broader
+    position he develops in the ``Doctrine of Right''.} Kant's
+  differentiation between different groups of workers is the most
+  puzzling among his examples. Using two blacksmiths as examples Kant
+  writes: ``The blacksmith in India, who goes into people's houses to
+  work on iron with his hammer, anvil and bellows, as compared with the
+  European carpenter or blacksmith who can put the products of his work
+  up as goods for sale to the public{[}.{]}'' (\emph{MM}, 6:314-5) This
+  quote points towards two notable points. First, the dependence of the
+  blacksmith in India differs from the presumed dependence of household
+  servants and women in that it is a temporary relation between
+  particular individuals; the blacksmith in Kant's example would only
+  stay in someone's house until their work was completed. Second, the
+  European blacksmith is similarly \emph{dependent} on his customers for
+  the sale of his goods; each transaction consists of the interaction of
+  two particular individuals. Thus, Kant appears to allow for some
+  notion of dependence on others in his attribute of independence.
+  Whereas the blacksmith in India is dependent on the employer in
+  determining the specific result of the work, the European blacksmith
+  determines the \emph{end} result of his work \emph{not} by the choice
+  of particular customers, but by \emph{public} demand. Thus, the
+  European blacksmith is dependent on others, but on no
+  \emph{particular} other.
+  \textcite{vrousalisInterdependentIndependenceCivil2022} terms this
+  notion of independence underlying Kant's account of citizenship:
+  \emph{interdependent} independence. Let us now turn to the problem
+  that this distinction is designed to solve, and see why Kant sees the
+  notion of interdependent independence as crucial in resolving it.
+
+  One of the primary concerns of the ``Doctrine of Right'' is the
+  articulation of the conditions under which the free exercise of human
+  choice is possible. Kant terms such a condition a \emph{rightful
+  condition}. In providing a specific definition of a rightful
+  condition, Kant terms it the ``relation of human beings among one
+  another that contains the conditions under which alone everyone is
+  able to enjoy his rights.'' (\emph{MM}, 6:305-6) Kant argues that
+  there are two kinds of rights: \emph{innate} and \emph{acquired}
+  rights. There is only one innate right: the innate right to
+  ``\emph{freedom} (independence from being constrained by another's
+  choice), insofar as it can coexist with the freedom of every other in
+  accordance with a universal law{[}.{]}'' (\emph{MM}, 6:237) As
+  previously mentioned, every individual possess this inalienable innate
+  right to freedom in virtue of their humanity. (\emph{MM}, 6:237)
+  Acquired rights, on the other hand, require an act to establish, and
+  Kant argues that all rights concerning external relations are such
+  acquired rights. (\emph{MM}, 6:237) It is specifically the acquired
+  right to things, i.e.~property rights, that pose a problem for the
+  exercise of free human choice for Kant, and it is these property
+  rights that necessitate the departure from the state of nature for
+  Kant and the establishment of a rightful condition.
+
+  Kant presents a complicated argument for property rights and its role
+  in creating the conditions of possibility for external freedom, but an
+  outline of the main argument will suffice to understand the grounds of
+  legitimacy for legislative processes. The core premise of this
+  argument is that reason requires the possibility of all external
+  objects being an object of choice since without such a possibility
+  freedom would limit itself by depriving itself of objects of choice.
+  (\emph{MM}, 6:250) Thus, we are compelled by reason to establish the
+  necessary conditions for the rightful use of objects of choice.
+  (\emph{MM}, 6:250) As practical reason can only lay down formal laws,
+  reason cannot distinguish between objects on any other ground than
+  their possible use as objects of choice. (\emph{MM}, 6:250) In the
+  Kantian framework, an object can be an object of choice insofar as it
+  lies within the actors' power to employ it as such. (\emph{MM}, 6:213,
+  6:250) Thus, Kant argues that any object within the power of an
+  individual must be possible to acquire as one's property.
+
+  The problem of rightful possession occurs when we turn from its formal
+  requirement to applying it to particular objects. Whereas the
+  possibility of rightful possession of objects follows with
+  \emph{necessity} from pure practical reason, the rightful possession
+  of a particular object by a particular individual is \emph{contingent}
+  as \emph{pure} practical reason alone cannot determine which
+  individual rightfully possesses which object. (\emph{MM}, 6:306) Kant
+  formulates this problem as a question of the \emph{kind} of will that
+  is capable of necessitating these originally contingent property
+  relations. Kant argues that any exercise of an ``unilateral will
+  {[}\ldots{]} cannot put everyone under an obligation that is in itself
+  contingent; this requires a will that is \emph{omnilateral}, that is
+  united not contingently but a priori and therefore necessarily, and
+  because of this is the only will that is lawgiving.'' (\emph{MM},
+  6:263) It is the lack of an omnilateral will that defines the state of
+  nature for Kant, and it is the establishment of an omnilateral
+  legislative will that is the aim of moving from the state of nature
+  and into what Kant terms the \emph{civil} condition, as it is only
+  through such a civil condition that everyone can enjoy their rights.
+  Kant defines the \emph{state} as the whole of individuals in this
+  civil condition considered in relation to its members . (\emph{MM},
+  6:311) That is, the state gains its legitimacy from establishing an
+  omnilateral will that can ensure outer freedom by necessitating
+  ownership over particular objects of choice.
+
+  The state institutes such a rightful condition by the coordination of
+  the three authorities within it, consisting of the legislative,
+  executive, and judicial authorities. (\emph{MM}, 6:313) Kant explains
+  the manner of this coordination by likening it to what he terms a
+  \emph{practical} syllogism. This likening plays on several implicit
+  implications, and I fear that an attempt at fully untangling these
+  intricacies would bring us too far afield from our concern: how the
+  state can render contingent matters of right necessary. In their
+  in-depth commentary, \textcite[pp.~157-9]{byrdKantsDoctrineRight2010}
+  argues that the state necessitates contingent matters of right by
+  grounding the necessity in the law provided by the legislative
+  authority, the executive then provides the infrastructure necessary --
+  for instance, a property register in the case of property rights -- to
+  render these matters necessary, and finally it provides the capacity
+  to render concrete verdicts on these matters through the judicial
+  authority.
+
+  Although the initial problem of the capacity to necessitate contingent
+  matters of right has been resolved through the coordination of the
+  legislative authority with the other two authorities making up the
+  state, we have yet to establish much of a positive account of what
+  sort of legislator would be able to create laws that can necessitate.
+  Kant himself is rather frugal in his description of this legislator.
+  What we can glean is that it is an \emph{omnilateral will} that is
+  unified a priori, that it is the \emph{united will of the people}, it
+  can pass positive laws insofar as it is in conformity with natural
+  laws of freedom, and that the active--passive citizenship is to ensure
+  these conditions. (\emph{MM}, 6:263, 6:313-5, 6:???) Before moving to
+  my positive account of the legislator in the Kantian state, let us
+  turn to some accounts of the active--passive distinction and its role
+  in the legitimacy of the state in the contemporary literature.
+
+  Commentators such as \textcite{weinribKantCitizenshipUniversal2008}
+  and \textcite{daviesKantCivilSelfSufficiency2023} have forwarded
+  arguments that cast Kant's active--passive as a distinction made
+  primarily on pragmatic concerns about the influence wielded by some
+  individuals over others.
+  \textcite{weinribKantCitizenshipUniversal2008} argues that Kant
+  attempts to guard against two sources of private interests that could,
+  as he says, ``infect a person's contribution to the general will.
+  First, persons might vote in accordance with their private interests.
+  Second, persons might vote in accordance with another's private
+  interest.'' (p.~12)
+  \textcite[p.~12]{weinribKantCitizenshipUniversal2008} sees everyone as
+  being susceptible to the first form of privation of one's contribution
+  to the general will, however, the dependence of passive citizens
+  render them more susceptible to the second source of privation.
+  \textcite[p.~136,138]{daviesKantCivilSelfSufficiency2023} forwards a
+  similar view, where he identifies Kant's main concern in drawing the
+  active-passive distinction as eradicating corruption from the
+  legislative process. Presumably, individuals dependent on the choice
+  of another for their survival could be strongly \emph{inclined} to
+  accept a bribe and submit to the particular will of another. Thus, it
+  appears that both Weinrib and Davies hold Kant's main concern in
+  drawing the passive--active distinction to enforce a principle of one
+  effective vote per individual at the cost of the disenfranchisement of
+  large swaths of the people, but do not seem to care about the form of
+  agency underlying these votes.
+
+  \textcite{moranKantTravelingBlacksmiths2021} disagrees with readings
+  grounding Kant's distinction in imbalances of influence. In citing
+  Weinrib's seeming tolerance of voting according to private interests
+  insofar as it is one's \emph{own} interests,
+  \textcite{moranKantTravelingBlacksmiths2021} makes the point that
+  ``heteronomy is heteronomy no matter its source -- there is no Kantian
+  basis for thinking that there is a special way that those who are
+  dependent on others would be influenced by self-interest.'' (p.~114)
+  Moran's point is that Weinrib -- and by extension Davies -- misses an
+  important aspect of Kant's theory of agency by focusing too narrowly
+  on self-interested motives for voting. The role of an autonomous will,
+  not determined by self-interest but \emph{reason} itself, in Kant's
+  account of agency, is crucial in understanding his broader political
+  philosophy, and by implication his distinction between passive and
+  active citizens. \textcite{moranKantTravelingBlacksmiths2021} argues
+  that ``Kant's concerns {[}with regards to citizenship{]} have to do
+  with a person's \emph{ability} to participate in \emph{civil affairs}
+  without the help of a representative.'' (emphasis added, p.~118)
+  Importantly, this ability could have to do with a \emph{capacity} to
+  reason such as in the case of children, but for most of Kant's
+  examples, \textcite[p.~124]{moranKantTravelingBlacksmiths2021} take it
+  rather to be an issue of being able to be absent from one's
+  commitments to the extent necessary to participate in \emph{civil
+  affairs}. Thus, Moran argues that Kant makes the active-passive
+  distinction based on formal relations that preclude participation in
+  civil affairs.
+
+  Although the notions of \emph{reason}, \emph{the will}, and their
+  relation to civil affairs are crucial to Moran's interpretation of
+  citizenship, she does not work out how they are related. I hope to
+  throw some light on this relation by building on a constructivist
+  interpretation of \emph{reason} in Kant's philosophy, as advanced by
+  Onora O'Neill \autocite*{oneillConstructionsReasonExplorations1990} in
+  her book \emph{Constructions of Reason}, and argue that reason, and
+  thus the possibility of a legitimate legislative will is constructed
+  through the interactions of interdependently independent individuals
+  in a civil society. To develop this account, let us first turn to
+  Kant's notion of \emph{the will}.
+
+  Kant gives us two separate definitions of \emph{the will} in the
+  \emph{Metaphysics of Morals}. (\emph{MM}, 6:213, 6:226) Although they
+  place their emphasis differently, they are both occupied with the
+  relation between the will and choice, as well as equating the will
+  with \emph{practical reason} and restricting the will to a role as
+  \emph{legislator} in action. Human choice for Kant ``is a choice that
+  can indeed be \emph{affected} but not \emph{determined} by impulses,
+  and is therefore of itself (apart from an acquired proficiency' of
+  reason) not pure but can still be determined to actions by pure
+  will.'' (\emph{MM}, 6:213) A choice where the affective powers of
+  private interests, impulses, and inclinations have been overcome by
+  the will and thus determined by practical reason is considered a
+  \emph{free} choice. (\emph{MM}, 6:213) It is the conditions of
+  possibility for the exercise of such free choices by all human beings
+  in union that Kant seeks to establish in the ``Doctrine of Right''
+  through the notion of a rightful condition. If the will \emph{is}
+  practical reason and choice is free only if determined by practical
+  reason itself, it can appear to render the issues Kant attempts to
+  tackle in the ``Doctrine of Right'' non-issues from the get-go. Posing
+  the questions of the compatibility of human beings' exercise of free
+  choice, and the question of the unification of the will of the people
+  into a legislative body, both appear to reduce to \emph{a question of
+  the compatibility and unity of practical reason with itself};
+  questions that could not be taken as real issues without challenging
+  the notion of rationality itself. However, Kant's treatment of these
+  questions does not signal a belief in the incompatibility of
+  individual human beings' rationality. Rather, it signals an attempt at
+  not dogmatically assuming the authority of reason but expecting reason
+  ground its own authority.
+
+  According to O'Neill
+  \autocite*{oneillConstructionsReasonExplorations1990}, Kant views
+  reason as something that ``may be (in whole or in part)''in'' each
+  participant, but it cannot be discovered by introspection: Kant
+  insists that we are opaque, not transparent, to ourselves.'' (p.~7)
+  This inaccessibility of reason renders direct appeals to its authority
+  mute. Furthermore, it allows us to accept the seeming plurality of
+  modes of thought we encounter, without having to reduce rationality to
+  such a plurality. By analyzing the political metaphors that Kant
+  employs throughout the \emph{Critique of Pure Reason} to ground the
+  authority of reason in both its theoretical and practical matters,
+  O'Neill \autocite*{oneillConstructionsReasonExplorations1990} claims
+  ``that reason's authority must {[}\ldots{]} be seen as a
+  \emph{practical and collective task}, like that of constituting
+  political authority.'' (p.~18) That is, it is the practical and
+  collective task of establishing a ground for such appeals to reason
+  without an antecedent coordinate that could serve as a fixed starting
+  point. \autocite[pp.~16-8]{oneillConstructionsReasonExplorations1990}
+  And O'Neill is perhaps phrasing herself too timidly in claiming that
+  this problem is \emph{like} the problem of constituting political
+  authority, rather it \emph{is} this very problem itself.
+
+  O'Neill argues that such an establishment of reason's authority can
+  only take place through a continuous self-recursive process on the
+  model of a debate or tribunal where claims of reason are continuously
+  tested by a community.\footnote{In the interest of accuracy, we should
+    note that this specifically holds for \emph{finite} rational beings
+    such as human beings.}
+  \autocite[p.~21,46]{oneillConstructionsReasonExplorations1990} O'Neill
+  stresses especially two aspects of such a tribunal of reason. First,
+  is the importance of tolerance for \emph{public} uses of reason, which
+  means not only the use of reason in public but also the lack of an
+  appeal to any other authority than reason itself.\footnote{The notion
+    of the public use of reason does not feature heavily in the
+    ``Doctrine of Right'', however, it is a central concept in many of
+    Kant's other writings on political philosophy -- such as
+    \emph{Towards Perpetual Piece} \autocite*{kantPerpetualPeace1996} --
+    and much more could be said of it and its importance in establishing
+    the authority of reason and by extension political authority.}
+  \autocite[pp.~34-42]{oneillConstructionsReasonExplorations1990} Not
+  only is toleration of uses of reason that live up to the standard of
+  publicity crucial, but also toleration of \emph{nascent} public uses
+  of reason as to allow this tribunal of reason to get off the ground in
+  the first place. Second, is the importance of the \emph{independence}
+  of the participants so that they can speak in their \emph{own} voice.
+  \autocite[p.~46]{oneillConstructionsReasonExplorations1990}
+  Communication presupposes a plurality of participants, thus without
+  independent participants, there could be no tribunal of reason in the
+  first place.
+  \autocite[p.~46]{oneillConstructionsReasonExplorations1990} Although
+  O'Neill herself never makes the connection, this account of the ground
+  of reason's authority through the \emph{public} debate between
+  \emph{independent} individuals describes principles that make up the
+  core of many theories of the \emph{public sphere} and its role in
+  political legitimacy. Having established the grounds of political
+  authority as lying in the public sphere, let us now retrace this
+  ground back to the initial question of Kant's distinction between
+  active and passive citizens, and what this grounding means for their
+  equality.
+
+  We started by questioning Kant's seemingly contradictory claim of
+  equality between citizens who could and could not participate in
+  legislative processes. In tracing out the initial requirement for
+  political authority, we saw that Kant required what he termed an
+  omnilateral will, an \emph{a priori} united will of the people, to
+  establish a legitimate political authority. This only further
+  entrenched the appearance of an inherent inequality between active and
+  passive citizens as only active citizens were allowed the right to
+  determine which laws were compatible with such an omnilateral will.
+  However, in emphasizing the identity of the will -- both in an
+  individual as well as a collective sense -- with practical reason, we
+  can see that the constitution of an omnilateral will is not so much a
+  problem of voting rights, but rather of the conditions that constitute
+  the authority of reason itself.\footnote{Such a reading also helps
+    make sense of Kant's claim that the omnilateral will is united
+    \emph{a priori}, a form of unity that would be hard to explain by an
+    appeal to the contingent matter of casting votes.} Crucially, this
+  authority is constructed through the activity of a public sphere in
+  civil society. Thus, the main concern of equal representation in
+  politics becomes the conditions of participating in the public sphere,
+  and ensuring the compatibility of legislation with the verdicts
+  generated in this sphere. We could also, perhaps somewhat
+  speculatively, argue that Kant only enfranchises the
+  \emph{interdependently independent} in an attempt to ensure the
+  compatibility of legislation with the verdicts of a omnilateral will,
+  since such independence ensures a capacity to also speak
+  independently, and thus participate in the public sphere that grounds
+  this omnilateral will.\footnote{Reducing the function of active
+    citizenship to ensure the \emph{compatibility} of legislation with
+    the verdict of the public sphere could help to explain Kant's
+    tolerance of monarchy and autocracy beyond his arguments against
+    revolution. (see \emph{MM} 6:320-2,6:338-9) If the public sphere is
+    the central arena of political representation, a king or nobility
+    could ensure political legitimacy in line with a democratic form of
+    government by enacting laws based on the verdicts generated in the
+    public sphere.} Notably, in shifting the question of equality to the
+  public sphere, we are also complicating it. If the question of
+  equality could be answered by seeing who is enfranchised, it could
+  appear to be a simple exercise in counting. However, as liberal
+  theories of the public sphere have shown \autocite[see
+  e.g.][]{habermasCivilSocietyPublic2008}, working out the conditions of
+  efficient participation in the public sphere is a complicated matter.
+  Weinrib's worry about an individual's influence over others, Davies'
+  worry about corruption, and Moran's more general worry about a general
+  ability to participate can be seen as genuine challenges to a
+  well-functioning public sphere. I would like to close this paper by
+  leaving open the question of what constitutes the conditions of
+  participating in the public sphere. Kant's distinction between the
+  European and Indian blacksmiths was likely influenced by the birth of
+  the public sphere in European coffee houses. If we find Kant's
+  argument based on property, freedom, reason, and authority convincing,
+  we might still be compelled to reconsider his account of political
+  participation by the large shifts in both dominant forms of economic
+  relation and modes of communication since Kant walked the streets of
+  Königsberg.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

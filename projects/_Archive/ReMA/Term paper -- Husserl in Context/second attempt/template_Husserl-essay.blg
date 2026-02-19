@@ -1,0 +1,19 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'template_Husserl-essay.blg'
+[147] biber:342> INFO - === Thu Jan  8, 2026, 17:10:10
+[172] Biber.pm:421> INFO - Reading 'template_Husserl-essay.bcf'
+[326] Biber.pm:1002> INFO - Found 1 citekeys in bib section 0
+[362] Biber.pm:4487> INFO - Processing section 0
+[379] Biber.pm:4678> INFO - Looking for bibtex file '/home/sfgartland/windows/Users/sfgar/Documents/Study/_KU Leuven/KU Leuven Classes Notes/Lec - Husserl in Context/Essay Drafts/second attempt/husserl_final_essay.bib' for section 0
+[382] bibtex.pm:1713> INFO - LaTeX decoding ...
+[399] bibtex.pm:1519> INFO - Found BibTeX data source '/home/sfgartland/windows/Users/sfgar/Documents/Study/_KU Leuven/KU Leuven Classes Notes/Lec - Husserl in Context/Essay Drafts/second attempt/husserl_final_essay.bib'
+[477] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[478] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[478] Biber.pm:4307> INFO - Sorting list 'apa/apasortcite//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[478] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[490] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[491] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[491] Biber.pm:4307> INFO - Sorting list 'apa/global//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[491] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[494] bbl.pm:676> INFO - Writing 'template_Husserl-essay.bbl' with encoding 'UTF-8'
+[497] bbl.pm:779> INFO - Output to template_Husserl-essay.bbl

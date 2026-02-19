@@ -1,0 +1,238 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+\usepackage{ragged2e}
+\RaggedRight
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Analytical Report/Summary: Chakrabarty, D. (2009). The Climate of History: Four Theses. Critical Inquiry, 35(2), 197--222. https://doi.org/10.1086/596640},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+%\usepackage{xcharter} % Sets font
+\usepackage{mathptmx}
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For word spacing
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Analytical Report/Summary: Chakrabarty, D. (2009). The Climate of
+History: Four Theses. Critical Inquiry, 35(2), 197--222.
+https://doi.org/10.1086/596640}
+\author{Severin Gartland}
+\date{11.04.2023}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{EXFAC03-HUM}
+    \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{Referansestil: APA 7}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  \noindent Dipesh Chakrabarty
+  \autocite*{chakrabartyClimateHistoryFour2009} claims that in order to
+  deal with the incoming climate crisis we will need to reject the
+  age-old division between the natural sciences and human history and
+  rather put the two sides into dialogue with one-another. More
+  precisely, he believes that we will need to put \emph{critiques of
+  global capitalism} in dialogue with \emph{an understanding of
+  humans-as-species}. He presents his argument in the form of four
+  thesis where the last three follow from the first. I will here present
+  an analysis of his argument based on this four-theses structure.
+
+  Before moving to Chakrabarty's four thesis, I would like to state two
+  presuppositions Chakrabarty makes for his argument: (1) discussions
+  about globalization and climate change have both been present for some
+  time, however they have run in isolation from each other.
+  \autocite[p.~198-200]{chakrabartyClimateHistoryFour2009} (2) Climate
+  change is happening, and will result in a climate crisis.
+  \autocite[p.~200-201]{chakrabartyClimateHistoryFour2009} I will not
+  elaborate further on these presuppositions as Chakrabarty puts forth
+  these statements as presuppositions, thus only gives brief arguments
+  in support of them. However, we will have to accept them for the rest
+  of his arguments to have any soundness.
+
+  Chakrabarty's \autocite*[p.~201]{chakrabartyClimateHistoryFour2009}
+  first thesis hold that the fact that emissions produced by humans,
+  i.e.~anthropogenic emissions, has caused climate change leads to the
+  collapse of the distinction between \emph{natural history} and
+  \emph{human history}. To show this he describes \emph{human
+  histories'} relation to nature to be based on a view of nature as
+  either (1) nature is a constant unchanging backdrop to \emph{human
+  history}, or (2) nature is active and changing, however its movements
+  are still cyclical, ever-recurring.
+  \autocite[p.~204-205]{chakrabartyClimateHistoryFour2009} Holding
+  Chakrabarty's second assumption -- that climate change is real -- we
+  can see how these two views of nature becomes untenable. Chakrabarty
+  \autocite*[p.~206]{chakrabartyClimateHistoryFour2009} thus argues that
+  humans have become \emph{geological agents} -- agents who take an
+  active role in shaping the planets' geology. Given the view of humans
+  as actively shaping nature, he has shown how the distinction between
+  \emph{natural history} and \emph{human history} has collapsed.
+
+  Thus, Chakrabarty has shown that the division between \emph{natural
+  history} and \emph{human history} is untenable when faced with climate
+  change. Given that his goal is to show how we need to integrate
+  natural sciences and human history he will need to show what can be
+  gathered of use from each of these histories after the collapse of the
+  distinction, then show how these left-overs can be put together to
+  find a solution to the problem of climate change.
+
+  Chakrabarty \autocite*[p.~207]{chakrabartyClimateHistoryFour2009}
+  presents human histories of the last 350 years to orbit around the
+  concept of \emph{freedom}. Freedom is for Chakrabarty
+  \autocite*[p.~207-208]{chakrabartyClimateHistoryFour2009} an empty
+  concept into which us humans can put our aspirations and ideals, which
+  then gives us a goal to work towards. To understand the standing of
+  these kinds of histories Chakrabarty asks what underpins
+  \emph{freedom}. What Chakrabarty
+  \autocite*[p.~208]{chakrabartyClimateHistoryFour2009} find to underpin
+  these histories of freedom is non-renewable energy sources. Human
+  histories -- which in the last 350 years have largely been histories
+  of freedom -- are thus qualified by non-renewable energy sources. It
+  is precisely this use of non-renewable energy sources that have given
+  humans the status of \emph{geological agents}. By this relation
+  between humans as geological agents and freedom Chakrabarty
+  \autocite*[p.~207-208]{chakrabartyClimateHistoryFour2009} shows there
+  to be an imperative to integrate the natural history involving humans
+  as geological agents and human histories of freedom if we are to keep
+  our narrative of freedom.
+
+  For Chakrabarty the question of \emph{which} histories to integrate
+  still remains. He posits critiques of global capitalism as the
+  candidate for the history of freedom, and humans as a species as the
+  candidate for the natural history. Critiques of global capitalism is a
+  relevant history of freedom given global capitalism's undeniable role
+  in climate change.
+  \autocite[p.~212]{chakrabartyClimateHistoryFour2009} Chakrabarty's
+  \autocite*[p.~217]{chakrabartyClimateHistoryFour2009} main argument
+  for choosing a history of humans as a species is the inter-connection
+  of all life on earth \emph{as species}, and by extension, the
+  importance of \emph{life-as-species} for the challenges of climate
+  change. Human's partake in this interconnected web of species \emph{as
+  a species}. To fully understand the consequences of climate change we
+  therefor need to understand ourselves \emph{as species}.
+  \autocite[p.~217]{chakrabartyClimateHistoryFour2009} Thus, Chakrabarty
+  has locked down what kinds of histories exactly he sees a need to
+  integrate.
+
+  Bringing in the notion of species into history brings into question if
+  what we are doing \emph{is history} anymore. Chakrabarty's handling of
+  this working at the periphery of history serves two functions: (1) to
+  affirm that what we do can still be called history in some sense, and
+  (2) shows that what we are doing by integrating the two histories in
+  fact creates something novel, something with untapped potential. Thus
+  supporting his thesis stated above.
+
+  As for point (1) -- affirming that this is still history in some sense
+  -- Chakrabarty juxtaposes a history of humans-\emph{as-species} with
+  the humanist view of history as generating meaning through the
+  experience of being in a time. As humans-as-species is a concept, it
+  does not make sense to talk of experiencing a time \emph{as-species}.
+  \autocite[p.~220]{chakrabartyClimateHistoryFour2009} Histories of
+  humans-as-species thus seems to be in conflict with what history
+  \emph{is} according to the humanist tradition. Rejecting histories of
+  humans-as-species on this basis is flawed according to Chakrabarty
+  \autocite*[p.~221]{chakrabartyClimateHistoryFour2009} given that we
+  \emph{need} to view humans \emph{as a species} to make sense of the
+  current climate crisis. The humanist conception of history will come
+  short because ``climate change is an unintended consequence of human
+  actions''. \autocite[p.~221]{chakrabartyClimateHistoryFour2009} Thus,
+  we need new methods of doing history for it to useful for us.
+
+  Point (2) -- integrating humans-as-species into our history creates
+  something new -- brings us to the heart of Chakrabarty's justification
+  for his thesis: we should integrate the two kinds of history \emph{in
+  order to solve the problem of climate change}. Humans-as-species can
+  function as a new universal for us to understand ourselves through.
+  \autocite[p.~221-222]{chakrabartyClimateHistoryFour2009} That is,
+  \emph{humans-as-species} can be the lens through which we interpret
+  human events, thus being the lens through which we write our future
+  history. This as an alternative to using, e.g., \emph{capital} as the
+  universal, as it is in critiques of global capitalism.
+  \autocite[p.~222]{chakrabartyClimateHistoryFour2009} Understanding
+  ourselves \emph{through} the concept of species will make us able to
+  deal with the challenge of climate change. In addition to this, it
+  also provides us for a means of self-understanding that allows us to
+  coordinate global politics \emph{without} a common identity
+  \autocite*[p.~222]{chakrabartyClimateHistoryFour2009}, which would not
+  be possible through e.g., critiques of global capitalism which centers
+  around an identity of socialism.
+
+  Chakrabarty has shown how we need to integrate critiques of global
+  capitalism with an understanding of humans--as--species in order to
+  both be able to write a history that makes sense when humanity is
+  faced with climate change, and to deal with the challenges that
+  climate change brings with it. He has done this by first showing how
+  the distinction between natural science and human history breaks down
+  in the face of climate change. From there, he has introduced problems
+  that traditional histories of freedom faces in light of climate
+  change, giving us an imperative to integrate new perspectives. He then
+  moved on to giving reasons for \emph{humans-as-species} should fill
+  that role alongside critiques of global capitalism. To wrap up,
+  Chakrabarty argued for this newly integrated form of history still
+  belonging to the field of history, and what potential lay latent in it
+  as a form of history.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

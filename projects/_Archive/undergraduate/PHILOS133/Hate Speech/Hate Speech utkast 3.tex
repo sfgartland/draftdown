@@ -1,0 +1,313 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Legislating Against Hate Speech: An Argument for Not Losing Our Identities in the Process},
+        pdfauthor={Student: 3039698287},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Legislating Against Hate Speech: An Argument for Not Losing Our
+Identities in the Process}
+\author{Student: 3039698287}
+\date{11.12.2023}
+
+% TODO add a nocite option
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+        \fancyfoot[R]{Citation style: APA 7}
+        \fancyfoot[C]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{PHILOS133 -- Assignment 2 (prompt 6)}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Freedom of speech is one of the integral building blocks of
+  well-functioning democratic societies. What forms of speech should be
+  protected under the principle of freedom of speech is a controversial
+  issue. Hate speech is a form of speech that often is argued to fall
+  outside the scope of freedom of speech protections. Waldron
+  \autocites*[p.~4-5]{waldronApproachingHateSpeech2014}[p.~105]{waldronProtectingDignityProtection2014}
+  \footnote{The two references to Waldron made throughout this paper are
+    from the same book, it might have made sense to reference the book
+    as one to emphasize that they belong to the same work and that I am
+    referencing them as one work. However, to emphasize that I am
+    \emph{only} considering his argumentation in these two chapters, and
+    not the rest of the book, I have chosen to cite the two chapters as
+    individual sources.} argues that \emph{hate speech} falls outside of
+  this scope since its defining characteristic is its ability to exclude
+  individuals from social and political life and causing harm to its
+  targets by design. Waldron does not see causing harm as a sufficient
+  reason for suppressing speech. Rather, he proposes a distinction
+  between speech that harms the \emph{dignity} of the individual and
+  speech that harms the individual by causing \emph{offense}. Waldron
+  argues that legislation against the former is legitimate, and against
+  the latter would be harmful to democratic societies. In this paper, I
+  will reconstruct his argument for this conclusion and expand on what
+  he means by the terms \emph{dignity} and \emph{offense}. Having done
+  so I will argue that this distinction fails to protect marginalized
+  individuals that lack the resources to defend their legitimate social
+  identities. Let us first turn to the two forms of harm discussed by
+  Waldron.
+
+  The two forms of harm and their interrelatedness are well illustrated
+  by an example of someone incurring both.
+  \textcite[p.~1-2]{waldronApproachingHateSpeech2014} gives us the
+  example of a Muslim father and son, out on a walk, who encounter an
+  Islamophobic phrase written on a wall. The son, sensing an uneasiness,
+  asks his father what the writing on the wall means. It would be
+  plausible to assume that the father is \emph{offended} by the
+  Islamophobic message. Both of these forms of harm could be
+  characterized as \emph{subjective}; they are felt by the father and
+  son. In addition to this subjectively felt harm, the Islamophobic
+  message causes another form of harm to the father and son. It portrays
+  them as lesser than others in virtue of being Muslims; it portrays
+  them as individuals who \emph{should not} participate in society on an
+  equal footing with others. Waldron refers to the social standing being
+  harmed as \emph{dignity}. Such harm can be characterized as
+  \emph{objective}; it concerns how others perceive the victim, not how
+  the victim perceives themselves. Thus, \emph{offense} is a
+  \emph{subjective} form of harm, whilst harm caused to an individual's
+  \emph{dignity} is \emph{objective}. Before moving on to Waldron's
+  argument for legislating against one and not the other, I wish to
+  expand on just \emph{what} he is referring to as dignity.
+
+  Waldron does not give a complete account of \emph{what} he thinks
+  dignity \emph{is}; he refrains from both endorsing or creating any
+  substantive theory of what dignity is. Instead of defining it, he
+  urges us to understand it from the work it is doing in his argument.
+  \autocite[p.~139]{waldronProtectingDignityProtection2014} In other
+  words, Waldron gives us a functional definition of \emph{dignity}. In
+  Waldron's argument, dignity is the sort of recognition we confer upon
+  each other so that we can participate in social and political
+  processes on an equal footing with each other. \autocite[p.~108-9,
+  130]{waldronProtectingDignityProtection2014} This enabling feature of
+  \emph{dignity} is what drives Waldron's argument for legislating
+  against speech that harms it -- let us now turn to this argument.
+
+  Waldron \autocites*[p.~106, 132,
+  142]{waldronProtectingDignityProtection2014}[p.~4,6-7]{waldronApproachingHateSpeech2014}
+  builds his argument on the idea of (1) the public good of
+  \emph{inclusiveness}, and the connected idea of (2) \emph{individual's
+  right} to partake in society on an equal footing with
+  others.\footnote{It can be questioned whether or not these two
+    aspects, inclusiveness, and the individual's right, are distinct or
+    are reducible to each other. This question would raise interesting
+    problems about the relation between public goods and individual
+    rights. However, I do not see such a discussion as contributing much
+    to my overarching argument so I will not enter into it here.}
+  \textcite[p.~111, 132]{waldronProtectingDignityProtection2014} claims
+  that these two ideas are integral to securing a well-functioning
+  democracy. I will accept this claim at face value for the sake of this
+  paper. Having accepted this claim, I will claim that his conclusion
+  that dignity legitimately deserves legal protection falls out of the
+  functional nature of Waldron's definition of dignity; for Waldron,
+  dignity is what enables (1) and (2). So far, Waldron's argument has
+  not been very substantive, it has followed from definition. The meat
+  of his argument comes with his argument in favor of allowing speech
+  that causes \emph{offense} but not \emph{indignity}.
+
+  \textcite[p.~118-121]{waldronProtectingDignityProtection2014} holds
+  the view that for something to hurt an individual's \emph{dignity} it
+  has to be an attack on the person; critiquing a belief or system of
+  beliefs does not constitute an attack on an individual's
+  \emph{dignity}. That is not to say that such criticism cannot cause
+  harm, it often does by, e.g., \emph{offending} individuals who hold
+  said belief to be true.
+  \autocite[p.~119-120]{waldronProtectingDignityProtection2014} Thus
+  Waldron argues that speech that \emph{merely} causes offense does not
+  fall under the protection that is afforded to an individual's dignity.
+  Furthermore, it is important to carefully delineate the two forms of
+  harm in legislation as laws that would protect us from subjective
+  harms such as \emph{offense} would hamper our ability to freely debate
+  beliefs. \autocite[p.~120-1]{waldronProtectingDignityProtection2014}
+  It is as important to protect our ability to freely debate beliefs as
+  it is to protect the public good of inclusiveness and our rights to
+  partake in society on an equal footing with others.
+  \textcite[p.~120]{waldronProtectingDignityProtection2014} acknowledges
+  that delineating between these two forms of harmful speech is easier
+  said than done. He rejects that it can be made with any clear
+  theoretical precision, rather, he proposes to look for solutions from
+  legislative bodies in Europe that have grappled with such problems for
+  a number of decades already.
+  \autocite[p.~12]{waldronApproachingHateSpeech2014} Despite it being a
+  difficult problem, Waldron sees such a delineation as crucial to
+  upholding a functioning democracy, as the harms caused by the wrong
+  form of legislation would hamper essential aspects of a democratic
+  society.
+
+  Thus far we have seen how Waldron has made a distinction between
+  harming \emph{dignity} and causing \emph{offense}, a distinction
+  between subjective and objective harms that can be incurred from
+  speech. Speech causing \emph{indignity} should be banned due to it
+  hampering the equal participation of individuals in social and
+  political processes. Speech causing \emph{offense} should be protected
+  as banning it would hamper societies' ability to debate beliefs. I
+  will now move on to questioning the efficacy of Waldron's distinction
+  on the basis of the kind of personal identity it presupposes. Before
+  moving to my critical argument, I will therefore expand upon Waldron's
+  reflections on personal identity and the borders of its legitimacy.
+
+  The individual whose dignity is to be protected according to Waldron's
+  argument is an \emph{abstract} one, his notion of dignity only
+  references what we all have in common as individuals, not the
+  \emph{concrete} aspects which differentiate us. An important component
+  of what differentiates us is the beliefs we identify with. Let me
+  illustrate with an example. A Muslim would be \emph{an} individual
+  even if he were to rid himself of his religious beliefs, however, he
+  would no longer be \emph{that} individual. By holding that a
+  distinction between criticism of belief and attacks on the individual
+  is possible, Waldron \emph{necessitates} a view of the individual as
+  having a contingent relation to their beliefs, which beliefs they
+  happen to hold do not change who they are \emph{as} an individual; it
+  \emph{necessitates} an \emph{abstract} individual. This raises the
+  question of what kind of individuality we ought to protect. Are we
+  content with being protected as \emph{an} abstract individual, or do
+  we wish to be protected as \emph{the} concrete individual we currently
+  are? I will refer to this problem as the problem of
+  \emph{identification with beliefs}.
+
+  \textcite[p.~131]{waldronProtectingDignityProtection2014} deals with
+  this problem of \emph{identification with beliefs} in his discussion
+  on \emph{identity politics}. There, he acknowledges the problem of
+  delineating between criticism of belief and attacks on individuals in
+  the face of individuals identifying with beliefs. His solution to the
+  problem is to emphasize the responsibility of the individual in
+  choosing which beliefs to identify with; in other words, to limit the
+  scope of one's identity.
+  \autocite[p.~131-133]{waldronProtectingDignityProtection2014} In
+  principle, I do not disagree with this claim; one ought not to inflate
+  one's identity unnecessarily as what one identifies with places real
+  constraints on the ways others can act. I do however disagree with his
+  placement of the imperative on the individual; in his view, it is the
+  individual's responsibility to limit the beliefs that they identify
+  with. By placing the responsibility on the individual, Waldron in
+  effect creates a unidirectional pressure towards deflating our
+  identities -- the less they encompass the better. I claim that this
+  pressure is disproportionally excreted on already marginalized groups.
+  In virtue of being marginalized, the beliefs underpinning their
+  identities are already under assault from the rest of society.
+  Furthermore, they tend to have few resources to defend these beliefs
+  from their critics. Let us turn to a concrete example of such a
+  marginalized group to better illustrate what I am aiming at.
+
+  Individuals identifying as transsexual -- individuals who identify as
+  a different gender than the one assigned at birth -- have
+  historically, and currently, been a heavily marginalized group in US
+  society. The belief that one could be another gender itself has also
+  been heavily criticized by a number of both marginalized as well as
+  dominant actors in the public discourse. From the viewpoint of
+  Waldron, attacks on transsexual individuals are illegitimate, but
+  criticisms of associated beliefs are seen as legitimate; they might
+  cause harm as in \emph{offense}, but that is the price we pay for
+  sustaining a functioning democracy. However, I would claim that such
+  criticism also affects the dignity of individuals identifying as
+  transsexual by undermining the legitimacy of their identity. A
+  opponent could counter that if this belief is to function as the basis
+  of a social identity, it ought to be defendable with good reasons in a
+  rational debate. I do not disagree with such a claim, however, certain
+  groups might not have the resources available to defend beliefs
+  integral to their identities. In such cases, we ought to extend
+  protection to such marginalized groups from being dominated in what
+  will inevitably become a one-sided debate. If we fail to extend such
+  protection, marginalized individuals will only be protected as
+  \emph{someone}, and not as \emph{themselves}.
+
+  Thus I claim that Waldron's distinction between offense and dignity
+  fails to protect marginalized individuals' ability to be themselves. I
+  hold that these individuals' concrete identities should be afforded
+  protection. I have not argued for this right in this paper due to
+  space constraints. I would like to end my paper by emphasizing that
+  what I am arguing for is not an outright ban on the criticism of
+  certain beliefs. Rather, I am arguing that drawing a hard line between
+  attacking an individual and criticizing their beliefs can not be made
+  due to the importance of certain beliefs to our identities.
+  Furthermore, such a division is problematic as it disadvantages
+  marginalized groups as they often lack the resources to defend their
+  beliefs. I am not arguing that the offense--dignity distinction is
+  untenable, but rather that it is \emph{unproductive}, legislation
+  based on such a distinction fails to sufficiently protect the concrete
+  individuality of marginalized individuals.
+
+
+  
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+
+\end{document}

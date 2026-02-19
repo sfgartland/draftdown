@@ -1,0 +1,285 @@
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% \usepackage{hanging}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlist{label=\raisebox{0.5ex}{\rule{1.7em}{.4pt}}}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{amssymb}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.2} % For Microsoft Word like spacing
+
+\title{Research Paper Bibliography}
+\author{Severin Gartland}
+\date{31.10.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thetitle}
+}
+\pagestyle{plain}
+\setlength{\headheight}{15pt}
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+
+\addbibresource{./primary-literature.bib}
+\addbibresource{./secondary-literature.bib}
+\addbibresource{./supplementary-literature.bib}
+
+
+
+% --- New environments for annotated bibliography ---
+
+% Define a temporary length variable for the hangparas environment
+\newlength{\hangparasvspace}
+
+\newenvironment{hangparas}[2]{%
+  % #1 = indent amount, #2 = vspace after
+  % Save the vspace amount, as #2 is not available in the \end part
+  \setlength{\hangparasvspace}{#2}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\itemindent}{-\leftmargin}%
+    \setlength{\listparindent}{\leftmargin}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+  }%
+  \item[] % Start the single item
+}{%
+  \end{list}%
+  % Use the saved length variable
+  \vspace{\hangparasvspace}%
+}
+
+% Define a length for the spacing *between* entries
+\newlength{\bibentrysep}
+\setlength{\bibentrysep}{1.4em} % You can change this one value!
+
+% 1. The main WRAPPER environment for one bibliography entry
+%    Its only job is to add the vertical space *after* the entry.
+\newenvironment{bibentry}{%
+  \par\addvspace{\topsep}%
+}{%
+  \par\addvspace{\bibentrysep}% Add the standard space at the end
+}
+
+% 2. A helper COMMAND for the main citation
+%    This runs your 4em hanging-indent \fullcite
+\newcommand{\custombibcite}[1]{%
+  \begin{hangparas}{2em}{0pt} % Use 0pt vspace, bibentry handles it
+    \fullcite{#1}
+  \end{hangparas}
+}
+
+% 3. A helper ENVIRONMENT for the annotation
+%    This wraps your comment/list in the 1.2em indent
+\newenvironment{bibannotation}{%
+  \begin{list}{}{%
+    % Set the indentation for the entire annotation block
+    \setlength{\leftmargin}{3em}%  <-- Set your desired annotation indent here
+    \setlength{\listparindent}{0pt}% 
+    % Remove all other vertical spacing
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+  }%
+  \item[] % Start the content
+}{%
+  \end{list} % End the list
+}
+% --- End of new environments ---
+
+
+\begin{document}
+
+\begin{refsection}
+  \section{Primary Literature}
+
+  \begin{bibentry}
+    \custombibcite{stieglerTechnicsTime11998}
+  \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{stieglerTechnicsTime22009}
+    \begin{bibannotation}
+      \emph{Especially focusing on:}
+      \begin{itemize}[leftmargin=4em]
+        \item Chapter 3: The Industrialization of Memory
+        \item Chapter 4: Temporal Object and Retentional Finitude
+      \end{itemize}
+
+    \end{bibannotation}
+  \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{stieglerTechnicsTime32011}
+    \begin{bibannotation}
+      \emph{Especially focusing on:}
+      \begin{itemize}[leftmargin=4em]
+        \item Chapter 1: Cinematic Time
+        \item Chapter 2: Cinematic Consciousness
+        \item Chapter 3: \emph{I} and \emph{We}: The American Politics of Adoption
+        \item Chapter 5: Making (the) Difference
+      \end{itemize}
+
+    \end{bibannotation}
+  \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{stieglerNewIndustrialTemporal2001}
+    \begin{bibannotation}
+      Exploratory work on digital technologies from the infancy of the internet.
+    \end{bibannotation}
+  \end{bibentry}
+
+  % \begin{bibentry}
+  %   \custombibcite{stieglerOrganologyDreamsArchiCinema2016}
+  %   \begin{bibannotation}
+  %     I guess interesting in its relation to cinema's effect on protension
+  %   \end{bibannotation}
+  % \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{stieglerTranscendentalImaginationThousand2018}
+    \begin{bibannotation}
+      Re-engaging with the Kantian transcendental imagination, spes. critical theory's use of it in critiquing mass culture. Relevant for engaging with networked technical systems as transcendental.
+    \end{bibannotation}
+  \end{bibentry}
+
+  % \printbibliography[title={Primary Literature}]
+\end{refsection}
+
+
+\begin{refsection}
+  \section{Secondary Literature}
+
+  \begin{bibentry}
+    \custombibcite{huiWhatDigitalObject2013}
+  \end{bibentry}
+
+
+  \begin{bibentry}
+    \custombibcite{huiExistenceDigitalObjects2016}
+    \begin{bibannotation}
+      \begin{itemize}
+        \item "Chapter 3: The Space of Networks" and "Chapter 4: The Time of Technical Systems" deals with the form of relations digtial objects sustain, and the forms of spatiality and temporality these manners of relating make possible. 
+        \item "Chapter 6: Logic and Time" introduces the notion of tertirary protention in order to analyze digital recommendation systems. Relevant for my own analysis of dynamic temporal objects.
+ 
+      \end{itemize}
+    \end{bibannotation}
+  \end{bibentry}
+ 
+  \begin{bibentry}
+    \custombibcite{robertsCinemaMnemotechnics2006}
+  \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{rossSpiralsRecurrenceIdiotext2024}
+    \begin{bibannotation}
+      Explores the enigmatic concept of \emph{idiotext} that Stiegler introduces to explain the empirico-transcendental nature of technical systems. Relevant for me to understand technical systems as "subjectless transcendental fields".
+    \end{bibannotation}
+  \end{bibentry}
+
+
+  \begin{bibentry}
+    \custombibcite{bishopTechnicsTimeInternation2021}
+    \begin{bibannotation}
+      Provides a high level overview of Stiegler's ouvre. Relevant to contextualize the earlier parts of Stiegler's work that I primarly engage with.
+    \end{bibannotation}
+  \end{bibentry}
+
+
+\end{refsection}
+
+\begin{refsection}
+  \section{Supplementary Materials}
+
+  \subsection{Philosophical Materials}
+  \begin{bibentry}
+    \custombibcite{derrida1982differance}
+    \begin{bibannotation}
+      Derrida's clear setting down of the concept of différance as deferal(temporal) and difference(spatial).
+    \end{bibannotation}
+  \end{bibentry}
+
+   \begin{bibentry}
+    \custombibcite{derridaEdmundHusserlsOrigin1989}
+    \begin{bibannotation}
+      Foundation of the Derridean critique of Husserl, which Stiegler picks up.
+    \end{bibannotation}
+  \end{bibentry}
+ 
+
+   \begin{bibentry}
+    \custombibcite{ricoeurRelevantSelections1990}
+    \begin{bibannotation}
+      Stiegler frequently pulls on Ricoeur to formulate his thesis in an alternative vocabulary from what he derives from Husserl. Can be useful as a tool to rephrase ideas into another idiom.
+    \end{bibannotation}
+  \end{bibentry}
+ 
+
+  \subsection{Technical Materials}
+  \begin{bibentry}
+    \custombibcite{petersonComputerNetworksFifth2011}
+    \begin{bibannotation}
+      Canonical textbook covering the modern network stack. Will provide a basis for engaging concretely with packet-routing technologies.
+    \end{bibannotation}
+  \end{bibentry}
+
+
+  \begin{bibentry}
+    \custombibcite{gallowayProtocolHowControl2004}
+    \begin{bibannotation}
+      Deals with network protocols from a philosophical perspective, investigating the modes of control they enable.
+    \end{bibannotation}
+  \end{bibentry}
+
+  \begin{bibentry}
+    \custombibcite{halabiInternetRoutingArchitectures2010}
+    \begin{bibannotation}
+      Deals with routing protocols used to connect globally spanning networks. Will be useful in understanding the precise nature of the de-centralization that governs the internet.
+    \end{bibannotation}
+  \end{bibentry}
+
+
+
+\end{refsection}
+
+\end{document}

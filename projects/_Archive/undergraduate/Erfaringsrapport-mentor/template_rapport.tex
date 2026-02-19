@@ -1,0 +1,158 @@
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{color}
+% \usepackage{helvet}
+% \renewcommand{\familydefault}{\sfdefault}
+
+
+\usepackage[american,norsk]{babel}
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+
+% \setcounter{secnumdepth}{0} %disables the section numbering
+\setcounter{tocdepth}{3}
+
+\usepackage{tocloft}
+% Solid line leaders instead of dots:
+\renewcommand{\cftsecleader}{\leaders\hrule height0.4pt\hfill}
+\renewcommand{\cftsubsecleader}{\leaders\hrule height0.4pt\hfill}
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+\usepackage{titling}
+\title{Erfaringer fra mentorarbeidet 24/25}
+\author{Severin Gartland}
+\date{30.05.2025}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\thetitle}
+    \fancyhead[L]{\thedate}
+}
+
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+\hypersetup{
+    pdftitle={\thetitle},
+    pdfauthor={\theauthor},
+    hidelinks,
+    pdfcreator={LaTeX via pandoc}
+}
+
+
+
+\pagestyle{empty}
+\pagenumbering{gobble}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep}
+\setlist[enumerate]{nosep}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+\begin{document}
+
+\begin{tikzpicture}[remember picture,overlay]
+
+% Background Image
+% \node[anchor=center, inner sep=0] at (current page.center) {
+%     \includegraphics[width=\paperwidth,height=\paperheight]{new-background-a4.png}
+% };
+
+% % Top left logo
+% \node[anchor=north west, xshift=1.5cm, yshift=-1.5cm] at (current page.north west) {
+%     \includegraphics[width=2cm]{uio-logo.png}
+% };
+
+% Title and Subtitle 
+\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-6cm]current page.north west) {
+    {\fontsize{22pt}{24pt}\selectfont\bfseries \thetitle}
+};
+
+
+% Author Name
+\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-12cm]current page.north west){
+    {\fontsize{11pt}{10pt}\selectfont Severin Gartland}
+};
+
+
+\end{tikzpicture}
+
+
+% Main paragraph at bottom-right position
+\vfill
+\begin{flushright}
+\begin{minipage}{0.85\textwidth}
+\setstretch{1.2}
+{\small
+Siden det ikke finnes noen tidligere eksamensoppgaver gitt på dette semesterets pensum har vi satt sammen dette øvingshefte. Se derfor på det mer som forslag til eksamensøvingen enn konkrete eksempler på hva som kan komme på eksamen. Heftet består av to deler. Den første inneholder tidligere eksamensoppgaver som er er relevant med det nye pensumet i faget. Den andre delen består av lett reviderte øvingsoppgaver \emph{generert av en LLM basert på pensum.} Vi kan ikke garantere kvaliteten på oppgavene, men håper at det kan være ett nyttig tilskudd til eksamensøvingen.
+}
+\end{minipage}
+\end{flushright}
+
+\vspace{1.5cm}
+
+{\fontsize{10pt}{12pt}\selectfont
+\noindent
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    Førsteårssatsningen ved IFIKK
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    Universitet i Oslo
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    30. mai 2025
+\end{minipage}
+}
+
+\clearpage
+
+
+% \vspace{\fill}
+
+% \emph{LLM er benyttet for å korrigere setningsstruktur og grammatikk i
+% seksjonene "Executive Summary" og "Hvordan hjelper NotebookLM oss å se
+% FoU-ene i sammenheng?" med sikte på å forbedre lesbarhet. LLM's er også benyttet for å generer latex kode for dokumentstilen og forsidebilde.}
+
+
+% \newpage
+
+\tableofcontents
+\thispagestyle{empty}
+
+\clearpage
+
+
+\pagestyle{plain}
+% \setcounter{page}{1}
+\pagenumbering{arabic}
+
+{$body$}
+
+\end{document}

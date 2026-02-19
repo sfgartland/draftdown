@@ -1,0 +1,117 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{passlec}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bc4e518ab332880cc4d6b85ccc3c4e03}{%
+           family={Husserl},
+           familyi={H\bibinitperiod},
+           given={Edmund},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=f7192ab01fb5f9f1eea98779df9384ed}{%
+           family={Steinbock},
+           familyi={S\bibinitperiod},
+           given={Anthony\bibnamedelima J.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{fullhash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{fullhashraw}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{bibnamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorbibnamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authornamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorfullhash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorfullhashraw}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{translatorbibnamehash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatornamehash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatorfullhash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatorfullhashraw}{f7192ab01fb5f9f1eea98779df9384ed}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{annotation}{given-date: 1918-1926}
+      \field{origyear}{1966}
+      \field{series}{Husserliana}
+      \field{title}{Analyses {{Concerning Passive}} and {{Active Synthesis}}: {{Lectures}} on {{Transcendental Logic}}}
+      \field{volume}{11}
+      \field{year}{2001}
+      \field{dateera}{ce}
+      \field{origdateera}{ce}
+      \true{nocite}
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{passlec}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bc4e518ab332880cc4d6b85ccc3c4e03}{%
+           family={Husserl},
+           familyi={H\bibinitperiod},
+           given={Edmund},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=f7192ab01fb5f9f1eea98779df9384ed}{%
+           family={Steinbock},
+           familyi={S\bibinitperiod},
+           given={Anthony\bibnamedelima J.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{fullhash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{fullhashraw}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{bibnamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorbibnamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authornamehash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorfullhash}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{authorfullhashraw}{bc4e518ab332880cc4d6b85ccc3c4e03}
+      \strng{translatorbibnamehash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatornamehash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatorfullhash}{f7192ab01fb5f9f1eea98779df9384ed}
+      \strng{translatorfullhashraw}{f7192ab01fb5f9f1eea98779df9384ed}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{annotation}{given-date: 1918-1926}
+      \field{origyear}{1966}
+      \field{series}{Husserliana}
+      \field{title}{Analyses {{Concerning Passive}} and {{Active Synthesis}}: {{Lectures}} on {{Transcendental Logic}}}
+      \field{volume}{11}
+      \field{year}{2001}
+      \field{dateera}{ce}
+      \field{origdateera}{ce}
+      \true{nocite}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

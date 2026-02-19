@@ -1,0 +1,509 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Finite memories and our Infinite Striving},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+\usepackage[normalem]{ulem} % strikeout support
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Finite memories and our Infinite Striving}
+\author{Severin Gartland}
+\date{29.11.2025}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{\thedate}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+\addbibresource{husserl_final_essay.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+
+\usepackage{epigraph}
+\setlength\epigraphwidth{0.4\textwidth}
+\setlength\epigraphrule{0pt}
+
+\begin{document}
+
+\nocite{pass-lec}
+
+\begin{center}
+  {\large \thetitle \par}
+  
+  \vskip 1em
+\end{center}
+
+% \epigraph{\[Insert quote\]}{--- Ice Spice}
+
+Dear evaluators, please find my first draft for the Husserl essay below.
+Please note that all but one footnote are my own writing notes, so feel
+free to ignore all footnotes whilst reading. As I have written the text
+in plain text, I have not yet had time to run it through a grammar
+checker like Word or Grammarly. Finally, I apologize for the lack of
+proper citations throughout the text at this stage. The two texts
+referenced are \emph{Technics and Time volume 2} (referred to as
+\textcite{tt2}) by Bernard Stiegler and \emph{Lectures concerning
+Passive Synthesis}(referred to as HUA 11) by Husserl.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{(3710 words)}
+
+Forgetting is an enigmatic event. If I cannot recall the meaning of the
+word ``genesis'', I can say that I have forgotten it. However, in being
+aware of my forgetting, I still retain a sort of empty reference to the
+word. To truly forget the word ``genesis'', I would first need to forget
+its meaning and sound, and then forget that I forgot it. Only then would
+this word be truly forgotten. Similarly, a secondary forgetting seems to
+be constitutive for remembering. In one sense, if the only way I can
+retain the meaning of the word ``genesis'' would be to always keep it in
+mind, I could claim to remember it, but only in a deprived way. To truly
+remember its meaning, I must forget the word in a manner where it can be
+recalled when necessary.\footnote{To keep this opening hook, I should
+  integrate it into my discussion later on} This enigmatic relation
+between memory and forgetting has been central to the post-structuralist
+engagement with Husserl's phenomenology. Following his teacher, Stiegler
+picks up the Derridean critique of Husserl, and argues that both
+remembrance and forgetting are constitutive of experience. In developing
+his critique, Stiegler accuses Husserl of excluding forgetting from the
+transcendental field, and compensating for this exclusion by
+constructing an \emph{infinite} conception of memory. Stiegler argues
+that we must think of memory itself as principally finite; a condition
+he coins \emph{retentional finitude}. Husserl himself deals extensively
+with the constitutive role memory plays for consciousness in his
+writings of genetic phenomenology. Stiegler argues that Husserl's
+treatment of memory in these writings opens up a new ontological field
+within consciousness itself, thus complicating the phenomenological
+reduction so central to Husserl's philosophical method.\footnote{I
+  should expand on how it complicates it} Stiegler himself capitalizes
+on this new ontological field to launch his materialization of memory
+with the concept of tertirary retention; allowing him to argue for a
+blending of the empirical and transcendental. By comparing Stiegler's
+critique to a close reading of key sections from Husserl's
+\emph{Lectures concerning Passive Synthesis}, I will argue that
+Stiegler's critique is valid given an ontological reading of Husserl's
+discussion of memory. However, their relation becomes more complex --
+and philosophically rich -- if we read Husserl's account of memory as a
+regulative idea. Read as a regulative idea, Husserl's notion of memory
+can provide insights into the importance of identity for the
+constitution of memory. Before diving into the interpretative knots of
+the problem of memory in the \emph{Lectures Concerning Passive
+Synthesis}, let us first turn to Stiegler's critique of Husserl's
+conception of memory and how Stiegler understands it as an attempt to
+think the genesis of experience as a question of origin.
+
+\hypertarget{infinite-memory-and-its-role-in-establishing-an-origin}{%
+\subsection{Infinite memory and its role in establishing an
+origin}\label{infinite-memory-and-its-role-in-establishing-an-origin}}
+
+\footnote{I will re-structure this section by moving the discussion of
+  the genesis as origin to the start to frame the need for infinite
+  memory for Husserl.} Despite Husserl's own warnings against thinking
+of temporality as we think about space, Stiegler argues that Husserl
+himself falls back onto spatializing metaphors grounded in geometry
+\autocite[pp.~219-220]{tt2}. Husserl is especially susceptible to this
+problem in his more formal treatments of time, such as we find in his
+lectures on \emph{Inner-Time Consciousness}. The most frequently
+discussed example of this is the \emph{parallelogram of time}. In this
+formal conception of time, it is as if each now recedes into the past,
+organized as infinitely many points on a line stretching backwards.
+Stiegler \autocite[p.~??]{tt2} notes that in providing this diagram,
+Husserl notes that this illustration ignores the finitude of memory in
+an effort to give a formal presentation of a temporal flow. Thus, there
+appears to be a tension here for Husserl as well -- between giving a
+formal account of memory and the phenomena of memory
+itself.{[}\^{}expect-fin{]} This tension will be crucial for us, but let
+us first elucidate what an infinite capacity for memory entails.
+
+Infinite memory entails the lack of two limitations. First, infinite
+memory entails the possibility of recalling any previous experience.
+\autocite[pp.~188-189,219]{tt2} Second, there is no limitation in the
+details of recollection; what is recalled can be perfectly brought back.
+\autocite[pp.~218-219]{tt2} Thus, Husserlian memory is for Stiegler an
+ability to perfectly recall any previous experience within an unlimited
+horizon of past experiences. As mentioned, in his notes to his temporal
+diagram, Husserl does acknowledge our de facto\footnote{Replace with
+  empirical, and use ``de facto'' to bring out the transcendental nature
+  of Husserl by contrasting with ``de jure''} forgetfulness. Stiegler is
+not simply disregarding this fact in making his critique. Rather,
+Stiegler argues that Husserl conceives of memory as infinite in a
+\emph{transcendental} sense. Thus, Stiegler claims that Husserl thinks
+of \emph{any}thing being recallable in full \emph{in principle}. We
+might be empirically limited in our ability to recall, but in principle,
+anything could be recalled. Stiegler argues that Husserl is forced to
+make such an idealization of memory because of the structure of his
+philosophical project. Specifically, because he seeks to think of the
+genesis of experience as a matter of origin. \footnote{I need some more
+  citations in here towards the end}
+
+\footnote{I should add a footnote to this paragraph about the five-fold
+  distinction Stiegler makes within Husserl's career} Stiegler follows
+Derrida in reading Husserl's philosophical development as a continuous
+struggle to explain the emergence of truth in temporal becoming. In
+providing this explanation, Husserl had to avoid falling into empiricism
+or overly logical/formal accounts of consciousness
+\autocite[p.~???]{tt2}.\footnote{I need to reformulate this and make it
+  clearer} ``Beyond psychologism and logic, the challenge is to lay out
+a \emph{transcendental genetics}.'' \autocite[italics
+added,][p.~233]{tt2} This goal of providing a transcendental genetical
+account of our experience of truth raises the question of what such a
+genetical account involves. An answer to this question can be gleaned by
+looking to Husserl's work on passive synthesis, which attempts to trace
+the genesis of logical judgments to unconscious processes.\footnote{Should
+  I add something more about how we can see an example of this in
+  Husserl's work on passive synthesis?} Stiegler again refers back to
+Derrida's seminal critique and argues that Husserl conceives of genesis
+as a question of origin. \autocite[p.~???]{tt2} If genetics is a
+question of origin, Husserl's work on passive synthesis would be a
+tracing of active cognition back to its origin in unconscious processes.
+As will become evident, Husserl's use of vocabulary such as
+covering-over, sedimentation, dormancy, etc.\footnote{add german?} is
+evocative of such a conception of the origin. But before turning to
+Husserl's lectures on passive synthesis and their treatment of memory
+and forgetting, let us first turn to Stiegler's own notion of genesis.
+
+Casting memory as empirically finite but transcendentally infinite
+appears to render forgetting a mere privation of memory; de facto memory
+fails to live up to what is it's de jure. By being rendered an empirical
+privation of memory, forgetting is also deprived of a seat at the table
+of transcendental genetics.\footnote{Reformulate} It is against this
+exclusion that Stiegler rebels. For him, forgetting is not a mere
+privation of memory. Rather, remembering and forgetting are
+co-constitutive of experience. \footnote{I need some citations here?}
+
+In Stiegler's elevation of forgetting into a constitutive role, we find
+an attempt to think genesis without origin. If experience is constituted
+through remembering, answering the question of its coming into being can
+be traced back to what is remembered. On the other hand, if both
+remembering and forgetting are constitutive of experience, its coming
+into being is as much the lack of an origin as it is having one. Put
+differently, the idea of an origin presupposes a principal possibility
+of retrieving it; true forgetting is making something unretrievable.
+Thus, if experience is partly constituted through forgetting, genesis
+cannot be a matter of origin. In rendering the genesis as a matter of
+origin untenable, Stiegler's critique necessitates an alternative
+conception of genesis. Faced with retentional finitude, Stiegler
+introduces the notion of a cinematic-consciousness and the mechanism of
+selection.
+
+\footnote{Needs reworking and citatons} Opposed to the idea of infinite
+recallability, Stiegler's notion of memory as a matter of selection
+makes the process of forgetting constitutive of what a memory is. For a
+now to pass from present to remembered, there needs to be a \emph{loss}
+of content; a loss that cannot be reversed, even in
+principle.\footnote{In principle superfluous here?} Secondly, whereas
+infinite memory would entail an ideal orderliness of memories, Stiegler
+introduces a fluidity into the reservoir of memory by terming it
+cinematic. It is cinematic in the sense that their arrangement is not
+fixed, but is in a fluid change.\footnote{These metaphors of
+  ``reservoir'' and ``fluidity'' need to be clarified or changed.} Thus,
+for Stiegler, memory is forgetful both in the simple sense of a loss of
+content, but also in the more complex sense of being re-arrangeable.
+That is, there is a playfulness in how memories are associated into a
+coherent whole. Thus, for Stiegler, constitutive forgetfulness is both
+the inability to perfectly recall, but also the loss of an originary
+arrangement, and thus an inability to perfectly recall the order of the
+past.\footnote{This last point needs some massaging} Stiegler thinks
+that this selection and arrangement is the work of the imagination.
+\autocite[pp.~226-227]{tt2} Thus, the act of forgetting is a work of
+phantasy. \footnote{I should work in the notion of phantasy here as a
+  primer for later discussion}
+
+Thus, attempt to come to terms with our retentional finitude by thinking
+genesis not as a matter of tracing the origin, but rather as a matter of
+the construction of a montage of selected pictures through the work of
+the imagination. \sout{As we now turn to Husserl's lectures on passive
+synthesis, we will see that imagination primarily functions as a
+contrastive case to true memory. However, there is also an ambiguity in
+Husserl's account that opens the door to a more constitutive role to be
+played by phantasy.\footnote{Will I actually say this?} With the
+interplay between pure remembrance and phantasy, and the question of
+genesis as origin in mind, let us turn to Husserl's own account of
+memory in the lecture on passive synthesis.} \textbf{(I will rework this
+transtion to fit with my new argumentative structure)}
+
+\hypertarget{memory-in-the-lectures-its-goal-and-mechanism}{%
+\subsection{\texorpdfstring{Memory in the \emph{lectures}: its goal and
+mechanism}{Memory in the lectures: its goal and mechanism}}\label{memory-in-the-lectures-its-goal-and-mechanism}}
+
+\footnote{I need to use the term of crossing out in this section, thus
+  it is also from the get go connected to the idea of a indistrucible
+  sense in memory} \footnote{I should make it clear that Husserl here in
+  searching for definitiveness as the ground for knowledge is engaging
+  directly in the problem of the genesis of truth in temporal reality}
+
+\footnote{I can enrich this motivation e.g.~with the example of sleep}
+Husserl's initial discussion of memory in the passive lectures occurs in
+``Division 2: Evidence'', which culminates in ``Chapter 3: The Problem
+of Definitiveness in Experience'' (§23-25). His guiding problem in this
+section of evidence is a search for a being that can provide the
+stability necessary for knowledge. That is, Husserl searches for the
+possibility of \emph{definitiveness}. Having discussed the structure of
+fulfillment of empty intentions and the possibility of confirmation and
+verification, Husserl (HUA 11:???-???) concludes the division with a
+consideration of three possible grounds for definitiveness: transcendent
+spatio-temporal object (§23), the immanent flow of consciousness (§24),
+and finally memory (§25). The former two fail to provide the
+definitiveness that Husserl identifies in the latter.
+
+The transcendent spatio-temporal world cannot provide definitiveness
+because the spatio-temporal object is never fully given to
+consciousness; the external object will always retain some open horizons
+that remain to be fulfilled. (HUA 11:???)\footnote{There is an
+  interesting connection to the in-itself of the spatio-temporal world
+  being tied up with the future, and it possibly leading to chaos as a
+  grounding of definiteness. I think this could be used to engage with
+  Husserl in a way.} That is, due to the finitude of consciousness,
+spatio-temporal objects cannot be finally fulfilled, and therefore
+cannot provide definitiveness. (HUA 11:??) Being given fully ``in the
+flesh'', the immanent flow of consciousness does not suffer from this
+problem of open horizons. As immanent, the flow of consciousness is
+given in its fullness, and thus no fulfillment remains. However, this
+flow poses another challenge for definitiveness.
+
+\footnote{This paragraph needs to be reworked with the proper technical
+  vocabulary from Husserl} As an immanent \emph{flow}, the temporal flow
+of consciousness is marked by a transcience. The flow is not limited in
+the fullness of its givenness, but it is limited by its fleeting nature;
+it will pass away. (HUA 11:???) The immanent flow avoids the issue of
+uncertainty, but faces the new issue of evanescence\footnote{Does
+  Husserl use this word?}. Thus, the immanent flow fails to provide the
+ground for definitiveness required for claims to knowledge. Whereas the
+subject is finite in its inability to fully hold the spatio-temporal
+object, the subject is finite in its ability to hold \emph{onto} the
+fullness of the immanent moment of consciousness. Husserl here faces a
+problem in providing consciousness with a ground for making definitive
+claims capable of expressing truth; both the transcending and immanent
+object appear to suffer from inadequacy. To solve this conundrum,
+Husserl looks to memory.
+
+For Husserl, memory is a retention of the fading past. As such a fading,
+memory is the slow disintegration of the fullness of the given now.
+Husserl's argument for memory as the ground for definiteness plays on
+two ideal stages of this fading. First, we have the memory that is
+gradually fading from its full givenness as the primordial now into the
+distant past. (HUA 11:??-??) This memory of what has just-passed still
+partially retains the certainty of the primordial now discussed
+above.\footnote{I need to rephrase this or the reference above so they
+  concord.} Thus, it is similarly immune to a total \emph{crossing-out};
+in retaining a past now, it also retains its certainty (HUA 11:???). At
+a certain point, the retained memory passes over into the ``long
+submerged past'' and becomes a ``distant memory'' (HUA 11:???). As a
+distant memory, its intuitive fullness has faded, and in its place, we
+find a possibility to doubt its veracity. Thus, the memory that has
+become distant has slowly lost its fullness and opened up the
+possibility of doubt. Prima facie, it appears that memory, with its
+tendency to fade, has also lost the fullness required to ground claims
+as definite. However, in the possibility of doubting our recollection of
+the distant past, Husserl identifies an ideal possibility of a
+``recoverable chain of pure self-givenness'' (HUA 11:???). That is, by
+doubting the veracity of our memories, we presuppose the existence of a
+past that is recoverable. We could say that memory is an immanent being
+to consciousness that has become transcending, but as originally
+immanent, it can in principle be brought back to be fully given. Thus,
+Husserl solves the problem of definitiveness for finite consciousness by
+appealing to a transcending immanence; something that is beyond but can,
+in principle, become fully immanent.
+
+With Husserl positing such an ideal infinite chain of self-givenness,
+Stiegler's critique of Husserl's idealizing memory as infinite appears
+to hold. In order to ground claims to truth as definitive, Husserl
+relies on the notion of an ideal infinite chain of self-givenness. Thus,
+forgetting would appear to simply be an empirical privation of the
+ideally perfect recollection, rendering Stiegler's critique valid.
+However, I believe that the case is more complicated than so -- and
+Stiegler's critique is ambiguous in its distinction between the
+empirical and transcendental levels of analysis. Such an ambiguity is no
+surprise given that the lines blur with the introduction of the
+transcendental genetic phenomenology we encounter in the lectures on
+passive synthesis -- a blurring that Stiegler himself radicalizes with
+his idea of a subjectless empirico-transcendental field constituting
+experience. I hold that this ambiguity can be resolved by appealing to
+Husserl's idea of a ``recoverable chain of pure self-givenness'' as a
+regulative idea, making sure to distinguish it from a concrete ideal
+being that can never be fully realized. That is, the recoverable chain
+of pure self-givenness is not a chain of determinate moments. Rather, it
+is the possibility of constituting such a chain. Thus, its ideality lies
+in its lack of content; its determinate moments are only filled through
+the awakening of memory from the living present.
+
+This question of the ambiguity of empirical reality and transcendental
+ideality hinges on our reading of the idealized ``recallable chain of
+pure self-givenness''. If it is idealized in the sense of an ideal limit
+-- that is, as an asymptote that memory recedes towards -- then we
+appear to give a form of reality to the content of this chain. On the
+other hand, if we read the idealization to have a nature akin to a
+Kantian idea -- a regulative principle -- then it becomes a contentless
+form that governs our living present without imposing a certain content
+upon it. In order to unpack this problem, I will consider two modes of
+finitude that we find in Husserl's conception of memory.
+
+Let us begin with the most visible mode of finitude. As the memory
+recedes, its degree of givenness fades. In recalling a memory from the
+distant past, consciousness must strive to bring it back to its
+intuitive fullness. (HUA 11:???) Repurposing Husserl's own metaphors of
+life, we can say that consciousness must bring the dead memory of the
+distant past back to life. This resurrection of the past takes the form
+of an infinite striving. (HUA 11:???) Consciousness can always come
+closer to fulfilling the empty intention that is memory, but it never
+arrives at a perfect fulfillment of it. As we recall, it is the
+possibility of being given in fullness that makes memory the possible
+ground of definitiveness. Thus, by casting the fulfillment of memory as
+a striving towards infinity, Husserl is also acknowledging a finitude in
+memory. Consciousness's relation to memory is infinite in its striving,
+but like an asymptote, it can only approach its destination, but never
+arrive.
+
+If we leave the discussion of finitude in Husserl's conception of memory
+here, it would be hard not to be sympathetic to Stiegler's description
+of Husserl's account of memory as infinite, as it appears that Husserl's
+employment of memory in his larger argument -- as a means to establish
+definitiveness -- in fact relies upon this infinity to function.
+However, I believe that a second mode of finitude is in play in
+Husserl's account, which complicates Stiegler's account. To work out
+this second mode of finitude, let us turn to the passivity underlying
+recollection.
+
+The act of recollection is not based on a mere abstract possibility of
+remembering any memory. Rather, the awakening of a memory happens
+through an appearance in the living presence of an awakening intention.
+That is, there must be a ``reminder'' that awakens the dormant memory
+lying in the distant past. Put simply, recollection is not a
+free-floating act of the Ego; rather, it is dependent upon the passive
+appearance of a reference to the memory itself. Rememberance is an
+affective act that requires its own motivation, and as Husserl holds the
+living present to be the sole source of affect for consciousness. (HUA
+11:??) Grounding the access of memory in passive processes underlying
+the living presence poses a problem to the ontological reading of the
+infinite ``chain of pure self-giving''.
+
+\footnote{In this section, I can pull inn Stiegler's notion of material
+  objects as tertirary memory} If recollection is only possible through
+a awakening occuring in the living present, there appears to be a
+possibility for a memory to receed into the distant past, never again to
+be awakened.\footnote{I could add an example in here} Going through the
+world, we are often reminded of times past by the objects we encounter,
+and in these memories becoming present to us, further memories are
+awakened. Thus, our recollections are dependent on the traces of the
+past we encounter in the living present. If these traces disappeared, we
+should ask whether or not the memory itself remains. That is, could an
+unawakenable memory be said to still exist? If we read Husserl's
+infinite memory in an ontological vein, we would be forced to accept
+such a memory without a trace. That is, an ontological stance on the
+chain of pure self-giving would have to dismiss the question of
+\emph{where} these memories exist. Thus, equipped with the ontological
+reading, we appear to be left with the choice \emph{between} affirming
+the reality of memories that are nowhere and leave no trace or the
+Stiglerian intermingling of phantasy and memory through the notion of
+retentional finitude. I would like to elect an alternative to the
+ontological reading.
+
+Instead of reading Husserl's notion of the distant past as a realm
+filled with concrete memories which finite consciousness only has
+imperfect access to, we could read Husserl's argument as establishing
+the necessity of an infinite ``chain of pure self-givenness'' as a
+regulative idea. That is, consciousness strives towards establishing a
+perfectly ordered chain of moments given in fullness. In reading
+infinite memory as a regulative idea governing consciousness, we do not
+need to struggle with the question of ontological destruction implied by
+the notion of passive awakening, since Husserl would not be construed to
+argue for an infinite ontological realm of the past. Rather, infinite
+memory is a regulative ideal which consciousness strives to realize with
+the traces of the past it encounters in the living present.
+
+This alternative reading of Husserl's discussion of memory is promising
+in resolving the exegetical knot of infinite memory in Husserl's genetic
+phenomenology. But it also raises two problems. First, there is the
+issue of its hermeneutical plausibility; would Husserl agree? Second,
+and perhaps most importantly, how does this reading relate to Stiegler's
+alternative conception of consciousness as retentionally finite? It
+would be tempting to jump to the conclusion that this re-reading of
+Husserl moves him very close to Stiegler when it comes to memory.
+However, I think that there is a key difference in the emphasis on the
+retention of identity of past moments in Husserl's conception of memory,
+even when read as a regulative ideal.\footnote{In fact, it is only
+  through a incorporation of the notion of identity that we can render
+  this reading hermeneutical viable, since Husserl relies on the notion
+  of identity to distinguish memory from expectation and to explain the
+  role of phantasy for memory}
+
+\textbf{(The finishing section will be added)}
+
+\newpage
+% \printshorthands
+\printbibliography[title={Bibliography}]
+
+\end{document}

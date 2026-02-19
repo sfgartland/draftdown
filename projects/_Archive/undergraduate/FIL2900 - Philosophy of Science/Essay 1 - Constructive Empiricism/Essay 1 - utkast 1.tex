@@ -1,0 +1,478 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+% Set ragged mode
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Constructive Empiricism},
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Constructive Empiricism}
+\author{Severin Gartland}
+\date{21.02.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{FIL2900}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    {\emph{What is the difference between ``acceptance'' versus
+``belief'' in Van Fraassen's view? What would happen to constructive
+empiricism without this distinction? (Can choose to focus on either
+question, or both)} \par}
+    \vskip 1em
+  \end{center}
+  
+  Constructive empiricism, first developed by Bas van Fraassen
+  \autocite*{vanfraassenScientificImage1980} in his \emph{The Scientific
+  Image}, is largely credited for the revival of viable scientific
+  anti-realism positions. Van Fraassen
+  \autocite*{vanfraassenScientificImage1980} himself defines
+  constructive empiricism as the view that ``science aims to give us
+  theories which are empirically adequate; and acceptance of a theory
+  involves as belief only that it is empirically adequate.'' (p.~12) Key
+  to constructive empiricism is the distinction between
+  \emph{acceptance} and simple \emph{belief}, and the related
+  distinctions of empirical adequacy and truth, and observable and
+  non-observable entities. In this paper, I aim to clarify the notion of
+  \emph{acceptance} as employed by constructive empiricists, and
+  distinguish it from simple belief. An important aspect of acceptance
+  is belief of empirical adequacy. Therefore, I will also need to
+  provide an adequate account of empirical adequacy, and explain how it
+  differs from it's counterpart: truth. Lastly, constructive empiricism
+  does not relinquish all appeals to truth and belief. As the name
+  suggests, constructive empiricism carries forward the ethos of
+  \emph{empiricism}, and taking an anti-realist stance in rejecting the
+  existence of the non-observable entities of scientific theories, it
+  does retain belief in phenomena. It is this distinction between
+  observable and non-observable entities that allows the constructive
+  empiricist to retain belief in some entities, phenomena, while
+  remaining agnostic about others; thus the constructive empiricist
+  avoids the slippery slope of skepticism, and manages to retain a
+  genuine commitment to science. In order to start our exploration, let
+  us begin with a general formulation of scientific realism and see how
+  the constructive empiricist deviates from this position by employing
+  the notion of \emph{empirical adequacy}.
+
+  It seems to be a bit of a running joke in the philosophy of science
+  that there are as many formulations of scientific realism as there are
+  authors discussing it. Although the situation might not be all that
+  dire, it is non-the-less a diverse family of philosophical stances on
+  the status of the claims of science. Despite this diversity, three
+  main thesis shared by most scientific realists have emerged.
+  \autocites[p.~4-5]{allzenOntologyUnobservable2022}{chakravarttyScientificRealism2017}
+  These are the \emph{metaphysical thesis}, holding that there exists a
+  mind independent reality which scientific claims \emph{could} refer
+  to; the \emph{semantic thesis}, holding that scientific claims are to
+  be taken literally and so are capable of having a truth value; and the
+  \emph{epistemic thesis}, holding that successful scientific theories
+  are true or approximately true of the world. Thus, scientific realism
+  hold that successful scientific theories (generally) make true claims
+  about a mind independent reality. From this it follows that the
+  scientific realist holds a \emph{belief} that the world is (roughly)
+  how successful scientific theories describe it.
+
+  Van Fraassen -- and any other committed constructive empiricist --
+  accepts the semantic thesis as presented by the realist, they
+  interpret scientific theories literally. However, they choose to
+  remain agnostic regarding both the metaphysical and epistemic thesis
+  -- the constructive choose to remain agnostic about both the literal
+  truth of scientific claims and the existence of the world it claims to
+  describe altogether. Importantly, this does not amount to a rejection
+  of science and its claims. Rather, the constructive empiricist holds
+  that scientific claims have a epistemic value in being
+  \emph{empirically adequate} rather than \emph{true}. And that the
+  acceptance of a scientific theory involved belief, but limits the
+  scientific realists straight forward acceptance-as-belief-of-truth in
+  two ways. First of all, the constructive empiricist would say that
+  belief in a theory is only one aspect of the epistemic attitude of
+  theory acceptance; theory acceptance also include pragmatic aspects.
+  Secondly, the belief that is involved in theory-acceptance is not
+  straight forward belief in the theories literal truth, but rather,
+  belief in its \emph{empirical adequacy}.
+
+  Somewhat crudely put, for a theory to be \emph{empirically adequate},
+  what it says about observable things must be true -- or as the slogan
+  goes: the theory must \emph{save the phenomena}.
+  \autocite[p.~12]{vanfraassenScientificImage1980} The flip side of this
+  definition is that non-observable aspects of the theory \emph{need
+  not} be true, it need merely to be coherent with, and perhaps help
+  explain, the observable aspects. This initial phrasing of the thesis
+  of constructive empiricism could lead us to think that what Van
+  Fraassen is asking for, is for scientific theories to merely correctly
+  refer to the observable things in the world, and remain agnostic about
+  the referents of non-observable aspects of the theory, but such a
+  judgement would be pre-emptive. Rather, Van Fraassen defines the
+  relationship between the objects of our experience and scientific
+  theories as one of \emph{isomorphism}. This view is rooted in Van
+  Fraassen's commitment to the semantic view of scientific theories.
+
+  On the semantic view, a scientific theory consists of a family of
+  structures that can be described in a variety of languages; that is,
+  the theory is identified with the semantic meaning of what is
+  expressed, and not the syntactic structure of a set of sentences in a
+  specific language. Given such a view of scientific theories, we can
+  say that a theory of \emph{empirically adequate} if and only if the
+  structures that are describable in experiments and observations are
+  \emph{isomorphic} to a certain sub-structure of the scientific theory.
+  Being isomorphic, in the mathematical sense that Van Fraassen uses the
+  term, mean that the two structures are mathematically
+  indistinguishable. Importantly, this does not mean that the theory
+  \emph{refers} to the things described by experiments and observations,
+  it merely matches its mathematical structure. Thus, although Van
+  Fraassen advocates for the validity of belief in objects encountered
+  through experience, he does not endorse the direct belief in
+  theoretical entities, even though the purport to describe observable
+  entities. These theoretical entities are simply isomorphic to the
+  things we believe to be true through our experience.
+
+  Thus, the first aspect of \emph{acceptance}, the belief in the
+  empirical adequacy of the theory, boils down to there existing a
+  sub-structure within the family of models making up the theory which
+  is isomorphic with the objects of our experience. Let us return to
+  this isomorphic relation later on when evaluating the constructive
+  empiricist stance. But first, let us turn to the second aspect of
+  \emph{acceptance}: the pragmatic side of theory acceptance.
+
+  Van Fraassen is considerably vaguer on the notion of the pragmatic
+  aspects of theory \emph{acceptance} than on the aspect of empirical
+  adequacy. Pragmatic factors could range from parsimony, simplicity,
+  explanatory power and so forth. (citation???) However, a unifying
+  principle of the pragmatic aspect of acceptance is a willingness to
+  lead one's life \emph{as-if} the theory holds true of the world. This
+  includes one's general conduct of life, and specifically for
+  scientists to use the theory as a guiding principle for their
+  scientific conduct and to speak \emph{ex cathedra}.\footnote{Explain
+    this word?} \footnote{Following the initial development of
+    constructive empiricism there has followed a debate about exactly
+    what the stance is a stance on and for whom it is relevant. Possible
+    interpretations has ranged from it being a normative theory of
+    science, what science \emph{ought} to be; a descriptive theory of
+    science, possibly a sort of sociology of science; or an answer to
+    the question: ``What is science?''. Van Fraassen
+    \autocite*{vanfraassenConstructiveEmpiricismNow2001} himself sides
+    with the last and terms the constructive empiricist stance as a
+    philosophical one. Thus, it is not a theory of what scientists
+    intends with their scientific enterprise nor a theory of what
+    science ought to be. That is not to say that it is not a stance that
+    is reserved for philosophers and irrelevant to scientists. Instead,
+    Van Fraassen sees it as a stance that can be taken up, by the
+    philosopher, scientists, or John Doe himself, when reflecting on the
+    nature of science, but that does not necessarily become relevant in
+    the day-to-day routines of either (with the possible exception of
+    the philosopher of science preoccupied with the question of
+    scientific realism).} In short, an individual can \emph{accept} a
+  theory on a range of different pragmatic grounds, but common to them
+  all for it to count as theory \emph{acceptance} is that they, to a
+  certain extent, act as if they are committed to the theory; if the
+  theory makes no practical difference to their conduct, they haven't
+  \emph{accepted} it. With this in mind, I believe that we are ready to
+  puzzle together a complete formulation of \emph{theory acceptance}.
+
+  When the constructive empiricist \emph{accepts} a scientific theory
+  they (1) believe that there exists a isomorphism between the
+  observable things that we believe to be true and a isolated
+  sub-structure within the scientific theory viewed as a family of
+  structure descriptions; or more succinctly put, they believe the
+  theory to be \emph{empirically adequate}. (2) They hold a range of
+  pragmatic commitments towards the theory, using it as a guiding
+  principle in diverse situations.
+
+  From this formulation, we can see how the \emph{acceptance} of the
+  constructive empiricist differs from the \emph{belief} of the common
+  realist. Firstly, acceptance puts great emphasis on the pragmatic
+  aspect, rendering it not a mere theoretical commitment but also a
+  practical one. Many scientific realist positions also incorporate
+  pragmatic factors into their account of theory selection however. So
+  the constructive empiricist is able to distinguish themselves from the
+  cruder realists, but this insistence on pragmatics on its own does not
+  seem enough to mark it as a categorically \emph{anti}-realist
+  positions. Rather, the main differentiating feature is the belief in
+  empirical adequacy of a theory over the belief in the truth of a
+  theory. By shifting the belief involved in acceptance from truth to
+  adequacy, the constructive empiricist is able to keep their belief in
+  the \emph{truth} of phenomena while remaining agnostic about the
+  unobservable aspects of a theory. The combination of this `saving of
+  the phenomena', and their emphasis on a \emph{practical} commitment to
+  a theory allows the constructive empiricist to strike a balance
+  between instrumentalist views of science and the realist rejection of
+  scientific skepticism. This balancing act raises the question: is the
+  constructive empiricists concept of acceptance tenable? Here, there
+  are multiple lines of critique that could be pursued -- one could
+  questions the pragmatic aspect, the combination of belief and
+  pragmatics into a single epistemic state, or one could question the
+  grounds of belief in acceptance itself: empirical adequacy. Of these,
+  the notion of \emph{empirical adequacy} is the most novel and
+  undeveloped, and thus perhaps the easiest target. In the remainder of
+  this paper, I will focus on the tenability of empirical adequacy
+  conceived of as an isomorphic relation between phenomena and
+  sub-structures of scientific theories.
+
+  In response to critics, Van Fraassen
+  \autocite*[p.~166]{vanfraassenConstructiveEmpiricismNow2001} himself
+  phrases the problem of distinguishing a theories empirical adequacy
+  from its truth as the problem of showing that the truth value of a set
+  of propositions are not necessarily linked -- one could be true
+  without another -- and by extension that we could \emph{believe} one
+  proposition to be true without another. If this is tenable, then so is
+  the distinction between the truth and empirical adequacy of a theory
+  since empirical adequacy requires the possibility of me believing in
+  the truth of phenomena without it opening up an inference to the truth
+  of unobservables. Interestingly, the notion of adequacy is itself
+  expected to make such a distinction possible. By conceiving of
+  adequacy as an isomorphic relation, we appear to attempt to isolate
+  our belief in phenomena from being caught up, so to speak, in the webs
+  of inference that are at play in our theoretical structures. Were we
+  to, instead, \emph{believe} in the truth of theoretical claims about
+  observables, we would also be committed to any inferences to
+  unobservables that these claims would entail. Thus, the constructive
+  empiricist would be reliant on the scientific theory to logically
+  cleave claims about observables from claims about
+  un-observables.\footnote{For a comprehensive discussion of this
+    problem of belief, see
+    \textcite{rochefort-marandaConstructiveEmpiricismClosure2011}.} It
+  might just have been this problem Van Fraassen was attempting to avoid
+  when conceiving adequacy as a relation an isomorphism between
+  phenomena and theoretical sub-structures, and \emph{not} as belief in
+  the truth of these sub-structures. I however fear that this attempt
+  gives rise to more serious problems for the constructive empiricist
+  position than it solves.
+
+  In mathematics, where the concept of isomorphism originates, two
+  structures are isomorphic if there exists a \emph{mapping} between the
+  two structures.\footnote{Make more precise} A concrete example of an
+  isomorphic relation is the relation between the series of natural
+  numbers and \emph{even} natural numbers. These two structures are
+  isomorphic since the series of natural numbers can be mapped onto the
+  series of even numbers by multiplying by 2; \(1\times2=2\),
+  \(2\times2=4\), and so forth. It is just such a relation that Van
+  Fraassen claims to hold between the objects of our experience and a
+  demarcated sub-structure within \emph{empirically adequate} scientific
+  theories. Van Fraassen's application of the concept of isomorphism to
+  scientific theories seems unproblematic given his commitment to the
+  semantic view of scientific theories. On this view, scientific
+  theories simply \emph{is} a family of structures, described in
+  mathematical, or a similar, language. However, possible problems arise
+  in drawing the relation with the objects of experience. For an
+  isomorphic relation to be possible between a sub-structure of a
+  scientific theory and the objects of experience, \emph{experience
+  itself must have a structure capable of being mapped to the structure
+  of a scientific theory.}\footnote{Add something about it meaning that
+    there has to have a certain form}
+
+  I see two possible ways that we could claim that our experience
+  necessarily has such a structure that could support an isomorphic
+  relation. Either there must be some form imparted on experience by the
+  act of experiencing, or we must assume an independent reality with
+  such a structure which we experience. I do not believe that Van
+  Fraassen could accept either story due to his empiricist commitments.
+  Any claim about the structure of an independent reality would violate
+  both the anti-realist commitment as well as the empiricist
+  commitments. Similarly, any claim about the necessary structure of
+  experience would go beyond this experience itself, thus violating the
+  empiricist commitments of the positions. Thus, it seems that any
+  attempt to secure this structure necessarily violates deep seated
+  commitments of the constructive empiricist. Therefore, it appears that
+  the attempt at avoiding the problem of inference to unobservables by
+  hinging adequacy on isomorphism has created bigger problems, and the
+  wise step for the constructive empiricist might be to backtrack and
+  rather deal directly with the problem of inference to unobservables
+  instead. But before making this assertion, let us make one more
+  attempt at escaping the problem.
+
+  To get out of this problem one could attempt to make the weaker claim
+  that the experience we do have show itself to have a structure capable
+  of supporting an isomorphic relation, and that the scientific
+  enterprise is exactly to push and expand our epistemic boundaries.
+  Thus, we could rationally be committed to claims about the structure
+  of experience, \emph{if} we are willing to test out this commitment
+  through our scientific practice.\footnote{This would be somewhat in
+    line with the solution that Monton and Van Fraassen
+    \autocite*[p.~407-8]{montonConstructiveEmpiricismModal2003} suggests
+    to the similar problem of the distinction between observed and
+    observable. By making claims not only about observed entities, but
+    also \emph{possibly} observable entities, constructive empiricism
+    has been criticized for stretching it's claims beyond those
+    verifiable by experience. Monton and Van Fraassen replies to these
+    criticisms by pointing to a prior commitment to the ``rationality of
+    science'', \ldots. (extend if space???)} In this way, the continual
+  trial of this claim of the structure of experience would also be a
+  continual test of the boundaries of science as construed by the
+  constructive empiricist: only those aspects of our experience that
+  keep exhibiting such a structure would be a valid territory for
+  scientific investigation. This approach does not presuppose a
+  \emph{necessary} structure of experience. It does, however, posit us
+  having experience with such a structure. Now, properly answering this
+  question might take us farther a-field in phenomenology than our page
+  count could afford us here; but we can at least broach the question on
+  an intuitive level by reflecting on our own experience.
+
+  First we ought to clarify even what such an experience would be like.
+  Here it might be best to look at the accounts of experience that
+  science itself generates as it by necessity has the correct structure,
+  namely, \emph{observational data}.\footnote{I admit that this
+    comparison is not straightforward given Van Fraassen's rejection of
+    the incorporation of instrumentation into the category of observable
+    entities; for instance, Van Fraassen
+    \autocite*[p.~154-7]{vanfraassenConstructiveEmpiricismNow2001} does
+    not consider bacteria as observable entities since we require the
+    use of microscopes to ``see'' them.} With this in mind, we can
+  reformulate our question to ask: is science's own account of
+  experience -- observational data -- is a fair rendition of our own
+  experience? Again, to fully answer this question would take us too far
+  afield into complex debates in phenomenology better saved for
+  elsewhere. But we might be able to broach this question by peering
+  into the process of generating scientific observations. My conjecture
+  is that \emph{if} our experience has a structure capable of supporting
+  isomorphic relations, it ought to have a structure like what we find
+  in scientific observations; therefor, the generation of scientific
+  observations ought to be a close to direct recording of our
+  experience. If any imposition of structure is necessary to render the
+  observations fit for scientific use, it would suggest that our
+  experience \emph{in fact} does not carry with it a structure capable
+  of supporting isomorphic relations. It would then follow that science
+  is not really `saving the phenomena' after all, but that something
+  else is going on.
+
+  The volume of principles and techniques at play in the gathering of
+  scientific observation suggests that there is just such an imposition
+  of structure that is taking place. The claims found in scientific
+  observations do not seem to be simple re-iterations of raw experience,
+  but rather highly filtered and adulterated claims \emph{originating}
+  in experience. Let us now return in conclusion to the consequences of
+  these scientific practices.
+
+  We have seen that the constructive empiricist, represented by Van
+  Fraassen, introduces the concept of \emph{empirical adequacy} as a way
+  to retain belief in observable things and avoid endorsing a realist
+  view of scientific claims. A prerequisite for the notion of empirical
+  adequacy and this retaining of belief in phenomena is the independence
+  of truth-values, and by extension belief, of different classes of
+  claims. Specifically, we need to be able to believe in the truth of
+  observable claims without being forced to infer the truth of some
+  claim about an unobservable entity. Van Fraasen attempts to do this by
+  conceiving of empirical adequacy as an isomorphic relation between
+  observable things and sub-structures of scientific theories deemed
+  empirical. If successful, this would prevent us having to believe in
+  the truth of \emph{any} of the theories claims and their logical
+  consequences, but retain our belief in the truth of our \emph{own}
+  observations. As argued, this would require that the two sides of the
+  relation were capable of supporting such a relation with the other. In
+  the case of scientific theories, this is not really a problem for the
+  constructive empiricist of Van Fraassen's conviction given their
+  commitment to the semantic view of scientific theories. However, we
+  have seen that we do not necessarily have any straight forward reason
+  to hold that experience has such a structure. Rather the opposite. Any
+  claim of a necessary structure of either experience or the world being
+  experienced would violate the core commitments of anti-realism (of the
+  agnostic kind) and empiricism. Although we have not categorically
+  dismissed the weaker claim of \emph{our} experience simply having such
+  a structure, it seems unlikely given the heavy-handedness needed to
+  make account of this experience usable to science. This conclusion
+  does not boad well for the isomorphic account of \emph{empirical
+  adequacy}. But neither is it necessarily that problematic for the
+  constructive empiricist.
+
+  What the constructive empiricist requires is \emph{not} an isomorphic
+  relation between experience and theories, what they \emph{do} require
+  is a possibility of claiming to believe claims about observable things
+  while remaining agnostic about unobservables. Given the possible
+  problems with the approach employing isomorphism, perhaps Van
+  Fraassen, and other constructive empiricists, would be better off
+  believing in the truth of the empirical sub-structures of scientific
+  theories, and instead hedge against inferences to unobservables in
+  other ways.\footnote{Add about weaker claims to structural similarity
+    would face the same problem as I've discussed}
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Bibliography}]
+  
+\end{document}

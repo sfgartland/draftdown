@@ -1,0 +1,181 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+  $if(fontsize)$
+  $fontsize$
+  $else$
+  12pt
+  $endif$
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+  $if(title-meta)$
+    pdftitle={$title-meta$},
+  $endif$
+  $if(author-meta)$
+    pdfauthor={$author-meta$},
+  $endif$
+  $if(lang)$
+    pdflang={$lang$},
+  $endif$
+  $if(subject)$
+    pdfsubject={$subject$},
+  $endif$
+  $if(keywords)$
+    pdfkeywords={$for(keywords)$$keywords$$sep$, $endfor$},
+  $endif$
+  $if(colorlinks)$
+    colorlinks=true,
+    linkcolor={$if(linkcolor)$$linkcolor$$else$Maroon$endif$},
+    filecolor={$if(filecolor)$$filecolor$$else$Maroon$endif$},
+    citecolor={$if(citecolor)$$citecolor$$else$Blue$endif$},
+    urlcolor={$if(urlcolor)$$urlcolor$$else$Blue$endif$},
+  $else$
+  $if(boxlinks)$
+  $else$
+    hidelinks,
+  $endif$
+  $endif$
+    pdfcreator={LaTeX via pandoc}
+}
+
+$if(nicefont)$
+\usepackage{xcharter} % Sets font to a nice one
+$elseif(garamond)$
+\usepackage{ebgaramond}
+$else$
+\usepackage{mathptmx} % Sets times new roman as the font
+$endif$
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+$if(singlespacing)$
+$elseif(doublespacing)$
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+$else$
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+$endif$
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{$class$}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+$if(chicago-a)$
+\usepackage[backend=biber]{biblatex-chicago}
+$elseif(apa7)$
+\usepackage[style=apa,backend=biber]{biblatex}
+$elseif(nocite)$
+$else$
+\usepackage[style=chicago-authordate,backend=biber]{biblatex}
+$endif$
+
+
+$if(nocite)$
+$else$
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+$endif$
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+  % $if(airytitle)$
+  % \vspace*{15pt}
+  % $endif$
+  % \begin{center}
+  %   {\large \thetitle \par}
+  %   $if(question)${\emph{$question$} \par}$endif$
+  %   \vskip 1em
+  % \end{center}
+  % $if(airytitle)$
+  % \vspace*{10pt}
+  % $endif$
+
+  $body$
+
+
+  $if(signature)$
+  \begin{flushright}
+    \vskip 2em
+    $signature$
+  \end{flushright}
+  $endif$
+
+  
+  $if(nocite)$
+  $else$
+  %\vskip 3em
+  \newpage
+  \printbibliography[title={Works mentioned}]
+  $endif$
+
+\end{document}

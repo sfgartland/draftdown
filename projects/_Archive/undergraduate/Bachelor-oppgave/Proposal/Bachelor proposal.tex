@@ -1,0 +1,158 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+    12pt
+    ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[norsk,german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+        pdfauthor={Severin Gartland},
+                hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage{xcharter} % Sets font to a nice one
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+% Add the option of syllogisms
+\newcommand\syllogism[3][]{%
+  \begin{center}
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else(#1)\quad\fi
+  \begin{tabular}{@{}l@{}}
+    #2\\\hline#3\quad
+  \end{tabular}
+  \end{center}
+}
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+\usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{}
+\author{Severin Gartland}
+\date{Bachelor thesis proposal}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{10.02.2025}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+  
+%%% Everything above here should be the same as default-setup.tex
+%% HOWEVER NOW I CHANGED IT SO IT IS NOT THE SAME
+
+
+
+
+% Fixes bibliography
+\usepackage[style=apa,backend=biber]{biblatex}
+
+
+\addbibresource{C:/Users/sfgar/Desktop/Mitt bibliotek.bib}
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+  %   % \begin{center}
+  %   {\large \thetitle \par}
+  %   
+  %   \vskip 1em
+  % \end{center}
+  % 
+  As a part of an opaque discussion of time and its relation to Spirit's
+  development in the ending paragraphs of \emph{The Phenomenology of
+  Spirit} \autocite*[\emph{PhG},][]{hegelPhenomenologySpirit2018}, Hegel
+  claims that \emph{time} is \emph{erased} (or \emph{abolished}) when
+  Spirit no longer only intuits its own concept but grasps the whole
+  concept. In my bachelor's thesis, I wish to focus on this claim. My
+  primary concern will be developing an intelligible reading of this
+  claim against the background of Hegel's philosophy as laid out in
+  \emph{PhG} and his broader discussion of logic and the philosophy of
+  nature. The secondary concern would be to reflect on how one would
+  construe an account of human experience upon such an \emph{erasure}.
+
+  The idea of the erasure of time, together with claims Hegel made about
+  human history and its completion, has been an important touchstone in
+  the debate about the possibility of a genuine future in Hegel's
+  system. An especially influential interpretation has been that of
+  \textcite{kojeveIntroductionReadingHegel1980}. Heavily influenced by
+  Heidegger, Kojeve argued that there is an end to history, entailing
+  that there would be a point where there would be no genuine future in
+  Hegel's system. Arguing against such an interpretation of history (and
+  time) in Hegel's philosophy,
+  \textcite{malabouFutureHegelPlasticity2004} emphasizes the importance
+  of the concept of \emph{plasticity} -- the capacity to both give and
+  receive \emph{form} -- in opening up a future in Hegel's system.
+
+  \textcite{westphalHistoryTruthHegels1982} -- among others -- have
+  argued that Hegel's claims about time ought to be interpreted as mere
+  socio-religious claims about the abolition of a future or past
+  paradise. On a different note,
+  \textcite{blumenfeldAbolitionTimeHegels2013} argues that the
+  erasure/abolition of time that Hegel discusses signals a change from
+  the experience of an empty intuition of time to the opening up of
+  conceptually mediated intuitions that break up the externality of time
+  -- thus rendering time malleable rather than fixed.
+
+  Although I do not have a worked-out thesis statement, I expect to
+  argue against an interpretation of Hegel's claims as merely
+  socio-religious claims -- and in that manner, Blumenfeld's line of
+  argument seems like a promising possible path to take. I would also
+  expect Malabou's novel and thorough interpretation to prove useful. I
+  ought also to briefly mention the discussion between H. S. Harris,
+  Kolb, and Burbridge \autocite*{burbidgeHegelsOpenFuture1997} about the
+  openness--closedness of Hegel's philosophy, which I imagine to be of
+  some relevance. However, I have run out of space to discuss it here.
+
+
+  
+  
+    %\vskip 3em
+  \newpage
+  \printbibliography[title={Works mentioned}]
+  
+\end{document}

@@ -1,0 +1,691 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={Becoming Becoming: Time},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{Becoming Becoming: Time}
+\author{Severin Gartland}
+\date{17.04.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{Bachelor – Andreutkast}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Documents/Study/Essays/Bachelor-oppgave/Andreutkast/andreutkast-bibliografi.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+    \begin{center}
+    {\large \thetitle \par}
+    
+    \vskip 1em
+  \end{center}
+  
+  Hegel presents us with a philosophical system that is heavily reliant
+  on the notion of change and development. As a popular saying goes,
+  change is so inherent in Hegelian philosophy that even the meaning of
+  the very terms making it up changes throughout the systems
+  development. This developmental character of Hegelian philosophy is
+  most often explicated through a focus on \emph{history}. As it is laid
+  out in Hegel's most well known work, the \emph{Phenomenology of
+  Spirit} \autocite*{phg}, history is a movement through which what
+  Hegel calls \emph{Spirit} develops from its abstract initial form to
+  its fully concrete, self comprehending form. The theme of
+  \emph{history} has been especially central in the recent anglophone
+  resurrection of Hegelian studies -- figuring centrally in the popular
+  interpretations put forwards by philosophers such as Taylor, Pippin,
+  and Pinkard.\footnote{Add citations} Making historical development the
+  focal point of their interpretation has naturally raised the question:
+  where is this development headed? A much \emph{pop}ularized -- and
+  criticized -- answer to this question was put forward by Francis
+  Fukuyama: the historical development has \emph{ended}, the completing
+  act being the fall of the USSR and the ushering in of an (allegedly)
+  restful hegemony of liberal democracy. Much have been said about this
+  conclusion, and many answers provided; and I do not intend to join in
+  on this exercise of repudiation. Rather, I intend to investigate this
+  same question of \emph{coming-to-be} -- from another perspective. In
+  being a philosophy of change and development, Hegel's philosophy is
+  not only a philosophy of history but of \emph{temporality}.
+  Importantly, by making time the focal point of our investigation, we
+  are able to expand out of the confines of Hegel's philosophy of
+  \emph{spirit}, into his philosophy of \emph{nature}, and to a certain
+  extent, his \emph{logic}. Shifting emphasis from history to time does
+  not entail ignoring the former. Rather, it will turn out that
+  \emph{time itself has a history}. And in this lies the thesis of this
+  thesis. Namely, that time becomes itself through a temporal process
+  for Hegel. Specifically, time becomes itself by its three moments, the
+  past--present--future, relating to each other so to actualize the
+  \emph{becoming} of the \emph{concept}. It will turn out that time
+  itself becomes itself through the recollective and anticipatory
+  structure of a subject. Importantly, by emphasizing time over history,
+  the future, as a moment of time, is included -- history on its own
+  merely relates to the past. Thus, by illuminating the notion of time,
+  we will necessarily illuminate the question of \emph{what is coming to
+  be}.
+
+  I have taken the notion of a \emph{history of time} from the novel
+  scholarship of Catharine Malabou, presented in her book \emph{The
+  Future of Hegel} \autocite*{fh}. In my argument, I will be largely
+  reliant on Malabou's account of this history, and I hope for the
+  novelty of this thesis to lie in the connections and explications laid
+  out between this history of time, and Hegel's philosophy of nature --
+  a topic disregarded as unimportant by Malabou \autocite*[p.~???]{fh}.
+  I, on the other hand, take it to shed light on the movement that
+  actualized time itself. I wish to draw out this connection through the
+  work of John Burbidge \autocite*{burbidgeConceptTimeHegel1973}, who
+  engages with the problem of explicating Hegel's notion of time through
+  showing the relation between time and the concepts of \emph{becoming}
+  and \emph{the concept}. Interestingly, many of these diverging
+  scholarly trajectories are tightly connected in their origin.
+  Fukuyama, through his mentor Allan Bloom, is deeply influenced by the
+  initial French reception of Hegel through the work of Alexander
+  Kojeve. Kojeve, himself putting forward a interpretation of Hegel
+  highly reliant on the work of Heidegger and Marx, put forward a
+  similar end-of-history thesis in his notion of \emph{the last man}. It
+  is towards this very reception that Malabou is reacting. Burbidge is
+  similarly arguing against Kojeve, choosing to focus on the apparent
+  identification of \emph{time} and \emph{the concept} by
+  Kojeve.\footnote{Add that focusing on time rather than history also
+    allows us to engage with a wider range of Hegel's writings, most
+    importantly: philosophy of nature, thus it can also give us a better
+    understanding of Hegel's philosophy as a whole}
+
+  Before diving into Hegel's formulation of time in the philosophy of
+  nature and the ensuing history of time, I wish to put down a
+  touchstone that can guide us through this movement. As the Hegelian
+  adage goes: the end is the beginning -- let us therefore start with
+  the end of time as it is lied out in the \emph{Phenomenology of
+  Spirit}.
+
+  \hypertarget{time-at-the-end-of-the-phenomenology}{%
+  \subsubsection{Time at the end of the
+  Phenomenology}\label{time-at-the-end-of-the-phenomenology}}
+
+  In the final chapter of the phenomenology, ``Absolute Knowing'', Hegel
+  makes a series of puzzling claims about \emph{time}.
+
+  \begin{quote}
+  In the concept which knows itself as the concept, the moments thereby
+  come on the scene prior to the fulfilled whole, whose coming-to be is
+  the movement of those moments. In contrast, in consciousness the whole
+  is prior to the moments, but not as conceptually comprehended.
+  \emph{Time} is the concept itself that is there and is represented to
+  consciousness as empty intuition. Consequently, spirit necessarily
+  appears in \emph{time}, and it appears in \emph{time} as long as it
+  does not grasp its pure concept, which is to say, as long as it does
+  not \emph{erase time}. \emph{Time} is the pure self externally
+  intuited by the self but not grasped by the self; \emph{it is only the
+  intuited concept}. As this concept grasps itself, it sublates its
+  \emph{temporal} form, conceptually comprehends the intuiting, and is
+  conceptually comprehended and conceptually comprehending intuiting. --
+  \emph{Time} thus appears as the destiny and necessity of the spirit
+  that is not yet completed within itself. \autocite[emphasis
+  mine,][p.461-2/GW 429]{phg}
+  \end{quote}
+
+  In the first two sentences of this quote, Hegel describes the
+  different movements of self-consciousness and consciousness
+  respectively. In the ``concept that knows itself as the concept'',
+  i.e.~self-consciousness, the moments comes logically prior to the
+  whole, thus it is the movement through which the whole arises from its
+  parts. This movement will turn out to be the movement of the formation
+  of anticipation through recollection. On the other hand, for
+  consciousness the whole logically precedes its moments, which appear
+  through \emph{time}. And it is based on this relationship between the
+  whole and its moments that renders time as destiny to consciousness;
+  consciousness sees itself coming in time. Identifying time as the
+  intuitive reception of the whole, \emph{the concept}, Hegel claims
+  that time itself is \emph{erased} (\emph{tilgt}) once the whole is
+  grasped, i.e.~at the moment that the concept grasps itself, on
+  consciousness becoming self-conscious. As many commentators
+  \autocites[e.g.][p.~???]{fh}[vol.~2, p.~???]{harrisHegelsLadder1997}
+  have noted, Hegel is here not referencing \emph{time} as such, thus
+  ushering in an end to time itself; rather, the time that is erased is
+  Christian time.\footnote{Although Hegel's language is ambiguous on
+    this point, simply speaking of time here, reading Hegel as referring
+    to Christian time here becomes more plausible when seen in relation
+    to the chapter immediately preceding ``Absolute Knowing'', namely,
+    ``Revealed Religion''. Furthermore, the word translated into
+    ``abolition'' or, per Pinkard, ``erasure'' is ``\emph{tilgt}'',
+    who's literal meaning is the erasure or removal of a record or debt.
+    (Add something more here??)} We will return to this point in our
+  discussion of the \emph{history of time}. For now, let us bring with
+  us the identification of time with the concept, and the final step of
+  the \emph{history of time} being one of \emph{erasure} of time as
+  destiny. Having established this end point as a touchstone for the
+  discussion to follow, let us turn to the beginning of time itself in
+  Hegel's philosophy.
+
+  \hypertarget{natural-time}{%
+  \subsubsection{Natural time}\label{natural-time}}
+
+  Hegel's \emph{philosophy of nature} encompassed in the second
+  encyclopedia, contains Hegel's only full and systematic discussion of
+  time as such. Nature arises for Hegel as the self-external other of
+  the Idea, which in turn is the concept as actually existing. As Hegel
+  terms it: ``Nature has presented itself as the Idea in the form of
+  otherness.'' \autocite[p.~13/§247]{naturphilos} Thus, nature is the
+  sphere of externality, through which the concept gains its actuality.
+  However, ``Nature is not merely external in relation to this Idea (and
+  to its subjective existence Spirit); the truth is rather that
+  externality constitutes the specific character in which Nature, as
+  Nature, exists.'' \autocite[p.~14/§247]{naturphilos} Time appears
+  alongside space as the first two moments of self-external existence as
+  a part of the first part of the philosophy of nature titled
+  ``Mechanics''.
+
+  Hegel works out his definition of time based on his views of space, so
+  let us start there. ``The first or immediate determination of Nature
+  is Space: the abstract \emph{universality} of \emph{Nature's
+  self-externality}, self-externality's mediationless indifference. It
+  is a wholly ideal \emph{side-by-sideness} because it is
+  self-externality{[}.{]}'' \autocite[p.~28/§254]{naturphilos} That is,
+  spatiality is the very possibility of existing side-by-side, the very
+  possibility of external existence. Space is ideal in that it is the
+  \emph{possibility} of such externality -- it is not externality
+  actually existing. In other words, space does not exist as empty space
+  waiting to be filled. Rather, space is at this stage the \emph{mere}
+  possibility of external existence, stripped of all other
+  determinations. This is the minimal logical structure of the idea as
+  externality, that is, as nature. Through a movement of determination
+  through negation, Hegel works out this structure of externality -- a
+  structure that shows itself to be insufficient on its own due to its
+  indifference.\footnote{Add something about why, becasue it is deeply
+    reliant on the work laid out in the logic} Space can only sustain
+  simple being on its own, there is no possibility for any relations to
+  form. This necessitates the further logical development of spatiality.
+  In the same manner that space determines itself through negating its
+  own spatiality, negation itself stands in the same self-relation.
+  Space sublates itself through the negation of negation itself; this
+  negation of negation itself is \emph{time}.\footnote{This section
+    needs some work!}
+
+  Similarly to space, Hegel sees \emph{time} as an ``out-and-out
+  abstract, ideal being.'' His characterization continues: ``It is that
+  being which, inasmuch as it \emph{is}, is \emph{not}, and inasmuch as
+  it is \emph{not}, \emph{is}: it is Becoming directly \emph{intuited};
+  this means that differences, which admittedly are purely
+  \emph{momentary}, i.e.~directly self-sublating, are determined as
+  \emph{external}, i.e.~as external to \emph{themselves}.''
+  \autocite[p.~34/§258]{naturphilos} Thus, in negativity itself being
+  posited as self-external, the moments of time, have gained
+  characteristics similar to that of the spatial \emph{point}. That is,
+  it is ideal in that it is the \emph{possibility} of negativity
+  relating to itself as external to itself, thus, as with space, by time
+  being self-external, it is also continuous. Specifically, it is the
+  unity of being and non-being, Becoming, that is posited as external to
+  itself, thus it is the unity of the movement of passing in and out of
+  being. Hegel posits the dimensions of time as the \emph{present},
+  \emph{past}, and \emph{future}. These are the ``becoming of
+  externality as such, and the resolution of it into the differences of
+  being as passing over into nothing, and of nothing as passing over
+  into being.'' \autocite[p.~37/§259]{naturphilos} Here, the \emph{past}
+  is the passing of being into non-being\footnote{should I rather use
+    ``nothing''?}, and the \emph{future} the passing of non-being into
+  being. The \emph{present} is ``the immediate vanishing of these
+  differences into \emph{singularity} is the present as \emph{Now}
+  which, as singularity, is \emph{exclusive} of the other moments, and
+  at the same time completely \emph{continuous} in them, and is only
+  this vanishing of its being into nothing and of nothing into its
+  being.'' \autocite[original emphasis,][p.~37/§259]{naturphilos} Thus,
+  the \emph{now} is posited as the eternal flux of becoming. In other
+  words, it is the Aristotelian notion of time. (citation here???)
+
+  In giving such a characteristic of \emph{time}, we can already see the
+  synthesis of Aristotelian and Kantian time, that Malabou
+  \autocite[p.~???]{fh} points out in at the culmination of her history
+  of time, being present in the notion of time itself. The account of
+  the \emph{now} as an \emph{eternal} flux of becoming is a paraphrase
+  of Aristotle's conception of time as becoming. Equally, by
+  characterizing \emph{time} as an ``out-and-out abstract, ideal
+  being'', Hegel is invoking the Kantian conception as the ideality of
+  time as a form of sensuous. Hegel himself makes extensive reference to
+  the Kantian conception of time as the ``non-sensuous sensuous'' in his
+  explanatory remarks. \autocite[p.??? §??? remarks]{naturphilos}
+  \footnote{Is it also in the zusatz?} Let us return to this point at
+  the end of our account of the movement of temporality.
+
+  The final aspect of Hegel's theory of time I want to bring to light
+  before moving on, is the status of the past and future \emph{in}
+  nature. ``In Nature where time is a \emph{Now}, being does not reach
+  the \emph{existence} of the difference of {[}past and future{]}; they
+  are, of necessity, only in subjective imagination, in
+  \emph{remembrance} and \emph{fear} or \emph{hope}.''
+  \autocite[p.~37/§259 remark]{naturphilos} Time \emph{in nature} only
+  exists as the flux of becoming in the \emph{now}, the \emph{past} and
+  the \emph{future} do not themselves have a existence differentiated
+  from this \emph{now} -- they remain the ideal possibility of passing
+  from being to non-being and vice versa. (After all, both past and
+  future are \emph{nothing}, they are being turned to nothing, and
+  nothing anticipating being) Hegel only sees the past and the future as
+  possibly gaining an existence, and thus actualizing the concept of
+  time itself: namely \emph{becoming}.\footnote{Here I can reference
+    both §259 zusatz and Burbidge} Thus, it can only gain its existence
+  and actuality through the \emph{anticipatory structure of a subject};
+  a structure consisting of a relating of memory and anticipation.
+
+  Malabou \autocite*[p.~???]{fh} identifies three such structures: the
+  Greek, the Christian-modern, and their synthesis: absolute knowing.
+  The defining moments for the Greek and the christian-modern structures
+  of anticipation is \emph{habit} and \emph{kenosis} respectively. Greek
+  subjectivity, an consequently its mode of anticipation, is defined by
+  the Aristotelian notion of \emph{habit}: a permanent disposition of
+  being. On the other hand, modern subjectivity is defined by the
+  Christian idea of \emph{kenosis}: divinity's renunciation of its own
+  divinity. The importance of the former to anticipation might be
+  clearer than the latter, but I hope this relevance and importance will
+  become clearer in the following paragraphs. Let us proceed
+  (chrono)logically and begin with the Greek mode of temporality.
+
+  \hypertarget{greek-temporality}{%
+  \subsubsection{Greek temporality}\label{greek-temporality}}
+
+  Malabou centers her reading of the Greek moment of subjectivity on the
+  ``Anthropology'' section of the encyclopedia. There, Hegel deals with
+  the transition from the philosophy of nature into the philosophy of
+  spirit. This is the transition from the passive natural soul that
+  arouse through life, to the active rational soul of spirit. For Hegel,
+  the soul is the \emph{idea} of the body -- it is the potential that
+  lies in it and animates it.\footnote{I can use the idealism paper
+    here!} The soul is here an idea in the sense of an
+  \emph{Aristotelian nature}. A simple example would be that of a fruit
+  tree, who's nature is to produce a fruit -- the totality of the tree
+  can be understood as moments subsumed to this \emph{telos}. Similarly,
+  the soul can be understood as the animating principle behind the body.
+  What marks the transition from the natural soul to the rational soul
+  is the capacity for activity. Whereas the natural soul is solely
+  \emph{receptive} -- capable of receiving form from without -- the
+  rational soul has the additional capacity to \emph{bestow} form onto
+  itself. This capacity to both receive and bestow form is what Malabou
+  \autocite[p.~???]{fh} terms \emph{plasticity}. In this capacity to
+  bestow itself form, we also find the inkling of \emph{freedom} by
+  self-determination. Malabou sees \emph{habit}, in its Aristotelian
+  sense, as the process through which such a plastic operation of giving
+  oneself form proceeds. Through the work of habit, the human body gains
+  a \emph{second nature} -- the \emph{nature} of the fruit tree animated
+  it, however, it could not determine this nature itself, the human body
+  stands apart in this ability to form its own animating principle.
+
+  \footnote{vegetative soul is found FH p.~58-9}
+
+  So\ldots. What can this tell us about \emph{time} in its Greek moment?
+
+  Malabou finds the answer to this question in the result of a
+  successful \emph{habituation} of the body. As A quote from the
+  \emph{Philosophy of Right} (citation??) aptly captures:
+
+  \begin{quote}
+  Human beings even die as result of habit -- that is, if they have
+  become totally habituated to life, and spiritually and physically
+  blunted, and the opposition between subjective consciousness and
+  spiritual activity has disappeared. For they are only active in so far
+  as they have not yet attained something and wish to assert themselves
+  and show what they can do in pursuit of it. Once this is accomplished,
+  their activity and vitality disappear, and the loss of interest which
+  ensues is spiritual or physical death (p.~???/§151 zusatz)
+  \end{quote}
+
+  That is, the complete habituation of the body also spells out the
+  spiritual and eventual physical death of the human (as individual, it
+  can still live on under the principle of the genus as reproduction??)
+  -- the erasure of all contradiction within the organic whole that
+  makes up the body also spells its disintegration as a whole. Thus,
+  \emph{habit} carries with it the notion of \emph{death} -- of the
+  passing of being into nothing. However, it also carries with it the
+  notion of \emph{birth} -- of the passing from nothing to being.
+
+  The defining movement of Greek subjectivity is for Malabou the
+  ``becoming essential of the accident''. A movement that happens
+  through \emph{habituation}. \autocite[p.~71-2]{fh} This movement is
+  equally the arising of form. ``What in the beginning was merely an
+  accidental fact -- Plato's commitment to philosophy, Pericles' to
+  politics, Phidias' to sculpture -- is changed through continual
+  repetition of the same gestures, through practice, achieving the
+  integrity of a `form' (\emph{eidos}).'' \autocite[p.~74]{fh} Through
+  the work of habit formation, what arouse as mere contingent events is
+  rendered essential as the animating principles of these historical
+  individuals. That is, they became the \emph{form} of these accidental
+  bodies. ``Effected by habit, the singularity of the `plastic
+  individual' becomes an \emph{essence a posteriori}.''
+  \autocite[p.~74]{fh} By the act of repetition and practice, these
+  individuals gained a \emph{permanent disposition}, a \emph{new}
+  way-of-being. Malabou writes: ``Habit is the process whereby the
+  contingent becomes essential.'' \autocite[p.~74]{fh} This ``becoming
+  essential of the accident'' by habituation also spells out the role of
+  habit for the temporality of the Greek moment.
+
+  By the mutual giving and receiving form of the soul and the body,
+  ``habit makes possible the transition of nature into spirit, revealing
+  and putting into perspective a temporality no longer belonging to the
+  simple rule of time.'' \autocite[p.~55]{fh} The ``simple rule'' of
+  time here refers to \emph{natural time}. Human habit makes possible a
+  new relation of past, present, and future. What appears in time can
+  become habit through repetition. And through this repetition, habit
+  forms as the animating principle behind the body; namely, habit
+  becomes soul. As the idea of the body, ``habit is a mode of presence
+  that cannot be reduced to the present time of the now.''
+  \autocite[p.~55]{fh} Rather, habit permeates the being of the body as
+  its animating principle. As such a principle permeating the past,
+  present, and future, habit also conditions this temporality. As a
+  disposition of being, habit inscribes the actuality of a possibility
+  into it. That is, it is the gaining of the possible exercise of an
+  ability. Malabou uses the classical example of knowledge
+  (\emph{theorein}) from Aristotle. To possess knowledge, is to have the
+  capacity to freely employ it. However, it does not mean that it is
+  constantly employed. That is, it is an actual possibility to actualize
+  the disposition for knowledge. What is determining for this Greek
+  moment of temporality is the \emph{circularity} of habit. In the
+  example of knowledge:
+
+  \begin{quote}
+  ``The pupil learns while contemplating the teaching. Yet this
+  contemplation is already and by itself an exercise, a practice. It is
+  not something to be put into practice only when the pupil has become
+  `practised'. From this it is obvious that habit is as much the result
+  as the condition of the exercise. If it rightfully precedes the
+  actualization and seems to be something that has already happened
+  beforehand, it is also the task of this actualization, since one must
+  practise and hence already have actualized an aptitude in order that
+  habit may come into being.'' \autocite[p.~56]{fh}
+  \end{quote}
+
+  Any possibility projected into the future must have already been
+  actualized. In other words, the end is already present in the
+  beginning.\footnote{find a quote from Hegel to replace this}
+
+  Thus, we have seen how the end of the Greek moment has introduced a
+  new temporality, disrupting natural time. This disruption has been
+  achieved through the plastic operation of habit, with its mutual
+  bestowing of form upon the body and soul. This operation is itself the
+  rendering of accidental repetition of corporal reality into an
+  essential animating principle of the body. This animating principle,
+  \emph{habit}, is itself a form of memory\footnote{Should I expand on
+    this point about habit being memory}, which gives rise to a certain
+  anticipation of the future. Namely, a circular anticipation that
+  awaits what must already have been actualized. Thus, if we look back
+  at our treatment of Hegel's philosophy of nature, we can see that the
+  past and future, in the Greek moment, has gained an existence as the
+  habituated human.
+
+  \hypertarget{modern-temporality}{%
+  \subsubsection{Modern temporality}\label{modern-temporality}}
+
+  If the becoming essential of the accident was the key movement of
+  Greek temporality, the \emph{becoming accidental of essence} forms the
+  key movement of modern temporality. Through the work of habit, we saw
+  how the repetition of initially accidental events were rendered
+  essential and necessary -- Plato's moment of philosophy was not
+  essential until it had occurred, at which point there was no turning
+  back. Habit, the cyclical unfurling of potential and actuality, in its
+  movements towards actualization already presupposes having been acted
+  out. Once habituated, it could not have been any other way -- the
+  \emph{accident} has become essential. Modern temporality is
+  characterized by the opposite movement. Malabou explains this event
+  through two examples: the birth and death of Jesus and the philosophy
+  of Kant. As will it will turn out, these also mark the beginning and
+  end of a teleological movement. For the sake of brevity, I will focus
+  on the Kantian structure of time, and return at the end to what
+  Malabou hold to be its its Christian origin.
+
+  As already discussed in relation to the Philosophy of Nature, Kant
+  conceives of \emph{time} as a ``non-sensuous sensuous'' -- as a form
+  of intuition. As such a ``form of intuition'', time is for Hegel a
+  \emph{necessary} structure of sensibility. That is, sensible
+  impressions necessarily takes a temporal form for consciousness. This
+  temporal form is for Kant not the form of habitual time with its
+  potentialities and actualities, but rather a mere sequence of temporal
+  moments, one following the other. In being a necessary form of
+  sensibility, time itself does not \emph{exist} as a series of moments.
+  Instead, each temporal moment that does exist as there for
+  consciousness carries with it the ideal necessity of being preceded
+  and followed by other moments of time. (Time is empirically real and
+  transcendentally ideal) Whereas the temporality of habit could be
+  conceived of as the time of the eternal Now synthesizing the past and
+  future -- the temporality of transcendental idealism is the
+  temporality we encountered in the philosophy of nature as abstraction
+  from becoming. As Malabou \autocite*{fh} writes: ``From this point on,
+  the play of appearing and disappearing is not guided teleologically by
+  the move between act and potentiality. Instead it follows the linear
+  movement of presence from sequence to sequence.'' (p.~122) Let us now
+  turn to how this Kantian account of time figures in the movement of
+  ``the becoming accidental of essence''.
+
+  For the Greek moment of time, \emph{habit} functioned as the paradigm
+  of plasticity -- the capacity to give and receive form. For the modern
+  period, the paradigm of plasticity is \emph{alienation}
+  (\emph{Entäußerung}). In transcendental idealism, this is the
+  alienation -- or externalization -- of the transcendental ego -- the I
+  that think -- from the \emph{world} of sensible \emph{representation}.
+  Specifically, it is a capacity to give and receive form through the
+  \emph{activity} of the understanding and the \emph{receptivity} of
+  sensibility. Malabou identifies this paradigm of alienation as first
+  arising with Descartes and his isolated cogito. However, it is Kant
+  who brings it to its full fruition with his transcendental ``I
+  think''. \autocite[p.~???]{fh} Through its conceptual activity applied
+  to the manifold of sensation, the transcendental \emph{I} can
+  experience itself as an \emph{other} in its representations.
+  \autocite[p.~???]{fh} This is the very movement that constitutes the
+  ``becoming accidental of essence'' in philosophy. Through its
+  synthesis of the sensible manifold, this I encounters itself as
+  contingent spatial and \emph{temporal} events. Thus, the Greek moment
+  was characterized by the forming of the soul through accidents, and
+  the modern moment is characterized by the imposition and translation
+  of form into accident through self-alienation. Importantly, through
+  this imposition of form, temporal phenomena is not only related
+
+  According to Malabou, Hegel sees this structure of time itself being
+  rendered possible by Christianity. The doctrine of God's birth, life,
+  and death as an \emph{actual} human in Jesus Christ itself marks a
+  break with Greek temporality. \ldots.
+
+  Importantly, these representations themselves
+
+  Phenomena point both the the temporal moments that surround it, but
+  also to the supersensible that condition it.
+
+  \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+  \hypertarget{notes}{%
+  \subsection{Notes}\label{notes}}
+
+  Jesus and Kant marks this moment of modern subjectivity in the
+  religious and philosophical sphere respectively.
+
+  For Kant, time is defined by the passivity of sensibility and the
+  activity of conceptual thought.
+
+  What appears is also conditions in two senses, in one it is
+  conditioned by what preceded it, secondly, it is conditioned by the
+  conceptual activity of the suprasensible I.
+
+  Modern temporality is where the essential gets to see itself, to
+  experience itself coming. (There is a interesting similarity here
+  between this and the movement from logic to nature, where Hegel says
+  something similar, that nature is where the concept gets to see
+  itself)
+
+  Whereas habit was the paradigm of giving and receiving form in the
+  Greek moment, in the modern/Christian moment, the new paradigm for
+  giving and receiving form is representation and Entäußerung.
+
+  An example of this alienation is the Cartesianism that isolates the I
+  from anything else thus making it completely abstract.
+
+  Another good example is the isolation of the Roman world (p.~117),
+  ref. stoicism?
+
+  So the defining moment of modernity is the positing of both a sensible
+  world and a supersensible world? This is the Entäußerung of
+  representation? It is both the positing of the transcendental and the
+  empirical in Kant and the positing of the the sensible world and the
+  supersensible heavens of Christianity! The sensible world is then
+  tested against the supersensible world, through the judgments of Kant
+  and God. (p.~121-2)
+
+  The sequential form of time has the subject seeing itself as a being
+  that comes into being, then passes away again. It is the subject that
+  dies and never returns. In this, Malabou claims that the subject sees
+  itself come as an \emph{other}, not as itself. (p.~121-2prob, and
+  128ish)
+
+  Given such a view of time we can see the two forms of time as they
+  appear in the Philosophy of Nature, the Greek moment is the eternal
+  Now that synthesizes the past and future, while the modern temporality
+  is the abstraction of time, where time appears as a container to be
+  filled.
+
+  The turn from the time of habit to the time of representation is also
+  the loss of power of habit over time, it is seeing the essentially
+  forming habit as only a moment in a infinite progression.
+
+  ``From this point on, the play of appearing and disappearing is not
+  guided teleologically by the move between act and potentiality.
+  Instead it follows the linear movement of presence from sequence to
+  sequence. It is as if an alternating current changing from one sensory
+  moment to another has replaced the mode of appearing controlled by the
+  different intensities of light frequencies.'' (p.~122)
+
+  The other of subjectivity through which it sees itself coming is the
+  phenomenal world. This is clear in Kant as the I is absolutely
+  isolated from the phenomenal world, and the passing of time is the
+  passing of sensibility opposed to subjectivity.
+
+  ``On the contrary: this end reveals, in the process of becoming-fluid,
+  a more fundamental mode of occurrence (structure de l'advenir plus
+  originaire) than the rigid and fixed way in which the subject
+  distanced itself from its own determinations, its own accidents''
+  (p.~157)
+
+  ``Hegel shows that a philosophical tradition refers to two things at
+  once: to the movement through which a particular accident (for
+  example, something that arises in its own place and time, like the
+  birth of philosophy in Greece) becomes essential (i.e.~it becomes
+  fate), and to the way a destiny, standing for the essential, then
+  actualizes itself in its accidents, i.e.~in its epochs and stages.
+  Whether one is prior to the other is not something that can be known.
+  This is what Absolute Knowledge knows. Hegelian philosophy assumes as
+  an absolute fact the emergence of the random in the very bosom of
+  necessity and the fact that the random, the aleatory, becomes
+  necessary.'' (p.~163)
+
+  \hypertarget{conclusionabsolute-knowing}{%
+  \subsubsection{Conclusion/Absolute
+  Knowing}\label{conclusionabsolute-knowing}}
+
+  Absolute knowing is the actualizing of becoming in that it is the
+  unity of opposites. Whereas in the beginning becoming was only
+  abstract, it was the being that was instantly self-sublating, passing
+  into a merely ideal form of being, in absolute knowing these
+  contradictions is possible due to the fluidity of this philosophy.
+
+  In absolute knowing, the contingency is made necessary and the
+  necessary contingent. The lack of a possibly other starting-point is
+  also what renders the beginning the end, the end presuposes itself.
+
+  In the modern temporality, the habitual subjectivity can see itself
+  passing, it is no longer the cyclical play of possibility and
+  actuality, rather, it is different from itself?
+
+  The Greek moment sees itself coming as itself, it is the realization
+  of its own potential, in the modern time it sees itself coming as
+  another, there is the I and the world through representation. Then it
+  comes together in absolute knowledge in the syllogism. Thus, they are
+  the concept, judgment, and syllogism.
+
+  It is through this ``becoming essential of the accident'' that the
+  human is able to serve as the translator of the logical process into a
+  sensuous form. (Why???)
+
+  The act of acquiring a habit presupposed the action that is to be
+  acquired.
+
+  Habituation is the rendering essential of the accidental - it is the
+  generation of forms (conclusion I think)
+
+  Habit is not fully \emph{present}, it is a presence that has no time -
+  it shapes time, in its presence, it is already presupposed in the
+  past, and it presupposes the future (actuality). (p.~55-6)
+
+
+  \newpage
+  % \printshorthands
+  \printbibliography[title={Bibliography}]
+
+\end{document}

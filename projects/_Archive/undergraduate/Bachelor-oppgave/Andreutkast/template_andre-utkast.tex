@@ -1,0 +1,145 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+  $if(title-meta)$
+    pdftitle={$title-meta$},
+  $endif$
+  $if(author-meta)$
+    pdfauthor={$author-meta$},
+  $endif$
+  $if(lang)$
+    pdflang={$lang$},
+  $endif$
+  $if(subject)$
+    pdfsubject={$subject$},
+  $endif$
+  $if(keywords)$
+    pdfkeywords={$for(keywords)$$keywords$$sep$, $endfor$},
+  $endif$
+  $if(colorlinks)$
+    colorlinks=true,
+    linkcolor={$if(linkcolor)$$linkcolor$$else$Maroon$endif$},
+    filecolor={$if(filecolor)$$filecolor$$else$Maroon$endif$},
+    citecolor={$if(citecolor)$$citecolor$$else$Blue$endif$},
+    urlcolor={$if(urlcolor)$$urlcolor$$else$Blue$endif$},
+  $else$
+  $if(boxlinks)$
+  $else$
+    hidelinks,
+  $endif$
+  $endif$
+    pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+$if(singlespacing)$
+$elseif(doublespacing)$
+\doublespacing
+\setstretch{2} % For Microsoft Word like spacing
+$else$
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+$endif$
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{$title$}
+\author{Severin Gartland}
+\date{$date$}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{Bachelor – Andreutkast}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Documents/Study/Essays/Bachelor-oppgave/Andreutkast/andreutkast-bibliografi.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+\begin{document}
+
+  $if(airytitle)$
+  \vspace*{15pt}
+  $endif$
+  \begin{center}
+    {\large \thetitle \par}
+    $if(question)${\emph{$question$} \par}$endif$
+    \vskip 1em
+  \end{center}
+  $if(airytitle)$
+  \vspace*{10pt}
+  $endif$
+
+  $body$
+
+
+  \newpage
+  % \printshorthands
+  \printbibliography[title={Bibliography}]
+
+\end{document}

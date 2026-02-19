@@ -1,0 +1,539 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={The Life of the Negative: Hegelian Time},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+\usepackage[normalem]{ulem} % strikeout support
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{The Life of the Negative: Hegelian Time}
+\author{Severin Gartland}
+\date{12.05.2025}
+
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{Bachelor – Utkast}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{\thedate}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+
+\usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+\addbibresource{C:/Users/sfgar/Documents/Study/Essays/Bachelor-oppgave/Endlige-oppgave/endeligoppgave-bibliografi.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+
+\usepackage{epigraph}
+\setlength\epigraphwidth{0.4\textwidth}
+\setlength\epigraphrule{0pt}
+
+\begin{document}
+
+
+Hei, jeg har endret retningen på oppgaven ganske betraktelig siden sist, så jeg er spent på å høre hva du tenker Feroz! Jeg håper at det er ett mer gjenkjennelig argument som går igjennom oppgaven og binder den sammen. 
+
+Jeg har ikke rukket å skrive ferdig alt jeg hadde planlagt å ha med, men jeg har lagt inn en liten skisse til resten av planen nederst i dokumentet. Nå som jeg ser på lengden (jeg har 5 sider til overs) lurer jeg på om det kanskje hadde vært best å prøve å gjøre det jeg har skrevet så langt til ett selvstendig argument uten å legge inn den planlagte delen. Ett forslag kunne da vært å endre fokus til å fortsatt argumentere for at tid er negativitetens selv-relasjon, men heller begrense diskusjonen til å handle om hvordan "habitual time" oppstår igjennom naturlig tid, og hvordan muligheten for videre utvikling ligger i denne tiden.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+\begin{center}
+  {\large \thetitle \par}
+  
+  \vskip 1em
+\end{center}
+
+% \epigraph{\[Insert quote\]}{--- Ice Spice}
+
+Hegel presents us with a philosophical system reliant on the notion of
+change and development. As a popular saying goes, change is so inherent
+in Hegelian philosophy that the meaning of the terms making it up
+changes throughout the system's development. This developmental
+character of Hegelian philosophy is most often explicated through a
+focus on \emph{history}. In his most well-known work, the
+\emph{Phenomenology of Spirit} \autocite*{phg}, history is a movement
+through which what Hegel calls \emph{spirit} develops from its abstract
+initial being to its fully concrete, self-comprehending form. The theme
+of \emph{history} has been especially central in the recent anglophone
+resurrection of Hegelian studies -- figuring centrally in the popular
+interpretations put forward by philosophers such as Taylor, Pippin, and
+Pinkard.\footnote{Add citations} It is evident that this focus has been
+productive from the resurgence of interest in Hegelian philosophy across
+the analytic tradition, and there have undoubtedly been developed many
+sophisticated accounts of Hegel's philosophy based on this perspective.
+However, one can question whether or not the focus on historical
+development has come at a certain expense. A common impression of
+Hegel's philosophy is that it describes a historical movement towards an
+\emph{end} of history, forming one single movement under which every
+historical event is subsumed as a \emph{mere} moment of this
+development. Such an account would appear to reduce historical events
+down to mere steps taken on a pre-ordained road leading to the end of
+history. Such an account is surely misguided. But, in refuting it I
+intend to employ a different strategy than that employed by commentators
+seeking to simply argue that this is a misguided account of Hegel's idea
+of historical development. By broadening our focus from history to
+\emph{time} itself, I believe that another relief over Hegelian
+philosophy will unveil itself. By expanding our focus to include Hegel's
+philosophy of nature and aspects of his logic, I wish to argue that
+\emph{time} is the self-relation of negativity. Crucially, this
+self-relation happens to take on different structures, giving rise to
+different forms of temporality through the temporal process itself. By
+seeing how these structures arise through contingent natural processes
+we can get a better grip on how Hegel's philosophy does not unfold some
+pre-ordained movement. Rather, this movement develops immanently in the
+way that negativity relates to itself.
+
+The issue of temporality is a relatively understudied area of Hegel's
+philosophy. An exception to this impoverishment is the seminal work of
+French philosopher \textcite{fh} in \emph{The Future of Hegel}. My
+account of the emergence of these self-relating structures of negativity
+will be heavily based on the \emph{history of temporality} that Malabou
+develops in this work. Before diving into this discussion, I will find
+it useful to first elaborate on the most basic structure of time:
+natural time. Having established this initial structure, I will move on
+to sketching out the overall development of this time through the work
+of \textcite{burbidgeConceptTimeHegel1973}. Having established the
+starting point and a rough sketch of the journey, we can return to
+working out the different temporal structures that interest us.
+
+\hypertarget{natural-time}{%
+\subsection{Natural Time}\label{natural-time}}
+
+Space and time are the two first determinations Hegel derives from the
+concept of \emph{nature} as such. Nature itself arises as the
+self-external other of what he terms the \emph{idea}, which is the
+concept as actually existing. \autocite[p.~13/§247]{naturphilos} What
+Hegel means by the \emph{idea} and why nature has its logical origin in
+it is not so important here. Rather, the \emph{self-externality} that
+follows from this logical origin is the key to understanding
+\emph{natural time}. As Hegel claims: ``externality constitutes the
+specific character in which Nature, as Nature, exists.''
+\autocite[p.~14/§247]{naturphilos} The first and most immediate
+determination of this sphere of externality is \emph{space}.
+\autocite[p.~28/§254]{naturphilos} Hegel derives his concept of
+\emph{time} from this immediate spatial determination of nature. He
+writes: ``Negativity, as point, relates itself to space {[}\ldots{]};
+but in the sphere of self-externality, negativity is equally \emph{for
+itself} and so are its determinations. {[}\ldots{]} Negativity, thus
+posited for itself, is Time.'' \autocite[p.~33-4/§257]{naturphilos} To
+unpack what it means that time is such a `negativity posited for
+itself', and understand \emph{natural time}, let us first turn to
+Hegel's concept of \emph{space}.
+
+Space is ``the abstract \emph{universality} of \emph{Nature's
+self-externality}, self-externality's mediationless indifference. It is
+a wholly ideal \emph{side-by-sideness} because it is
+self-externality{[}.{]}'' \autocite[original
+emphasis,][p.~28/§254]{naturphilos} Space is \emph{ideal} in that it is
+the \emph{possibility} of such externality -- it is not externality
+actually existing. In other words, space does not exist as empty space
+waiting to be filled by items existing side-by-side. Rather, space is at
+this stage the \emph{mere} possibility of external existence, stripped
+of all other determinations. This ideality is \emph{self}-external since
+each spatial determination is defined by its external relation to other
+spatial determinations. Let us turn to the simplest spatial
+determination -- the \emph{point} -- to illustrate. The spatial point is
+the negation of space itself. That is, in pointing out \emph{a} point we
+are negating indeterminate space. The point is \emph{this actual point}
+by not being any other \emph{possible} spatial determination.\footnote{Doesn't
+  make sense} Hegel further develops this line of reasoning to
+(allegedly) derive space's continuity and 3-dimensionality. But what is
+important for us is that all of these spatial determinations remain
+\emph{external}. In being such external determinations, they also retain
+the initial ``mediationless indifference'' of space; each point is
+logically indifferent to all other points.
+
+This indifferent negative relation is an example of what Hegel often
+calls \emph{abstract negation}. This is the form of negation that we
+encounter under the simple heading of ``negation'' in formal logic.
+Abstract negation does not tell us anything about its subject other than
+what it is not. For instance, in saying `this wall is \emph{not} red',
+we do not gain any knowledge about the color of the wall besides its
+exclusion from the predicate `red'. It is in this sense that we can call
+this form of negation \emph{external} -- like space, it is
+``mediationless indifference''. Thus, in the case of the \emph{point},
+we can see that it is negativity relating itself to space in the same
+\emph{abstract} manner. We can now get a grasp on what defining
+\emph{time} as `negativity posited for itself' entails.
+
+Whereas negativity in space brings about an abstract relation of space
+with itself, negativity also relates to itself in the same manner. That
+is, negativity also posits itself as self-external to itself. Thus, in
+nature, time ``appears as \emph{indifferent} to the inert
+side-by-sideness of space.'' \autocite[emphasis
+mine,][p.~???/§???]{naturphilos} Whereas spatial determinations are an
+abstract negation of externality as space, temporal determinations in
+nature are such abstract negations of negativity itself. In being
+\emph{abstract} negations, these determinations are also
+\emph{indifferent} and \emph{external} to each other.
+\autocite[p.~34/§258]{naturphilos} Similarly to space, \emph{time} is an
+``out-and-out abstract, ideal being'' in that it is the \emph{mere}
+possibility of negativity standing in an external relation to itself.
+\autocite[p.~???/§???]{naturphilos} Of course, it is rather hard to
+picture what exactly such a possibility of the `negation of negativity'
+itself means. Hegel makes this -- somewhat -- clearer in describing
+\emph{time} as ``that being which, inasmuch as it is, is not, and
+inasmuch as it is not, is{[}.{]}'' \autocite[p.~34/§258]{naturphilos} In
+other words, it is a \emph{self-sublating} being. Thus, time is
+\emph{constant change} in being such a self-sublating being, the moment
+of time always disappears as soon as it appears. And it is in always
+becoming what it is not that it is the `negation of negativity'. In
+becoming what it is not, time negates itself, but time is only this
+becoming itself since each temporal moment arises from negating another
+temporal moment, which again is only a negation of a previous
+negativity; time is, therefore, the infamous Hegelian \emph{negation of
+the negation}\footnote{expand on this point?} oft-invoked to explain the
+idea of determinate negation and sublation(\emph{Aufhebung}). However,
+in natural time being dominated by an abstract self-relation, this
+negation of the negation falls apart into indifferent moments that stand
+in a merely \emph{external} relation to each other.
+
+The section title under which the discussion of \emph{time} (and space)
+occurs -- ``Mechanics'' -- gives us a better idea of what exactly is
+meant by such abstract external relations. We can build on this label of
+``mechanics'' by introducing an example of a mechanical system. Let us
+take the case of a billiard table. If we freeze the progression of a
+billiard game at a singular moment in time, we can attempt to
+conceptualize this moment in two different ways. Firstly, we can
+understand the state of the table as a merely \emph{mechanical} system.
+In such a mechanical understanding, the table consists of no more than a
+certain constellation of matter, where each moment of this constellation
+can be made sense of in isolation from its other moments. The same holds
+for the table in a temporal sense. The current moment that we have
+isolated can be made sense of \emph{as a mechanical system} in isolation
+from its preceding and following determinations. The table might be a
+result of its previous moments, and will be the cause of its following
+moments; however, it is logically independent of, and thus external to,
+these moments themselves. Conversely, we could conceive of such a frozen
+moment of the billiard table as a moment in a \emph{game} of billiard.
+Then, each moment would not be logically independent and fully external
+to its other moments. Rather, the meaning of each moment of the table
+would be dependent on prior events of the game -- is my opponent already
+in the lead, making it a lost cause? Similarly, it will depend on the
+anticipation of the \emph{end} of the game -- what it takes to win the
+game informs the meaning of the current distribution of billiard balls.
+Thus, we can summarize \emph{natural time} as the self-relating
+structure of negativity that is capable of sustaining such a mechanical
+system, but not a structure that relates initially external moments into
+a whole. \textcite{burbidgeConceptTimeHegel1973} works out the problem
+of time in Hegel's philosophy as a development of just such a capacity.
+Let us look up from our billiard table for a while and establish a
+sketch of this problem of time \emph{as such} through Burbidge's
+perspective.
+
+\hypertarget{a-sketch-of-the-journey}{%
+\subsection{A sketch of the journey}\label{a-sketch-of-the-journey}}
+
+\textcite[p.~???]{burbidgeConceptTimeHegel1973} takes Kojeve's
+influential identification between \emph{time} and \emph{the concept} as
+his launch-site. \textcite{burbidgeConceptTimeHegel1973} argues that
+this identity is not present immediately in nature. Rather, it emerges
+through the past and future gaining a real existence through the
+activity of \emph{spirit}. Specifically, \emph{time} becomes the concept
+through spirit comprehending the past and future through the acts of
+memory and willing. \autocite[p.~???]{burbidgeConceptTimeHegel1973} We
+can put Burbidge's thesis in context of our discussion so far by
+repeating Hegel's claim that the logical origin of nature is in the
+othering of the \emph{idea}. The idea itself is the unity opposites, the
+relevant opposition here being that of \emph{the concept} and its
+\emph{objectivity}. \autocite[see][p.~284/§214]{smalllogic} In time
+being an immediate determination of nature, it would appear that there
+was no room for development within the Hegelian system if time
+\emph{simply} was \emph{the concept}. Such a simple identification would
+leave the idea fully realized in the mere positing of nature. In other
+words, it would seem to undermine the whole \emph{developmental} aspect
+of Hegel's philosophy. This is further evident by the type of negativity
+exhibited by \emph{natural time}. Whereas Hegel characterizes the
+negativity operative in the \emph{idea} as the completely internally
+mediating \emph{absolute} negativity, we have established natural time
+to be dominated by a completely external \emph{abstract negativity}.
+Given the obvious contradiction between this conclusion and the wider
+Hegelian corpus, we might want to question whether or not Burbidge is
+constructing a strawman out of Kojeve's claim. My aim is not to evaluate
+the accuracy of Burbidge's rendering of Kojeve's argument, however.
+Rather, let us focus on how Burbidge claims that the identity between
+time and the concept develops.
+
+\textcite{burbidgeConceptTimeHegel1973} argues that \emph{time} becomes
+the concept through spirit comprehending the past and future through the
+acts of memory and willing. By comprehending the necessity of the
+present through the past, consciousness can comprehend the mediated
+nature of the present by the past.\footnote{Add the stuff about finite
+  vs infinite grasping of this becoming} Similarly, consciousness can
+comprehend the present as mediated by the future by the act of
+necessitating it through the will.
+\textcite{burbidgeConceptTimeHegel1973} thus claims that time becomes
+the concept through spirit comprehending how being and nothing mutually
+mediate each other.\footnote{expand on this?} In thus grasping the
+process of nature, spirit realizes the subjective side of the idea:
+\emph{the concept}. By focusing on this becoming of \emph{time},
+Burbidge provides an alternative manner of grasping the inherent
+developmental character of Hegel's philosophy. Instead of seeing the
+coming-to-be of the Hegelian system as only the unfolding of
+\emph{historical} events, Burbidge allows us to see this unfolding as a
+matter of temporality itself. Specifically, a matter of how different
+temporal moments are related to each other through the mechanisms of
+memory and the will. If we now bring back in the definition of time as
+the self-relation of negativity, we can see that memory and the will
+allow us to surpass the structure of indifference found in nature. This
+surpassing happens through the development of different structures of
+time.
+
+In the remainder of this thesis, I will focus on explicating these
+structures. First, we will see the emergence of a possibility of
+determinate negation in the formation of \emph{life} in nature. This
+stage culminates in what \textcite{fh} terms the \emph{Greek moment} of
+temporality. This initial emergence of structures capable of determinate
+negation lets us transition from mere abstract negativity to what
+\textcite{sway} terms \emph{contradictory negativity}. In the Greek
+moment, the movement of negativity leads to the \emph{fluidizing} of
+sensible particulars as subsumed to newly created logical forms. In the
+following temporal moment of modernity, this movement of fluidizing
+moves from the realm of sensible particulars to the logical realm
+itself. Here it repeats itself, acting upon and fluidizing the logical
+forms themselves. Through this process of fluidizing emerges the last
+form of negativity: the \emph{absolutely negative}. This story of
+temporality itself starts with the emergence of the \emph{soul} and its
+formative principle: \emph{habit}.
+
+\hypertarget{habitual-life-the-greek-moment-of-temporality}{%
+\subsection{Habitual life -- the Greek moment of
+temporality}\label{habitual-life-the-greek-moment-of-temporality}}
+
+\footnote{\textbf{I will probably rewrite this paragraph about the
+  universal soul heavily, perhaps removing the notion of the universal
+  soul completely.}} The soul is for Hegel the \emph{idea} of the body
+-- it is the potential that lies in it and animates it.\footnote{I can
+  use the idealism paper here!} The soul is here an idea in the sense of
+an \emph{Aristotelian nature}. A simple example would be that of a fruit
+tree, whose nature is to produce a fruit -- the totality of the tree can
+be understood as moments subsumed to this \emph{telos}. Similarly, the
+soul can be understood as the animating principle behind the body. The
+initial problem of the soul is its manner of relating to its body. The
+soul initially arises as purely \emph{universal}. Whereas our example of
+the fruit tree is an \emph{individualized} soul that moves from the
+determinate potential of the seed to the fully actualized fruit-bearing
+tree. This purely universal soul is simply the mere possibility of any
+form of ideality; what \textcite{fh} calls ``simple ideal life''
+{[}p.~28{]}. It is life not yet differentiated into any determinate
+form. The unfurling of this differentiation is ``the constitution of the
+`Self' (Selbst), the founding instance of subjectivity.''
+\autocite[p.~28]{fh} Crucially, this movement is not a simple unfurling
+of a series of pre-ordained steps. Rather, it is an uncertain movement
+characterized by the work of \emph{habit} bringing forward changing
+relations of this universality, the soul; to its particular
+instantiations, the body.
+
+The \emph{habit} we are here discussing is the form of habit conceived
+of by Aristotle as a \emph{permanent disposition of being}. ``For
+Aristotle, habit implies the aptitude for change, along with the
+possibility of preserving the modifications inherent in such change.''
+\autocite[p.~57]{fh} Specifically, it is such an aptitude for change
+from repetition. Malabou provides us with an example from Aristotle
+himself. A stone -- a body not capable of habituation -- can be thrown
+innumerable times along the same path, but its being retains no traces
+of the path traveled. In other words, it remains \emph{indifferent} to
+its other temporal moments. Organic bodies on the other hand are
+affected by repeated changes in their states. Specifically, such
+habitual change is a change in the \emph{internal} composition of its
+body. \autocite[p.~???]{fh} This internal change is a form of
+self-differentiation that leads to the development of new
+\emph{potentials} within the organic body. Importantly, this change
+brought about by habit is \emph{not indifferent} to its other moments.
+In developing a habit, the organic body \emph{remembers} its previous
+repetitions by gaining a permanent disposition. But this memory is not
+perfect in that only a \emph{trace} of the movement is retained. Thus,
+habit is both a remembering and a \emph{contraction} of the movement;
+making it an iterative, and inherently progressive movement. What I --
+following Malabou -- call contraction here is what Hegel himself refers
+to as \emph{idealizing}.
+
+We can now see that habit has given rise to a new relation between the
+different moments of negativity. Namely, they are not marked by mutual
+indifference but rather establish a mutual logical relation through the
+habitual act of \emph{memory} and \emph{contraction}. This new form of
+negation that has been made possible through habit is \emph{determinate
+negation}.
+
+Contrary to abstract negation, determinate negation retains its other in
+negating this other. Conceived of abstractly, negation does not retain
+any of the other in the subject. For instance, in claiming that `this
+wall is not red', I am not saying anything positive about `this wall'; I
+am simply saying that it is indifferent to the concept `red'. On the
+other hand, conceived of as a \emph{determining} operation, we could say
+that the phrase `this wall is not red' tells us something \emph{logical}
+about the content of `this wall': it has a color that is not red.
+However, such a purely logical explanation of the notion of determinate
+negation is perhaps more confusing than helpful. A more informative
+example is the habituating organism that we have just discussed. Habit
+is itself a form of negation. Habit negates the recurring occurrence of
+an event through the act of contraction: it makes this repeating event
+into something that it \emph{is not} by contracting it into something
+else. This `something else' is an\emph{other} \emph{determinate}
+existence: a memory.\footnote{Note: For a quote saying that the result
+  of a determinate negation is something positive see preface Pinkard
+  p.~37} Thus, a memory is a determinate negation of a sensible event
+repeated often enough for the organism to adapt to it. This movement of
+determinate negation can also be conceived as one happening between the
+\emph{outer} and \emph{inner} of the organism.
+
+\textcite[p.~74]{sway} gives us an example of such a movement in the
+hungry animal. As an animal, it is in itself satisfied. That is, the
+animal's animating idea, its soul, is that of a \emph{satisfied} animal.
+However, its actual determination is that of hunger. Thus, there is a
+\emph{contradiction} within the animal. ``In order to resolve this
+contradiction, the animal must first posit its hunger as that which it
+is not itself.'' \autocite[p.~74]{sway} The animal posits its hunger as
+something \emph{other} than itself and subsequently negates this other
+by consuming it. Such a consumption is, similarly to habit, a
+\emph{contraction} in that the food is broken down by digestion, and
+re-constituted as a new positive determination; for instance as
+available energy. Through this process of satisfaction, the body is
+slowly shaped to conform to the idea of itself that is its soul. That
+is, it becomes the unity of its actual determination, it's for itself,
+and its soul, it's in itself. In fact, this process of consumption is a
+concrete example of the abstract process of habituation. It is the
+contraction of an initially indifferent being into an organic moment of
+the whole making up the body. Although it is not necessarily conscious,
+the result of this contraction is still a memory in that it retains a
+trace of what it was, ready to be recalled at will. Through the process
+of digestion, the initially indifferent other -- the food to-be-consumed
+-- has been broken down and reconstituted into a new form: energy. Thus,
+the negation of this indifferent other has resulted in a positive
+determinate result. However, this positive result is not \emph{actual}
+in the sense that its origin was. Instead, it is reduced to a
+possibility immanent in the body: an actual possibility. In the case of
+energy, a potential for work, ready to be released when needed. Here we
+can again see the synonymy between contraction and idealization touched
+upon a few paragraphs back. The animal has negated an other, which thus
+has become a determinate \emph{ideal} being: potential energy. In this
+manner, the ideal unity that is the animal maintains itself by the
+movement it is propelled towards by the contradictions between what it
+is in itself and its actual determinations. It does so by negating its
+indifferent other into a determinate ideal being that opens up new
+possibilities for the animal; new possibilities that can make it
+possible for the animal to actualize what it is merely in itself; thus
+becoming in and for itself.
+
+This movement of the animal exhibits the general pattern of habit
+formation: the breaking down of an external \emph{actual} being,
+internalizing it into a \emph{possible} being through contraction that
+is ready to create another actuality. This relation of the organism to
+its surroundings is the elementary form of subjectivity for Hegel.
+\autocite[p.~60]{fh} ``Organic individuality exists as subjectivity if
+the specific exterior of the figure is idealized (idealisert ist) in its
+elements and the organism in its external process maintains in itself
+its own unity'' (Hegel, enc.3, §350) \footnote{find this bibtex} Thus,
+subjectivity first arises as the process of habitual self-maintenance of
+the organism against its environment. With this elementary subjectivity,
+we also see the emergence of a new structure of time.
+
+Given their fully external relation, no logical connection survived the
+passing from one moment of time to another. Each instant simply vanished
+into indifferent succession, leaving no trace of itself behind. However,
+with the emergence of habituated subjectivity, this temporal structure
+undergoes a fundamental transformation. Through the organism's capacity
+for habit -- that is, through the formation of enduring dispositions --
+the previous moments of time are retained as memories. These memories
+themselves are \emph{potentials} latent in the organism that are the
+determinate results of the organism negating its \emph{actual}
+surroundings. As such potentials, these memories also shape the mode of
+anticipation that dominates the organism. The organism anticipates the
+actualizing of its inner potential. Thus, time has gained a capacity for
+self-determinacy through the self-relating of negativity taking on an
+iterative form. Further, this self-determinacy takes on a cyclical
+structure, as it is the cycling from possibility to actuality, which is
+the source of new possibilities.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{plan-for-further-work}{%
+\paragraph{Plan for further work}\label{plan-for-further-work}}
+
+My initial plan was to continue on to describe the Greek moment of time
+as a development of this elementary subjective temporality,
+distinguished by the moment of language, where the ideal and actual is
+discoupled, allowing for the transition from a receptive soul as found
+in the animal, to a plastic soul which both receives and gives form. The
+result of this Greek form of time (and subjectvity) would be the
+creation of logical form. However, these logical forms stand in a
+indifferent relation not unlike the determinations of nature did. The
+modern moment of time, with its kenosis, would therefore be the
+redoubling of the movement leading to Greek temporality in the realm of
+logical forms, breaking down their external relations to each other,
+resulting in increasingly mediated logical categories.
+
+\newpage
+% \printshorthands
+\printbibliography[title={Bibliography}]
+
+\end{document}

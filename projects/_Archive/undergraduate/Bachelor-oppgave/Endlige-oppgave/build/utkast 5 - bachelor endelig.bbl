@@ -1,0 +1,1294 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{baradPosthumanistPerformativityUnderstanding2003a}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=74486b1cde2b59737ecdd097fad545ea}{%
+           family={Barad},
+           familyi={B\bibinitperiod},
+           given={Karen},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {The University of Chicago Press}%
+      }
+      \strng{namehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{fullhash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{fullhashraw}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{bibnamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorbibnamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authornamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorfullhash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorfullhashraw}{74486b1cde2b59737ecdd097fad545ea}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{eprinttype}{jstor}
+      \field{issn}{0097-9740}
+      \field{journaltitle}{Signs}
+      \field{number}{3}
+      \field{shorttitle}{Posthumanist {{Performativity}}}
+      \field{title}{Posthumanist {{Performativity}}: {{Toward}} an {{Understanding}} of {{How Matter Comes}} to {{Matter}}}
+      \field{urlday}{28}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{volume}{28}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{801\bibrangedash 831}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1086/345321
+      \endverb
+      \verb{eprint}
+      \verb 10.1086/345321
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/10.1086/345321
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/10.1086/345321
+      \endverb
+    \endentry
+    \entry{bennettVibrantMatterPolitical2009}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e75b13c4a2950cf755f444168adb5b3a}{%
+           family={Bennett},
+           familyi={B\bibinitperiod},
+           given={Jane},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Duke University Press}%
+      }
+      \strng{namehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{fullhash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{fullhashraw}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{bibnamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorbibnamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authornamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorfullhash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorfullhashraw}{e75b13c4a2950cf755f444168adb5b3a}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-8223-4633-3}
+      \field{series}{John {{Hope Franklin Center Books}}}
+      \field{shorttitle}{Vibrant {{Matter}}}
+      \field{title}{Vibrant {{Matter}}: {{A Political Ecology}} of {{Things}}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{sway}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,useprefix=false,hash=88c70895930a67dee66826c1b2092222}{%
+           family={Boer},
+           familyi={B\bibinitperiod},
+           given={Karin},
+           giveni={K\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod},
+           prefixun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Palgrave Macmillan}%
+      }
+      \strng{namehash}{88c70895930a67dee66826c1b2092222}
+      \strng{fullhash}{88c70895930a67dee66826c1b2092222}
+      \strng{fullhashraw}{88c70895930a67dee66826c1b2092222}
+      \strng{bibnamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorbibnamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authornamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorfullhash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorfullhashraw}{88c70895930a67dee66826c1b2092222}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-230-24754-3}
+      \field{series}{Renewing {{Philosophy}}}
+      \field{shorttitle}{On {{Hegel}}}
+      \field{title}{On {{Hegel}}: {{The Sway}} of the {{Negative}}}
+      \field{urlday}{6}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{forsterHegelsDialecticalMethod1993}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3f5ab88a0baba4e47aa97af890677469}{%
+           family={Forster},
+           familyi={F\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=972dfadcbb8beda7ff23200e5b5a1a96}{%
+           family={Beiser},
+           familyi={B\bibinitperiod},
+           given={Frederick\bibnamedelima C.},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{fullhash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{fullhashraw}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{bibnamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorbibnamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authornamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorfullhash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorfullhashraw}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{editorbibnamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editornamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhashraw}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{The {{Cambridge Companion}} to {{Hegel}}}
+      \field{isbn}{978-0-521-38711-8}
+      \field{series}{Cambridge {{Companions}} to {{Philosophy}}}
+      \field{title}{Hegel's Dialectical Method}
+      \field{urlday}{2}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{130\bibrangedash 170}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1017/CCOL0521382742.006
+      \endverb
+    \endentry
+    \entry{naturphilos}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=f89b29a118c0dfc1f5c77d65216bfb29}{%
+           family={Findlay},
+           familyi={F\bibinitperiod},
+           given={J.\bibnamedelimi N.},
+           giveni={J\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=b0967b0b5ec39d863dd038b265b1d192}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={A.\bibnamedelimi V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford New York}%
+      }
+      \list{publisher}{1}{%
+        {Clarendon Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{nameabibnamehash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameanamehash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameafullhash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameafullhashraw}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{translatorbibnamehash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatornamehash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatorfullhash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatorfullhashraw}{b0967b0b5ec39d863dd038b265b1d192}
+      \field{extraname}{1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{23}
+      \field{edition}{1st edition}
+      \field{isbn}{978-0-19-927267-9}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{nameatype}{collaborator}
+      \field{pagetotal}{484}
+      \field{shorthand}{Naturphilosophie}
+      \field{shorttitle}{Hegel's {{Philosophy}} of {{Nature}}}
+      \field{title}{Hegel's {{Philosophy}} of {{Nature}}: {{Encyclopaedia}} of the {{Philosophical Sciences}}}
+      \field{year}{2004}
+      \field{dateera}{ce}
+    \endentry
+    \entry{biglogic}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=6b4bfdf312ef562040081fbf8fdb2bac}{%
+           family={Giovanni},
+           familyi={G\bibinitperiod},
+           given={George\bibnamedelima Di},
+           giveni={G\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{translatorbibnamehash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatornamehash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatorfullhash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatorfullhashraw}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \field{extraname}{2}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{12}
+      \field{edition}{New edition}
+      \field{isbn}{978-1-107-49963-8}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{pagetotal}{866}
+      \field{shorthand}{SL}
+      \field{shorttitle}{Georg {{Wilhelm Friedrich Hegel}}}
+      \field{title}{The {{Science}} of {{Logic}}}
+      \field{year}{2015}
+      \field{dateera}{ce}
+    \endentry
+    \entry{phg}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=272aa7e9d1aad814abea1bc0d2ed8b4e}{%
+           family={Baur},
+           familyi={B\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=640ec0973dfed98f07cf0440ca892535}{%
+           family={Pinkard},
+           familyi={P\bibinitperiod},
+           given={Terry},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{editorbibnamehash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editornamehash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editorfullhash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editorfullhashraw}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{translatorbibnamehash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatornamehash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatorfullhash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatorfullhashraw}{640ec0973dfed98f07cf0440ca892535}
+      \field{extraname}{3}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{22}
+      \field{edition}{1}
+      \field{isbn}{978-1-139-05049-4 978-0-521-85579-2}
+      \field{month}{2}
+      \field{origyear}{1807}
+      \field{shorthand}{PS}
+      \field{shorttitle}{Georg {{Wilhelm Friedrich Hegel}}}
+      \field{title}{The {{Phenomenology}} of {{Spirit}}}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{origdateera}{ce}
+      \verb{doi}
+      \verb 10.1017/9781139050494
+      \endverb
+    \endentry
+    \entry{houlgateIntroductionHegelFreedom2005}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=640f8ed15229190b9511c96681652769}{%
+           family={Houlgate},
+           familyi={H\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-Blackwell}%
+      }
+      \strng{namehash}{640f8ed15229190b9511c96681652769}
+      \strng{fullhash}{640f8ed15229190b9511c96681652769}
+      \strng{fullhashraw}{640f8ed15229190b9511c96681652769}
+      \strng{bibnamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authorbibnamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authornamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authorfullhash}{640f8ed15229190b9511c96681652769}
+      \strng{authorfullhashraw}{640f8ed15229190b9511c96681652769}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{edition}{2}
+      \field{isbn}{978-0-631-23063-2}
+      \field{shorttitle}{An {{Introduction}} to {{Hegel}}}
+      \field{title}{An {{Introduction}} to {{Hegel}}: {{Freedom}}, {{Truth}} and {{History}}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{latourReassemblingSocialIntroduction2005}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b573a01ce18b77b95f61f008bd20b520}{%
+           family={Latour},
+           familyi={L\bibinitperiod},
+           given={Bruno},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{fullhash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{fullhashraw}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{bibnamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorbibnamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authornamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorfullhash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorfullhashraw}{b573a01ce18b77b95f61f008bd20b520}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{isbn}{978-0-19-925604-4 978-1-383-03965-8}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{title}{Reassembling the {{Social}}: {{An Introduction}} to {{Actor-Network-Theory}}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.1093/oso/9780199256044.003.0005
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/book/52349/chapter/421264954
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/book/52349/chapter/421264954
+      \endverb
+    \endentry
+    \entry{fh}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f028146a3610c0b25a0ebfc5d75f2146}{%
+           family={Malabou},
+           familyi={M\bibinitperiod},
+           given={Catherine},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=242846d1ccb2b57cf3de51fc5c3411d5}{%
+           family={Derrida},
+           familyi={D\bibinitperiod},
+           given={Jacques},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=a96573380e6efd044f01c18839c1fe15}{%
+           family={During},
+           familyi={D\bibinitperiod},
+           given={Lisabeth},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{fullhash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{fullhashraw}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{bibnamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorbibnamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authornamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorfullhash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorfullhashraw}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{nameabibnamehash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameanamehash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameafullhash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameafullhashraw}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{translatorbibnamehash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatornamehash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatorfullhash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatorfullhashraw}{a96573380e6efd044f01c18839c1fe15}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{26}
+      \field{edition}{1st edition}
+      \field{isbn}{978-0-415-28721-0}
+      \field{langid}{english}
+      \field{month}{8}
+      \field{nameatype}{collaborator}
+      \field{pagetotal}{296}
+      \field{shorttitle}{The {{Future}} of {{Hegel}}}
+      \field{title}{The {{Future}} of {{Hegel}}: {{Plasticity}}, {{Temporality}} and {{Dialectic}}}
+      \field{year}{2004}
+      \field{dateera}{ce}
+    \endentry
+    \entry{pippinHegelsIdealismSatisfactions1989}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c93748b2be56a8091a970b3b3753f9d0}{%
+           family={Pippin},
+           familyi={P\bibinitperiod},
+           given={Robert\bibnamedelima B.},
+           giveni={R\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{fullhash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{fullhashraw}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{bibnamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorbibnamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authornamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorfullhash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorfullhashraw}{c93748b2be56a8091a970b3b3753f9d0}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-521-37923-6}
+      \field{shorttitle}{Hegel's {{Idealism}}}
+      \field{title}{Hegel's {{Idealism}}: {{The Satisfactions}} of {{Self-Consciousness}}}
+      \field{urlday}{22}
+      \field{urlmonth}{4}
+      \field{urlyear}{2025}
+      \field{year}{1989}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.1017/CBO9780511621109
+      \endverb
+    \endentry
+    \entry{wartenbergHegelsIdealismLogic1993}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3ee770592a73f9bdf5871c03df7f50b6}{%
+           family={Wartenberg},
+           familyi={W\bibinitperiod},
+           given={Thomas\bibnamedelima E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=972dfadcbb8beda7ff23200e5b5a1a96}{%
+           family={Beiser},
+           familyi={B\bibinitperiod},
+           given={Frederick\bibnamedelima C.},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{fullhash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{fullhashraw}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{bibnamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorbibnamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authornamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorfullhash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorfullhashraw}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{editorbibnamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editornamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhashraw}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{booktitle}{The {{Cambridge Companion}} to {{Hegel}}}
+      \field{isbn}{978-0-521-38711-8}
+      \field{series}{Cambridge {{Companions}} to {{Philosophy}}}
+      \field{shorttitle}{Hegel's Idealism}
+      \field{title}{Hegel's Idealism: {{The}} Logic of Conceptuality*}
+      \field{urlday}{22}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{102\bibrangedash 129}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1017/CCOL0521382742.005
+      \endverb
+      \verb{urlraw}
+      \verb https://www.cambridge.org/core/books/cambridge-companion-to-hegel/hegels-idealism/BE2DD4B16C936333FC7CF35BE7435FA4
+      \endverb
+      \verb{url}
+      \verb https://www.cambridge.org/core/books/cambridge-companion-to-hegel/hegels-idealism/BE2DD4B16C936333FC7CF35BE7435FA4
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{baradPosthumanistPerformativityUnderstanding2003a}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=74486b1cde2b59737ecdd097fad545ea}{%
+           family={Barad},
+           familyi={B\bibinitperiod},
+           given={Karen},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {The University of Chicago Press}%
+      }
+      \strng{namehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{fullhash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{fullhashraw}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{bibnamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorbibnamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authornamehash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorfullhash}{74486b1cde2b59737ecdd097fad545ea}
+      \strng{authorfullhashraw}{74486b1cde2b59737ecdd097fad545ea}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{eprinttype}{jstor}
+      \field{issn}{0097-9740}
+      \field{journaltitle}{Signs}
+      \field{number}{3}
+      \field{shorttitle}{Posthumanist {{Performativity}}}
+      \field{title}{Posthumanist {{Performativity}}: {{Toward}} an {{Understanding}} of {{How Matter Comes}} to {{Matter}}}
+      \field{urlday}{28}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{volume}{28}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{801\bibrangedash 831}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1086/345321
+      \endverb
+      \verb{eprint}
+      \verb 10.1086/345321
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/10.1086/345321
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/10.1086/345321
+      \endverb
+    \endentry
+    \entry{bennettVibrantMatterPolitical2009}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e75b13c4a2950cf755f444168adb5b3a}{%
+           family={Bennett},
+           familyi={B\bibinitperiod},
+           given={Jane},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Duke University Press}%
+      }
+      \strng{namehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{fullhash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{fullhashraw}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{bibnamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorbibnamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authornamehash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorfullhash}{e75b13c4a2950cf755f444168adb5b3a}
+      \strng{authorfullhashraw}{e75b13c4a2950cf755f444168adb5b3a}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-8223-4633-3}
+      \field{series}{John {{Hope Franklin Center Books}}}
+      \field{shorttitle}{Vibrant {{Matter}}}
+      \field{title}{Vibrant {{Matter}}: {{A Political Ecology}} of {{Things}}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{sway}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,useprefix=false,hash=88c70895930a67dee66826c1b2092222}{%
+           family={Boer},
+           familyi={B\bibinitperiod},
+           given={Karin},
+           giveni={K\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod},
+           prefixun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Palgrave Macmillan}%
+      }
+      \strng{namehash}{88c70895930a67dee66826c1b2092222}
+      \strng{fullhash}{88c70895930a67dee66826c1b2092222}
+      \strng{fullhashraw}{88c70895930a67dee66826c1b2092222}
+      \strng{bibnamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorbibnamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authornamehash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorfullhash}{88c70895930a67dee66826c1b2092222}
+      \strng{authorfullhashraw}{88c70895930a67dee66826c1b2092222}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-230-24754-3}
+      \field{series}{Renewing {{Philosophy}}}
+      \field{shorttitle}{On {{Hegel}}}
+      \field{title}{On {{Hegel}}: {{The Sway}} of the {{Negative}}}
+      \field{urlday}{6}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{forsterHegelsDialecticalMethod1993}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3f5ab88a0baba4e47aa97af890677469}{%
+           family={Forster},
+           familyi={F\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=972dfadcbb8beda7ff23200e5b5a1a96}{%
+           family={Beiser},
+           familyi={B\bibinitperiod},
+           given={Frederick\bibnamedelima C.},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{fullhash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{fullhashraw}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{bibnamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorbibnamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authornamehash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorfullhash}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{authorfullhashraw}{3f5ab88a0baba4e47aa97af890677469}
+      \strng{editorbibnamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editornamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhashraw}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{The {{Cambridge Companion}} to {{Hegel}}}
+      \field{isbn}{978-0-521-38711-8}
+      \field{series}{Cambridge {{Companions}} to {{Philosophy}}}
+      \field{title}{Hegel's Dialectical Method}
+      \field{urlday}{2}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{130\bibrangedash 170}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1017/CCOL0521382742.006
+      \endverb
+    \endentry
+    \entry{naturphilos}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=f89b29a118c0dfc1f5c77d65216bfb29}{%
+           family={Findlay},
+           familyi={F\bibinitperiod},
+           given={J.\bibnamedelimi N.},
+           giveni={J\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=b0967b0b5ec39d863dd038b265b1d192}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={A.\bibnamedelimi V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford New York}%
+      }
+      \list{publisher}{1}{%
+        {Clarendon Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{nameabibnamehash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameanamehash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameafullhash}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{nameafullhashraw}{f89b29a118c0dfc1f5c77d65216bfb29}
+      \strng{translatorbibnamehash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatornamehash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatorfullhash}{b0967b0b5ec39d863dd038b265b1d192}
+      \strng{translatorfullhashraw}{b0967b0b5ec39d863dd038b265b1d192}
+      \field{extraname}{1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{23}
+      \field{edition}{1st edition}
+      \field{isbn}{978-0-19-927267-9}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{nameatype}{collaborator}
+      \field{pagetotal}{484}
+      \field{shorthand}{Naturphilosophie}
+      \field{shorttitle}{Hegel's {{Philosophy}} of {{Nature}}}
+      \field{title}{Hegel's {{Philosophy}} of {{Nature}}: {{Encyclopaedia}} of the {{Philosophical Sciences}}}
+      \field{year}{2004}
+      \field{dateera}{ce}
+    \endentry
+    \entry{biglogic}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=6b4bfdf312ef562040081fbf8fdb2bac}{%
+           family={Giovanni},
+           familyi={G\bibinitperiod},
+           given={George\bibnamedelima Di},
+           giveni={G\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{translatorbibnamehash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatornamehash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatorfullhash}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \strng{translatorfullhashraw}{6b4bfdf312ef562040081fbf8fdb2bac}
+      \field{extraname}{2}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{12}
+      \field{edition}{New edition}
+      \field{isbn}{978-1-107-49963-8}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{pagetotal}{866}
+      \field{shorthand}{SL}
+      \field{shorttitle}{Georg {{Wilhelm Friedrich Hegel}}}
+      \field{title}{The {{Science}} of {{Logic}}}
+      \field{year}{2015}
+      \field{dateera}{ce}
+    \endentry
+    \entry{phg}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dba574ca598973610952845541cd02ac}{%
+           family={Hegel},
+           familyi={H\bibinitperiod},
+           given={Georg\bibnamedelimb Wilhelm\bibnamedelima Fredrich},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=272aa7e9d1aad814abea1bc0d2ed8b4e}{%
+           family={Baur},
+           familyi={B\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=640ec0973dfed98f07cf0440ca892535}{%
+           family={Pinkard},
+           familyi={P\bibinitperiod},
+           given={Terry},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhash}{dba574ca598973610952845541cd02ac}
+      \strng{fullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{bibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorbibnamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authornamehash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhash}{dba574ca598973610952845541cd02ac}
+      \strng{authorfullhashraw}{dba574ca598973610952845541cd02ac}
+      \strng{editorbibnamehash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editornamehash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editorfullhash}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{editorfullhashraw}{272aa7e9d1aad814abea1bc0d2ed8b4e}
+      \strng{translatorbibnamehash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatornamehash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatorfullhash}{640ec0973dfed98f07cf0440ca892535}
+      \strng{translatorfullhashraw}{640ec0973dfed98f07cf0440ca892535}
+      \field{extraname}{3}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{22}
+      \field{edition}{1}
+      \field{isbn}{978-1-139-05049-4 978-0-521-85579-2}
+      \field{month}{2}
+      \field{origyear}{1807}
+      \field{shorthand}{PS}
+      \field{shorttitle}{Georg {{Wilhelm Friedrich Hegel}}}
+      \field{title}{The {{Phenomenology}} of {{Spirit}}}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{origdateera}{ce}
+      \verb{doi}
+      \verb 10.1017/9781139050494
+      \endverb
+    \endentry
+    \entry{houlgateIntroductionHegelFreedom2005}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=640f8ed15229190b9511c96681652769}{%
+           family={Houlgate},
+           familyi={H\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-Blackwell}%
+      }
+      \strng{namehash}{640f8ed15229190b9511c96681652769}
+      \strng{fullhash}{640f8ed15229190b9511c96681652769}
+      \strng{fullhashraw}{640f8ed15229190b9511c96681652769}
+      \strng{bibnamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authorbibnamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authornamehash}{640f8ed15229190b9511c96681652769}
+      \strng{authorfullhash}{640f8ed15229190b9511c96681652769}
+      \strng{authorfullhashraw}{640f8ed15229190b9511c96681652769}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{edition}{2}
+      \field{isbn}{978-0-631-23063-2}
+      \field{shorttitle}{An {{Introduction}} to {{Hegel}}}
+      \field{title}{An {{Introduction}} to {{Hegel}}: {{Freedom}}, {{Truth}} and {{History}}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{latourReassemblingSocialIntroduction2005}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b573a01ce18b77b95f61f008bd20b520}{%
+           family={Latour},
+           familyi={L\bibinitperiod},
+           given={Bruno},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{fullhash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{fullhashraw}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{bibnamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorbibnamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authornamehash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorfullhash}{b573a01ce18b77b95f61f008bd20b520}
+      \strng{authorfullhashraw}{b573a01ce18b77b95f61f008bd20b520}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{isbn}{978-0-19-925604-4 978-1-383-03965-8}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{title}{Reassembling the {{Social}}: {{An Introduction}} to {{Actor-Network-Theory}}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2024}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.1093/oso/9780199256044.003.0005
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/book/52349/chapter/421264954
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/book/52349/chapter/421264954
+      \endverb
+    \endentry
+    \entry{fh}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f028146a3610c0b25a0ebfc5d75f2146}{%
+           family={Malabou},
+           familyi={M\bibinitperiod},
+           given={Catherine},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=242846d1ccb2b57cf3de51fc5c3411d5}{%
+           family={Derrida},
+           familyi={D\bibinitperiod},
+           given={Jacques},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{translator}{1}{}{%
+        {{hash=a96573380e6efd044f01c18839c1fe15}{%
+           family={During},
+           familyi={D\bibinitperiod},
+           given={Lisabeth},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{fullhash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{fullhashraw}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{bibnamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorbibnamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authornamehash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorfullhash}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{authorfullhashraw}{f028146a3610c0b25a0ebfc5d75f2146}
+      \strng{nameabibnamehash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameanamehash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameafullhash}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{nameafullhashraw}{242846d1ccb2b57cf3de51fc5c3411d5}
+      \strng{translatorbibnamehash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatornamehash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatorfullhash}{a96573380e6efd044f01c18839c1fe15}
+      \strng{translatorfullhashraw}{a96573380e6efd044f01c18839c1fe15}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{26}
+      \field{edition}{1st edition}
+      \field{isbn}{978-0-415-28721-0}
+      \field{langid}{english}
+      \field{month}{8}
+      \field{nameatype}{collaborator}
+      \field{pagetotal}{296}
+      \field{shorttitle}{The {{Future}} of {{Hegel}}}
+      \field{title}{The {{Future}} of {{Hegel}}: {{Plasticity}}, {{Temporality}} and {{Dialectic}}}
+      \field{year}{2004}
+      \field{dateera}{ce}
+    \endentry
+    \entry{pippinHegelsIdealismSatisfactions1989}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c93748b2be56a8091a970b3b3753f9d0}{%
+           family={Pippin},
+           familyi={P\bibinitperiod},
+           given={Robert\bibnamedelima B.},
+           giveni={R\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{fullhash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{fullhashraw}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{bibnamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorbibnamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authornamehash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorfullhash}{c93748b2be56a8091a970b3b3753f9d0}
+      \strng{authorfullhashraw}{c93748b2be56a8091a970b3b3753f9d0}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{978-0-521-37923-6}
+      \field{shorttitle}{Hegel's {{Idealism}}}
+      \field{title}{Hegel's {{Idealism}}: {{The Satisfactions}} of {{Self-Consciousness}}}
+      \field{urlday}{22}
+      \field{urlmonth}{4}
+      \field{urlyear}{2025}
+      \field{year}{1989}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.1017/CBO9780511621109
+      \endverb
+    \endentry
+    \entry{wartenbergHegelsIdealismLogic1993}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3ee770592a73f9bdf5871c03df7f50b6}{%
+           family={Wartenberg},
+           familyi={W\bibinitperiod},
+           given={Thomas\bibnamedelima E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=972dfadcbb8beda7ff23200e5b5a1a96}{%
+           family={Beiser},
+           familyi={B\bibinitperiod},
+           given={Frederick\bibnamedelima C.},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{fullhash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{fullhashraw}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{bibnamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorbibnamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authornamehash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorfullhash}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{authorfullhashraw}{3ee770592a73f9bdf5871c03df7f50b6}
+      \strng{editorbibnamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editornamehash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhash}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \strng{editorfullhashraw}{972dfadcbb8beda7ff23200e5b5a1a96}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{booktitle}{The {{Cambridge Companion}} to {{Hegel}}}
+      \field{isbn}{978-0-521-38711-8}
+      \field{series}{Cambridge {{Companions}} to {{Philosophy}}}
+      \field{shorttitle}{Hegel's Idealism}
+      \field{title}{Hegel's Idealism: {{The}} Logic of Conceptuality*}
+      \field{urlday}{22}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{102\bibrangedash 129}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1017/CCOL0521382742.005
+      \endverb
+      \verb{urlraw}
+      \verb https://www.cambridge.org/core/books/cambridge-companion-to-hegel/hegels-idealism/BE2DD4B16C936333FC7CF35BE7435FA4
+      \endverb
+      \verb{url}
+      \verb https://www.cambridge.org/core/books/cambridge-companion-to-hegel/hegels-idealism/BE2DD4B16C936333FC7CF35BE7435FA4
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{beiser}
+\endrefsection
+\endinput
+

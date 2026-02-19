@@ -1,0 +1,27 @@
+[1] Config.pm:308> INFO - This is Biber 2.20
+[3] Config.pm:311> INFO - Logfile is 'build/utkast 5 - bachelor endelig.blg'
+[456] biber-MSWIN64:340> INFO - === 
+[586] Biber.pm:420> INFO - Reading 'build/utkast 5 - bachelor endelig.bcf'
+[1197] Biber.pm:994> INFO - Found 13 citekeys in bib section 0
+[1285] Biber.pm:4463> INFO - Processing section 0
+[1337] Biber.pm:4654> INFO - Looking for bibtex file 'C:/Users/sfgar/Documents/Study/Essays/Bachelor-oppgave/Endlige-oppgave/endeligoppgave-bibliografi.bib' for section 0
+[1563] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1715] bibtex.pm:1519> INFO - Found BibTeX data source 'C:/Users/sfgar/Documents/Study/Essays/Bachelor-oppgave/Endlige-oppgave/endeligoppgave-bibliografi.bib'
+[2175] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[2176] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[2176] Biber.pm:4283> INFO - Sorting list 'apa/apasortcite//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[2176] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[2275] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[2275] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[2276] Biber.pm:4283> INFO - Sorting list 'apa/global//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[2276] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[2332] bbl.pm:676> INFO - Writing 'build/utkast 5 - bachelor endelig.bbl' with encoding 'UTF-8'
+[2395] bbl.pm:779> INFO - Output to build/utkast 5 - bachelor endelig.bbl
+[2396] Biber.pm:131> WARN - BAD RECURSION! Entry alias 'phg' is identical to the entry key, skipping ...
+[2396] Biber.pm:131> WARN - BAD RECURSION! Entry alias 'biglogic' is identical to the entry key, skipping ...
+[2397] Biber.pm:131> WARN - BAD RECURSION! Entry alias 'naturphilos' is identical to the entry key, skipping ...
+[2397] Biber.pm:131> WARN - BAD RECURSION! Entry alias 'fh' is identical to the entry key, skipping ...
+[2397] Biber.pm:131> WARN - ISBN '978-1-139-05049-4 978-0-521-85579-2' in entry 'phg' is invalid - run biber with '--validate_datamodel' for details.
+[2398] Biber.pm:131> WARN - ISBN '978-0-19-925604-4 978-1-383-03965-8' in entry 'latourReassemblingSocialIntroduction2005' is invalid - run biber with '--validate_datamodel' for details.
+[2398] Biber.pm:131> WARN - I didn't find a database entry for 'beiser' (section 0)
+[2399] Biber.pm:133> INFO - WARNINGS: 7

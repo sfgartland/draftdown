@@ -57,6 +57,7 @@
 
 % \usepackage{newtxtext} % Sets times new roman as the font
 % \usepackage{newtxmath} % Sets times new roman as the font
+\usepackage[normalem]{ulem} % strikeout support
 
 
 \usepackage{amssymb} % Adds div symbols like \square
@@ -123,23 +124,62 @@ $endif$
 
 \begin{document}
 
-  $if(airytitle)$
-  \vspace*{15pt}
-  $endif$
-  \begin{center}
-    {\large \thetitle \par}
-    $if(question)${\emph{$question$} \par}$endif$
-    \vskip 1em
-  \end{center}
-  $if(airytitle)$
-  \vspace*{10pt}
-  $endif$
 
-  $body$
+\begin{refsection}
+
+  \hypertarget{plan-for-further-work}{%
+    \paragraph{Plan for further work}\label{plan-for-further-work}}
+
+  My (preliminary) plan is to rewrite the following text to argue that
+  the assertion that ``Time is the Concept'' should be understood as a
+  speculative proposition. To argue for such a proposition, I wish to
+  use Malabou's notion of the \emph{history of time} as just this
+  speculative movement of the assertion that ``Time is the Concept''. In
+  this argument, the three moments of time: Greek, modern, absolute,
+  will take on the respective logical functions of concept/unity(the
+  Greek), judgment(the modern), and syllogism(the absolute). Such a reading
+  of Hegelian time would entail a circular relation between the different modes of time –
+  i.e. their relating to each other would not be a linear unfolding of history, but a mutual 
+  presupposing of each other.
+
+  In making this argument, I intend to incorporate Burbidge's
+  \autocite*{burbidgeConceptTimeHegel1973} article throughout the
+  argument. Towards the end of the paper, I hope to connect (and
+  elucidate) Malabou's (2004) discussion of the temporality of
+  absolute knowing with(/through) Houlgate's
+  \autocite*{houlgateNecessityContingencyHegels1995} paper on necessity
+  and contingency in Hegel.
+
+  I also intend to rely more heavily on Hegel's discussion of the
+  speculative proposition in his preface to the phenomenology -- as well as the broader descriptions of the movement
+  of consciousness that is laid out in this preface.
+
+  \emph{Hva tenker du om denne planen Feroz? Ser frem til å høre
+    tilbakemeldingene dine!}
+
+\end{refsection}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 
-  \newpage
-  % \printshorthands
-  \printbibliography[title={Bibliography}]
+$if(airytitle)$
+\vspace*{15pt}
+$endif$
+\begin{center}
+  {\large \thetitle \par}
+  $if(question)${\emph{$question$} \par}$endif$
+  \vskip 1em
+\end{center}
+$if(airytitle)$
+\vspace*{10pt}
+$endif$
+
+$body$
+
+
+\newpage
+% \printshorthands
+\printbibliography[title={Bibliography}]
+\printbibliography[section=1,title={Literature to be incorporated}]
 
 \end{document}

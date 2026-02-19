@@ -4,13 +4,148 @@ import subprocess
 import re
 import argparse
 from datetime import datetime
+import bibtexparser
+from bibtexparser.middlewares import LatexDecodingMiddleware
+import time
 from iterfzf import iterfzf
 from zk_utils import (
     ZK_ROOT, SOURCES_DIR, 
     get_zk_notes, select_tags, format_tags_for_frontmatter, 
-    finalize_field, escape_zk_arg, sanitize_filename_part, format_wikilinks_for_frontmatter,
+    finalize_field, escape_zk_arg, normalize_authors, sanitize_filename_part, format_wikilinks_for_frontmatter,
     format_author_string
 )
+
+# --- CONFIG ---
+BIB_PATH = os.path.expanduser("~/ku_leuven_library.bib")
+
+def get_val(entry, field_name, default=''):
+    """Robustly extract value from bibtexparser entry (v1 or v2)."""
+    val = entry.get(field_name)
+    if val is None:
+        return default
+    # v2 returns a Field object with .value attribute
+    if hasattr(val, 'value'):
+        return str(val.value).strip()
+    return str(val).strip()
+
+def get_author_lecture(entry):
+    """
+    Get author for lecture notes.
+    Prioritizes 'author', then 'namea' (collaborator), then 'editor'.
+    """
+    def parse_kv_author(s):
+        """Parse 'given=First, family=Last' style strings."""
+        if 'given=' in s and 'family=' in s:
+            parts = {}
+            for chunk in s.split(','):
+                if '=' in chunk:
+                    k, v = chunk.split('=', 1)
+                    parts[k.strip()] = v.strip()
+            
+            first = parts.get('given', '')
+            last = parts.get('family', '')
+            prefix = parts.get('prefix', '')
+            
+            full = f"{first} {prefix} {last}".replace('  ', ' ').strip()
+            return full
+        return s
+
+    # Try author
+    auth = get_val(entry, 'author')
+    if auth: return normalize_authors(auth)
+    
+    # Try namea (often used for collaborator/lecturer in some styles)
+    namea = get_val(entry, 'namea')
+    if namea: 
+        # Check for KV format
+        if 'given=' in namea:
+             # It might be multiple authors? simple hack for now
+             # if 'and' in namea: ... TODO
+             return parse_kv_author(namea)
+        return normalize_authors(namea)
+    
+    # Try editor
+    editor = get_val(entry, 'editor')
+    if editor: return normalize_authors(editor)
+    
+    return "Unknown"
+
+def get_year(entry):
+    """Extract year from date fields."""
+    for field in ['date', 'year', 'origdate']:
+        val = get_val(entry, field).strip()
+        if val:
+            matches = re.findall(r'\d{4}', val)
+            if matches:
+                return matches[0] # Just return first year for simplicity
+    return datetime.now().strftime("%Y")
+
+def get_zotero_selection():
+    """
+    Interactive Zotero selection.
+    Returns a dict with extracted metadata or None if cancelled.
+    """
+    print("Parsing Zotero Library...", end="", flush=True)
+    start_parse = time.time()
+    try:
+        with open(BIB_PATH, encoding='utf-8') as f:
+            library = bibtexparser.parse_string(f.read())
+        print(f" Done ({time.time() - start_parse:.2f}s)")
+        
+        lookup = {}
+        # Add Manual Entry Option
+        MANUAL_LABEL = "✍️  MANUAL ENTRY (Skip Zotero Selection)"
+        lookup[MANUAL_LABEL] = None
+
+        for entry in library.entries:
+            # Skip failed blocks or comments
+            if entry.__class__.__name__ == 'ParsingFailedBlock' or not hasattr(entry, 'key'):
+                continue
+                
+            title = get_val(entry, 'title', 'Untitled')
+            author = get_author_lecture(entry)
+            year = get_year(entry)
+            bibkey = entry.key
+            
+            label = f"{title} ({author}, {year}) [{bibkey}]"
+            lookup[label] = entry.key
+            
+        choice = iterfzf(lookup.keys(), __extra__=["--exact", "--height=40%", "--layout=reverse", "--prompt=Select Zotero Entry> "])
+        if not choice or choice == MANUAL_LABEL:
+            return None
+            
+        key = lookup[choice]
+        entry = library.entries_dict[key]
+        
+        # Decode for clean text
+        decoder = LatexDecodingMiddleware()
+        decoded = decoder.transform_entry(entry, library)
+        
+        # Guess Subtype
+        subtype_guess = "Lecture" # Default
+        event = get_val(decoded, 'eventtitle', '')
+        title_val = get_val(decoded, 'title', '')
+        
+        if 'seminar' in event.lower() or 'seminar' in title_val.lower():
+            subtype_guess = "Seminar"
+        elif 'conference' in event.lower() or 'conference' in title_val.lower():
+            subtype_guess = "Conference"
+        
+        # Extract fields for lecture note
+        return {
+            'title': title_val,
+            'author': get_author_lecture(decoded),
+            'year': get_year(decoded),
+            'date': get_val(decoded, 'date', ''),
+            'key': decoded.key,
+            'upstream': event,
+            'description': get_val(decoded, 'note', '') or get_val(decoded, 'abstract', ''),
+            'subtype': subtype_guess
+        }
+            
+    except Exception as e:
+        print(f"Error parsing Zotero library: {e}")
+        return None
 
 def get_authors_from_types(subtypes):
     """
@@ -161,6 +296,32 @@ def main():
     interactive = not (subtype and author_list and title)
     
     if interactive:
+        # 0. Source Selection (Zotero First)
+        # Only if we don't have basic args
+        if not title and not author_list:
+             z_data = get_zotero_selection()
+             if z_data:
+                # User selected something, pre-fill
+                if not title: title = z_data['title']
+                if not author_list: 
+                    # Normalize authors returns "A and B", we need list ["A", "B"]
+                    auth_str = z_data['author']
+                    author_list = [a.strip() for a in auth_str.split(' and ')]
+                if not args.date and z_data['date']:
+                    date_str = z_data['date']
+                
+                # Update args for later use
+                if not args.upstream: args.upstream = z_data['upstream']
+                if not args.bibkey: args.bibkey = z_data['key']
+                if not args.description: args.description = z_data['description']
+                
+                # Use guessed subtype if not already set
+                if not subtype and z_data.get('subtype'):
+                    subtype = z_data['subtype']
+             else:
+                # User cancelled Zotero selection (ESC), proceed to manual/search flow
+                pass
+
         # 1. Subtype Selection
         if not subtype:
             print("Select Subtype:")
@@ -199,7 +360,8 @@ def main():
 
         # 4. Date
         if not args.date:
-             default_date = datetime.now().strftime("%Y-%m-%d")
+             # Use date_str (which might be from Zotero) as default
+             default_date = date_str or datetime.now().strftime("%Y-%m-%d")
              input_date = input(f"Date [{default_date}]: ").strip()
              if input_date: date_str = input_date
              else: date_str = default_date

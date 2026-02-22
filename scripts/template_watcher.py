@@ -23,19 +23,44 @@ TEMPLATE_RE = re.compile(
 )
 
 
+# Global configuration cache
+_CONFIG_CACHE = None
+
+# Track files being written by the script to avoid self-triggering
+_IGNORE_SET = set()
+_IGNORE_LOCK = threading.Lock()
+
+
 def load_config() -> dict:
     """Reads .config/template_watcher.toml and returns the parsed config dict."""
+    global _CONFIG_CACHE
     import tomllib
     if not os.path.exists(CONFIG_FILE):
         print(f"Warning: Config not found at {CONFIG_FILE}. No files will be processed.")
-        return {}
-    with open(CONFIG_FILE, "rb") as f:
-        return tomllib.load(f)
+        _CONFIG_CACHE = {}
+        return _CONFIG_CACHE
+
+    try:
+        with open(CONFIG_FILE, "rb") as f:
+            _CONFIG_CACHE = tomllib.load(f)
+    except Exception as e:
+        print(f"Error loading config: {e}")
+        _CONFIG_CACHE = {}
+
+    return _CONFIG_CACHE
+
+
+def get_config() -> dict:
+    """Returns the cached config, loading it if necessary."""
+    global _CONFIG_CACHE
+    if _CONFIG_CACHE is None:
+        return load_config()
+    return _CONFIG_CACHE
 
 
 def load_whitelist() -> set:
     """Returns the set of whitelisted absolute file paths from the TOML config."""
-    cfg = load_config()
+    cfg = get_config()
     entries = cfg.get("templates", {}).get("whitelist", [])
     result = set()
     for p in entries:
@@ -50,12 +75,12 @@ def load_whitelist() -> set:
 
 
 def get_watch_directory() -> str:
-    cfg = load_config()
+    cfg = get_config()
     return cfg.get("watcher", {}).get("watch_directory", ".")
 
 
 def get_debounce_seconds() -> float:
-    cfg = load_config()
+    cfg = get_config()
     return float(cfg.get("watcher", {}).get("debounce_seconds", 0.5))
 
 
@@ -169,9 +194,20 @@ def process_file(filepath: str):
 
     # Only write back if content changed to prevent infinite loops
     if new_content != content:
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(new_content)
-        print(f"Updated: {filepath}")
+        abspath = os.path.abspath(filepath)
+        with _IGNORE_LOCK:
+            _IGNORE_SET.add(abspath)
+        try:
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(new_content)
+            print(f"Updated: {filepath}")
+        except Exception as e:
+            # If write fails, we should still try to remove from ignore set
+            # to be safe, though handled in handler too
+            print(f"Error writing {filepath}: {e}")
+            with _IGNORE_LOCK:
+                if abspath in _IGNORE_SET:
+                    _IGNORE_SET.remove(abspath)
 
 
 def process_all_whitelisted():
@@ -189,10 +225,34 @@ class TemplateUpdateHandler(FileSystemEventHandler):
         super().__init__()
         self.timer = None
 
-    def on_any_event(self, event):
-        # Ignore directory changes and the watcher's own writes
+    def on_modified(self, event):
+        self._handle_event(event)
+
+    def on_created(self, event):
+        self._handle_event(event)
+
+    def on_deleted(self, event):
+        self._handle_event(event)
+
+    def on_moved(self, event):
+        self._handle_event(event)
+
+    def _handle_event(self, event):
         if event.is_directory:
             return
+
+        abspath = os.path.abspath(event.src_path)
+        with _IGNORE_LOCK:
+            if abspath in _IGNORE_SET:
+                _IGNORE_SET.remove(abspath)
+                # print(f"Debug: Ignoring own write to {abspath}")
+                return
+
+        # Always reload config if the config file itself changed
+        if abspath == os.path.abspath(CONFIG_FILE):
+            print("Config file changed. Reloading...")
+            load_config()
+            # If config changed, we usually want to trigger an update anyway
 
         if self.timer:
             self.timer.cancel()

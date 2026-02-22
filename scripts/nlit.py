@@ -112,8 +112,10 @@ def main():
                 'year': '',
                 'key': ''
             }
-            
             for entry in library.entries:
+                if isinstance(entry, bibtexparser.model.ParsingFailedBlock):
+                    continue
+
                 author = get_author(entry)
                 year = get_year(entry)
                 title = get_val(entry, 'title', 'Untitled')
@@ -241,7 +243,6 @@ def main():
                     subprocess.run(["hx", os.path.join(SOURCES_DIR, f)])
                     exit()
 
-    # 5. Create New
     # Process authors for template and filename
     # Authors are already normalized to "First Last" and joined by " and "
     # Handle possible CLI raw string "First Last, Author Two" -> "First Last and Author Two"?
@@ -259,10 +260,14 @@ def main():
     # Extract last name for filename (author_last) from the primary author
     primary_author = authors_list[0]
     author_last = sanitize_filename_part(primary_author.split(' ')[-1].strip())
+
     # Prefer shorttitle if available, else use final_title
     slug_base = selected.get('shorttitle') or final_title
-    # Simple slugification
-    slug_title = re.sub(r'[^a-z0-9]+', '-', slug_base.lower()).strip('-')
+    from zk_utils import slugify
+    slug_title = slugify(slug_base)
+    
+    if not slug_title:
+        slug_title = "note"
 
     # Use relative path 'sources' to avoid symlink issues with absolute paths
     # Run inside ZK_ROOT so zk resolves paths correctly

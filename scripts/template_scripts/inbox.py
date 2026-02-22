@@ -58,7 +58,7 @@ def render(*args, caller_filepath: str | None = None) -> str:
 
     lines = []
     lines.append(f"**Handnotes to process:** {handnote_count}")
-    lines.append(f"\n\n#### Inboxaa notes ({len(md_files)})")
+    lines.append(f"\n\n#### Inbox notes ({len(md_files)})")
     if md_files:
         for path in md_files:
             lines.append(f"- [[{path}]]")

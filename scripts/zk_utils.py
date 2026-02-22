@@ -232,12 +232,23 @@ def format_author_string(items):
     if len(items) == 1: return items[0]
     return ", ".join(items[:-1]) + " and " + items[-1]
 
+import unicodedata
+
 def slugify(text):
-    """Create a URL-safe slug from text."""
-    if not text: return ""
-    text = str(text).lower().strip()
-    text = re.sub(r'[^a-z0-9\-_ ]', '', text)
-    return re.sub(r'[\s\-_]+', '-', text)
+    """Create a URL-safe slug from text, handling Unicode and special characters."""
+    if not text:
+        return ""
+    # Normalize unicode characters to decompose into base + combining chars
+    text = unicodedata.normalize('NFKD', str(text))
+    # Convert to lowercase and strip whitespace
+    text = text.lower().strip()
+    # Remove non-ascii characters (optional, but safer for filenames)
+    text = text.encode('ascii', 'ignore').decode('ascii')
+    # Replace non-alphanumeric (and non-dash/underscore) characters with space
+    text = re.sub(r'[^a-z0-9\-_ ]', ' ', text)
+    # Replace sequences of whitespace/dashes/underscores with a single dash
+    text = re.sub(r'[\s\-_]+', '-', text).strip('-')
+    return text
 
 def load_env(filepath):
     """Load environment variables from a .env file."""

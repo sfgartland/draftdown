@@ -5,10 +5,44 @@
 
 - [[sources/@Stiegler-2001-technics-and-time-3]]
 - [[sources/@Heidegger-2007-being-and-time]]
+- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity]]
 
 ## To read
 
-1. Wolff, methodological essay
+
+
+# Schedule
+<!--_start: schedule.py-->
+### Upcoming Classes (Next 7 Days)
+
+**Monday, Feb 23**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+
+**Wednesday, Feb 25**
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+- **12:00**: Other Ways to God (Augustine, Anselm, Aquinas) cite key: @[tegtmeyer2026otherways] (@ aula PI.00.0038)
+- **16:00**: Research Seminar: Metaphysics and Modern Philosophy (@ leslokaal N HIW1.01.0020)
+
+**Friday, Feb 27**
+- **13:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula MSI1.00.0014)
+- **15:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula C HIW1.00.0016)
+
+### Previous Classes (Last 7 Days)
+
+**Friday, Feb 20**
+- **15:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula C HIW1.00.0016)
+- **13:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula MSI1.00.0014)
+
+**Thursday, Feb 19**
+- **08:00**: Fichte: Grundlage (Part 1) [[@Boer-2026-fichte-grundlage-part-1]] (@ leslokaal N HIW1.01.0020)
+
+**Wednesday, Feb 18**
+- **12:00**: From Physics to Metaphysics (Aristotle) [[@Tegtmeyer-2026-aristotelian-motion-and-potency]] (@ aula PI.00.0038)
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+
+**Monday, Feb 16**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+<!--_end-->
 
 
 # Inbox Overview
@@ -16,10 +50,9 @@
 **Handnotes to process:** 0
 
 
-#### Inboxaa notes (4)
+#### Inbox notes (3)
 - [[inbox/Derrida reading circle 2.md]]
 - [[inbox/New idea.md]]
-- [[inbox/deanima-first-lecture.md]]
 - [[inbox/history-of-the-concept-of-time-prolegomena-excerpts.md]]
 <!--_end-->
 
@@ -27,7 +60,7 @@
 ### Follow ups
 
 <!--_start: tags.py todo followup-->
-- [[inbox/deanima-first-lecture.md]]
+- [[sources/@Opsomer-2026-de-anima-i-1-2.md]]
 
   > - [ ] Check the chapter numbering, I think we only did 1 and 2, but it also sounded like he said 3 #todo
 
@@ -58,3 +91,4 @@
   > The idea of the internet being the first turning Global of the technical system could be a good jumping off point for my own thesis. #followup
 <!--_end-->
 
+ 

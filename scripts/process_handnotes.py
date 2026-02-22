@@ -755,6 +755,8 @@ def main():
         upstream_raw = metadata.get("upstream") or ""
         author_raw = metadata.get("author", "Unknown")
         description_raw = metadata.get("description", "")
+        if description_raw:
+            description_raw = description_raw.strip().rstrip('.') + " (gen. by gemini)."
         raw_files_raw = f"[[{pdf_filename}]]"
         
         # Escaped values (for zk new --extra)

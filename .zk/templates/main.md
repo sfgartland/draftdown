@@ -8,6 +8,7 @@ status: #status/seed
 created: {{format-date now "%Y-%m-%d"}}
 updated: 
 upstream: [[]]
+mentioned_thinkers: 
 claim: ""
 ---
 

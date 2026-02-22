@@ -10,39 +10,9 @@
 ## To read
 
 
+# Todos
 
-# Schedule
-<!--_start: schedule.py-->
-### Upcoming Classes (Next 7 Days)
-
-**Monday, Feb 23**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-
-**Wednesday, Feb 25**
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
-- **12:00**: Other Ways to God (Augustine, Anselm, Aquinas) cite key: @[tegtmeyer2026otherways] (@ aula PI.00.0038)
-- **16:00**: Research Seminar: Metaphysics and Modern Philosophy (@ leslokaal N HIW1.01.0020)
-
-**Friday, Feb 27**
-- **13:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula MSI1.00.0014)
-- **15:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula C HIW1.00.0016)
-
-### Previous Classes (Last 7 Days)
-
-**Friday, Feb 20**
-- **15:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula C HIW1.00.0016)
-- **13:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula MSI1.00.0014)
-
-**Thursday, Feb 19**
-- **08:00**: Fichte: Grundlage (Part 1) [[@Boer-2026-fichte-grundlage-part-1]] (@ leslokaal N HIW1.01.0020)
-
-**Wednesday, Feb 18**
-- **12:00**: From Physics to Metaphysics (Aristotle) [[@Tegtmeyer-2026-aristotelian-motion-and-potency]] (@ aula PI.00.0038)
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
-
-**Monday, Feb 16**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-<!--_end-->
+- [ ] Fix the ncirc command to use the lecture template. I ran out of antigravity credits now
 
 
 # Inbox Overview
@@ -89,6 +59,40 @@
   > (Q) What is the critique Stiegler aims at Heidegger regarding world historicality and education ? Is it that Heidegger simply assumes the presence of this historicality to Dasein, but that he misses the way in which it is programmed, i.e. through education #todo #followup
 
   > The idea of the internet being the first turning Global of the technical system could be a good jumping off point for my own thesis. #followup
+<!--_end-->
+
+
+# Schedule
+<!--_start: schedule.py-->
+### Upcoming Classes (Next 7 Days)
+
+**Monday, Feb 23**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+
+**Wednesday, Feb 25**
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+- **12:00**: Other Ways to God (Augustine, Anselm, Aquinas) cite key: @[tegtmeyer2026otherways] (@ aula PI.00.0038)
+- **16:00**: Research Seminar: Metaphysics and Modern Philosophy (@ leslokaal N HIW1.01.0020)
+
+**Friday, Feb 27**
+- **13:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula MSI1.00.0014)
+- **15:00**: De Anima I.3-5 cite key: @[opsomer2026da2] (@ aula C HIW1.00.0016)
+
+### Previous Classes (Last 7 Days)
+
+**Friday, Feb 20**
+- **15:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula C HIW1.00.0016)
+- **13:00**: De Anima I.1-2 [[@Opsomer-2026-de-anima-i-1-2]] (@ aula MSI1.00.0014)
+
+**Thursday, Feb 19**
+- **08:00**: Fichte: Grundlage (Part 1) [[@Boer-2026-fichte-grundlage-part-1]] (@ leslokaal N HIW1.01.0020)
+
+**Wednesday, Feb 18**
+- **12:00**: From Physics to Metaphysics (Aristotle) [[@Tegtmeyer-2026-aristotelian-motion-and-potency]] (@ aula PI.00.0038)
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+
+**Monday, Feb 16**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 <!--_end-->
 
  

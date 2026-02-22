@@ -7,11 +7,13 @@ author: [[Bernard Stiegler]]
 year: 2001
 citation_key: stieglerNewIndustrialTemporal2001
 tags: [ ]
-status: #status/reading
+status: #status/read
 created: 2025-10-22
 zotero_link: zotero://select/items/0_stieglerNewIndustrialTemporal2001
+description: "Bernard Stiegler examines the transformation of industrial temporal objects like cinema and television through digitization, specifically how discretization and indexability alter the flux of consciousness (gen. by gemini)."
+mentioned_thinkers:
+  - [[Edmund Husserl]]
 ---
-
 # New Industrial Temporal Objects
 
 ### Guiding Questions

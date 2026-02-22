@@ -7,13 +7,17 @@ author: [[Axel Honneth]]
 year: 2007
 citation_key: honnethRecognitionIdeology2007
 tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
-status: #status/reading
+status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Axel Honneth]]
+  - [[Louis Althusser]]
+  - [[Judith Butler]]
+  - [[Immanuel Kant]]
 created: 2025-11-15
 zotero_link: zotero://select/items/0_honnethRecognitionIdeology2007
+description: "Axel Honneth examines the conditions under which social recognition acts as a form of ideology by providing a positive self-image that facilitates social obedience rather than autonomy (gen. by gemini)."
 ---
-
 # Recognition as Ideology
 
 The common critique that Honneth wants to meet is that recognition functions as a form of ideology, specifically, as a way of giving agents a positive self-image that helps them fit into the status quo as productive members of society. (p. 323-4)

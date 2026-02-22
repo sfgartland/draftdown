@@ -11,10 +11,23 @@ tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philoso
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Axel Honneth]]
+  - [[Winnicott]]
+  - [[Erikson]]
+  - [[George Herbert Mead]]
+  - [[T.H. Marshall]]
+  - [[Talcott Parsons]]
+  - [[Karl Marx]]
+  - [[Georges Sorel]]
+  - [[Jean-Paul Sartre]]
+  - [[John Dewey]]
+  - [[Pierre Bourdieu]]
+  - [[Barrington Moore]]
+  - [[E.P. Thompson]]
 created: 2026-10-11
 zotero_link: zotero://select/items/0_honnethStruggleRecognitionMoral1996
+description: "Axel Honneth develops a tripartite theory of recognition—consisting of love, rights, and solidarity—as the essential intersubjective conditions for stable identity formation and the moral basis of social conflict (gen. by gemini)."
 ---
-
 # Reading notes for The Struggle for Recognition: The Moral Grammar of Social Conflicts by Axel Honneth
 
 

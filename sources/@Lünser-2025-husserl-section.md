@@ -12,10 +12,10 @@ tags: [ "#philosophy/phenomenology", "#broad-ideas" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[Husserl in Context]]
-mentioned_thinkers: [ [[Husserl]] ]
+mentioned_thinkers:
+  - [[Edmund Husserl]]
 raw: [ [[2025-11-06-husserl-section.pdf]] ]
-description: "A seminar note discussing Husserl's phenomenological view where actuality and potentiality co-constitute each other, contrasting with modern philosophy's prioritization of possibility."
+description: "A seminar note discussing Husserl's phenomenological view where actuality and potentiality co-constitute each other, contrasting with modern philosophy's prioritization of possibility (gen. by gemini)."
 literature:
 ---
-
 # Husserl Section by Julian Alexander Lünser and Tarun Jose Kattumana

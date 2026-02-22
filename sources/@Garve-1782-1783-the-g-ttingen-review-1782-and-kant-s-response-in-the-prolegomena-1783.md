@@ -11,11 +11,20 @@ author:
 year: 1782/1783
 citation_key: GarveKantEnglish1782
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
-status: #status/reading
+status: #status/read
 created: 2025-10-13
 zotero_link: zotero://select/items/0_GarveKantEnglish1782
+description: "An analysis of the critical exchange between Kant and his early reviewers, focusing on the misunderstanding of transcendental idealism as Berkeleyan dogmatic idealism and the subsequent defense in the Prolegomena. (gen. by gemini)"
+mentioned_thinkers:
+  - [[Christian Garve]]
+  - [[Johann Georg Heinrich Feder]]
+  - [[Immanuel Kant]]
+  - [[Friedrich Heinrich Jacobi]]
+  - [[Moses Mendelssohn]]
+  - [[John Locke]]
+  - [[George Berkeley]]
+  - [[Henry Allison]]
 ---
-
 # Reading notes for The Göttingen Review (1782) and Kant’s Response in the Prolegomena (1783) by Christian Garve, Johann Georg Heinrich Feder and Immanuel Kant
 
 ## The Göttingen Review (Garve / Feder, 1782)

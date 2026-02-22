@@ -10,12 +10,13 @@ tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-02-22
 upstream: Advanced Course in Ancient Philosophy
-mentioned_thinkers: [  ]
+mentioned_thinkers:
+  - [[Aristotle]]
+  - [[Plato]]
 raw: [  ]
-description: "Readings: DA I.1-2"
+description: "An introductory lecture on Aristotle's De Anima I.1-2, focusing on the soul as a principle of life, its relationship to physics, and the methodological problems of defining its essence and properties (gen. by gemini)."
 literature:  [[De Anima]]
 ---
-
 # De Anima I.1-2 by Jan Opsomer
 
 - [ ] Check the chapter numbering, I think we only did 1 and 2, but it also sounded like he said 3 #todo

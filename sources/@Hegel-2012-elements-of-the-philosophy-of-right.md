@@ -10,8 +10,15 @@ tags: [ "#ReMA/coursework", "#philosophy/political", "#philosophy/social" ]
 status: #status/read
 created: 2026-10-11
 zotero_link: zotero://select/items/0_hegelElementsPhilosophyRight2012
+description: "Comprehensive reading notes and analysis of Hegel's political philosophy, focusing on the rationality of the state, the organic nature of constitutions, and critiques of Enlightenment and Romantic political theories (gen. by gemini)."
+mentioned_thinkers:
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Jakob Friedrich Fries]]
+  - [[Immanuel Kant]]
+  - [[Plato]]
+  - [[Montesquieu]]
+  - [[Jean-Jacques Rousseau]]
 ---
-
 # Reading notes for Elements of the Philosophy of Right by Georg Wilhelm Friedrich Hegel
 
 ### Preface

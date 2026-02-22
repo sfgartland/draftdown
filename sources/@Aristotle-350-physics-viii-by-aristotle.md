@@ -12,8 +12,11 @@ tags: [ "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god" ]
 status: #status/reading
 created: 2026-02-17
 zotero_link: zotero://select/items/0_PhysicsVIIIAristotle
+description: "Aristotle explores the necessity of an unmoved mover by analyzing the nature of motion, the distinction between active and passive potentiality, and why locomotion is the primary and only continuous form of change. (gen. by gemini)"
+mentioned_thinkers:
+  - [[Aristotle]]
+  - [[Georg Wilhelm Friedrich Hegel]]
 ---
-
 # Reading notes for Physics VIII by Aristotle by Aristotle
 
 Aristotle finds the notion of eternal motion being present in what becomes (as someone claimed) untennable, there must be something that preceeded the thing becoming that set it into becoming.

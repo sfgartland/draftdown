@@ -10,10 +10,11 @@ tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philoso
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Lois McNay]]
 created: 2025-09-27
 zotero_link: zotero://select/items/0_mcnayRecognition2008
+description: "Lois McNay critiques theories of recognition for over-abstracting subject formation, arguing that their normative focus often diminishes the analytical capacity to address how social domination and power create unequal identities (gen. by gemini)."
 ---
-
 # Reading notes for Against Recognition by Lois McNay
 
 

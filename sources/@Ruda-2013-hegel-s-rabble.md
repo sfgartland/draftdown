@@ -7,13 +7,15 @@ author: [[Frank Ruda]]
 year: 2013
 citation_key: rudaHegelsRabbleInvestigation2013
 tags: [ "#ReMA/coursework", "#political-philosophy", "#lubljiana-school" ]
-status: #status/reading
+status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Frank Ruda]]
+  - [[Alain Badiou]]
 created: 2025-11-17
 zotero_link: zotero://select/items/0_rudaHegelsRabbleInvestigation2013
+description: "An analysis of Frank Ruda's examination of the 'rabble' in Hegel's philosophy, focusing on the relationship between poverty, the putrefaction of the social organism, and the tension between inorganic plurality and the state's concept (gen. by gemini)."
 ---
-
 # Hegel's Rabble: An Investigation into Hegel's Philosophy of Right
 
 ## Chapter 8 On habit

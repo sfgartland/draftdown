@@ -13,8 +13,16 @@ tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianis
 status: #status/read
 created: 2025-10-15
 zotero_link: zotero://select/items/0_ReinholdKantWeek5and6
+description: "Reinhold systematizes and seeks a unified foundation for Kantian philosophy by deriving the nature of cognition and the boundaries of metaphysics from a single, self-evident principle of consciousness (gen. by gemini)."
+mentioned_thinkers:
+  - [[Karl Leonhard Reinhold]]
+  - [[Immanuel Kant]]
+  - [[Gottfried Wilhelm Leibniz]]
+  - [[John Locke]]
+  - [[David Hume]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Jacob Sigismund Beck]]
 ---
-
 # Reading notes for The Foundation of Philosophical Knowledge (1791) and Related Correspondence by Karl Leonhard Reinhold and Immanuel Kant
 
 ## Reading Week 5

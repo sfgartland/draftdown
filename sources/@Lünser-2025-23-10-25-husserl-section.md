@@ -12,10 +12,10 @@ tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis", "#epistemolog
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[W0Q09a Husserl in Context]]
-mentioned_thinkers: [ [[Husserl]] ]
+mentioned_thinkers:
+  - [[Edmund Husserl]]
 raw: [ [[23-10-25-husserl-section.pdf]] ]
-description: "Notes discussing Husserl's methodology of starting with simple perception, his critique of the excluded middle via modality, and potential research paper angles connecting kinesthesia and the digital."
+description: "An analysis of Husserl's phenomenology focusing on passive synthesis, the critique of the law of excluded middle through modal variations, and the role of kinesthesia in digital perception (gen. by gemini)."
 literature:
 ---
-
 # 23 10 25 Husserl Section by Julian Alexander Lünser and Tarun Jose Kattumana

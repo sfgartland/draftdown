@@ -11,10 +11,14 @@ tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/political", "#fra
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Axel Honneth]]
+  - [[Theodor W. Adorno]]
+  - [[Herbert Marcuse]]
+  - [[Jürgen Habermas]]
 created: 2025-10-12
 zotero_link: zotero://select/items/0_honnethMoralConsciousnessClass1995
+description: "Axel Honneth critiques Habermas's focus on articulated value judgments, proposing instead that critical theory must identify uncoordinated, reactive moral struggles within suppressed classes to uncover hidden forms of social injustice (gen. by gemini)."
 ---
-
 # Reading notes for Moral Consciousness and Class Domination: Some Problems in the Analysis of Hidden Morality by Axel Honneth
 
 *comment: "Notes from my second review of the reading"*

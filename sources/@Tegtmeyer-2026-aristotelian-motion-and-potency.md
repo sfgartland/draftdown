@@ -14,14 +14,12 @@ mentioned_thinkers:
   - [[Plato]]
   - [[Aristotle]]
   - [[Socrates]]
-  - [[Henning Tegtmeyer]]
   - [[Aquinas]]
   - [[Pre-Socratics]]
 raw: [[\@Tegtmeyer-2026-aristotelian-motion-and-potency.pdf]]
-description: "Lecture notes contrasting Aristotelian and Platonic traditions regarding motion and nature, with specific focus on active versus passive potency, hylomorphism, and the metaphysical account of change."
+description: "Lecture notes analyzing Aristotelian metaphysics, focusing on the distinction between active and passive potency, the role of hylomorphism in motion, and comparisons with Platonic and Thomistic thought."
 literature:
 ---
-
 # Aristotelian Motion and Potency by Henning Tegtmeyer
 
 

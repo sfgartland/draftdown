@@ -7,7 +7,7 @@ author: [[Ernesto Laclau]]
 year: 2005
 citation_key: laclauPopulistReason2005
 tags: [ "#ReMA/coursework", "#political-philosophy", "#philosophy/social", "#post-marxism", "#discourse-theory" ]
-status: #status/read
+status: #status/paused
 created: 2026-11-08
 zotero_link: zotero://select/items/0_laclauPopulistReason2005
 ---

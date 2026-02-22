@@ -7,11 +7,15 @@ author: [[Ben Roberts]]
 year: 2006
 citation_key: robertsRousseauStieglerAporia2006
 tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
-status: #status/reading
+status: #status/read
 created: 2025-10-10
 zotero_link: zotero://select/items/0_robertsRousseauStieglerAporia2006
+description: "An exploration of Bernard Stiegler's critique of Jean-Jacques Rousseau's account of human origins, focuses on the paradoxical relationship between technics, temporality, and the disappearance of the origin (gen. by gemini)."
+mentioned_thinkers:
+  - [[Bernard Stiegler]]
+  - [[Jean-Jacques Rousseau]]
+  - [[Martin Heidegger]]
 ---
-
 # Rousseau, Stiegler and the Aporia of Origin
 
 Stiegler's comment about the "usual structure" of transcendental arguments is interesting. It is that what is original, what comes from and stays on the "inside" is also the most familiar, thus we can know it by somehow recollecting it. (pp. 385-6)

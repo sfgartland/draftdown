@@ -7,13 +7,20 @@ author: [[Axel Honneth]]
 year: 2014
 citation_key: honnethFreedomsRightSocial2014
 tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
-status: #status/reading
+status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
+  - [[Axel Honneth]]
+  - [[Durkheim]]
+  - [[Dewey]]
+  - [[Arendt]]
+  - [[Habermas]]
+  - [[Freud]]
+  - [[Hans Kelsen]]
 created: 2025-11-25
 zotero_link: zotero://select/items/0_honnethFreedomsRightSocial2014
+description: "This note provides a detailed summary of Axel Honneth's normative reconstruction of the democratic public sphere and the constitutional state, focusing on the interdependence of social freedom across the private, economic, and political domains (gen. by gemini)."
 ---
-
 # Reading notes for Freedom's Right: The Social Foundations of Democratic Life by Axel Honneth
 
 Starts with a very vague summary of other theories. Ends in a critique of procedural theories of the state as a system peaking in a supreme court that make just judgments by their very way of functioning. (p. 254)

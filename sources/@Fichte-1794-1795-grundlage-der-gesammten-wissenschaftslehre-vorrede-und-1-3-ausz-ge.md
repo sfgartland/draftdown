@@ -9,12 +9,19 @@ author:
 year: 1794/1795
 citation_key: FichteGrundlageGermanWeek2
 tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework" ]
-status: #status/reading
+status: #status/read
 created: 2026-02-16
 zotero_link: zotero://select/items/0_FichteGrundlageGermanWeek2
+description: "This note outlines Fichte's foundational principles of the Wissenschaftslehre, detailing the movement from the absolute self-positing ‘I’ through the opposition of the ‘Not-I’ to their synthesis via divisibility. (gen. by gemini)"
+mentioned_thinkers:
+  - [[Johann Gottlieb Fichte]]
+  - [[Karin de Boer]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Baruch Spinoza]]
+  - [[Immanuel Kant]]
+  - [[Salomon Maimon]]
+  - [[Gottfried Wilhelm Leibniz]]
 ---
-
-
 (I have tried to use the SW pagination -- which is bold in the documents provided by [[Karin de Boer]])
 
 

@@ -10,12 +10,16 @@ tags: [ "#philosophy/kantianism", "#philosophy/german-idealism" ]
 status: "#status/attended"
 created: 2026-02-19
 upstream: [[KU Leuven conference on Schelling and Hegel]]
-mentioned_thinkers: [  ]
+mentioned_thinkers:
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Wilfrid Sellars]]
+  - [[John McDowell]]
+  - [[Immanuel Kant]]
+  - [[Georg Wilhelm Friedrich Hegel]]
 raw: [[transition-between-negative-to-positive-philosophy-in-schelling.pdf]]
-description: ""
+description: "An exploration of Schelling's transition from negative to positive philosophy, centered on the tension between pure reason and the 'thatness' of existence, often framed through the lens of the myth of the given (gen. by gemini)."
 literature:
 ---
-
 # Transition from Negative to Positive Philosophy in Schelling by Unknown
 
 

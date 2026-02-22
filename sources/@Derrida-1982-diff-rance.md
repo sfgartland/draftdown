@@ -7,11 +7,15 @@ author: [[Jacques Derrida]]
 year: 1982
 citation_key: derrida1982differance
 tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
-status: #status/reading
+status: #status/read
 created: 2025-11-06
 zotero_link: zotero://select/items/0_derrida1982differance
+description: "An exploration of the neologism 'différance' as the pre-conceptual condition of language and presence, distinguishing it from negative theology and structuralist taxonomy. (gen. by gemini)"
+mentioned_thinkers:
+  - [[Jacques Derrida]]
+  - [[Ferdinand de Saussure]]
+  - [[Georg Wilhelm Friedrich Hegel]]
 ---
-
 # "Différance"
 
 So the difference between two phonemes, what enables us to distinguish them, is itself not a phonemen, it is not a sound that lies inbetween them. Rather, it is an inaudible difference between them. In this sense, even phonemes are not purely phonetic. (p. 281)

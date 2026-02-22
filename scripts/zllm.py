@@ -24,7 +24,17 @@ app = typer.Typer()
 console = Console()
 ZK_ROOT = "/home/severingartland/Study/_Zettlekasten"
 BIB_PATH = os.path.expanduser("~/ku_leuven_library.bib")
-MODEL = "google/gemini-2.0-flash-001" # Default to Flash for cost saving
+
+# Load config from .config/zllm.toml (built-in tomllib, Python 3.11+)
+import tomllib as _tomllib
+_CONFIG_FILE = os.path.join(ZK_ROOT, ".config", "zllm.toml")
+try:
+    with open(_CONFIG_FILE, "rb") as _f:
+        _cfg = _tomllib.load(_f)
+except FileNotFoundError:
+    _cfg = {}
+
+MODEL = _cfg.get("ai", {}).get("model", "google/gemini-2.0-flash-001")
 
 # Load environment variables
 from dotenv import load_dotenv
@@ -68,7 +78,7 @@ def get_zk_help() -> str:
     return help_text
 
 # --- State Management ---
-STATE_FILE = os.path.join(ZK_ROOT, ".zack_state.json")
+STATE_FILE = os.path.join(ZK_ROOT, ".config", "zllm_state.json")
 
 def load_state() -> dict:
     """Loads the application state."""
@@ -93,7 +103,7 @@ def save_state(state: dict):
     except Exception as e:
         console.print(f"[red]Error saving state: {e}[/red]")
 
-MEMORY_FILE = os.path.join(ZK_ROOT, ".zack_memory.md")
+MEMORY_FILE = os.path.join(ZK_ROOT, ".config", "zllm_memory.md")
 
 def load_memory() -> str:
     """Loads content from the memory file."""

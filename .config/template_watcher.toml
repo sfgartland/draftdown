@@ -1,0 +1,12 @@
+# Template Watcher Configuration
+# Files listed here will be processed by template_watcher.py on every save.
+
+[watcher]
+debounce_seconds = 0.5
+watch_directory = "."
+
+[templates]
+# List of markdown files to process (relative to vault root)
+whitelist = [
+    "index.md",
+]

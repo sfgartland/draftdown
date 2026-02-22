@@ -15,7 +15,6 @@ upstream: [[Husserl in Context]]
 mentioned_thinkers: [ [[Husserl]] ]
 raw: [ [[2025-11-06-husserl-section.pdf]] ]
 description: "A seminar note discussing Husserl's phenomenological view where actuality and potentiality co-constitute each other, contrasting with modern philosophy's prioritization of possibility."
-citation_key: 
 literature:
 ---
 

@@ -20,7 +20,6 @@ mentioned_thinkers:
   - [[Karin de Boer]]
 raw: [[\\@Boer-2025-schulze-s-critique-of-reinhold-and-kant.pdf]]
 description: "Lecture notes analyzing Schulze's critique of Reinhold and Kant, focusing on the concept of ground, the origins of cognition, and the problem of objectifying the mind."
-citation_key: 
 literature:
 ---
 

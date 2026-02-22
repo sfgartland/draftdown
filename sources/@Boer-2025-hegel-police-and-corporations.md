@@ -16,7 +16,6 @@ mentioned_thinkers:
   - [[Frank Ruda]]
 raw: [[\\@Boer-2025-hegel-police-and-corporations.pdf]]
 description: "Analysis of Hegel's treatment of the police, corporations, and estates in the Philosophy of Right, examining the tension between rational deduction and the phenomenological reality of the market economy."
-citation_key: 
 literature:
 ---
 

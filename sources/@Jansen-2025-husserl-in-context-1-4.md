@@ -13,7 +13,6 @@ upstream: [[Husserl in Context]]
 mentioned_thinkers: [ [[Husserl]] ]
 raw: [ [[husserl-in-context-1-4.pdf]] ]
 description: "Notes on Husserl's move from static analysis to passive synthesis, addressing the abstract nature of time-consciousness and the complexity of phenomenological entities."
-citation_key: 
 literature:
 ---
 

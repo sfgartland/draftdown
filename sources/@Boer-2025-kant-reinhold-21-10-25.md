@@ -19,7 +19,6 @@ mentioned_thinkers:
   - [[Descartes]]
 raw: [[\\@Boer-2025-kant-reinhold-21-10-25.pdf]]
 description: "Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung."
-citation_key: 
 literature:
 ---
 

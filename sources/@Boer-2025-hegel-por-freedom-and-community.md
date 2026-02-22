@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Hegel]]
 raw: [[\\@Boer-2025-hegel-por-freedom-and-community.pdf]]
 description: "Lecture notes on Hegel's Philosophy of Right focusing on the progression of freedom through Family, Civil Society, and the State."
-citation_key: 
 literature:
 ---
 

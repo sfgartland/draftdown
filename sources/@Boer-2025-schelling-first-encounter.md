@@ -20,7 +20,6 @@ mentioned_thinkers:
   - [[Spinoza]]
 raw: [[\\@Boer-2025-schelling-first-encounter.pdf]]
 description: "Lecture notes on Schelling's early philosophy, contrasting his Philosophy of Nature with Kantian transcendental idealism and Fichtean subjectivity."
-citation_key: 
 literature:
 ---
 

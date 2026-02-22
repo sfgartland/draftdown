@@ -16,7 +16,6 @@ mentioned_thinkers:
   - [[Hegel]]
 raw: [[\@Wolff-2025-honneth-freedoms-right.pdf]]
 description: "Examination of Axel Honneth's Freedom's Right, questioning his account of social change and the rejection of Hegelian metaphysics."
-citation_key: 
 literature:
 ---
 

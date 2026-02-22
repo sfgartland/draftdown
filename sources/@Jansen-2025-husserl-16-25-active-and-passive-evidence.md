@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Husserl]]
 raw: [[\@Jansen-2025-husserl-16-25-active-and-passive-evidence.pdf]]
 description: "Analysis of Husserl's distinction between active and passive evidence, the synthesis of empty intention and fulfillment, and the dynamic teleology of consciousness."
-citation_key: 
 literature:
 ---
 

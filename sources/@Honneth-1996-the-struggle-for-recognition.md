@@ -7,8 +7,10 @@ original-title: "Kampf um Annerkennung"
 author: [[Axel Honneth]]
 year: 1996
 citation_key: honnethStruggleRecognitionMoral1996
-tags: [ "#ReMA/coursework", "#Hegel", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
 status: #status/read
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2026-10-11
 zotero_link: zotero://select/items/0_honnethStruggleRecognitionMoral1996
 ---

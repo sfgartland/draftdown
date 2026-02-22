@@ -18,7 +18,6 @@ mentioned_thinkers:
   - [[Plato]]
 raw: [[\\@Boer-2025-hegel-pr-preface.pdf]]
 description: "Notes from a lecture on the Preface to Hegel's Philosophy of Right, covering the historical context of 1815-1822, the critique of Fries, and the structure of Ethical Life."
-citation_key: 
 literature:
 ---
 

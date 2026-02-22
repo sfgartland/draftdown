@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Montesquieu]]
 raw: [[\@Tangorra-2025-cohesion-rousseau.pdf]]
 description: "Notes on Rousseau's political ontology, detailing the social contract as an act of freedom, the passive/active distinctions in the state, and the role of the legislator."
-citation_key: 
 literature:
 ---
 

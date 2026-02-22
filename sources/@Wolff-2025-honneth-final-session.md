@@ -18,7 +18,6 @@ mentioned_thinkers:
   - [[Paul Ricœur]]
 raw: [[\\@Wolff-2025-honneth-final-session.pdf]]
 description: "Notes from the final session on Honneth focusing on his method of normative critique, the dual hermeneutic approach to social institutions, and questions regarding legal freedom and the 'Leo thesis'."
-citation_key: 
 literature:
 ---
 

@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Husserl]]
 raw: [[\\@Jansen-2025-husserl-19-11-25.pdf]]
 description: "Lecture notes analyzing Husserl's concept of synthesis as the connection of sense data within the immanent present and the notion of a hyletic core."
-citation_key: 
 literature:
 ---
 

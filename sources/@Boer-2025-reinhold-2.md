@@ -18,7 +18,6 @@ mentioned_thinkers:
   - [[Schelling]]
 raw: [[\\@Boer-2025-reinhold-2.pdf]]
 description: "Notes on Reinhold's critique of Kant regarding the derivation of cognitions from concepts and the definition of Tatsache as the differentiation between subject and object."
-citation_key: 
 literature:
 ---
 

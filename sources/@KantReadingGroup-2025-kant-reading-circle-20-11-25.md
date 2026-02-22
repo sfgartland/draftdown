@@ -1,7 +1,7 @@
 ---
 id: 202602171512
 type: source
-subtype: lecture
+subtype: reading-circle
 title: "Kant reading circle 20.11.25"
 author:
   - [[Unknown]]
@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Kant]]
 raw: [[\\@Unknown-2025-kant-reading-circle-20-11-25.pdf]]
 description: "Notes from a Kant reading circle session defining an object as a rulebound unity."
-citation_key: 
 literature:
 ---
 

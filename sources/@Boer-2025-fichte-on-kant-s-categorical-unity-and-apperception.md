@@ -20,7 +20,6 @@ mentioned_thinkers:
   - [[Karin de Boer]]
 raw: [[\@Boer-2025-fichte-kant-categorical-unity-apperception.pdf]]
 description: "Lecture notes analyzing Fichte's transformation of Kant's transcendental philosophy, specifically focusing on the rejection of the thing-in-itself, the shift to the 'I' as spontaneous activity, and the relation to Hegel's system."
-citation_key: 
 literature:
 ---
 

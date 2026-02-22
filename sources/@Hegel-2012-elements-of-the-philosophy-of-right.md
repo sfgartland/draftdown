@@ -6,7 +6,7 @@ title: "Elements of the Philosophy of Right"
 author: [[Georg Wilhelm Friedrich Hegel]]
 year: 2012
 citation_key: hegelElementsPhilosophyRight2012
-tags: [ "#ReMA/coursework", "#Hegel", "#philosophy/political", "#philosophy/social" ]
+tags: [ "#ReMA/coursework", "#philosophy/political", "#philosophy/social" ]
 status: #status/read
 created: 2026-10-11
 zotero_link: zotero://select/items/0_hegelElementsPhilosophyRight2012

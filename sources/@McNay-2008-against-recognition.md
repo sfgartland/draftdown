@@ -6,8 +6,10 @@ title: "Against Recognition"
 author: [[Lois McNay]]
 year: 2008
 citation_key: mcnayRecognition2008
-tags: [ "#ReMA/coursework", "#Hegel", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
 status: #status/read
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2025-09-27
 zotero_link: zotero://select/items/0_mcnayRecognition2008
 ---

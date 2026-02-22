@@ -16,7 +16,6 @@ mentioned_thinkers:
   - [[Hegel]]
 raw: [[\\@Tangorra-2025-marx-last-session-10-12-25.pdf]]
 description: "Notes from a lecture on Marx's critique of Hegel's philosophy of right, focusing on the separation of civil society and the state, the role of the estates, and the emergence of the rabble and class consciousness."
-citation_key: 
 literature:
 ---
 

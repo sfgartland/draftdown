@@ -51,6 +51,25 @@ The internet turns the recover into the teleaction?(4:46)
 
 Stiegler also has a bit about the synchronizing logic of television(/markets) that could be interesting relating to the internet. (4:46)
 
+Physical territory is being reproduced in the digital sphere (5:13)
+
+The most primal for of cardinality is the passing of celestial bodies, stars etc. (5:15) This is reminiscent of Hegels idea of the emergence of the soul.
+
+The emergence of sundials hydraulic clocks etc. Is the first change of this primal cardinality and calendirsity
+
+
+Read the stuff around 5:25 about the transcendental synthesis and the a transcendental #todo
+
+The modern school system took over as the main institutions responsible for the calendricsl and cardinally orientation of society. This is now challenged with the emergence of global markets? (5:35)
+
+
+(Q) What is the critique Stiegler aims at Heidegger regarding world historicality and education ? Is it that Heidegger simply assumes the presence of this historicality to Dasein, but that he misses the way in which it is programmed, i.e. through education #todo #followup 
+
+
+The idea of the internet being the first turning Global of the technical system could be a good jumping off point for my own thesis. #followup
+
+
+
 
 
 

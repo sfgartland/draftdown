@@ -7,8 +7,10 @@ original-title:
 author: [[Ernst Wolff]]
 year: 2024
 citation_key: WolffHonneth2024
-tags: [ "#ReMA/coursework", "#Hegel", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
 status: #status/read
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2025-11-22
 zotero_link: zotero://select/items/0_WolffHonneth2024
 ---

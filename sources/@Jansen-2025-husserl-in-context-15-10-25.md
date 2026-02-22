@@ -18,7 +18,6 @@ mentioned_thinkers:
   - [[Hume]]
 raw: [[\\@Jansen-2025-husserl-in-context-15-10-25.pdf]]
 description: "Notes discussing Husserl's correlative a priori, the distinction between constitution and construction, and the concept of motivation versus causality in phenomenology."
-citation_key: 
 literature:
 ---
 

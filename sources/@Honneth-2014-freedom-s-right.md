@@ -6,8 +6,10 @@ title: "Freedom's Right: The Social Foundations of Democratic Life"
 author: [[Axel Honneth]]
 year: 2014
 citation_key: honnethFreedomsRightSocial2014
-tags: [ "#ReMA/coursework", "#Hegel", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
 status: #status/reading
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2025-11-25
 zotero_link: zotero://select/items/0_honnethFreedomsRightSocial2014
 ---

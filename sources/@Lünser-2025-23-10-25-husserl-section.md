@@ -15,7 +15,6 @@ upstream: [[W0Q09a Husserl in Context]]
 mentioned_thinkers: [ [[Husserl]] ]
 raw: [ [[23-10-25-husserl-section.pdf]] ]
 description: "Notes discussing Husserl's methodology of starting with simple perception, his critique of the excluded middle via modality, and potential research paper angles connecting kinesthesia and the digital."
-citation_key: 
 literature:
 ---
 

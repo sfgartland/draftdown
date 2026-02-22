@@ -16,7 +16,6 @@ mentioned_thinkers:
   - [[Luhmann]]
 raw: [[\\@Jansen-2025-husserl-in-context-passive-synthesis-and-habit.pdf]]
 description: "Lecture notes on Husserl covering passive synthesis, time consciousness, habituation, and motivation."
-citation_key: 
 literature:
 ---
 

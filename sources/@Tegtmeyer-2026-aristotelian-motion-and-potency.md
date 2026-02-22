@@ -5,7 +5,7 @@ subtype: lecture
 title: "Aristotelian Motion and Potency"
 author: [[Henning Tegtmeyer]]
 date: 2026-02-18
-citation_key: 
+citation_key: tegtmeyer2026aristotle
 tags: [ "#ReMA/coursework", "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god" ]
 status: "#status/attended"
 created: 2026-02-18
@@ -19,7 +19,6 @@ mentioned_thinkers:
   - [[Pre-Socratics]]
 raw: [[\@Tegtmeyer-2026-aristotelian-motion-and-potency.pdf]]
 description: "Lecture notes contrasting Aristotelian and Platonic traditions regarding motion and nature, with specific focus on active versus passive potency, hylomorphism, and the metaphysical account of change."
-citation_key: 
 literature:
 ---
 

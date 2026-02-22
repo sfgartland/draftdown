@@ -19,7 +19,6 @@ mentioned_thinkers:
   - [[Kant]]
 raw: [[\\@Boer-2025-hegel-the-state.pdf]]
 description: "Notes analyzing Hegel's concept of the State as a logical transition from civil society, discussing the tension between individual and substantial will, the role of the rabble, and Marx's critique."
-citation_key: 
 literature:
 ---
 

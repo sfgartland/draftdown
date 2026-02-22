@@ -23,7 +23,6 @@ mentioned_thinkers:
   - [[Alexandre Kojève]]
 raw: [[\\@Wolff-2026-honneth-chap-5.pdf]]
 description: "Analysis of Honneth's reading of early Hegel in Chapter 5, emphasizing the displacement of metaphysics by an intersubjective theory of recognition and the primary role of disrespect."
-citation_key: 
 literature:
 ---
 

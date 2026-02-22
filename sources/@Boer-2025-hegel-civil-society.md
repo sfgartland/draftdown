@@ -7,16 +7,15 @@ author:
   - [[Karin de Boer]]
 date: 2025-10-22
 citation_key: 
-tags: [ "#Hegel", "#philosophy/political", "#political-philosophy", "#philosophy/social" ]
+tags: [ "#philosophy/political", "#political-philosophy", "#philosophy/social" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[W0Q15a Modern Philosophy: Advanced Course]]
 mentioned_thinkers:
   - [[Hegel]]
   - [[Karin de Boer]]
-raw: [[\\@Boer-2025-hegel-civil-society.pdf]]
+raw: [[\@Boer-2025-hegel-civil-society.pdf]]
 description: "Notes analyzing Hegel's concept of Civil Society, the three stages of freedom, and the tension between particularity and universality, with reference to de Boer's interpretation."
-citation_key: 
 literature:
 ---
 

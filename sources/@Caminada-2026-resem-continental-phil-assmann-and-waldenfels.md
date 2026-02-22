@@ -15,7 +15,6 @@ mentioned_thinkers:
   - [[Bernhard Waldenfels]]
 raw: [[\@Caminada-2026-resem-continental-phil-assmann-and-waldenfels.pdf]]
 description: "Seminar notes discussing Aleida Assmann and Bernhard Waldenfels regarding post-Holocaust narratives and the normative foundation of society as the avoidance of atrocities."
-citation_key: 
 literature:
 ---
 

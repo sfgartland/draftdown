@@ -16,7 +16,6 @@ mentioned_thinkers:
   - [[Westphal]]
 raw: [[\\@Boer-2025-hegel-the-state-2.pdf]]
 description: "Notes on Hegel's conception of the State, emphasizing the exclusion of arbitrariness, the role of the monarch, and the importance of a written constitution."
-citation_key: 
 literature:
 ---
 

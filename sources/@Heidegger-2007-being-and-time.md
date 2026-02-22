@@ -104,3 +104,33 @@ Heidegger suggest that this focus on natural objects will not succeed in graspin
 #### §15. The Being of the Entities Encountered in the Environment
 
 
+## Chapter 6
+
+### §39
+
+(No notes)
+
+### §40 The Basic State-of-mind of Anxiety as a Distinctive Way in which Dasein is Disclosed
+
+(Q) Is Heidegger's approach here similar to Fichte when it comes to choosing anxiety as the entry point into the ontological structure of the totality of Being-in-the-World? I.e. that he chooses a empirical phenomenon to access what is behind it. (But in this case does not abstract from it but rather looks behind it). Thus, other states-of-mind would also work for this same endavour, but anxiety is somehow the best suited.
+
+
+The absorption into the they and the constatn falling that it implies amounts to Dasein *fleeing* from itself. (p. 229/184)
+
+
+Heidegger's use of the metaphor(?) of sight is interesting. So in falling, Dasein turns away from the whole and it in this sense forms a behind for Dasein and it becomes a "there" for Dasein. The matter of grasping this "behind" is therefore a manner of turning around to face it, but it needs to turn in a way that brings this special spatiality into view as what it is. (p. 229/185)
+(Q) Does this render the authentic being a sort of background for Dasein's experience, always there but only as that which frames what is present to it?
+
+What we are anxious about is *nowhere* because it is the world as a totality. Faced with this anxiety, the insignificance of things-in-themselves therefroe becomes apparent. This is also what makes the sensation of a passing anxiety a feeling of "it was really nothing". (p. 231/186-7)
+
+
+(Q) Does anxiety have a special relation to the future? (P. 236)
+
+(Q) What is the relation between finitude and being alongside as a mode of fallenness (is it a mode of fallenness?)? I'm here thinking back to the idea of sensation as ontological in the Kantbuch
+
+
+(Q) Is Heidegger claiming that life is a concept better treated outside of his phenomenology? (p.238)
+
+
+
+

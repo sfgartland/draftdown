@@ -6,8 +6,10 @@ title: "Recognition as Ideology"
 author: [[Axel Honneth]]
 year: 2007
 citation_key: honnethRecognitionIdeology2007
-tags: [ "#ReMA/coursework", "#Hegel", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
+tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
 status: #status/reading
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2025-11-15
 zotero_link: zotero://select/items/0_honnethRecognitionIdeology2007
 ---

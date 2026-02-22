@@ -7,8 +7,10 @@ original-title:
 author: [[Axel Honneth]]
 year: 1995
 citation_key: honnethMoralConsciousnessClass1995
-tags: [ "#ReMA/coursework", "#Hegel", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
+tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
 status: #status/read
+mentioned_thinkers:
+  - [[Hegel]]
 created: 2025-10-12
 zotero_link: zotero://select/items/0_honnethMoralConsciousnessClass1995
 ---

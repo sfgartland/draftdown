@@ -20,7 +20,6 @@ mentioned_thinkers:
   - [[Karin de Boer]]
 raw: [[\\@Boer-2025-schulze-and-critique-of-reinhold.pdf]]
 description: "Lecture notes on Schulze's critique of Reinhold and Kant, focusing on the faculty of representation and the problem of objectifying the human mind."
-citation_key: 
 literature:
 ---
 

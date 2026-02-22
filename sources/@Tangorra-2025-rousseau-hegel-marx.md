@@ -18,7 +18,6 @@ mentioned_thinkers:
   - [[Kant]]
 raw: [[\\@Boer-2025-rousseau-hegel-marx.pdf]]
 description: "Notes analyzing the tension between Rousseau's Social Contract and Discourse on Inequality, identifying a structural parallel with Marx, and discussing the formal nature of political freedom in relation to Kant."
-citation_key: 
 literature:
 ---
 

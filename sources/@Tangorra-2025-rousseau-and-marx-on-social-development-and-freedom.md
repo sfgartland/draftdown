@@ -17,7 +17,6 @@ mentioned_thinkers:
   - [[Kant]]
 raw: [[\\@Tangorra-2026-rousseau-and-marx-on-social-development-and-freedom.pdf]]
 description: "Notes comparing Rousseau's and Marx's stages of societal development and discussing Rousseau's conception of the Social Contract and freedom."
-citation_key: 
 literature:
 ---
 

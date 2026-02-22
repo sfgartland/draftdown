@@ -8,6 +8,8 @@ date: 2025-10-13
 citation_key: 
 tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political", "#philosophy/ethics" ]
 status: "#status/attended"
+mentioned_thinkers:
+  - [[Axel Honneth]]
 created: 2026-02-16
 literature: 
 ---

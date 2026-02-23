@@ -16,6 +16,104 @@ import subprocess
 # Vault root is three levels up from this file: _lib.py -> template_scripts/ -> scripts/ -> vault
 VAULT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def extract_aliases(filepath: str) -> list[str]:
+    """Extracts the 'alias' array from the YAML frontmatter of a markdown file without external libraries."""
+    if not filepath or not os.path.exists(filepath):
+        return []
+    try:
+        with open(filepath, 'r', encoding='utf-8') as f:
+            content = f.read()
+        return extract_field_raw(content, "alias")
+    except Exception:
+        pass
+    return []
+
+def extract_strings(item) -> list[str]:
+    """Recursively extract strings from deeply nested lists and dicts.
+    This is necessary because ZK parses YAML wikilinks like `[[Name]]` as nested arrays."""
+    if isinstance(item, str):
+        return [item]
+    elif isinstance(item, list):
+        res = []
+        for i in item:
+            res.extend(extract_strings(i))
+        return res
+    elif isinstance(item, dict):
+        res = []
+        for k, v in item.items():
+            res.extend(extract_strings(k))
+            res.extend(extract_strings(v))
+        return res
+    elif item is not None:
+        return [str(item)]
+    return []
+
+def extract_field_raw(raw_content: str, field_name: str, is_array: bool = False) -> list[str]:
+    """Custom regex extractor to safely pull specific frontmatter fields from the raw text 
+    without relying on strict YAML syntax parsing. Useful for extracting broken wikilinks."""
+    if not raw_content:
+        return []
+
+    # Find where frontmatter ends
+    if not raw_content.startswith("---\n"):
+        return []
+    end_idx = raw_content.find("\n---", 4)
+    if end_idx == -1:
+        return []
+
+    fm = raw_content[:end_idx]
+    
+    # We match the key `field_name:` and capture everything up to the next non-indented key
+    pattern = rf"^{field_name}:\s*(.*?)(?=\n^[a-zA-Z0-9_-]+:|\Z)"
+    match = re.search(pattern, fm, re.MULTILINE | re.DOTALL)
+    if not match:
+        return []
+        
+    val_str = match.group(1).strip()
+    
+    # Pre-process: strip YAML block markers if present at start
+    if val_str.startswith('|') or val_str.startswith('>'):
+        val_str = val_str[1:].lstrip('\n ')
+
+    # Function to strip YAML comments while respecting wikilinks/quotes
+    def strip_comment(text):
+        # Very basic comment stripping: split by # if not preceded by [
+        # (This is a heuristic to avoid breaking [[Link#Heading]])
+        parts = re.split(r'(?<!\[)#', text, maxsplit=1)
+        return parts[0].strip()
+
+    items = []
+    # If it's a bracketed list `[ "a", "b" ]` but NOT a single wikilink `[[a]]`
+    if val_str.startswith("[") and val_str.endswith("]") and not val_str.startswith("[["):
+        inner = val_str[1:-1]
+        for part in inner.split(","):
+            items.append(strip_comment(part).strip(" '\"[]"))
+    else:
+        lines = val_str.split('\n')
+        for line in lines:
+            line = line.strip()
+            if line.startswith("- "):
+                items.append(strip_comment(line[2:]).strip(" '\""))
+            elif line:
+                if not is_array:
+                    # Single value across potentially multiple lines (if it was a block style)
+                    # or just a single line value. 
+                    # If we aren't expecting an array, don't split by commas.
+                    items.append(strip_comment(line).strip(" '\""))
+                else:
+                    # Split by commas that aren't inside wikilinks!
+                    # This protects `[[LastName, FirstName]]` but correctly splits `[[A]], [[B]]` or `A, B`
+                    processed_line = strip_comment(line)
+                    for part in re.split(r',\s*(?![^\[]*\]\])', processed_line):
+                        if part.strip():
+                            items.append(part.strip(" '\""))
+                
+    # If not is_array, we might have captured multiple lines that should be joined if it was a block
+    if not is_array and len(items) > 1:
+        return [" ".join(items).strip()]
+        
+    return items
+
 
 def zk_list(
     *,

@@ -1,3 +1,44 @@
 ---
 alias: []
 ---
+
+# Bibliography
+<!--_start: bibliography.py-->
+- [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (Book) (2024)
+- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
+]] (Book) (2016)
+<!--_end-->
+
+
+# Lectures and Seminars
+<!--_start: lecturer_notes.py-->
+### W0Q27a Political Philosophy: Advanced Course
+
+- [[sources/@Wolff-2025-honneth-freedom-s-right.md|Honneth Freedom's Right]] (2025-11-24) | #status/attended
+  > Examination of Axel Honneth's Freedom's Right, questioning his account of social change and the rejection of Hegelian metaphysics.
+
+### W0R05a Research Seminar: Continental Philosophy
+
+- [[sources/@Wolff-2025-honneth-final-session.md|Honneth Final Session]] (2025-12-15) | #status/attended
+  > Notes from the final session on Honneth focusing on his method of normative critique, the dual hermeneutic approach to social institutions, and questions regarding legal freedom and the 'Leo thesis'.
+- [[sources/@Wolff-2025-honneth-seminar-notes.md|Honneth Seminar Notes]] (2025-11-17) | #status/attended
+  > Seminar notes covering final paper requirements and Axel Honneth's social philosophy, focusing on conflict, love, and critique.
+- [[sources/@Wolff-2025-honneth-and-social-conflict.md|Honneth and Social Conflict]] (2025-11-17) | #status/attended
+  > Notes from the Research Seminar on Continental Philosophy covering Honneth's theory of social conflict, Chapter 8 reflections, and final paper requirements.
+- [[sources/@Wolff-2025-honneth-chapter-6-and-8.md|Honneth Chapter 6 and 8]] (2025-11-10) | #status/attended
+  > Analysis of Honneth's intersubjective agentic identity and Wolff's concept of civic love as a minimal form of care for strangers.
+
+### mentioned_thinkers:, Axel Honneth
+
+- [[sources/@Wolff-2023-honneth-love-legality-solidarity-2.md|Honneth: Love, Legality, Solidarity 2]] (2025-11-03) | #status/attended
+  > Notes on Honneth's tripartite theory of recognition (Love, Rights, Solidarity), exploring the role of human dignity, object relations, and the distinction between tradition and self-legislation.
+
+### mentioned_thinkers:, Axel Honneth, Hegel, George Herbert Mead, Niccolò Machiavelli, Thomas Hobbes, Michel Foucault, Theodor Adorno, Jürgen Habermas, Alexandre Kojève
+
+- [[sources/@Wolff-2026-honneth-chap-5.md|Honneth Chap. 5]] (2025-10-15) | #status/attended
+  > Analysis of Honneth's reading of early Hegel in Chapter 5, emphasizing the displacement of metaphysics by an intersubjective theory of recognition and the primary role of disrespect.
+
+### Uncategorized
+
+- [[sources/@Wolff-2025-seminar-4-honneth.md|Seminar 4: Honneth]] (2025-10-13) | #status/attended
+<!--_end-->

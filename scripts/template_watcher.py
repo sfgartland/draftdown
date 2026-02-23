@@ -5,6 +5,7 @@ import shlex
 import sys
 import threading
 import time
+import subprocess
 
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
@@ -14,6 +15,10 @@ CONFIG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 # Vault root is determined relative to this script's location (scripts/ -> vault root)
 VAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_SCRIPTS_DIR = os.path.join(VAULT_ROOT, "scripts", "template_scripts")
+
+
+DEPLOY_SCRIPT = os.path.join(VAULT_ROOT, "../quartz/deploy.py")
+
 
 # Regex: matches <!--_start: script.py [arg1 arg2 ...]-->...<!--_end-->
 # Group 1: full start marker, Group 2: everything after "_start: ", Group 3: end marker
@@ -26,9 +31,15 @@ TEMPLATE_RE = re.compile(
 # Global configuration cache
 _CONFIG_CACHE = None
 
-# Track files being written by the script to avoid self-triggering
-_IGNORE_SET = set()
-_IGNORE_LOCK = threading.Lock()
+# Track files being written by the script to avoid self-triggering.
+# Uses a time-based cooldown instead of a one-shot set because watchdog
+# emits multiple filesystem events per single write operation.
+_WRITE_COOLDOWN = {}  # {abspath: timestamp}
+_COOLDOWN_LOCK = threading.Lock()
+_COOLDOWN_SECONDS = 2.0  # Ignore events for this long after our own write
+
+# Guard against concurrent deploy runs
+
 
 
 def load_config() -> dict:
@@ -195,19 +206,16 @@ def process_file(filepath: str):
     # Only write back if content changed to prevent infinite loops
     if new_content != content:
         abspath = os.path.abspath(filepath)
-        with _IGNORE_LOCK:
-            _IGNORE_SET.add(abspath)
         try:
             with open(filepath, "w", encoding="utf-8") as f:
                 f.write(new_content)
+            # Record the write timestamp AFTER successful write so the
+            # cooldown window starts from the moment the OS emits events.
+            with _COOLDOWN_LOCK:
+                _WRITE_COOLDOWN[abspath] = time.time()
             print(f"Updated: {filepath}")
         except Exception as e:
-            # If write fails, we should still try to remove from ignore set
-            # to be safe, though handled in handler too
             print(f"Error writing {filepath}: {e}")
-            with _IGNORE_LOCK:
-                if abspath in _IGNORE_SET:
-                    _IGNORE_SET.remove(abspath)
 
 
 def process_all_whitelisted():
@@ -242,10 +250,15 @@ class TemplateUpdateHandler(FileSystemEventHandler):
             return
 
         abspath = os.path.abspath(event.src_path)
-        with _IGNORE_LOCK:
-            if abspath in _IGNORE_SET:
-                _IGNORE_SET.remove(abspath)
-                # print(f"Debug: Ignoring own write to {abspath}")
+
+        # Only react to markdown and config file changes
+        if not abspath.endswith(('.md', '.toml')):
+            return
+
+        # Check cooldown: ignore events for files we recently wrote ourselves
+        with _COOLDOWN_LOCK:
+            last_write = _WRITE_COOLDOWN.get(abspath)
+            if last_write and (time.time() - last_write) < _COOLDOWN_SECONDS:
                 return
 
         # Always reload config if the config file itself changed
@@ -263,7 +276,50 @@ class TemplateUpdateHandler(FileSystemEventHandler):
     def trigger_update(self):
         print("File changes settled. Updating templates...")
         process_all_whitelisted()
+        _trigger_deploy()
 
+
+# Guard against concurrent deploy runs — stores the running process for cancellation
+_deploy_lock = threading.Lock()
+_deploy_process: subprocess.Popen | None = None
+
+
+def _trigger_deploy():
+    """Start a new deployment, cancelling any currently running one."""
+    global _deploy_process
+    if not os.path.exists(DEPLOY_SCRIPT):
+        return
+
+    with _deploy_lock:
+        if _deploy_process is not None and _deploy_process.poll() is None:
+            print("New changes detected — cancelling current build...")
+            _deploy_process.terminate()
+            try:
+                _deploy_process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                _deploy_process.kill()
+                _deploy_process.wait()
+            print("Previous build cancelled.")
+
+    def _run():
+        global _deploy_process
+        try:
+            print(f"Starting Quartz deployment via {os.path.basename(DEPLOY_SCRIPT)}...")
+            proc = subprocess.Popen(
+                [sys.executable, DEPLOY_SCRIPT],
+                cwd=os.path.dirname(DEPLOY_SCRIPT),
+            )
+            with _deploy_lock:
+                _deploy_process = proc
+            proc.wait()
+            if proc.returncode == 0:
+                print("Deployment completed successfully.")
+            else:
+                print(f"Deployment exited with code {proc.returncode}.")
+        except Exception as e:
+            print(f"Deployment failed: {e}")
+
+    threading.Thread(target=_run, daemon=True).start()
 
 if __name__ == "__main__":
     print("Running initial template processing...")

@@ -10,7 +10,7 @@ tags: [ {{extra.tags}} ]
 status: "#status/attended"
 created: {{format-date now "%Y-%m-%d"}}
 upstream: {{extra.upstream}}
-mentioned_thinkers: [ {{extra.mentioned_thinkers}} ]
+mentioned_thinkers: {{extra.mentioned_thinkers}}
 raw: [ {{extra.raw}} ]
 description: "{{extra.description}}"
 literature:

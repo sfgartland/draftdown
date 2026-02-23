@@ -6,7 +6,7 @@ title: "Technics and Time, 2: Disorientation"
 author: [[Bernard Stiegler]]
 year: 1996
 citation_key: stieglerTechnicsTime22009
-tags: [ ]
+tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social"]
 status: #status/reading
 created: 2025-10-25
 zotero_link: zotero://select/items/0_stieglerTechnicsTime22009
@@ -54,6 +54,34 @@ Seems that Stiegler wants to use his notion of information as constituted by a c
 History with its modes of verification struggle to incorporate new forms of orthography like pictures and video. (pp. right before 120)
 
 In normal history, writing is what constructs the event. 
+
+
+### Notes from physical readthrough below here
+
+
+(Q) what is the ref. to knowledge as death and Heidegger on pp. 134-5?
+
+Knowledge is intransmissible, but also only exists as a corrupting transmission, transmission of knowledge = differance time
+
+(Schematism?)
+
+Reading: Encoder + decoder = Subject
+Tech :      — " —          = Apparatus
+
+Information as the new mode of the differance of time.
+
+(Q) IF differance = space and time, then why knowledge as differance = time?
+
+20.01.26
+The notion of citing is interesting because ~~they~~ in relation to internet and its references. p. 146.
+
+So is nationalization of archives for books as a Politics p. 146
+
+City states allowed for the judgment of right (its form), what does the modern techne do ? p. 147
+(and gemini)
+
+The laws of biology have been suspended since the invention of the human
+Quote p. 152
 
 
 

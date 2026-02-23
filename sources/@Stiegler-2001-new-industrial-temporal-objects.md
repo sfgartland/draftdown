@@ -6,7 +6,7 @@ title: "New Industrial Temporal Objects"
 author: [[Bernard Stiegler]]
 year: 2001
 citation_key: stieglerNewIndustrialTemporal2001
-tags: [ ]
+tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social"]
 status: #status/read
 created: 2025-10-22
 zotero_link: zotero://select/items/0_stieglerNewIndustrialTemporal2001

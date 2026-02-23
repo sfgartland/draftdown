@@ -9,10 +9,5 @@ related-authors: []
 alias: ["Stiegler"]
 ---
 
-# Author Note for 
+# Author Note for Bernard Stiegler 
 
-
-```zk-query
-
-```
-<!--zk-query_end-->

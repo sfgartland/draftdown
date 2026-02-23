@@ -6,16 +6,13 @@ title: "Technics and Time, 3: Cinematic Time and the Question of Malaise"
 author: [[Bernard Stiegler]]
 year: 2001
 citation_key: stieglerTechnicsTime32011
-tags: [ "#ReMA/Research-Paper/Primary-Literature" ]
+tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social" ]
 status: #status/reading
 created: 2026-02-15
 zotero_link: zotero://select/items/0_stieglerTechnicsTime32011
 ---
 
 # Technics and Time, 3: Cinematic Time and the Question of Malaise
-
-
-
 
 It would be interesting to argue around the ways in which recording technologies also are not completely the same repetition, but only imperceptibly so
 
@@ -63,7 +60,7 @@ Read the stuff around 5:25 about the transcendental synthesis and the a transcen
 The modern school system took over as the main institutions responsible for the calendricsl and cardinally orientation of society. This is now challenged with the emergence of global markets? (5:35)
 
 
-(Q) What is the critique Stiegler aims at Heidegger regarding world historicality and education ? Is it that Heidegger simply assumes the presence of this historicality to Dasein, but that he misses the way in which it is programmed, i.e. through education #todo #followup 
+(Q) What is the critique Stiegler aims at Heidegger regarding world historicality and education ? Is it that Heidegger simply assumes the presence of this historicality to Dasein, but that he misses the way in which it is programmed, i.e. through education #followup 
 
 
 The idea of the internet being the first turning Global of the technical system could be a good jumping off point for my own thesis. #followup

@@ -8,7 +8,7 @@ author:
   - [[Jacques Derrida]]
 year: 2016
 citation_key: derridaGrammatology2016
-tags: [ "#Philosophy", "#Language", "#Writing" ]
+tags: [ "#philosophy/post-structuralism" ]
 status: #status/reading
 created: 2026-02-17
 zotero_link: zotero://select/items/0_derridaGrammatology2016

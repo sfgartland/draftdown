@@ -51,7 +51,7 @@ Fichte differs from Kant in that he tries to actually derive the categories, and
 
 Fichte is dealing with the problem posed by Jacobi (one of them I guess), which is how to understand the unity of passivity and receptivity in the subject. Jacobi thought this was hard, and suggested that the only idealist solution is Berkleyan, while Fichte tries to counter this.
 
-(Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. COuld be interesting regarding my interest in imagination. #todo
+(Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
 (I guess part of the answer here is the notion of self-limitation which introduces a limit to the subjects activity)
 (Q) What is anstoss and how does it relate to the imagination. The I and not I cannot be understood as substance and accident, but rather as that which relates to the imagination??
 

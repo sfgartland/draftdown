@@ -8,7 +8,7 @@ author:
   - [[Tarun Jose Kattumana]]
 date: 2025-10-23
 citation_key: 
-tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis", "#epistemology", "#research-paper" ]
+tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis", "#philosophy/epistemology" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[W0Q09a Husserl in Context]]

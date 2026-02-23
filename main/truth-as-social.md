@@ -3,7 +3,7 @@ id: 20230407131838
 type: zettel
 title: "Truth as Social"
 aliases: []
-tags: ["#truth", "#epistemology", "#broad-ideas", "#relativism"]
+tags: ["#truth", "#philosophy/epistemology", "#broad-ideas", "#relativism"]
 status: #status/seed
 created: 2023-04-07
 updated: 

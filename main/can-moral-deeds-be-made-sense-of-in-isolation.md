@@ -3,11 +3,13 @@ id: 20230611000000
 type: zettel
 title: "Can Moral Deeds be Made Sense of in Isolation"
 aliases: []
-tags: [ "#Singer", "#philosophy/ethics", "#broad-ideas" ] 
+tags: [ "#philosophy/ethics", "#broad-ideas" ] 
 status: #status/seed
 created: 2023-06-11
 updated: 
 upstream: 
+mentioned_thinkers:
+  - [[Singer]]
 claim: "Analytic approaches to moral/ethic philosophy is inadequate because of its tendency to abstract."
 ---
 

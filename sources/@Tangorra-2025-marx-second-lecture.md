@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/political", "#philosophy/social", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0Q15a Modern Philosophy: Advanced Course]]
+upstream: [[Modern Philosophy: Advanced Course]]
 mentioned_thinkers:
   - [[Karl Marx]]
   - [[G.W.F. Hegel]]

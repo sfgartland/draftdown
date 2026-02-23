@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/political", "#philosophy/kantianism", "#political-philosophy", "#philosophy/political", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0Q15a Modern Philosophy: Advanced Course]]
+upstream: [[Modern Philosophy: Advanced Course]]
 mentioned_thinkers:
   - [[Rousseau]]
   - [[Hegel]]

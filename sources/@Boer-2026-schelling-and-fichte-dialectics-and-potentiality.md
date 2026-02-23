@@ -9,7 +9,7 @@ citation_key:
 tags: [ "#German-Idealism", "#Schelling", "#philosophy/metaphysics", "#philosophy/kantianism", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-19
-upstream: [[W0R02a Research Seminar: Metaphysics and Modern Philosophy]]
+upstream: [[Research Seminar: Early Reception of Kant]]
 mentioned_thinkers:
   - [[Schelling]]
   - [[Spinoza]]

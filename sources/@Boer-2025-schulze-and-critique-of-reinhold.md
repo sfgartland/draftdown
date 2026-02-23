@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/kantianism", "#philosophy/transcendental", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0R02a Research Seminar: Metaphysics and Modern Philosophy]]
+upstream: [[Research Seminar: Early Reception of Kant]]
 mentioned_thinkers:
   - [[Reinhold]]
   - [[Schulze]]

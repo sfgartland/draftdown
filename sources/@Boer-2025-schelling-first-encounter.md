@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework", "#philosophy/german-idealism" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0T11a Moderne wijsbegeerte verdiepende cursus]]
+upstream: [[Research Seminar: Early Reception of Kant]]
 mentioned_thinkers:
   - [[Schelling]]
   - [[Kant]]

@@ -1,5 +1,6 @@
 import importlib.util
 import os
+import queue
 import re
 import shlex
 import sys
@@ -38,6 +39,22 @@ _WRITE_COOLDOWN = {}  # {abspath: timestamp}
 _COOLDOWN_LOCK = threading.Lock()
 _COOLDOWN_SECONDS = 2.0  # Ignore events for this long after our own write
 
+# Worker queue for sequential processing
+_update_queue = queue.Queue()
+
+def _worker_loop():
+    while True:
+        _update_queue.get()
+        try:
+            process_all_whitelisted()
+            _trigger_deploy()
+        except Exception as e:
+            print(f"Error in update worker: {e}")
+        finally:
+            _update_queue.task_done()
+
+threading.Thread(target=_worker_loop, daemon=True).start()
+
 # Guard against concurrent deploy runs
 
 
@@ -69,6 +86,8 @@ def get_config() -> dict:
     return _CONFIG_CACHE
 
 
+import glob
+
 def load_whitelist() -> set:
     """Returns the set of whitelisted absolute file paths from the TOML config."""
     cfg = get_config()
@@ -78,10 +97,16 @@ def load_whitelist() -> set:
         p = p.strip()
         if not p:
             continue
-        if os.path.isabs(p):
-            result.add(os.path.normpath(p))
-        else:
-            result.add(os.path.normpath(os.path.join(VAULT_ROOT, p)))
+            
+        if not os.path.isabs(p):
+            p = os.path.join(VAULT_ROOT, p)
+            
+        # Use glob to expand wildcard patterns (also works for direct paths)
+        matches = glob.glob(p, recursive=True)
+        for match in matches:
+            if os.path.isfile(match):
+                result.add(os.path.normpath(match))
+                
     return result
 
 
@@ -206,6 +231,9 @@ def process_file(filepath: str):
     # Only write back if content changed to prevent infinite loops
     if new_content != content:
         abspath = os.path.abspath(filepath)
+        with _COOLDOWN_LOCK:
+            _WRITE_COOLDOWN[abspath] = time.time()
+            
         try:
             with open(filepath, "w", encoding="utf-8") as f:
                 f.write(new_content)
@@ -274,9 +302,9 @@ class TemplateUpdateHandler(FileSystemEventHandler):
         self.timer.start()
 
     def trigger_update(self):
-        print("File changes settled. Updating templates...")
-        process_all_whitelisted()
-        _trigger_deploy()
+        print("File changes settled. Queueing update...")
+        if _update_queue.empty():
+            _update_queue.put(True)
 
 
 # Guard against concurrent deploy runs — stores the running process for cancellation

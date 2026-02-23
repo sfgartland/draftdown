@@ -9,4 +9,5 @@ watch_directory = "."
 # List of markdown files to process (relative to vault root)
 whitelist = [
     "index.md",
+    "sources/authors/*",
 ]

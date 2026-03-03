@@ -218,7 +218,7 @@ recent = "zk edit --sort created- --created-after 'last two weeks' --interactive
 # Edit this configuration file.
 conf = '$EDITOR "$ZK_NOTEBOOK_DIR/.zk/config.toml"'
 
-e = "zk edit -i"
+e = "zk edit -s 'created' -i"
 
 
 

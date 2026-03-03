@@ -24,6 +24,8 @@ alias: ["de Boer"]
 
 ### ReSem – Early Reception of Kant
 
+- [[sources/@Boer-2026-fichte-grundlage-part-2.md|Fichte: Grundlage (Part 2)]] (2026-02-25) | #status/attended
+  > Week 3
 - [[sources/@Boer-2026-fichte-grundlage-part-1.md|Fichte: Grundlage (Part 1)]] (2026-02-19) | #status/attended
 
 ### Research Seminar: Early Reception of Kant

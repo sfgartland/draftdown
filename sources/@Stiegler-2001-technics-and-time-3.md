@@ -67,6 +67,9 @@ The idea of the internet being the first turning Global of the technical system 
 
 
 
+Stiegler introduces the notion of reproducibility (or something like it) to describe things that are infinitely reproducible because they are already reproduction. Cinema is one example of this. (8:04)
 
+
+Stiegler argues for a general industrialization of inheritance/retention. Both in the advent of IP technology, audio-visual technology, gene sequencing and industrial schemes based on it (e.g. the seed and breeding business) etc. That is, it extends beyond just media technologies. However I guess media technologies are unique in a sense that they are mnemo-techniques? (8:25)
 
 

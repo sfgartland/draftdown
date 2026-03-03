@@ -54,4 +54,31 @@ The soul is inseparable from the matter of the body of the animal.
 
 
 
+### Chapter 3
+
+Aristotle starts with the question if the soul moves itself. He seems to move quickly into the question of the spatiality of the soul. If the soul has a place, it would seem that it could both leave the body and return to it, thus resurrecting the being. If something moves by its own nature, it needs to be in a place, but that would be absurd for the above reason. (406a-b)
+
+(Aristotle is analyzing the theories of earlier philosophers (especially Plato) who argued that the very definition of the soul is "that which moves itself." Aristotle is essentially using a logical trap—a reductio ad absurdum—to show why defining the soul purely by motion doesn't work. --from gemini)
+
+
+Incidental vs essential movement is the difference between being moved by something attatched to it vs. by its own nature.
+
+
+We do not move by being pushed from the inside or outside, rather, we move because of reasoning.
+> "In general, the soul does not appear to initiate motion in animals in this way, but rather through some sort of decision and reasoning." (Aristotle, 2016, p. 10)
+
+
+Reason is actually not like the physical motion found e.g. in planets (i.e. spinning in physical circles??), but differs in that its continuity is e.g. sequential like numbers rather than a physical magnitude, making it continuous and without parts in a completely different way. (**I.e. motion by the soul is not a magnitude?**)
+> "But reason is one and continuous in the way that reasoning is, and reasoning is one as the objects of thought are: these are one successively, as numbers are, not as a magnitude is. This is why reason is not continuous in this way, but is either without parts or is continuous in a way other than the way a magnitude is." (Aristotle, 2016, p. 11)
+
+
+> "but if it is in virtue of its being a magnitude, it will very often or endlessly reason about the same thing." (Aristotle, 2016, p. 11)
+
+
+Reasoning can not straight forwardly be revolving (i.e. a circle) because demonstrations have a start and an end, it is only failure to properly reason (to reach the end) which brings you back to the starting point. (407a)
+
+
+Absurd conclusion fro claiming that the soul is an attunement (i.e. a ratio or mix of magnitudes):
+> "For a mixture of elements does not have the same proportion for flesh and for bone. It will tum out, 15 then, that a thing has many souls, all over its body, if all of its parts are compounded from the mixed elements, while the proportion of the mixture is an attunement, that is, a soul." (Aristotle, 2016, p. 13)
+
 

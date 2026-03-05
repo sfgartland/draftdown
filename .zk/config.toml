@@ -232,3 +232,9 @@ ncirc = "python ./scripts/ncirc.py"
 nmain ="zk new --template main.md --title $@ main"
 a = "python3 ./scripts/zllm.py $@"
 process_handnotes = "python ./scripts/process_handnotes.py"
+
+
+wc = "zk list --format '{{word-count}}\t{{title}}' --sort word-count $@"
+
+
+log = "zk list --quiet --format path --delimiter0 $@ | xargs -0 git log --patch --"

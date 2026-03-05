@@ -234,3 +234,85 @@ This section deals with the immediate contact that seems to be necessary between
 
 
 
+> "All thought possibilities (Denkmöglichkeiten) established in the course of our investigation that we thought of, and that we thought of while being conscious of our thinking of them, were also facta (Facta) of our consciousness, insofar as we were engaged in philosophizing. But these were artificial (künstliche) facta, engendered by the spontaneity of our power of reflection according to the rules of reflection." (Fichte, 2026, p. 3)
+Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup-llm
+
+
+> "the only remaining thought possibility is, first and foremost, just such a spontaneously generated artificial factum; it is the latter insofar as it was raised to the consciousness (of the philosopher) by means of reflection—or, to be more precise, the consciousness of this factum is an artificially generated factum." (Fichte, 2026, p. 3)
+I.e. the principle of consciousness was arrived at in an artificial manner, namely through reflection. So that would seem to imply that reflection itself is artificial in some sense.
+
+
+> "Furthermore, the proposition is to be capable of truth only in the one way that has been established; consequently, something in our mind must, originally and independently of our reflection, correspond to our thought of this way; and it is in this higher sense of the word that I call that which has been established a ‘factum,’ whereas the other thought possibilities discussed above are not facta in this sense." (Fichte, 2026, p. 3)
+Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
+
+
+**Reading question B:** Which two senses of the term ‘factum’ does Fichte distinguish at 219–220 and what is the criterion that he attributes to the term ‘factum’ in the ‘higher sense’?
+_Answer:_ It is between the artificial factums arrived at through reflection, where all of them are equal. Although Fichte does not mention it he seems to posit these philosohpical factums (all arrived at through reflection and thus are artificial) to "natural" factums that I presume belong to natural consciousness. Then in the higher sense are factums that are non-artifical in the sense that they are true, that is, has a correspondent in the mind. It seems that the **criterion** is a method of elimination?
+
+
+
+So is in the first stage the act considered a factum because the philosphper posit it (and in this sense it is also artifiical) and sees how consciousness unfolds from it, while in the second part the object of investigation shifts from consciousness to the unfolding of the principle itself, therefore making it a datum, where the factum is something else(I guess the reflection of the philosopher themselves)? In that case, would not the principle be both factum and datum because consciousness is reflecting upon itself considered in a pure sense, and therefore the object and subject are both the principle (but in the subject it is fully developed, which the subject is trying to work out also in the object)? (Comment:) yes that is basically right.
+
+
+**Reading question C:** What would be, in the case of, e.g., a sensible intuition, the ‘datum’ and the ‘factum’ that Fichte is distinguishing here?
+_Answer:_ the datum would be the object given in intuition, while the factum would the activity of the understanding/imagination that brings it into being?
+
+
+**We are now -- equiped with the factum -- entering into the pragmatic history of cognition that the Wissenschaftslehre is all about:**
+> "The Wissenschaftslehre is to be (soll seyn) a pragmatic history of the human mind. We have been laboring until now only to secure entry into this history, to be able to exhibit nothing but an indubitable factum. We are in the possession of this factum, and from now on our observation (Wahrnehmung)14—which is, to be sure, not blind but experimenting—can peacefully follow the course of events (dem Gange der Begebenheiten)." (Fichte, 2026, p. 5)
+
+
+
+> "Now the synthesis (sie) is unable to satisfy this demand, even though the task is set. Accordingly, a conflict arises between the inability and the demand.21 The mind abides in this conflict and oscillates between both, between the demand and the impossibility of fulfilling it, and in this state—but in it aloneit holds on to both the demand and the inability—or, which means the same thing, it transforms them into that which can be grasped and held on to at the same time.By touching the demand and the impossibility of fulfilling it, by being driven away from them again, and then again being touched by them, the mind endows them with a certain content in relation to itself as well as with a certain extension, one that, at the appropriate time, will reveal itself as a manifold in time and space. ... **the name for this state is intuiting (Anschauen). The capacity that is active in this state has already been identified above: it is the productive power of imagination.**" (Fichte, 2026, p. 7)
+So Fichte is here saying that the different activities of the mind which he will run through will all fail to fulfill the synthesis it aims at (~that is go from the factum of consciousness to the principle?~ Actually, it is eventually to end up at the principle, but immediately, it is simply to grasp the ). That is, e.g. intuiting will not be able to avoid positing the not-I as something distinct from itself. Thus, all of these acts seen in isolation will turn out to be finite.
+
+
+The notion of reality is inherently intertwined with the imagination. Namely,**the real arises because of an inability to fully unify the I and not-I. It is a failure of the dialectic(?)**
+> "**When that which is absolutely opposed is to be unified by the capacity to think, but cannot be unified in this way, it acquires reality through the oscillation of the mind, which, in this function, is called the power of imagination, because that which is absolutely opposed thereby becomes intuitable.28 That is, it thereby acquires reality as such, for there is no reality other than the one that results from intuition, nor can there be any other.**" (Fichte, 2026, p. 8)
+
+> "When, however, one abstracts once again from intuition, something that can certainly be done with regard to the mere capacity to think, but not with regard to consciousness as such, this reality29 once again becomes something merely ideal; it merely possesses a being that, by virtue of the laws governing the power of representation, has been brought about." (Fichte, 2026, p. 9)
+Q: Is Fichte here talking about the understanding, in the sense that Kant talks about intuition, understadning etc. as abstractions from the mind to find its pure components.
+
+
+### Deduction of the Representation
+
+> "This state, in which totally opposed directions are unified, is precisely the activity of the power of imagination, and we have now completely determined what we were previously seeking: an activity that is possible only by virtue of a passivity and a passivity that is possible only by virtue of an activity.—The activity of the I between A and C is a resisting (widerstehende) activity; but such an activity is impossible unless the activity of the I is reflected, since all resistance presupposes something that is being resisted. Insofar as the original direction of the I’s activity is reflected, this is passivity; but no direction can be reflected if it is not present as this direction, and this along all points of the same." (Fichte, 2026, p. 11)
+
+
+> "The I is to be engaged in intuiting; but if the intuiting I is actually to be an I, then this means that the I is to posit itself as intuiting, since nothing pertains to the I except insofar as it ascribes it to itself." (Fichte, 2026, p. 11)
+_That is, one cannot have a sense of self from mere passivity, one needs to posit something as explicity active -- intuition is merely implicity active_
+
+
+> "Something intuited, which, insofar as it is intuited, is to be opposed to the intuiting I, is necessarily a Not-I.35 From this it follows, first of all, that the act of the I that posits such an intuited something is not an act of reflection, that it is an outwardly directed activity rather than an inwardly directed one; consequently, so far as we are now able to see, this act must be a production. That which is intuited is, as such, being produced. \[new §\] **It is further clear that the I cannot be conscious of its activity in this production of that which is intuited considered as such, for this activity is not reflected, not ascribed to the I.**" (Fichte, 2026, p. 12)
+_Fichte here saying that the not-I is posited for the I to meet itself here, but then it turns out to be insufficient because the not-I in intuition have to be conceived as independent of the I. **So it seems that the act of intuiting cannot allow for self-consciousness because consciousness cannot be consciouss of it in the first place.**_
+
+
+> "What is to be present in one and the same act is at once an activity of intuiting, which the I ascribes to itself by means of a reflection, and another activity, one that it does not ascribe to itself. The latter is a mere intuiting, 231 which the former activity is to be as well, though it is supposed to be reflected." (Fichte, 2026, p. 12)
+_Fichte is talking here from the philsophers perspective, i.e. not the consciousness that has merely done the first activity of intuiting? And therefore saying that it is by reflection that conciousness becomes consciouss of itself as intuiting, but this can only happen based on posessing reason which allows for reflection._
+
+
+
+
+
+
+#### Reading questions week 4
+
+
+**Reading question A:** Please given an example of such a determination of the proposition at hand.
+_Answer:_
+
+
+
+
+
+**Reading question D:** Do you consider this argument convincing? Why wouldn’t it be possible to abstract from the acts carried out by the philosopher and or/the human mind engaged in cognitive acts?
+_Answer:_
+
+
+
+
+**Reading question E:** Please try to clarify Fichte’s thought by considering the Third Antinomy in the first Critique (if you are familiar with the text).
+_Answer:_
+
+
+

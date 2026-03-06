@@ -5,6 +5,24 @@
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik]]
 - ~[[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity]]~
 
+## Recently Edited Book Sources
+<!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
+- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
+- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
+- [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md|XXI: On the Cartesian Demonstration of the Existence of God]] (by Gottfried Wilhelm Leibniz) (2026-03-03)
+- [[sources/@Heidegger-1933-die-selbstbehauptung-der-deutschen-universitat.md|Die Selbstbehauptung der deutschen Universität]] (by Martin Heidegger) (2026-03-03)
+<!--_end-->
+
+## Recently Edited Lecture Notes
+<!--_start: recent.py -n 5 --subtype lecture -->
+- [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md|DerridaReadingGroup reading circle Chapter 2 of 'Of Gramatology']] (by DerridaReadingGroup) [mentioned_thinkers:] (2026-03-05)
+- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
+- [[sources/@Boer-2025-hegel-the-state.md|Hegel: The State]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
+- [[sources/@Boer-2025-hegel-civil-society.md|Hegel: Civil Society]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
+- [[sources/@Tangorra-2025-cohesion-rousseau.md|Cohesion: Rousseau]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
+<!--_end-->
+
 ## To read
 
 
@@ -57,9 +75,14 @@
   > (#todo fix this chapter division)
 
 
-- [[sources/@Fichte-1794-1795-grundlage-des-theoretischen-wissens-4-erster-lehrsatz-auszuge.md]]
+- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
 
   > - [ ] Go through this section and take notes on it. #todo
+
+
+- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
+
+  > #todo Expand on this (the goal of Levinas) and the diff. of ideas, identity, and force.
 
 
 - [[sources/@Stiegler-2001-technics-and-time-3.md]]
@@ -90,16 +113,38 @@
   > (Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
 
 
-- [[sources/@Fichte-1794-1795-grundlage-des-theoretischen-wissens-4-erster-lehrsatz-auszuge.md]]
+- [[sources/@Boer-2026-fichte-grundlage-part-3-essay-topics.md]]
+
+  > This perpsctivie forces us to concieve of activity and passivity to be two sides of the same coin. (I guess this follows from the idea of self-limitation). #followup
+
+  > In the act of reflecting, the act of intuiting can already be considered a factum -- that is, we can know that the act of intuiting has reality. (Why is this?? #followup)
+
+  > The different forms that the imagination can take on is a matter of different degrees of receptivity and spontaneity. (So it is a difference in how much the subject can act upon itself? #followup)
+
+  > (Q) Can different forms of cognition really be reduced to a matter of quantity of spontaneity and receptivity? #followup
+
+
+- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
 
   > (Q) Does this inability to limit the I mean that it cannot explain the passivity and finitude of the human subject? #followup
 
   > **I need to understand this quote, what does Fichte mean?** #followup
 
+  > Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup-llm
+
+  > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
+
 
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md]]
 
   > Seems that Heidegger is arguing that the third synthesis is necessitated by the other two in order for them to take in and bring into the present a being at all. Because it is what allows us to return to the same as the same in the first place. That is, for us to take in an ipsity, or return to an ipsity, we must have a synthesis of recognition. But this synthesis is also forwardslooking because it ... (I'm not sure!) (Also, why is it conceptual again?) #followup
+
+
+- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
+
+  > Göttingen-Circle was very important. Conrad and Husserl. who was [Manbus?]? #followup-llm
+
+  > Look up quote of Elmer Holenstein from his book "Philosophic Atlas" from the slides. #followup
 
 
 - [[sources/@Boer-2026-metaphysics-and-modern-philosophy-fichte-s-deduction-of-categories.md]]
@@ -124,11 +169,6 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Wednesday, Mar 04**
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
-- **12:00**: Theistic Rationalism (Descartes, Spinoza, Leibniz) cite key: @[tegtmeyer2026rationalism] (@ aula PI.00.0038)
-- **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics cite key: @[resem_deboer_grundlage_3] (@ leslokaal N HIW1.01.0020)
-
 **Friday, Mar 06**
 - **13:00**: De Anima II.1-2 cite key: @[opsomer2026da3] (@ aula MSI1.00.0014)
 - **15:00**: De Anima II.1-2 cite key: @[opsomer2026da3] (@ aula C HIW1.00.0016)
@@ -136,7 +176,17 @@
 **Monday, Mar 09**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
+**Wednesday, Mar 11**
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+- **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) cite key: @[tegtmeyer2026critics] (@ aula PI.00.0038)
+- **16:00**: Session with Luis Garcia cite key: @[resem_deboer_garcia] (@ leslokaal N HIW1.01.0020)
+
 ### Previous Classes (Last 7 Days)
+
+**Wednesday, Mar 04**
+- **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics [[@Boer-2026-fichte-grundlage-part-3-essay-topics]] (@ leslokaal N HIW1.01.0020)
+- **12:00**: Theistic Rationalism (Descartes, Spinoza, Leibniz) cite key: @[tegtmeyer2026rationalism] (@ aula PI.00.0038)
+- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
 
 **Monday, Mar 02**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
@@ -144,11 +194,6 @@
 **Friday, Feb 27**
 - **15:00**: De Anima I.3-5 [[@Opsomer-2026-de-anima-i-3-5]] (@ aula C HIW1.00.0016)
 - **13:00**: De Anima I.3-5 [[@Opsomer-2026-de-anima-i-3-5]] (@ aula MSI1.00.0014)
-
-**Wednesday, Feb 25**
-- **16:00**: Fichte: Grundlage (Part 2) [[@Boer-2026-fichte-grundlage-part-2]] (@ leslokaal N HIW1.01.0020)
-- **12:00**: Other Ways to God (Augustine, Anselm, Aquinas) cite key: @[tegtmeyer2026otherways] (@ aula PI.00.0038)
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

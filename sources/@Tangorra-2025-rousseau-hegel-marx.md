@@ -7,7 +7,7 @@ author:
   - [[Manuel Tangorra]]
 date: 2025-10-01
 citation_key: 
-tags: [ "#philosophy/political", "#philosophy/kantianism", "#political-philosophy", "#philosophy/political", "#ReMA/coursework" ]
+tags: [ "#philosophy/political", "#philosophy/kantianism", "#philosophy/political", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[Modern Philosophy: Advanced Course]]

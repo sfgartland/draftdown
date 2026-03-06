@@ -8,7 +8,7 @@ author:
   - [[Martin Heidegger]]
 year: 1929
 citation_key: heideggerKantUndProblem1929
-tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/phenomenology", "#ReMA/Research-Paper/Secondary-Literature", "#research-paper", "#resea" ]
+tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/phenomenology", "#ReMA/Research-Paper/Secondary-Literature", "#research-paper" ]
 status: #status/reading
 created: 2026-03-01
 mentioned_thinkers: 

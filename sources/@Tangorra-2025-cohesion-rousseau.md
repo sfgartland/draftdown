@@ -6,7 +6,7 @@ title: "Cohesion: Rousseau"
 author: [[Manuel Tangorra]]
 date: 2025-10-08
 citation_key: 
-tags: [ "#philosophy/political", "#political-philosophy", "#philosophy/social", "#ReMA/coursework" ]
+tags: [ "#philosophy/political", "#philosophy/social", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[Modern Philosophy: Advanced Course]]

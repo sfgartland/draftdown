@@ -7,7 +7,7 @@ author:
   - [[Karin de Boer]]
 date: 2025-11-12
 citation_key: 
-tags: [ "#ReMA/coursework", "#political-philosophy", "#philosophy/social", "#philosophy/kantianism" ]
+tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/kantianism" ]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[Modern Philosophy: Advanced Course]]

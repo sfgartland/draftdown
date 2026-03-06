@@ -6,7 +6,7 @@ title: "DerridaReadingGroup reading circle Chapter 2 of 'Of Gramatology'"
 author: DerridaReadingGroup
 date: 2026-02-26
 citation_key: 
-tags: [ "#post" ]
+tags: [ "#post-structuralism" ]
 status: "#status/attended"
 created: 2026-03-01
 upstream: 

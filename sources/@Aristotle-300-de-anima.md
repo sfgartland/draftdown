@@ -81,4 +81,83 @@ Reasoning can not straight forwardly be revolving (i.e. a circle) because demons
 Absurd conclusion fro claiming that the soul is an attunement (i.e. a ratio or mix of magnitudes):
 > "For a mixture of elements does not have the same proportion for flesh and for bone. It will tum out, 15 then, that a thing has many souls, all over its body, if all of its parts are compounded from the mixed elements, while the proportion of the mixture is an attunement, that is, a soul." (Aristotle, 2016, p. 13)
 
+## Book II
+
+#### Notes from gemini on chapter 1-2
+
+In chapter 1 Aristotle establishes the hylomorphism of living things. One has (1) the matter which is pure potentiality, then one has (2) the form which actualizes the potential of matter. Then one -- of course -- have the two forms of actuality I've been through. Through this logic, Aristotle arrives at his famous definition: "The soul is the first actuality of a natural body that has life potentially." He clarifies that a body with the "potential for life" is an organized body—one equipped with organs (even simple ones, like the roots of a plant).
+
+Aristotle argues that "life" is spoken of in many ways, and possessing a soul means possessing at least one of specific life capacities (**faculties**). The soul is the formal and defining cause of a living thing's activities.
+ 
+### Chapter 1
+
+
+> "But since it is also a body of this sort-for it has life-the soul could not be a body; for the body is not among those things said of a subject, but rather is spoken of as a subject and as matter." (Aristotle, 2016, p. 22)
+
+> "It is necessary, then, that the 20 soul is a substance as the form of a natural body which has life in potentiality. But substance is actuality; hence, the soul will be an actuality of a body of such as sort." (Aristotle, 2016, p. 22)
+
+> "Evidently, then, the soul is actuality as knowledge is." (Aristotle, 2016, p. 22)
+
+**Defining the soul:**
+> "Hence, the soul is the first actuality of a natural body which has life in potentiality." (Aristotle, 2016, p. 22)
+
+
+Q: What is the connection between the notion of _organic_ and being an _organ_ here?
+> "This sort of body would be one which is organic. And even the 412b parts of plants are organs, although altogether simple ones." (Aristotle, 2016, p. 23)
+
+
+> "For this reason it is also unnecessary to inquire whether the soul and body are one, just as it is unnecessary to ask this concerning the wax and the shape, nor generally concerning the matter of each thing and that of which it is the matter." (Aristotle, 2016, p. 23)
+
+
+**Q: There is something tricky to decode here. I am not quite following what esp. the first part of the quote says.**
+> "What has been said in the case of parts must of course be understood as applying to the entire living body. For there is an analogy: as one part is to one part, so the whole perceptual faculty is to the whole of the body which is capable of perception, insofar as it is capable of perception. The body which has cast off its soul 25 is not a being which is potentially such as to be alive; this is rather the one which has a soul. The seed, however, and the fruit, is such a body in potentiality." (Aristotle, 2016, p. 23)
+
+
+Q: Another confusing quote:
+> "The body is a being in potentiality." (Aristotle, 2016, p. 23)
+
+
+
+### Chapter 2
+
+Just like in the last section (chap 1 of book II) Aristotle argues that we need to start fresh. This time it is not with the definition of the soul itself, but with the scientific investigation into it. That is, we must not just give a _definition_ describing the _that_ of the soul, but also inquire into the _why_, that is, its _cause_.
+> "For it is not only necessary that a defining account make clear the that, 15 which is what most definitions state, but it must also contain and make manifest the cause. As things are, statements of definitions are like conclusions." (Aristotle, 2016, p. 24)
+
+
+A begining of looking into the cause of the soul: all ensouled things are so because they are alive(?)
+> "We say, then, taking up the beginning of the inquiry, that what is ensouled is distinguished from what is not ensouled by living." (Aristotle, 2016, p. 24)
+
+
+_Life_ is not a _univocal_ concept, it has mutiple meanings.
+> "But living is spoken of in several ways. And should even one of these belong to something, we say that it is alive: reason, percep tion, motion and rest with respect to place, and further the motion 25 in relation to nourishment, decay, and growth." (Aristotle, 2016, p. 24)
+
+
+Q: Is Aristotle saying that the vegatitive soul is divisible because plants can be cut appart and keep living, but other being cannot? #followup
+
+
+Is Aristotle here saying that the soul is limited to these categories, i.e. that they exhaust ways of being _alive_?
+> "For now let just this much be said: the soul is the principle of the things mentioned and is delimited by them, namely, nour ishment, perception, thought, and motion." (Aristotle, 2016, p. 25)
+
+
+> "For just as in the case of plants, some, when divided, evidently go on living even when separated from one another, there being one soul in actuality in each plant, but many in potentiality, so we see this occurring in other characteristics of the soul in the case of insects cut into two." (Aristotle, 2016, p. 25)
+
+
+> "But concerning reason and the capacity for contemplation nothing is yet evi- 25 dent but it seems to be a different genus of soul, and this alone admits of being separated, in the way the everlasting is from the perishable." (Aristotle, 2016, p. 25)
+
+Q: Is Aristotle insisting on the plurivocity of the notion of living in order to distingush the capacity for reason from other aspects of life? #followup
+
+
+Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
+> "We speak in one case of knowledge and in the other of the soul, because we maintain that we know by means of each of these. Likewise, we are healthy in one way by health and in another way by some part of, or the whole of, the body. On one of these ways of speaking, know ledge and health is each a shape, a sort of form, an organization (logos), and so as to be an actuality of what is capable of IO receiving them-in the one case of what is capable of knowledge and in the other of what is capable of health. For the actuality of productive things seems to reside in what is affected and is disposed to receive it." (Aristotle, 2016, p. 26)
+
+> "Since what is from both is an ensouled thing, the body is not the actuality of the soul, but the soul is the actuality of some body." (Aristotle, 2016, p. 26)
+
+
+Q: How can the soul be a substance but still _belong_ to the body? #followup
+> "For it is not a body, but is something belonging to a body; and because of this it is present in a body, and in a body of this sort" (Aristotle, 2016, p. 26)
+
+
+Q: Is there a sort of infinite regress plausible in Aristotle's conception of how the soul arises? If matter is pure potentiality, then it would seem that it is indifferent to the emergence of the soul in any particular matter. But if the soul only arises in some constelation of matter, it must have some potentiality for it, but the soul is already the first actuality, that is the potential for other things. Do we then require a 0th potentiality to pre-ceed it, disposing a body to become ensouled?
+> "It happens 25 rather in this way, in conformity with reason: the actuality of each thing comes about naturally in what has it in potentiality, that is, in its appropriate matter." (Aristotle, 2016, p. 26)
+
 

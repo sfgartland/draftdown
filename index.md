@@ -5,22 +5,33 @@
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik]]
 - ~[[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity]]~
 
-## Recently Edited Book Sources
+## Recently Edited Research Paper files
+
+ 
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
 - [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
 - [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md|XXI: On the Cartesian Demonstration of the Existence of God]] (by Gottfried Wilhelm Leibniz) (2026-03-03)
-- [[sources/@Heidegger-1933-die-selbstbehauptung-der-deutschen-universitat.md|Die Selbstbehauptung der deutschen Universität]] (by Martin Heidegger) (2026-03-03)
+<!--_end-->
+
+## Recently Edited Book Sources
+<!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
+- [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
+- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
+- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
+- [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md|XXI: On the Cartesian Demonstration of the Existence of God]] (by Gottfried Wilhelm Leibniz) (2026-03-03)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
+- [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-03-06)
 - [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md|DerridaReadingGroup reading circle Chapter 2 of 'Of Gramatology']] (by DerridaReadingGroup) [mentioned_thinkers:] (2026-03-05)
 - [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
 - [[sources/@Boer-2025-hegel-the-state.md|Hegel: The State]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
 - [[sources/@Boer-2025-hegel-civil-society.md|Hegel: Civil Society]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
-- [[sources/@Tangorra-2025-cohesion-rousseau.md|Cohesion: Rousseau]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
 <!--_end-->
 
 ## To read
@@ -90,6 +101,17 @@
   > Read the stuff around 5:25 about the transcendental synthesis and the a transcendental #todo
 
 
+- [[sources/@Aristotle-300-de-anima.md]]
+
+  > Q: Is Aristotle saying that the vegatitive soul is divisible because plants can be cut appart and keep living, but other being cannot? #followup
+
+  > Q: Is Aristotle insisting on the plurivocity of the notion of living in order to distingush the capacity for reason from other aspects of life? #followup
+
+  > Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
+
+  > Q: How can the soul be a substance but still _belong_ to the body? #followup
+
+
 - [[sources/@Opsomer-2026-de-anima-i-3-5.md]]
 
   > (Q) What is this in reference to here? #followup
@@ -101,6 +123,23 @@
   > There is a controversy of translation in the section about movemenet and emotions (408b-ish), about translation that these things are being done "in virtue of the soul" or "with" the soul. I need to see what the actual point here is, I am a bit confused what Aristotle's actual argument is. #followup
 
   > Jan draws our attention to the first paragraph. Three ways of defining the soul has been handed down ... others make it the most fine grained (ref. the small spheres theory) ... (This is a quote, fill it in #followup)
+
+
+- [[sources/@Opsomer-2026-de-anima-ii-1-2.md]]
+
+  > It seems that Airstotle because of the above will not give a definition of the soul, because it is not a univocal being. _Does he then say that it is a koinos logos which he gives?_ #followup
+
+  > Three candidates for substance: (1) matter, (2) shape and form, and (3) the three together. Substance on its own is not a "tode ti", that is, a thisness. I.e. we cannot point to substance as such and say it is of a kind. (What is meant by this tode-ti comment? Is it rather that matter cannot be a tode-ti? #followup)
+
+  > Aristotle defines the soul as the thing that is potentially in a thing and make it alive because he wants to talk of something that is in matter, and therefore not already a form+matter. (I am a bit confused here #followup)
+
+  > Q: Can form also be potential, or is it alwyas actual(in the first or second degree)? It is a bit compolicated because matter is pure potentiality. #followup
+
+  > First definition 412a20-2, second in bottom of first page, third is the organic definition. (Use AI to get the actual quotes. #followup-llm)
+
+  > The body is unique in context of hylomorphism because the matter of the living thing, the body, does not persist as body when its form changes (i.e. the soul dissapearing). The organic body ceases to be organic. This is contrary to how Aristotle first introduced hylomorphism. Namely, to understand how the matter can persist beyond a change of form. (Read up on this initial motivation #followup) This is interesting because the reason for hylomorphism (its motivation) is absent. (This makes this highly modified hylomorphism.) The dead body is only homonomysly a body, it is no longer the same thing.
+
+  > Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
 
 
 - [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md]]
@@ -169,10 +208,6 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Friday, Mar 06**
-- **13:00**: De Anima II.1-2 cite key: @[opsomer2026da3] (@ aula MSI1.00.0014)
-- **15:00**: De Anima II.1-2 cite key: @[opsomer2026da3] (@ aula C HIW1.00.0016)
-
 **Monday, Mar 09**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
@@ -181,7 +216,15 @@
 - **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) cite key: @[tegtmeyer2026critics] (@ aula PI.00.0038)
 - **16:00**: Session with Luis Garcia cite key: @[resem_deboer_garcia] (@ leslokaal N HIW1.01.0020)
 
+**Friday, Mar 13**
+- **13:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula MSI1.00.0014)
+- **15:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula C HIW1.00.0016)
+
 ### Previous Classes (Last 7 Days)
+
+**Friday, Mar 06**
+- **15:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula C HIW1.00.0016)
+- **13:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula MSI1.00.0014)
 
 **Wednesday, Mar 04**
 - **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics [[@Boer-2026-fichte-grundlage-part-3-essay-topics]] (@ leslokaal N HIW1.01.0020)
@@ -190,10 +233,6 @@
 
 **Monday, Mar 02**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-
-**Friday, Feb 27**
-- **15:00**: De Anima I.3-5 [[@Opsomer-2026-de-anima-i-3-5]] (@ aula C HIW1.00.0016)
-- **13:00**: De Anima I.3-5 [[@Opsomer-2026-de-anima-i-3-5]] (@ aula MSI1.00.0014)
 <!--_end-->
 
  

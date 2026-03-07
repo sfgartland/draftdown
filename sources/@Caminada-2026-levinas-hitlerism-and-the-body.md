@@ -26,11 +26,16 @@ literature:
 
 ## History of phenomenology
 
-Göttingen-Circle was very important. Conrad and Husserl. who was [Manbus?]? #followup-llm
+Göttingen-Circle was very important. Conrad and Husserl. who was [Manbus?]?
+> From gemini: "[Manbus]" is almost certainly a phonetic mishearing of Hedwig Conrad-Martius (1888–1966). She was a highly influential early phenomenologist, a direct student of Husserl, and a core member of the Göttingen Circle alongside Theodor Conrad (whom she later married). The "Conrad and Husserl" context in your notes strongly points to her.
+
+
 
 Look up quote of Elmer Holenstein from his book "Philosophic Atlas" from the slides. #followup
 
 Q Who was Ernst Cassirer?
+> From gemini: Ernst Cassirer (1874–1945) was a prominent German-Jewish philosopher and a leading figure of the neo-Kantian Marburg School (having been a student of Hermann Cohen). He is most famous for his Philosophy of Symbolic Forms, in which he argued that humans do not have direct access to reality, but rather interact with the world through mediating "symbolic forms" such as language, myth, art, and science.
+
 
 Husserl did not himself tell his children about their Jewish origin.
 
@@ -60,6 +65,9 @@ A key question is whether or not we can repair history?
 
 In Judaism we find an awareness of the irreparability of the Past, and then an understanding of human action given the trio: remorse, repentance and irreparability.
 Q How does this allow to uplift the irreparability of the Past?
+> From gemini: While the past is objectively unchangeable (irreparable as a physical fact), Judaism introduces the moral mechanisms of repentance, remorse, and pardon. Through repentance, the subject creates a psychological and spiritual distance from their past actions. Pardon breaks the causal chain that would otherwise bind the subject's present identity entirely to their past mistakes. This framework restores human freedom, offering an "escape" from the deterministic weight of history—something Hitlerism violently rejects by chaining human destiny entirely to biological heritage (blood) and the unalterable past.
+
+
 
 This is Smth [Something] about taking the knowledge of the irreparability of the past, transporting ourselves back by removal to [limit?] the influence of the past. Eg. by not letting it repeat.
 

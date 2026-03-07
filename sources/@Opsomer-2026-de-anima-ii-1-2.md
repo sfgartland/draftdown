@@ -68,7 +68,11 @@ There are multiple definitions of the soul given by Aristotle (3?) Here there is
 
 There is a big problem with the word organic in the text. Traditionally it has been thought of as defined as "having organs". A more modern definition is that it is "instrumental". People have a problem with this latter definition because it smells of dualism, something of a different kind _uses_ the body for something. The greek work used literally means "instrumental", but the context makes people thing it means "having organs".
 
-First definition 412a20-2, second in bottom of first page, third is the organic definition. (Use AI to get the actual quotes. #followup-llm) 
+First definition of the soul at 412a20-2, second in bottom of first page, third is the organic definition. 
+1. "It is necessary, then, that the soul is a substance as the form of a natural body which has life in potentiality."  (*De Anima* II.1, 412a20–22)
+2. "Hence, the soul is the first actuality of a natural body which has life in potentiality." (*De Anima* II.1, 412a27–28)
+3. "Hence, if it is necessary to say something which is common to every soul, it would be that the soul is the first actuality of an organic natural body." (*De Anima* II.1, 412b4–6)
+
 
 The body is unique in context of hylomorphism because the matter of the living thing, the body, does not persist as body when its form changes (i.e. the soul dissapearing). The organic body ceases to be organic. This is contrary to how Aristotle first introduced hylomorphism. Namely, to understand how the matter can persist beyond a change of form. (Read up on this initial motivation #followup) This is interesting because the reason for hylomorphism (its motivation) is absent. (This makes this highly modified hylomorphism.) The dead body is only homonomysly a body, it is no longer the same thing.
 

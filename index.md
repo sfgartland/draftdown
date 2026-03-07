@@ -27,11 +27,11 @@
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-03-06)
+- [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-03-07)
+- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (by Emanuele Caminada) [W0R05a Research Seminar: Continental Philosophy] (2026-03-07)
 - [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md|DerridaReadingGroup reading circle Chapter 2 of 'Of Gramatology']] (by DerridaReadingGroup) [mentioned_thinkers:] (2026-03-05)
 - [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
 - [[sources/@Boer-2025-hegel-the-state.md|Hegel: The State]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
-- [[sources/@Boer-2025-hegel-civil-society.md|Hegel: Civil Society]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
 <!--_end-->
 
 ## To read
@@ -135,8 +135,6 @@
 
   > Q: Can form also be potential, or is it alwyas actual(in the first or second degree)? It is a bit compolicated because matter is pure potentiality. #followup
 
-  > First definition 412a20-2, second in bottom of first page, third is the organic definition. (Use AI to get the actual quotes. #followup-llm)
-
   > The body is unique in context of hylomorphism because the matter of the living thing, the body, does not persist as body when its form changes (i.e. the soul dissapearing). The organic body ceases to be organic. This is contrary to how Aristotle first introduced hylomorphism. Namely, to understand how the matter can persist beyond a change of form. (Read up on this initial motivation #followup) This is interesting because the reason for hylomorphism (its motivation) is absent. (This makes this highly modified hylomorphism.) The dead body is only homonomysly a body, it is no longer the same thing.
 
   > Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
@@ -180,8 +178,6 @@
 
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
-
-  > Göttingen-Circle was very important. Conrad and Husserl. who was [Manbus?]? #followup-llm
 
   > Look up quote of Elmer Holenstein from his book "Philosophic Atlas" from the slides. #followup
 

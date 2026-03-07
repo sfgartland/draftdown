@@ -1,0 +1,38 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{microtype}
+
+% Pandoc requirement for lists
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+\usepackage{hyperref}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newenvironment{CSLReferences}%
+{\setlength{\parindent}{0pt}%
+\everypar{\setlength{\hangindent}{\cslhangindent}}\ignorespaces}%
+{\par}
+\begin{document}
+
+$if(title)$
+\begin{center}
+    \Large \textbf{$title$}
+\end{center}
+\vspace{1.5em}
+$endif$
+
+\setstretch{1.15} % Slight line spacing for readability
+\noindent
+$body$
+
+\end{document}

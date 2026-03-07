@@ -4,8 +4,7 @@ title: "Early draft notes for starting the writing process"
 tags: [""]
 ---
 
-### Disposition from abstract submission
-
+### Disposition
 
 0.1 Introduction
 1. Philosophical background

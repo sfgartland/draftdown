@@ -96,6 +96,13 @@
   > #todo Expand on this (the goal of Levinas) and the diff. of ideas, identity, and force.
 
 
+- [[projects/Research Paper/rambling-draft-2026-03-07.md]]
+
+  > - [ ] I need to read the sections relevant for the who and the what discussion. #todo
+
+  > ## To be integrated #todo
+
+
 - [[sources/@Stiegler-2001-technics-and-time-3.md]]
 
   > Read the stuff around 5:25 about the transcendental synthesis and the a transcendental #todo

@@ -100,7 +100,16 @@
 
   > - [ ] I need to read the sections relevant for the who and the what discussion. #todo
 
-  > ## To be integrated #todo
+  > - Stiegler sees technics as time arrested in space, e.g. the temporal becoming of an experience leading up to the creation of the hammer is arrested in the spatial existence of the hammer. (I guess it is arrested in the sense that technics is defined as organized _inorganic_ matter, i.e. it is dead and does not have its own temporal horizon) #todo
+
+  > Do I need to integrate this?: How to integrate this (left from previous iteration): Works out the internet from the lens of its topology. Emphasizing the complication of an establishment of _one_ now in the many-to-many structure of the internet. #todo
+
+  > Broad structural/thematic question: Now I focus heavily on the notion of the internet as partly spatial. Originally I planned to focus on the increase in internal complexity in temporal objects. Perhaps these can be combined? I.e. one can understand the internal complexity as a spatialization of time. #todo
+
+
+- [[projects/Research Paper/tt1-reading-list.md]]
+
+  > ### Essential Reading List: Technics and Time, 1 #todo
 
 
 - [[sources/@Stiegler-2001-technics-and-time-3.md]]

@@ -46,7 +46,6 @@ Published in 1964, "the title of the paper" by "Joe Travolta" outlined the theor
 
     Apply the treatment of one-to-many broadcasting technologies to the topology of the internet. Showing the simiarity in obscuring the mechanisms of production, selection, etc. but also the differences based in the complex topology of the internet.
 
-How to integrate this (left from previous iteration): Works out the internet from the lens of its topology. Emphasizing the complication of an establishment of _one_ now in the many-to-many structure of the internet.
 
 ### 2.3 Section conclusion: complex/crumpled temporality
 
@@ -55,16 +54,29 @@ How to integrate this (left from previous iteration): Works out the internet fro
 
 ## 3. Time: part-space/part-time
 
-  - [ ] I should also rely on other networked accounts of time, and clarify how my account relates to it
 
-### 3.1 Laying out the challenge of spatialized time
+### 3.1 Expand the structural differences between space and time
+
+        Establish space as simultaneous(and _in_different) and side-by-side. Time is the non-simultanious, it is the way something relates to itself as the same but als odifferent from itself. Here I can rely on my BA-thesis work on Hegel and the relation of space and time there.
 
 ### 3.2 Spatialized time remains temporal: the non-reduction
 
+        Working out the dynamic of this partial temporality/spatiality. I.e. it is a unique sort of union between time and space. Here it would also be interesting to see it in context of Stiegler's idea of technical objects as spatialized time. The internet seems to complicate this.
+
 ### 3.3 Competing tendencies: de-centralized spatializing and centralizing temporalizing
 
+        Cast the complex interrelation of time and its spatializing as two competing tendencies that are operative in constutiting the network. I can use the contrary tendencies of the underlying protocol to spatialize and render simultaniuty, while platforms on the network tend towards integrating into one synchronized temporality (i.e. move back towards the model found in TV). Now, the synchronizity found here is not simply identical to the TV one since the platforms can also use bidirectionality of the network to constitute complex temporal objects (with an internal complexity). Further, this difference takes on a relation similar to form and content. However, they are not separable on their own. However, I need to work out in what sense extactly they aren't.
 
-## To be integrated #todo
 
-- Stiegler sees technics as time arrested in space, e.g. the temporal becoming of an experience leading up to the creation of the hammer is arrested in the spatial existence of the hammer. (I guess it is arrested in the sense that technics is defined as organized _inorganic_ matter, i.e. it is dead and does not have its own temporal horizon)
 
+# To be integrated
+
+- Stiegler sees technics as time arrested in space, e.g. the temporal becoming of an experience leading up to the creation of the hammer is arrested in the spatial existence of the hammer. (I guess it is arrested in the sense that technics is defined as organized _inorganic_ matter, i.e. it is dead and does not have its own temporal horizon) #todo
+
+
+Do I need to integrate this?: How to integrate this (left from previous iteration): Works out the internet from the lens of its topology. Emphasizing the complication of an establishment of _one_ now in the many-to-many structure of the internet. #todo
+
+
+Broad structural/thematic question: Now I focus heavily on the notion of the internet as partly spatial. Originally I planned to focus on the increase in internal complexity in temporal objects. Perhaps these can be combined? I.e. one can understand the internal complexity as a spatialization of time. #todo
+
+- [ ] I should also rely on other networked accounts of time, and clarify how my account relates to it

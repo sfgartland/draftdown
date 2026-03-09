@@ -9,20 +9,20 @@
 
  
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-09)
 - [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
 - [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
-- [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md|XXI: On the Cartesian Demonstration of the Existence of God]] (by Gottfried Wilhelm Leibniz) (2026-03-03)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-09)
 - [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
 - [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
-- [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md|XXI: On the Cartesian Demonstration of the Existence of God]] (by Gottfried Wilhelm Leibniz) (2026-03-03)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
@@ -61,8 +61,9 @@
 **Handnotes to process:** 0
 
 
-#### Inbox notes (1)
+#### Inbox notes (2)
 - [[inbox/New idea.md]]
+- [[inbox/Reading note tt1.md]]
 <!--_end-->
 
 
@@ -89,6 +90,29 @@
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
 
   > - [ ] Go through this section and take notes on it. #todo
+
+
+- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md]]
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo (Is it Leibniz?)
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
+
+  > _Answer:_ #todo
 
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
@@ -188,6 +212,19 @@
   > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
 
 
+- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md]]
+
+  > Is Schelling here establishing the absolute identity of nature and spirit? #followup
+
+  > This section is a bit hard to understand. Schelling appear to say that he disagrees with Kant's use of the ding-an-sich concept, and rather takes sides with Hume and his skepticism. However, he criticizes Hume for not wanting to explain the origin of the concept of the ding-an-sich? #followup
+
+  > **I need to work out what is going on here**: #followup
+
+  > **Absolute key quote.** Is the mechanical here the finite and the organic the infinite, and by uniting them into one we get a circle of mechancial causes which forms a purposive whole, and thus we find a unity of the infinite and finite (or active and passive)? #followup
+
+  > I need to unpack this a bit further #followup
+
+
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md]]
 
   > Seems that Heidegger is arguing that the third synthesis is necessitated by the other two in order for them to take in and bring into the present a being at all. Because it is what allows us to return to the same as the same in the first place. That is, for us to take in an ipsity, or return to an ipsity, we must have a synthesis of recognition. But this synthesis is also forwardslooking because it ... (I'm not sure!) (Also, why is it conceptual again?) #followup
@@ -220,9 +257,6 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Monday, Mar 09**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-
 **Wednesday, Mar 11**
 - **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
 - **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) cite key: @[tegtmeyer2026critics] (@ aula PI.00.0038)
@@ -232,7 +266,13 @@
 - **13:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula MSI1.00.0014)
 - **15:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula C HIW1.00.0016)
 
+**Monday, Mar 16**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+
 ### Previous Classes (Last 7 Days)
+
+**Monday, Mar 09**
+- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
 **Friday, Mar 06**
 - **15:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula C HIW1.00.0016)
@@ -242,9 +282,6 @@
 - **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics [[@Boer-2026-fichte-grundlage-part-3-essay-topics]] (@ leslokaal N HIW1.01.0020)
 - **12:00**: Theistic Rationalism (Descartes, Spinoza, Leibniz) cite key: @[tegtmeyer2026rationalism] (@ aula PI.00.0038)
 - **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
-
-**Monday, Mar 02**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 <!--_end-->
 
  

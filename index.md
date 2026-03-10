@@ -9,29 +9,31 @@
 
  
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-09)
-- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
-- [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
-- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
-- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
+- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-10)
+- [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (by Ernst Wolff) (2026-03-10)
+- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
+]] (by Ernst Wolff) (2026-03-10)
+- [[sources/@Roberts-2006-rousseau-stiegler-and-the-aporia-of-origin.md|Rousseau, Stiegler and the Aporia of Origin]] (by Ben Roberts) (2026-03-10)
+- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-10)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-09)
-- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-07)
-- [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md|Kant Und Das Problem Der Metaphysik]] (by Martin Heidegger) (2026-03-05)
-- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-05)
-- [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (by Johann Gottlieb Fichte) (2026-03-04)
+- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-10)
+- [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (by Ernst Wolff) (2026-03-10)
+- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
+]] (by Ernst Wolff) (2026-03-10)
+- [[sources/@Roberts-2006-rousseau-stiegler-and-the-aporia-of-origin.md|Rousseau, Stiegler and the Aporia of Origin]] (by Ben Roberts) (2026-03-10)
+- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-10)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-03-07)
-- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (by Emanuele Caminada) [W0R05a Research Seminar: Continental Philosophy] (2026-03-07)
-- [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md|DerridaReadingGroup reading circle Chapter 2 of 'Of Gramatology']] (by DerridaReadingGroup) [mentioned_thinkers:] (2026-03-05)
-- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [Modern Philosophy: Advanced Course] (2026-03-05)
-- [[sources/@Boer-2025-hegel-the-state.md|Hegel: The State]] (by Karin de Boer) [Modern Philosophy: Advanced Course] (2026-03-05)
+- [[sources/@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.md|Phil of God: Descartes, Spinoza, Leibniz]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
+- [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
+- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
+- [[sources/@Tangorra-2025-rousseau-and-marx-on-social-development-and-freedom.md|Rousseau and Marx on Social Development and Freedom]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
+- [[sources/@Tangorra-2025-marx-second-lecture.md|Marx Second lecture]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
 <!--_end-->
 
 ## To read
@@ -134,6 +136,17 @@
 - [[projects/Research Paper/tt1-reading-list.md]]
 
   > ### Essential Reading List: Technics and Time, 1 #todo
+
+
+- [[sources/@Stiegler-1994-technics-and-time-1.md]]
+
+  > #todo read
+
+  > #todo read
+
+  > #todo read
+
+  > #todo read
 
 
 - [[sources/@Stiegler-2001-technics-and-time-3.md]]

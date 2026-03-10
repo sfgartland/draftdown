@@ -7,6 +7,8 @@ import sys
 import threading
 import time
 import subprocess
+import glob
+import bibtexparser
 
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
@@ -16,7 +18,7 @@ CONFIG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 # Vault root is determined relative to this script's location (scripts/ -> vault root)
 VAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_SCRIPTS_DIR = os.path.join(VAULT_ROOT, "scripts", "template_scripts")
-
+CITED_DOCS_DIR = os.path.join(VAULT_ROOT, "attachments", "cited-documents")
 
 DEPLOY_SCRIPT = os.path.join(VAULT_ROOT, "../quartz/deploy.py")
 
@@ -27,6 +29,9 @@ TEMPLATE_RE = re.compile(
     r"(<!--_start:\s*(.+?)-->)[\s\S]*?(<!--_end-->)",
     re.MULTILINE,
 )
+
+# Regex for frontmatter citation_key
+CITATION_KEY_RE = re.compile(r"^citation_key:\s*(\S+)\s*$", re.MULTILINE)
 
 
 # Global configuration cache
@@ -47,6 +52,7 @@ def _worker_loop():
         _update_queue.get()
         try:
             process_all_whitelisted()
+            sync_all_citations()
             _trigger_deploy()
         except Exception as e:
             print(f"Error in update worker: {e}")
@@ -86,7 +92,20 @@ def get_config() -> dict:
     return _CONFIG_CACHE
 
 
-import glob
+def get_bib_path() -> str:
+    """Gets the bibliography path from .config/zllm.toml or default."""
+    zllm_config = os.path.join(VAULT_ROOT, ".config", "zllm.toml")
+    if os.path.exists(zllm_config):
+        import tomllib
+        try:
+            with open(zllm_config, "rb") as f:
+                cfg = tomllib.load(f)
+                path = cfg.get("paths", {}).get("bib_file", "~/ku_leuven_library.bib")
+                return os.path.expanduser(path)
+        except Exception:
+            pass
+    return os.path.expanduser("~/ku_leuven_library.bib")
+
 
 def load_whitelist() -> set:
     """Returns the set of whitelisted absolute file paths from the TOML config."""
@@ -254,6 +273,77 @@ def process_all_whitelisted():
             process_file(filepath)
 
 
+def sync_all_citations():
+    """Scans for citation_keys in frontmatter and symlinks files from the .bib library."""
+    bib_path = get_bib_path()
+    if not os.path.exists(bib_path):
+        print(f"Warning: Bib file not found at {bib_path}. Skipping citation sync.")
+        return
+
+    print("Syncing citation links...")
+    
+    # 1. Parse Bib library to map key -> file
+    key_to_file = {}
+    try:
+        library = bibtexparser.parse_file(bib_path)
+        for entry in library.entries:
+            # Entry objects have a 'fields' list in 2.x
+            for field in entry.fields:
+                if field.key == 'file':
+                    # Sometimes Zotero exports multiple files separated by ;
+                    file_path = field.value.split(';')[0].strip()
+                    key_to_file[entry.key] = file_path
+                    break
+    except Exception as e:
+        print(f"Error parsing bib file: {e}")
+        return
+
+    # 2. Ensure attachments/cited-documents exists
+    os.makedirs(CITED_DOCS_DIR, exist_ok=True)
+
+    # 3. Scan all markdown files in the vault (excluding ignored)
+    # We use glob to find all .md files.
+    md_files = glob.glob(os.path.join(VAULT_ROOT, "**", "*.md"), recursive=True)
+    
+    found_keys = {} # key -> list of md files (for debugging/info)
+
+    for md_path in md_files:
+        # Skip quartz, .git, etc. if they match but usually they are ignored by glob patterns
+        if ".git" in md_path or ".obsidian" in md_path or "node_modules" in md_path:
+            continue
+            
+        try:
+            with open(md_path, "r", encoding="utf-8") as f:
+                # Only read the first 1024 bytes for performance (frontmatter is at top)
+                head = f.read(1024)
+                match = CITATION_KEY_RE.search(head)
+                if match:
+                    key = match.group(1)
+                    if key in key_to_file:
+                        source_path = key_to_file[key]
+                        if os.path.exists(source_path):
+                            # Determine symlink name
+                            ext = os.path.splitext(source_path)[1]
+                            link_name = f"{key}{ext}"
+                            link_path = os.path.join(CITED_DOCS_DIR, link_name)
+                            
+                            # Create symlink if it doesn't exist or points elsewhere
+                            if not os.path.lexists(link_path):
+                                os.symlink(source_path, link_path)
+                                print(f"Created symlink: {link_name} -> {source_path}")
+                            elif os.path.islink(link_path):
+                                current_target = os.readlink(link_path)
+                                if current_target != source_path:
+                                    os.remove(link_path)
+                                    os.symlink(source_path, link_path)
+                                    print(f"Updated symlink: {link_name} -> {source_path}")
+                        else:
+                            print(f"Warning: File for {key} not found at {source_path}")
+        except Exception as e:
+            # print(f"Error processing {md_path} for citations: {e}")
+            pass
+
+
 class TemplateUpdateHandler(FileSystemEventHandler):
     """Handles file system events with a smart timer-based debouncer."""
 
@@ -352,6 +442,7 @@ def _trigger_deploy():
 if __name__ == "__main__":
     print("Running initial template processing...")
     process_all_whitelisted()
+    sync_all_citations()
 
     watch_dir = get_watch_directory()
     event_handler = TemplateUpdateHandler()

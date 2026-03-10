@@ -14,10 +14,12 @@ def render(*args: str, caller_filepath: str | None = None) -> str:
     parser.add_argument("--order", type=str, choices=["desc", "asc"], default="desc", help="Sort order")
     parser.add_argument("--author", type=str, help="Filter by author/lecturer name")
     parser.add_argument("--lecturer", type=str, help="Filter by lecturer (alias for --author)")
-    parser.add_argument("-t", "--tag", action="append", help="Filter by tags (can be specified multiple times)")
+    parser.add_argument("-t", "--tag", action="append", help="Filter by tags (can be specified multiple times, or comma-separated)")
     parser.add_argument("--subtype", type=str, help="Filter by subtype")
     parser.add_argument("--course", type=str, help="Filter by upstream course")
     parser.add_argument("--match", type=str, help="Text to search for")
+    parser.add_argument("--path", type=str, help="Path to search within")
+    parser.add_argument("--exclude", type=str, help="Path to exclude")
     
     try:
         parsed_args = parser.parse_args(args)
@@ -25,6 +27,10 @@ def render(*args: str, caller_filepath: str | None = None) -> str:
         return "<!-- recent.py: invalid arguments -->"
 
     cmd = ["zk", "list", "--format=json"]
+    if parsed_args.path:
+        cmd.append(parsed_args.path)
+    if parsed_args.exclude:
+        cmd.extend(["--exclude", parsed_args.exclude])
     if parsed_args.tag:
         for t in parsed_args.tag:
             cmd.extend(["--tag", t])

@@ -8,23 +8,20 @@
 ## Recently Edited Research Paper files
 
  
-<!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-10)
-- [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (by Ernst Wolff) (2026-03-10)
-- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
-]] (by Ernst Wolff) (2026-03-10)
-- [[sources/@Roberts-2006-rousseau-stiegler-and-the-aporia-of-origin.md|Rousseau, Stiegler and the Aporia of Origin]] (by Ben Roberts) (2026-03-10)
-- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-10)
+<!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
+- [[projects/Research Paper/rambling-draft-2026-03-07.md|Rambling-draft-2026-03-07]] (2026-03-08)
+- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-03-08)
+- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-01-31)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md|From Mauss to Levi-Strauss]] (by Maurice Merleau-Ponty) (2026-03-10)
 - [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-10)
 - [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (by Ernst Wolff) (2026-03-10)
 - [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
 ]] (by Ernst Wolff) (2026-03-10)
 - [[sources/@Roberts-2006-rousseau-stiegler-and-the-aporia-of-origin.md|Rousseau, Stiegler and the Aporia of Origin]] (by Ben Roberts) (2026-03-10)
-- [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (by Frank Ruda) (2026-03-10)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
@@ -271,7 +268,7 @@
 ### Upcoming Classes (Next 7 Days)
 
 **Wednesday, Mar 11**
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+- **10:00**: Merleau-Ponty and Diagne cite key: @[caminada2026mar11] (@ leslokaal N HIW1.01.0020)
 - **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) cite key: @[tegtmeyer2026critics] (@ aula PI.00.0038)
 - **16:00**: Session with Luis Garcia cite key: @[resem_deboer_garcia] (@ leslokaal N HIW1.01.0020)
 
@@ -294,7 +291,7 @@
 **Wednesday, Mar 04**
 - **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics [[@Boer-2026-fichte-grundlage-part-3-essay-topics]] (@ leslokaal N HIW1.01.0020)
 - **12:00**: Theistic Rationalism (Descartes, Spinoza, Leibniz) cite key: @[tegtmeyer2026rationalism] (@ aula PI.00.0038)
-- **10:00**: Research Seminar: Continental Philosophy (@ leslokaal N HIW1.01.0020)
+- **10:00**: Levinas and Heidegger cite key: @[caminada2026mar04] (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

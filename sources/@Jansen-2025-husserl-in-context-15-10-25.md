@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology", "#philosophy/transcendental", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0Q09a Husserl in Context]]
+upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
   - [[Husserl]]
   - [[Kant]]

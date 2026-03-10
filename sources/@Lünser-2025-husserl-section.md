@@ -11,7 +11,7 @@ citation_key:
 tags: [ "#philosophy/phenomenology", "#broad-ideas" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[Husserl in Context]]
+upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
   - [[Edmund Husserl]]
 raw: [ [[2025-11-06-husserl-section.pdf]] ]

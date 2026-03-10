@@ -8,7 +8,7 @@ date: 2026-02-19
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
 status: "#status/attended"
 created: 2026-02-19
-upstream: ReSem – Early Reception of Kant
+upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
   - [[Fichte]]
   - [[Schelling]]

@@ -9,7 +9,7 @@ citation_key: opsomer2026da3
 tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-03-06
-upstream: Advanced Course in Ancient Philosophy
+upstream: [[lecture-course-de-anima]]
 mentioned_thinkers: 
 raw: [  ]
 description: "Readings: DA II.1-2"

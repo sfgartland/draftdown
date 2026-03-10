@@ -9,7 +9,7 @@ citation_key:
 tags: [ "#philosophy/phenomenology", "#philosophy/political", "#philosophy/temporality", "#philosophy/social" ]
 status: "#status/attended"
 created: 2026-03-05
-upstream: [[W0R05a Research Seminar: Continental Philosophy]]
+upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Levinas]]
   - [[Husserl]]

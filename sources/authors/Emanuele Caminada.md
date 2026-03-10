@@ -7,7 +7,7 @@
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
-### W0R05a Research Seminar: Continental Philosophy
+### research-seminar-continental-philosophy
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (2026-03-04) | #status/attended
   > Notes from a seminar on Levinas's 'Reflections on the Philosophy of Hitlerism', analyzing the phenomenological distinction between Leib and Körper, the irreparability of the past, and the political implications of embodiment in relation to Marxism and Hitlerism (gen. by gemini).

@@ -9,7 +9,7 @@ citation_key:
 tags: [ "#philosophy/phenomenology", "#philosophy/political", "#philosophy/social", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-19
-upstream: [[W0R05a Research Seminar: Continental Philosophy]]
+upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Aleida Assmann]]
   - [[Bernhard Waldenfels]]

@@ -9,7 +9,7 @@ citation_key: resem_deboer_grundlage_2
 tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental" ]
 status: "#status/attended"
 created: 2026-02-25
-upstream: ReSem – Early Reception of Kant
+upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers: 
 raw: [  ]
 description: "Week 3"

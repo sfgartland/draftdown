@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/political", "#philosophy/kantianism", "#philosophy/political", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[Modern Philosophy: Advanced Course]]
+upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
   - [[Rousseau]]
   - [[Hegel]]

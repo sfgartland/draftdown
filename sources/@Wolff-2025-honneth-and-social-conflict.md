@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0R05a Research Seminar: Continental Philosophy]]
+upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Axel Honneth]]
   - [[Ernst Wolff]]

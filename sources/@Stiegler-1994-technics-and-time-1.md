@@ -213,25 +213,25 @@ Stiegler appears to link the notions of technology, geography and ethnic unity a
 
 #### Industrial Technical Evolution Imposes the Renunciation of the Anthropological Hypothesis
 
-#Read
+#todo read
 
 #### Mechanology, the Science of the process of Concretization of the Industrial Object
 
 #### The Genetic of the Industrial Object as Functioning Matter
 
-#Read
+#todo read
 
 #### The Predominance of Technology in the Becoming of Industrial Societies
 
 #### The Unpredictability of the Object's Becoming
 
-#Read
+#todo read
 
 #### Mutations, Lineages, and the Becoming-Natural of the Industrial Object
 
 #### Anticipation as the Condition of the Appearance of the Associated Milieu
 
-#Read
+#todo read
 
 
 

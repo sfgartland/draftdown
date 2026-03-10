@@ -11,7 +11,7 @@ citation_key:
 tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis", "#philosophy/epistemology" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0Q09a Husserl in Context]]
+upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
   - [[Edmund Husserl]]
 raw: [ [[23-10-25-husserl-section.pdf]] ]

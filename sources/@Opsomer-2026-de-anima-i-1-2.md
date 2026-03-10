@@ -9,7 +9,7 @@ citation_key: opsomer2026da1
 tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-02-22
-upstream: Advanced Course in Ancient Philosophy
+upstream: [[lecture-course-de-anima]]
 mentioned_thinkers:
   - [[Aristotle]]
   - [[Plato]]

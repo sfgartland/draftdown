@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#frankfurt-school", "#philosophy/social", "#philosophy/political", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[W0Q27a Political Philosophy: Advanced Course]]
+upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Axel Honneth]]
   - [[Hegel]]

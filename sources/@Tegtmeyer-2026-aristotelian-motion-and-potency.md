@@ -9,7 +9,7 @@ citation_key: tegtmeyer2026aristotle
 tags: [ "#ReMA/coursework", "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god" ]
 status: "#status/attended"
 created: 2026-02-18
-upstream: [[W0Q17a Philosophy of God: Advanced Course]]
+upstream: [[lecture-course-philosophy-of-god]]
 mentioned_thinkers:
   - [[Plato]]
   - [[Aristotle]]

@@ -6,10 +6,10 @@ title: "Schelling and Fichte: Dialectics and Potentiality"
 author: [[Karin de Boer]]
 date: 2026-02-12
 citation_key: 
-tags: [ "#German-Idealism", "#Schelling", "#philosophy/metaphysics", "#philosophy/kantianism", "#ReMA/coursework" ]
+tags: [ "#philosophy/german-idealism", "#philosophy/metaphysics", "#philosophy/kantianism", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-19
-upstream: [[Research Seminar: Early Reception of Kant]]
+upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
   - [[Schelling]]
   - [[Spinoza]]

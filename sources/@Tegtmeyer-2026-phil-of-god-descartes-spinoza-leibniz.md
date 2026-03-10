@@ -9,7 +9,7 @@ citation_key:
 tags: [ "#philosophy/god", "#philosophy/metaphysics", "#philosophy/epistemology" ]
 status: "#status/attended"
 created: 2026-03-05
-upstream: [[W0Q17a Philosophy of God: Advanced Course]]
+upstream: [[lecture-course-philosophy-of-god]]
 mentioned_thinkers:
   - [[Descartes]]
   - [[Spinoza]]

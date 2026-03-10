@@ -10,7 +10,7 @@ citation_key:
 tags: [ "#philosophy/kantianism", "#philosophy/transcendental", "#philosophy/german-idealism", "#ReMA/coursework" ]
 status: "#status/attended"
 created: 2026-02-17
-upstream: [[Research Seminar: Early Reception of Kant]]
+upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
   - [[Reinhold]]
   - [[Schulze]]

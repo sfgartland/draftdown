@@ -29,6 +29,8 @@ alias: ["de Boer"]
 
 ### research-seminar-early-reception-of-kant
 
+- [[sources/@Boer-2026-session-with-luis-garcia.md|Session with Luis Garcia]] (2026-03-11) | #status/attended
+  > Week 5. Discussion of Fichte's Grundlage; Schelling: Preface to the first edition of the Ideas for a Philosophy of Nature (1797)
 - [[sources/@Boer-2026-fichte-grundlage-part-3-essay-topics.md|Fichte: Grundlage (Part 3) & Essay Topics]] (2026-03-04) | #status/attended
   > Week 4. First discussion of possible essay topics
 - [[sources/@Boer-2026-fichte-grundlage-part-2.md|Fichte: Grundlage (Part 2)]] (2026-02-25) | #status/attended

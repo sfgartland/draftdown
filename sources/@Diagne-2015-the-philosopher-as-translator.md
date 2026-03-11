@@ -1,0 +1,20 @@
+---
+id: 202603111930
+type: source
+subtype: book
+title: "The Philosopher as Translator"
+other_titles: 
+author:
+  - [[Souleymane Bachir Diagne]]
+year: 2015
+citation_key: diagne2015philosopher
+tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/phenomenology", "#philosophy/post-structuralism", "#philosophy/political", "#politi" ]
+status: #status/reading
+created: 2026-03-11
+mentioned_thinkers: 
+description: 
+---
+
+# Reading notes for The Philosopher as Translator by Souleymane Bachir Diagne
+
+Before our concepts are concepts they are words 41:20

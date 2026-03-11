@@ -2,7 +2,7 @@
 
 # Bibiliography
 <!--_start:bibliography.py-->
-*No authored works found.*
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (Book) (2026)
 <!--_end-->
 
 # Lectures/Seminars

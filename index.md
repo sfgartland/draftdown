@@ -16,21 +16,20 @@
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md|From Mauss to Levi-Strauss]] (by Maurice Merleau-Ponty) (2026-03-10)
-- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-10)
-- [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (by Ernst Wolff) (2026-03-10)
-- [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity
-]] (by Ernst Wolff) (2026-03-10)
-- [[sources/@Roberts-2006-rousseau-stiegler-and-the-aporia-of-origin.md|Rousseau, Stiegler and the Aporia of Origin]] (by Ben Roberts) (2026-03-10)
+- [[sources/@Diagne-2015-the-philosopher-as-translator.md|The Philosopher as Translator]] (by Souleymane Bachir Diagne) (2026-03-11)
+- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-11)
+- [[sources/@Vater-1978-introduction.md|Introduction]] (by Michael Vater) (2026-03-11)
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) (2026-03-11)
+- [[sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md|From Mauss to Levi-Strauss]] (by Maurice Merleau-Ponty) (2026-03-11)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
+- [[sources/@Névot-2026-presentation-at-raadzaal-hiw.md|Presentation at Raadzaal, HIW]] (by Aurélie Névot) [mentioned_thinkers:] (2026-03-11)
+- [[sources/@Boer-2026-session-with-luis-garcia.md|Session with Luis Garcia]] (by Karin de Boer) [research-seminar-early-reception-of-kant] (2026-03-11)
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (by Henning Tegtmeyer) [projects/philosophy-of-god-advanced-course] (2026-03-11)
 - [[sources/@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.md|Phil of God: Descartes, Spinoza, Leibniz]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
 - [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
-- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
-- [[sources/@Tangorra-2025-rousseau-and-marx-on-social-development-and-freedom.md|Rousseau and Marx on Social Development and Freedom]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
-- [[sources/@Tangorra-2025-marx-second-lecture.md|Marx Second lecture]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-03-10)
 <!--_end-->
 
 ## To read
@@ -42,6 +41,10 @@
 ### General Philosophy
 
 - [ ] What does Heidegger say about the Republic of letters?
+- [ ] Update the HIW talk I went to and parse it, also look into connection to continental phil sem
+- [ ] Followups for Schelling lecture
+- [ ] Watch the remainder of the Phil of God lecture
+- [ ] Find sections on time and space in Schelling and Fichte and read them
 
 ### Personal
 - [ ] Write email to old employer
@@ -51,7 +54,7 @@
 - [ ] Add the french tenses as exercises
 
 ### For Zettle-system
-- [x] Fix the ncirc command to use the lecture template. I ran out of antigravity credits now
+- [ ] Run script for generating missing descriptions and adding mentioned thinkers. (Or use gemini-cli)
 
 
 
@@ -72,6 +75,11 @@
 - [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md]]
 
   > #todo follow up on this one, i.e. read it: "This move is necessitated not only by the aim of providing a plausible account of the technicity of action (including its non-technical origins) from the earliest infanthood, but to formulate this account of action in a manner that allows for non-rational and not (necessarily) normative action in later life. For the significance of this idea, see Hans Joas and Wolgang Knöbl‘s assessment of Herder‘s contribution on expressive acts in Joas and Knöbl 2004: 77-79." (Wolff, 2016, p. 39)
+
+
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md]]
+
+  > _Spirit of geometry_ is the method of Descartes, Spinoza, and the later Leibniz, and proceeds by demonstrations with exact argument, clarity, and distinctness. However, Pascal thought that this is not all that reason can do. _Spirit of finess_ is added by Pascal. What does it mean? #todo is added by Pascal. What does it mean? #todo
 
 
 - [[sources/@Opsomer-2026-de-anima-i-1-2.md]]
@@ -114,9 +122,35 @@
   > _Answer:_ #todo
 
 
+- [[sources/@Vater-1978-introduction.md]]
+
+  > I don't get this #todo check it out
+
+  > I need to look into this quote: #followup #todo
+
+
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
 
   > #todo Expand on this (the goal of Levinas) and the diff. of ideas, identity, and force.
+
+
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md]]
+
+  > #todo read Strauss' idea of Ponty to get a view of the structuralist attitude to phenomenology
+
+  > #todo change to lecture!!
+
+  > #todo change space+n shortcut to also open fix-menu
+
+  > According to [[Philippe Descola]] sees in Strauss two different kinds of structuralist approach. The first is the one that Ponty mentions, anchored in the example of kinship, this is a sort of mathematical approach. The second approach is a topological approach. The paradigm example here is mythology. Here the point is to understand how types are transformed into each other, a sort of morphology. That is, we try to see how we can move from one element to another without necessarily having a common metric. #todo add reference
+
+  > (Somebody around this time) set forth an interpretation of Husserl's idea of essence as being a matter of structure. (Was this Ponty's idea or someone else?) #todo figure this out??
+
+  > Durkheim was opposed to the methodological individualism of e.g. Weber by talking about social facts (as things) and social collectivity. There were some shortcomings here, but they were overcome by [[Marcel Mauss]] (#todo fill in how he overcame it here.)
+
+  > Q: Look into Derrida's notion of monolinguism and also his critique of the idea of one correct answer in Gramatology. #todo
+
+  > **Q: Is Ponty's idea of a lateral universal more of a methodological assertion/approach than a metaphysical claim about universals?** #todo
 
 
 - [[projects/Research Paper/rambling-draft-2026-03-07.md]]
@@ -128,6 +162,15 @@
   > Do I need to integrate this?: How to integrate this (left from previous iteration): Works out the internet from the lens of its topology. Emphasizing the complication of an establishment of _one_ now in the many-to-many structure of the internet. #todo
 
   > Broad structural/thematic question: Now I focus heavily on the notion of the internet as partly spatial. Originally I planned to focus on the increase in internal complexity in temporal objects. Perhaps these can be combined? I.e. one can understand the internal complexity as a spatialization of time. #todo
+
+
+- [[sources/@Boer-2026-session-with-luis-garcia.md]]
+
+  > What was the part about Anstoß->Intuition?? #todo. But from this Anstoß->Intuition he deduces all the different cognitive faculties, then he again returns to the absolute principle of self-positing. (So the Anstoß to Intuition is the movement of the second part of the book, i.e. the pragmatic history of the human mind?)
+
+  > What was the critique of Fichte that Hölderlin made to Hegel? #todo lookup
+
+  > The Ideas (the text we read) have two editions. The Supplements belong only to the second edition and the vocab changes a lot, it is also after the Identitetsphilosohpie. #todo get the original dates (I think 1797/1803)
 
 
 - [[projects/Research Paper/tt1-reading-list.md]]
@@ -149,6 +192,13 @@
 - [[sources/@Stiegler-2001-technics-and-time-3.md]]
 
   > Read the stuff around 5:25 about the transcendental synthesis and the a transcendental #todo
+
+
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md]]
+
+  > Q: Who was Lessing who was a big inspiration for Fichte and Hegel, esp. on itnegrating Lutherian faith with enligthenment thought? #followup
+
+  > Q: I didn't quite get the stuff about determinism and free will. #followup
 
 
 - [[sources/@Aristotle-300-de-anima.md]]
@@ -222,6 +272,11 @@
   > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
 
 
+- [[projects/ReSem -- Kants early reception/ideas-for-paper.md]]
+
+  > “Intellectual intuition cannot be realized except as process, as the ongoing flux of our experiencings. Transcendental philosophy cannot ascend to the Absolute Identity as such. The absolute synthesis, the reconciliation of freedom and necessity, lies outside its domain: Schelling can mention it at the conclusion of the practical philosophy only as a regulative idea, in the strict Kantian sense of the term.” (schelling-trans-intro, p. 22) #followup
+
+
 - [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md]]
 
   > Is Schelling here establishing the absolute identity of nature and spirit? #followup
@@ -233,6 +288,15 @@
   > **Absolute key quote.** Is the mechanical here the finite and the organic the infinite, and by uniting them into one we get a circle of mechancial causes which forms a purposive whole, and thus we find a unity of the infinite and finite (or active and passive)? #followup
 
   > I need to unpack this a bit further #followup
+
+
+- [[sources/@Vater-1978-introduction.md]]
+
+  > So it is because the intelectual intution of the subject is a finite one that it appears as fragmented. That is, as an inside and an outside. It is the philosophers job to gather these pieces back together so see how the subject is truly self-producing. Q: How is it that Schelling explains this if the ultimate subject is outside the finite subject? #followup
+
+  > So is part of Schelling's idea that we cannot know the activity of productive intuition because the subject and object is not already differentiated in it? #followup
+
+  > I need to look into this quote: #followup #todo
 
 
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md]]
@@ -248,6 +312,15 @@
 - [[sources/@Boer-2026-metaphysics-and-modern-philosophy-fichte-s-deduction-of-categories.md]]
 
   > (Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
+
+
+- [[sources/@Névot-2026-presentation-at-raadzaal-hiw.md]]
+
+  > Descola effqces Strauss functional structuralism for a egoism through his shift ... #followup
+
+  > Does Descola reduce the body to the körper and not the Leib, this making it a realist and not idealist Account? #followup it this lacks any transcendental aspect, how does this relate to the above shift way from Strauss's functionalism?
+
+  > Chinese thought appear as a transcendental phenomenology, specifically the post 60s phenomenology they effeace the transcendental ego for thought processes. (Who are the western thinkers here and how does Descola relate to this #followup )
 
 
 - [[sources/@Aquinas-1274-summa-theologica.md]]
@@ -267,11 +340,6 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Wednesday, Mar 11**
-- **10:00**: Merleau-Ponty and Diagne cite key: @[caminada2026mar11] (@ leslokaal N HIW1.01.0020)
-- **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) cite key: @[tegtmeyer2026critics] (@ aula PI.00.0038)
-- **16:00**: Session with Luis Garcia cite key: @[resem_deboer_garcia] (@ leslokaal N HIW1.01.0020)
-
 **Friday, Mar 13**
 - **13:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula MSI1.00.0014)
 - **15:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula C HIW1.00.0016)
@@ -279,7 +347,17 @@
 **Monday, Mar 16**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
+**Wednesday, Mar 18**
+- **10:00**: Meaning, Sense, and Humanism cite key: @[caminada2026mar18] (@ leslokaal N HIW1.01.0020)
+- **12:00**: Transcendental Philosophy (Kant) cite key: @[tegtmeyer2026kant] (@ aula PI.00.0038)
+- **16:00**: Schelling (Part 1) cite key: @[resem_deboer_schelling_1] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
+
 ### Previous Classes (Last 7 Days)
+
+**Wednesday, Mar 11**
+- **16:00**: Session with Luis Garcia [[@Boer-2026-session-with-luis-garcia]] (@ leslokaal N HIW1.01.0020)
+- **12:00**: Critics of Theistic Rationalism (Pascal, Jacobi) [[@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi]] (@ aula PI.00.0038)
+- **10:00**: Merleau-Ponty and Diagne [[@Caminada-2026-merleau-ponty-and-diagne]] (@ leslokaal N HIW1.01.0020)
 
 **Monday, Mar 09**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
@@ -287,11 +365,6 @@
 **Friday, Mar 06**
 - **15:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula C HIW1.00.0016)
 - **13:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula MSI1.00.0014)
-
-**Wednesday, Mar 04**
-- **16:00**: Fichte: Grundlage (Part 3) \& Essay Topics [[@Boer-2026-fichte-grundlage-part-3-essay-topics]] (@ leslokaal N HIW1.01.0020)
-- **12:00**: Theistic Rationalism (Descartes, Spinoza, Leibniz) cite key: @[tegtmeyer2026rationalism] (@ aula PI.00.0038)
-- **10:00**: Levinas and Heidegger cite key: @[caminada2026mar04] (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

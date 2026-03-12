@@ -19,7 +19,7 @@ mentioned_thinkers:
   - [[Pierre Bourdieu]]
   - [[Karl Marx]]
 raw: [[\\@Wolff-2025-honneth-and-social-conflict.pdf]]
-description: "Notes from the Research Seminar on Continental Philosophy covering Honneth's theory of social conflict, Chapter 8 reflections, and final paper requirements."
+description: "Notes from the Research Seminar on Continental Philosophy covering Honneth's theory of social conflict, Chapter 8 reflections, and final paper requirements. (gen. by Gemini)"
 literature:
 ---
 

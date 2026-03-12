@@ -12,10 +12,11 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Fichte]]
-  - [[Reinhold]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Karin de Boer]]
 raw: [[\\\@Boer-2025-fichte-week-9.pdf]]
-description: "Lecture notes on Fichte regarding cognition as self-limiting, the role of transcendental apperception via Reinhold, and the shift from architectonic to organic metaphors."
+description: "Lecture notes on Fichte regarding cognition as self-limiting, the role of transcendental apperception via Reinhold, and the shift from architectonic to organic metaphors. (gen. by Gemini)"
 literature:
 ---
 

@@ -10,6 +10,8 @@ updated:
 upstream: [[sources/@HeideggerReadingGroup-2026-heidegger-reading-circle]]
 mentioned_thinkers:
   - [[Martin Heidegger]]
+  - [[Immanuel Kant]]
+description: "Zettel exploring Heidegger's reappropriation of Kant's concept of understanding, specifically focusing on its transformation into a temporal 'know-how' or praxis. (gen. by Gemini)"
 claim: ""
 ---
 

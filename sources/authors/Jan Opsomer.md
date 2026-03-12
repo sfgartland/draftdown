@@ -1,0 +1,29 @@
+---
+id: 202603112015
+type: entity
+subtype: author
+created: 2026-03-11
+updated: 
+tags: ["#philosophy/ancient"]
+related-authors:
+  - [[Aristotle]]
+alias: ["Opsomer"]
+description: "Entity file for Jan Opsomer. (gen. by Gemini)"
+---
+
+# Lectures/Seminars
+<!--_start: lecturer_notes.py-->
+### lecture-course-de-anima
+
+- [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (2026-03-06) | #status/attended
+  > Lecture notes on Aristotle's De Anima II.1-2, discussing the definition of the soul as the first actuality of an organic body and the challenges to traditional hylomorphism. (gen. by Gemini)
+- [[sources/@Opsomer-2026-de-anima-i-3-5.md|De Anima I.3-5]] (2026-02-27) | #status/attended
+  > Lecture notes on Aristotle's critique of self-moving soul theories in De Anima I.3-5, including Plato's Timaeus and the theory of soul as harmony/attunement. (gen. by Gemini)
+- [[sources/@Opsomer-2026-de-anima-i-1-2.md|De Anima I.1-2]] (2026-02-20) | #status/attended
+  > An introductory lecture on Aristotle's De Anima I.1-2, focusing on the soul as a principle of life, its relationship to physics, and the methodological problems of defining its essence and properties (gen. by Gemini).
+<!--_end-->
+
+# Bibliography
+<!--_start:bibliography.py-->
+*No authored works found.*
+<!--_end-->

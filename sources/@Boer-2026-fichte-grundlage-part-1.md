@@ -10,11 +10,14 @@ status: "#status/attended"
 created: 2026-02-19
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Fichte]]
-  - [[Schelling]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
   - [[Immanuel Kant]]
-raw: [  ]
-description: ""
+  - [[Karin de Boer]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Friedrich Heinrich Jacobi]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+description: "Seminar notes on Fichte's Grundlage Part 1, discussing the Reinholdian project, the derivation of categories, and the challenge posed by Jacobi. (gen. by Gemini)"
 citation_key: resem_deboer_grundlage_1
 literature:  [[Grundlage der gesammten Wissenschaftslehre: Vorrede und §§ 1–3 (Auszüge)]]
 ---

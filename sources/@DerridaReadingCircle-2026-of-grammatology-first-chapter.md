@@ -10,10 +10,10 @@ tags: [ "#philosophy/post-structuralism" ]
 status: "#status/attended"
 created: 2026-02-23
 upstream: 
-mentioned_thinkers:  
-  - [[Jaques Derrida]]
+mentioned_thinkers:
+  - [[Jacques Derrida]]
 raw: [  ]
-description: ""
+description: "Notes from a reading circle on Derrida's 'Of Grammatology' Chapter 1, discussing the relationship between writing, Judaism, and Christianity. (gen. by Gemini)"
 literature:
 ---
 

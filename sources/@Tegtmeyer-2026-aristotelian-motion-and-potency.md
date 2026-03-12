@@ -17,7 +17,7 @@ mentioned_thinkers:
   - [[Aquinas]]
   - [[Pre-Socratics]]
 raw: [[\@Tegtmeyer-2026-aristotelian-motion-and-potency.pdf]]
-description: "Lecture notes analyzing Aristotelian metaphysics, focusing on the distinction between active and passive potency, the role of hylomorphism in motion, and comparisons with Platonic and Thomistic thought."
+description: "Lecture notes analyzing Aristotelian metaphysics, focusing on the distinction between active and passive potency, the role of hylomorphism in motion, and comparisons with Platonic and Thomistic thought. (gen. by Gemini)"
 literature:
 ---
 # Aristotelian Motion and Potency by Henning Tegtmeyer

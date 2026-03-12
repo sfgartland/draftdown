@@ -10,7 +10,14 @@ tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/german-ideali
 status: "#status/attended"
 created: 2026-02-25
 upstream: [[research-seminar-early-reception-of-kant]]
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Johann Gottlieb Fichte]]
+  - [[Karin de Boer]]
+  - [[Immanuel Kant]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Isabelle Thomas-Fogiel]]
+  - [[Friedrich Heinrich Jacobi]]
 raw: [  ]
 description: "Week 3"
 literature: 

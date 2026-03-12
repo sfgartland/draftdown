@@ -12,7 +12,17 @@ created: 2026-03-11
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers: 
 raw: []
-description: "Week 5. Discussion of Fichte's Grundlage; Schelling: Preface to the first edition of the Ideas for a Philosophy of Nature (1797)"
+mentioned_thinkers:
+  - [[Karin de Boer]]
+  - [[Luis Garcia]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Immanuel Kant]]
+  - [[Friedrich Hölderlin]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Baruch Spinoza]]
+  - [[Plato]]
+description: "Week 5. Discussion of Fichte's Grundlage (Ableitung vs. Deduction, Anstoß); Schelling's Naturphilosophie and the Preface to 'Ideas for a Philosophy of Nature'. (gen. by Gemini)"
 literature:  [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts]]
 ---
 

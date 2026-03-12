@@ -16,7 +16,7 @@ mentioned_thinkers:
   - [[Kant]]
   - [[Don Ihde]]
 raw: [[\\@Jansen-2025-husserl-in-context-1st-oct-25.pdf]]
-description: "Lecture notes discussing Husserl's idealism compared to Kant, the distinction between passive and active synthesis, and the role of Geist."
+description: "Lecture notes discussing Husserl's idealism compared to Kant, the distinction between passive and active synthesis, and the role of Geist. (gen. by Gemini)"
 literature:
 ---
 

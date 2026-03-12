@@ -9,8 +9,7 @@ citation_key: robertsRousseauStieglerAporia2006
 tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
 status: #status/read
 created: 2025-10-10
-zotero_link: zotero://select/items/0_robertsRousseauStieglerAporia2006
-description: "An exploration of Bernard Stiegler's critique of Jean-Jacques Rousseau's account of human origins, focuses on the paradoxical relationship between technics, temporality, and the disappearance of the origin (gen. by gemini)."
+description: "An exploration of Bernard Stiegler's critique of Jean-Jacques Rousseau's account of human origins, focuses on the paradoxical relationship between technics, temporality, and the disappearance of the origin (gen. by Gemini)."
 mentioned_thinkers:
   - [[Bernard Stiegler]]
   - [[Jean-Jacques Rousseau]]

@@ -14,7 +14,7 @@ mentioned_thinkers:
   - [[Aristotle]]
   - [[Plato]]
 raw: [  ]
-description: "An introductory lecture on Aristotle's De Anima I.1-2, focusing on the soul as a principle of life, its relationship to physics, and the methodological problems of defining its essence and properties (gen. by gemini)."
+description: "An introductory lecture on Aristotle's De Anima I.1-2, focusing on the soul as a principle of life, its relationship to physics, and the methodological problems of defining its essence and properties (gen. by Gemini)."
 literature:  [[De Anima]]
 ---
 # De Anima I.1-2 by Jan Opsomer

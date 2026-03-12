@@ -11,8 +11,10 @@ citation_key: anselm_proslogium
 tags: [ "#philosophy/god", "#ReMA/coursework" ]
 status: #status/reading
 created: 2026-02-25
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Anselm of Canterbury]]
+  - [[René Descartes]]
+description: "Reading notes on Anselm's Proslogium, covering the ontological argument for the existence of God and the relationship between faith and understanding. (gen. by Gemini)"
 ---
 
 # Reading notes for Anselm (1033-1109): Proslogium by Anselm of Canterbury

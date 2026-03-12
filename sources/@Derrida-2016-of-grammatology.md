@@ -11,7 +11,12 @@ citation_key: derridaGrammatology2016
 tags: [ "#philosophy/post-structuralism" ]
 status: #status/reading
 created: 2026-02-17
-zotero_link: zotero://select/items/0_derridaGrammatology2016
+mentioned_thinkers:
+  - [[Jacques Derrida]]
+  - [[Gayatri Chakravorty Spivak]]
+  - [[Sigmund Freud]]
+  - [[Ferdinand de Saussure]]
+description: "Reading notes on chapters 1 and 2 of Derrida's 'Of Grammatology', exploring the logos, the history of writing, and the Saussurian concept of the arbitrary sign. (gen. by Gemini)"
 ---
 
 # Reading notes for Of Grammatology by Jacques Derrida

@@ -12,9 +12,10 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
-  - [[Husserl]]
+  - [[Edmund Husserl]]
+  - [[Julia Jansen]]
 raw: [[\\@Jansen-2025-husserl-19-11-25.pdf]]
-description: "Lecture notes analyzing Husserl's concept of synthesis as the connection of sense data within the immanent present and the notion of a hyletic core."
+description: "Lecture notes analyzing Husserl's concept of synthesis as the connection of sense data within the immanent present and the notion of a hyletic core. (gen. by Gemini)"
 literature:
 ---
 

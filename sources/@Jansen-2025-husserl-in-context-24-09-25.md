@@ -15,7 +15,7 @@ mentioned_thinkers:
   - [[Husserl]]
   - [[Kant]]
 raw: [[\\@Jansen-2025-husserl-in-context-24-09-25.pdf]]
-description: "Introductory lecture notes contrasting Husserlian phenomenology with Kantian philosophy regarding appearances and the knowability of things themselves."
+description: "Introductory lecture notes contrasting Husserlian phenomenology with Kantian philosophy regarding appearances and the knowability of things themselves. (gen. by Gemini)"
 literature:
 ---
 

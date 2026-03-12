@@ -10,7 +10,6 @@ citation_key: KantWeek3Conclusions
 tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework" ]
 status: #status/read
 created: 2025-10-09
-zotero_link: zotero://select/items/0_KantWeek3Conclusions
 ---
 
 # Reading notes for Critique of Pure Reason: Conclusions and Architectonic (Excerpts) by Immanuel Kant

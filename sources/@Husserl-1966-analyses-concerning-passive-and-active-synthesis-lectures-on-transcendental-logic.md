@@ -10,10 +10,8 @@ citation_key: husserlAnalysesConcerningPassive2001
 tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
 status: #status/read
 created: 2025-10-07
-zotero_link: zotero://select/items/0_husserlAnalysesConcerningPassive2001
-description: "Husserl’s lectures explore the transcendental-phenomenological foundations of logic by analyzing the genetic layers of consciousness, from passive associations and temporal synthesis to the active formation of judicative reason (gen. by gemini)."
+description: "Husserl’s lectures explore the transcendental-phenomenological foundations of logic by analyzing the genetic layers of consciousness, from passive associations and temporal synthesis to the active formation of judicative reason (gen. by Gemini)."
 mentioned_thinkers:
-  - [[Edmund Husserl]]
   - [[Immanuel Kant]]
   - [[Martin Heidegger]]
 ---

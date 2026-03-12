@@ -10,9 +10,10 @@ tags: [ "#post-structuralism" ]
 status: "#status/attended"
 created: 2026-03-01
 upstream: 
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Jacques Derrida]]
 raw: [  ]
-description: ""
+description: "Notes from a reading circle on Derrida's 'Of Grammatology', focusing on the meeting of absences in writing and the role of the author. (gen. by Gemini)"
 literature:
 ---
 

@@ -9,8 +9,7 @@ citation_key: eldridgeActForgettingHusserl2020
 tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
 status: #status/read
 created: 2025-11-20
-zotero_link: zotero://select/items/0_eldridgeActForgettingHusserl2020
-description: "An investigation into Husserl's phenomenology of forgetting, arguing that it is a positive change in the mode of givenness rather than an elimination of sense, essential for the constitution of the past as an affective background (gen. by gemini)."
+description: "An investigation into Husserl's phenomenology of forgetting, arguing that it is a positive change in the mode of givenness rather than an elimination of sense, essential for the constitution of the past as an affective background (gen. by Gemini)."
 mentioned_thinkers:
   - [[Edmund Husserl]]
 ---

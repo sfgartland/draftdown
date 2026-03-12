@@ -13,8 +13,7 @@ citation_key: GarveKantEnglish1782
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
 status: #status/read
 created: 2025-10-13
-zotero_link: zotero://select/items/0_GarveKantEnglish1782
-description: "An analysis of the critical exchange between Kant and his early reviewers, focusing on the misunderstanding of transcendental idealism as Berkeleyan dogmatic idealism and the subsequent defense in the Prolegomena. (gen. by gemini)"
+description: "An analysis of the critical exchange between Kant and his early reviewers, focusing on the misunderstanding of transcendental idealism as Berkeleyan dogmatic idealism and the subsequent defense in the Prolegomena. (gen. by Gemini)."
 mentioned_thinkers:
   - [[Christian Garve]]
   - [[Johann Georg Heinrich Feder]]

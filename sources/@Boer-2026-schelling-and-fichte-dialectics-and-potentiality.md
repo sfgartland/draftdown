@@ -19,7 +19,7 @@ mentioned_thinkers:
   - [[Karin de Boer]]
   - [[Aristotle]]
 raw: [[\\@Boer-2026-schelling-and-fichte-dialectics-and-potentiality.pdf]]
-description: "Lecture notes comparing Schelling and Fichte's relation to Spinoza and Kant, focusing on dialectical tension, potentiality, and the distinction between real and ideal activity."
+description: "Lecture notes comparing Schelling and Fichte's relation to Spinoza and Kant, focusing on dialectical tension, potentiality, and the distinction between real and ideal activity. (gen. by Gemini)"
 literature:
 ---
 

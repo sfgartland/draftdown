@@ -11,8 +11,12 @@ citation_key: aquinas_summa_theologica
 tags: [ "#ReMA/coursework", "#philosophy/god" ]
 status: #status/reading
 created: 2026-02-25
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Thomas Aquinas]]
+  - [[Boethius]]
+  - [[John Damascene]]
+  - [[Aristotle]]
+description: "Reading notes on the Summa Theologica, focusing on the self-evidence of God's existence (Article 1), its demonstrability from effects (Article 2), and the 'Five Ways' (Article 3). (gen. by Gemini)"
 ---
 
 # Reading notes for Summa Theologica by Thomas Aquinas

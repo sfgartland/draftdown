@@ -16,8 +16,9 @@ mentioned_thinkers:
   - [[John McDowell]]
   - [[Immanuel Kant]]
   - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Karin de Boer]]
 raw: [[transition-between-negative-to-positive-philosophy-in-schelling.pdf]]
-description: "An exploration of Schelling's transition from negative to positive philosophy, centered on the tension between pure reason and the 'thatness' of existence, often framed through the lens of the myth of the given (gen. by gemini)."
+description: "Conference notes on Schelling's transition from negative to positive philosophy, exploring the myth of the given, the relation between 'what' and 'that', and the role of the individual will. (gen. by Gemini)"
 literature:
 ---
 # Transition from Negative to Positive Philosophy in Schelling by Unknown

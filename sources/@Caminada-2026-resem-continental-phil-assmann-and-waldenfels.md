@@ -13,8 +13,9 @@ upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Aleida Assmann]]
   - [[Bernhard Waldenfels]]
+  - [[Emanuele Caminada]]
 raw: [[\@Caminada-2026-resem-continental-phil-assmann-and-waldenfels.pdf]]
-description: "Seminar notes discussing Aleida Assmann and Bernhard Waldenfels regarding post-Holocaust narratives and the normative foundation of society as the avoidance of atrocities."
+description: "Seminar notes discussing Aleida Assmann and Bernhard Waldenfels regarding post-Holocaust narratives and the normative foundation of society as the avoidance of atrocities. (gen. by Gemini)"
 literature:
 ---
 

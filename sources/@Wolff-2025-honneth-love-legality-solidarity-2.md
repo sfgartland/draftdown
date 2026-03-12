@@ -14,7 +14,7 @@ upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
   - [[Axel Honneth]]
 raw: [[\\@Wolff-2025-honneth-love-legality-solidarity-2.pdf]]
-description: "Notes on Honneth's tripartite theory of recognition (Love, Rights, Solidarity), exploring the role of human dignity, object relations, and the distinction between tradition and self-legislation."
+description: "Notes on Honneth's tripartite theory of recognition (Love, Rights, Solidarity), exploring the role of human dignity, object relations, and the distinction between tradition and self-legislation. (gen. by Gemini)"
 literature:
 ---
 

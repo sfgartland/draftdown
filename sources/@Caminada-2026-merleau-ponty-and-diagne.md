@@ -11,8 +11,21 @@ citation_key: caminada2026mar11
 tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/phenomenology", "#phen" ]
 status: #status/reading
 created: 2026-03-11
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Emanuele Caminada]]
+  - [[Maurice Merleau-Ponty]]
+  - [[Souleymane Bachir Diagne]]
+  - [[Claude Lévi-Strauss]]
+  - [[Ferdinand de Saussure]]
+  - [[Jacques Derrida]]
+  - [[Philippe Descola]]
+  - [[Ernst Cassirer]]
+  - [[Max Weber]]
+  - [[John Searle]]
+  - [[Émile Durkheim]]
+  - [[Marcel Mauss]]
+  - [[Herbert Spencer]]
+description: "Reading notes on Merleau-Ponty's support for Lévi-Strauss, exploring the concepts of structure, symbolic function, and lateral universality in French anthropology and phenomenology. (gen. by Gemini)"
 ---
 
 # Reading notes for Merleau-Ponty and Diagne by Emanuele Caminada

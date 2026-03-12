@@ -10,9 +10,12 @@ tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-03-06
 upstream: [[lecture-course-de-anima]]
-mentioned_thinkers: 
-raw: [  ]
-description: "Readings: DA II.1-2"
+mentioned_thinkers:
+  - [[Jan Opsomer]]
+  - [[Aristotle]]
+  - [[René Descartes]]
+  - [[Christopher Shields]]
+description: "Lecture notes on Aristotle's De Anima II.1-2, discussing the definition of the soul as the first actuality of an organic body and the challenges to traditional hylomorphism. (gen. by Gemini)"
 literature:  [[De Anima]]
 ---
 

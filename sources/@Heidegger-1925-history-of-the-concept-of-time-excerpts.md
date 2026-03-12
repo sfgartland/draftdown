@@ -11,8 +11,8 @@ citation_key: heideggerHistoryConceptTime
 tags: [ "#philosophy/phenomenology", "#philosophy/temporality" ]
 status: #status/reading
 created: 2026-02-23
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+description: "Excerpts from Heidegger's 1925 lectures tracing the history of the concept of time, its relation to the meaning of Being, and the breakthrough of phenomenology. (gen. by Gemini)"
 ---
 
 # Reading notes for History of the Concept of Time (Excerpts) by Martin Heidegger

@@ -9,8 +9,7 @@ citation_key: rodemeyerPassiveSynthesisConcept2025
 tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
 status: #status/read
 created: 2025-11-19
-zotero_link: zotero://select/items/0_rodemeyerPassiveSynthesisConcept2025
-description: "An examination of Edmund Husserl's concept of passive synthesis, highlighting its ability to integrate consciousness structures with hyletic content through affectivity, habituality, and time-consciousness (gen. by gemini)."
+description: "An examination of Edmund Husserl's concept of passive synthesis, highlighting its ability to integrate consciousness structures with hyletic content through affectivity, habituality, and time-consciousness (gen. by Gemini)."
 mentioned_thinkers:
   - [[Edmund Husserl]]
   - [[Steinbock]]

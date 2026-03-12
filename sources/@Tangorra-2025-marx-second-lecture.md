@@ -15,7 +15,7 @@ mentioned_thinkers:
   - [[Karl Marx]]
   - [[G.W.F. Hegel]]
 raw: [[\\@Tangorra-2025-marx-second-lecture.pdf]]
-description: "Lecture notes examining Marx's argument against the autonomy of the political and his critique of the state as a scholastic form separated from society."
+description: "Lecture notes examining Marx's argument against the autonomy of the political and his critique of the state as a scholastic form separated from society. (gen. by Gemini)"
 literature:
 ---
 

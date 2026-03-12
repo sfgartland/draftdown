@@ -11,8 +11,8 @@ citation_key: HeideggerSelbstbehauptungGermanWeek2
 tags: [ "#ReMA/coursework", "#philosophy/phenomenology", "#philosophy/political" ]
 status: #status/reading
 created: 2026-03-03
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+description: "Reading notes on Heidegger's Rectorate Address, exploring the concept of 'Wollen' (will) as resolution, self-legislation, and its identity with being. (gen. by Gemini)"
 ---
 
 # Reading notes for Die Selbstbehauptung der deutschen Universität by Martin Heidegger

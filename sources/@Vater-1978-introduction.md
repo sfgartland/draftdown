@@ -11,8 +11,18 @@ citation_key: vater1978introduction
 tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental" ]
 status: #status/reading
 created: 2026-03-11
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Michael Vater]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Immanuel Kant]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Plotinus]]
+  - [[Baruch Spinoza]]
+  - [[Arthur Schopenhauer]]
+  - [[Friedrich Nietzsche]]
+  - [[Martin Heidegger]]
+description: "Reading notes on Michael Vater's introduction to Schelling's 'System of Transcendental Idealism'. Covers the concept of intellectual intuition, the role of art, and the relationship between conscious and unconscious activity. (gen. by Gemini)"
 ---
 
 # Reading notes for Introduction by Michael Vater

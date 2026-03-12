@@ -9,8 +9,7 @@ citation_key: zahaviHusserlsPhenomenology2008
 tags: [ ]
 status: #status/read
 created: 2025-10-26
-zotero_link: zotero://select/items/0_zahaviHusserlsPhenomenology2008
-description: "An overview of Husserl's transcendental phenomenology, exploring the constitution of objects, the temporal flow of consciousness, the role of the body, and the intersubjective foundations of the lifeworld and scientific objectivity (gen. by gemini)."
+description: "An overview of Husserl's transcendental phenomenology, exploring the constitution of objects, the temporal flow of consciousness, the role of the body, and the intersubjective foundations of the lifeworld and scientific objectivity (gen. by Gemini)."
 mentioned_thinkers:
   - [[Edmund Husserl]]
   - [[Immanuel Kant]]

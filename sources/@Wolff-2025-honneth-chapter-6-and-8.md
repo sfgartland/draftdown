@@ -15,7 +15,7 @@ mentioned_thinkers:
   - [[Axel Honneth]]
   - [[Ernst Wolff]]
 raw: [[\\@Wolff-2025-honneth-chapter-6-and-8.pdf]]
-description: "Analysis of Honneth's intersubjective agentic identity and Wolff's concept of civic love as a minimal form of care for strangers."
+description: "Analysis of Honneth's intersubjective agentic identity and Wolff's concept of civic love as a minimal form of care for strangers. (gen. by Gemini)"
 literature:
 ---
 

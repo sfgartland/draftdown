@@ -10,7 +10,6 @@ citation_key: heideggerBeingTime2007
 tags: [ "#ReMA/coursework", "#philosophy/phenomenology" ]
 status: #status/reading
 created: 2025-10-09
-zotero_link: zotero://select/items/0_heideggerBeingTime2007
 ---
 
 # Reading notes for Being and Time by Martin Heidegger

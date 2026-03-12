@@ -11,8 +11,16 @@ citation_key: Fichte1794
 tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/transcendental", "#philosophy/german-idealism" ]
 status: #status/reading
 created: 2026-03-03
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Johann Gottlieb Fichte]]
+  - [[Immanuel Kant]]
+  - [[Karin de Boer]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Baruch Spinoza]]
+  - [[Salomon Maimon]]
+  - [[Gottfried Wilhelm Leibniz]]
+  - [[Friedrich Heinrich Jacobi]]
+description: "Extensive reading notes on Fichte's Grundlage, covering the three foundational principles, the concept of Thathandlung, the relationship between the I and Not-I, and critiques of Spinoza, Reinhold, and Maimon. (gen. by Gemini)"
 ---
 
 

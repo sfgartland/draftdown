@@ -9,7 +9,6 @@ citation_key: stieglerTechnicsTime11998
 tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social" ]
 status: #status/reading
 created: 2025-10-11
-zotero_link: zotero://select/items/0_stieglerTechnicsTime11998
 ---
 
 

@@ -12,14 +12,14 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Reinhold]]
-  - [[Schulze]]
-  - [[Freud]]
-  - [[Husserl]]
-  - [[Kant]]
+  - [[Gottlob Ernst Schulze]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Immanuel Kant]]
+  - [[Sigmund Freud]]
+  - [[Edmund Husserl]]
   - [[Karin de Boer]]
 raw: [[\\@Boer-2025-schulze-s-critique-of-reinhold-and-kant.pdf]]
-description: "Lecture notes analyzing Schulze's critique of Reinhold and Kant, focusing on the concept of ground, the origins of cognition, and the problem of objectifying the mind."
+description: "Lecture notes analyzing Schulze's critique of Reinhold and Kant, focusing on the concept of ground, the origins of cognition, and the problem of objectifying the mind. (gen. by Gemini)"
 literature:
 ---
 

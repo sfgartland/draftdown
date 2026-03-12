@@ -1,3 +1,24 @@
+---
+id: 202603112032
+type: entity
+subtype: author
+created: 2026-03-11
+updated: 
+tags: ["#philosophy/technology"]
+related-authors:
+  - [[Bernard Stiegler]]
+  - [[Gilbert Simondon]]
+  - [[Jacques Derrida]]
+alias: ["Yuk Hui"]
+description: "Entity file for Yuk Hui, philosopher of technology. (gen. by Gemini)"
+---
+
+# Lectures/Seminars
+<!--_start: lecturer_notes.py-->
+*No relevant lectures or seminars found.*
+<!--_end-->
+
+# Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

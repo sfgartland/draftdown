@@ -12,8 +12,8 @@ created: 2026-02-23
 upstream: 
 mentioned_thinkers:
   - [[Immanuel Kant]]
-raw: [ [[\@CPRReadingGroup-2025-schematism.pdf]] ]
-description: ""
+  - [[Edmund Husserl]]
+description: "Reading group notes on Kant's Schematism, discussing the role of imagination, time as a form of intuition, and the relationship between concepts and synthetic activity. (gen. by Gemini)"
 literature:
 ---
 

@@ -4,6 +4,13 @@ title: "Rambling-draft-2026-03-07"
 created: 2026-03-07
 updated: 
 tags: ["#research-paper"]
+mentioned_thinkers:
+  - [[Bernard Stiegler]]
+  - [[Gilbert Simondon]]
+  - [[Jacques Derrida]]
+  - [[Edmund Husserl]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+description: "Working draft for a research paper on the topology of the internet and its temporal/spatial dynamics, utilizing Stiegler's philosophy of technicity and tertirary retentions. (gen. by Gemini)"
 ---
 
 # Rambling-draft-2026-03-07

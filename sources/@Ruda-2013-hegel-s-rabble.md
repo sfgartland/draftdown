@@ -13,8 +13,7 @@ mentioned_thinkers:
   - [[Frank Ruda]]
   - [[Alain Badiou]]
 created: 2025-11-17
-zotero_link: zotero://select/items/0_rudaHegelsRabbleInvestigation2013
-description: "An analysis of Frank Ruda's examination of the 'rabble' in Hegel's philosophy, focusing on the relationship between poverty, the putrefaction of the social organism, and the tension between inorganic plurality and the state's concept (gen. by gemini)."
+description: "An analysis of Frank Ruda's examination of the 'rabble' in Hegel's philosophy, focusing on the relationship between poverty, the putrefaction of the social organism, and the tension between inorganic plurality and the state's concept (gen. by Gemini)."
 ---
 # Hegel's Rabble: An Investigation into Hegel's Philosophy of Right
 

@@ -12,10 +12,10 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Hegel]]
+  - [[Georg Wilhelm Friedrich Hegel]]
   - [[Karin de Boer]]
 raw: [[\@Boer-2025-hegel-civil-society.pdf]]
-description: "Notes analyzing Hegel's concept of Civil Society, the three stages of freedom, and the tension between particularity and universality, with reference to de Boer's interpretation."
+description: "Notes analyzing Hegel's concept of Civil Society, the three stages of freedom, and the tension between particularity and universality, with reference to de Boer's interpretation. (gen. by Gemini)"
 literature:
 ---
 

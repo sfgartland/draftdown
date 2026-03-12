@@ -12,14 +12,14 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Reinhold]]
-  - [[Schulze]]
-  - [[Kant]]
-  - [[Freud]]
-  - [[Husserl]]
+  - [[Gottlob Ernst Schulze]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Immanuel Kant]]
+  - [[Sigmund Freud]]
+  - [[Edmund Husserl]]
   - [[Karin de Boer]]
 raw: [[\\@Boer-2025-schulze-and-critique-of-reinhold.pdf]]
-description: "Lecture notes on Schulze's critique of Reinhold and Kant, focusing on the faculty of representation and the problem of objectifying the human mind."
+description: "Lecture notes on Schulze's critique of Reinhold and Kant, focusing on the faculty of representation and the problem of objectifying the human mind. (gen. by Gemini)"
 literature:
 ---
 

@@ -12,13 +12,14 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Reinhold]]
-  - [[Kant]]
-  - [[Wolff]]
-  - [[Fichte]]
-  - [[Descartes]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Immanuel Kant]]
+  - [[Christian Wolff]]
+  - [[Johann Gottlieb Fichte]]
+  - [[René Descartes]]
+  - [[Karin de Boer]]
 raw: [[\\@Boer-2025-kant-reinhold-21-10-25.pdf]]
-description: "Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung."
+description: "Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung. (gen. by Gemini)"
 literature:
 ---
 

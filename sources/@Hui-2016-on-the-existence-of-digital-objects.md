@@ -9,7 +9,6 @@ citation_key: huiExistenceDigitalObjects2016
 tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
 status: #status/reading
 created: 2025-12-14
-zotero_link: zotero://select/items/0_huiExistenceDigitalObjects2016
 ---
 
 # On the Existence of Digital Objects

@@ -10,9 +10,11 @@ tags: [ "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology", "#ReMA/course
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-husserl-in-context]]
-mentioned_thinkers: [ [[Husserl]] ]
+mentioned_thinkers:
+  - [[Edmund Husserl]]
+  - [[Julia Jansen]]
 raw: [ [[husserl-in-context-1-4.pdf]] ]
-description: "Notes on Husserl's move from static analysis to passive synthesis, addressing the abstract nature of time-consciousness and the complexity of phenomenological entities."
+description: "Notes on Husserl's move from static analysis to passive synthesis, addressing the abstract nature of time-consciousness and the complexity of phenomenological entities. (gen. by Gemini)"
 literature:
 ---
 

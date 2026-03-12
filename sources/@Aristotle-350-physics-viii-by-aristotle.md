@@ -11,11 +11,10 @@ citation_key: PhysicsVIIIAristotle
 tags: [ "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god" ]
 status: #status/reading
 created: 2026-02-17
-zotero_link: zotero://select/items/0_PhysicsVIIIAristotle
-description: "Aristotle explores the necessity of an unmoved mover by analyzing the nature of motion, the distinction between active and passive potentiality, and why locomotion is the primary and only continuous form of change. (gen. by gemini)"
 mentioned_thinkers:
   - [[Aristotle]]
   - [[Georg Wilhelm Friedrich Hegel]]
+description: "Aristotle explores the necessity of an unmoved mover by analyzing the nature of motion, the distinction between active and passive potentiality, and why locomotion is the primary and only continuous form of change. (gen. by Gemini)"
 ---
 # Reading notes for Physics VIII by Aristotle by Aristotle
 

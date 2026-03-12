@@ -18,7 +18,7 @@ mentioned_thinkers:
   - [[Luc Boltanski]]
   - [[Pierre Bourdieu]]
 raw: [[\\@Wolff-2025-honneth-seminar-notes.pdf]]
-description: "Seminar notes covering final paper requirements and Axel Honneth's social philosophy, focusing on conflict, love, and critique."
+description: "Seminar notes covering final paper requirements and Axel Honneth's social philosophy, focusing on conflict, love, and critique. (gen. by Gemini)"
 literature:
 ---
 

@@ -9,8 +9,7 @@ citation_key: derrida1982differance
 tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
 status: #status/read
 created: 2025-11-06
-zotero_link: zotero://select/items/0_derrida1982differance
-description: "An exploration of the neologism 'différance' as the pre-conceptual condition of language and presence, distinguishing it from negative theology and structuralist taxonomy. (gen. by gemini)"
+description: "An exploration of the neologism 'différance' as the pre-conceptual condition of language and presence, distinguishing it from negative theology and structuralist taxonomy. (gen. by Gemini)"
 mentioned_thinkers:
   - [[Jacques Derrida]]
   - [[Ferdinand de Saussure]]

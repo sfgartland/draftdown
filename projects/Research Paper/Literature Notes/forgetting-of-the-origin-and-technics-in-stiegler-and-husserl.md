@@ -10,7 +10,6 @@ citation_key:
 tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis" ]
 status: #status/reading
 created: 2026-02-17
-zotero_link: zotero://select/items/0_
 ---
 
 # Reading notes for Forgetting of the Origin and Technics in Stiegler and Husserl by 

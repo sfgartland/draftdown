@@ -9,7 +9,6 @@ citation_key: stieglerTechnicsTime32011
 tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social" ]
 status: #status/reading
 created: 2026-02-15
-zotero_link: zotero://select/items/0_stieglerTechnicsTime32011
 ---
 
 # Technics and Time, 3: Cinematic Time and the Question of Malaise

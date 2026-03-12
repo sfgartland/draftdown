@@ -15,7 +15,7 @@ mentioned_thinkers:
   - [[Kant]]
   - [[Immanuel Kant]]
 raw: [[\\@Unknown-2025-kant-reading-circle-20-11-25.pdf]]
-description: "A transcription of a Kant reading circle session discussing the Kantian definition of an object as a rulebound unity (gen. by gemini)."
+description: "A transcription of a Kant reading circle session discussing the Kantian definition of an object as a rulebound unity (gen. by Gemini)."
 literature:
 ---
 # Kant reading circle 20.11.25 by Unknown

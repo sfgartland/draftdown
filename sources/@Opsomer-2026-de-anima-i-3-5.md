@@ -10,9 +10,13 @@ tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-02-27
 upstream: [[lecture-course-de-anima]]
-mentioned_thinkers: 
-raw: [  ]
-description: "Readings: DA I.3-5"
+mentioned_thinkers:
+  - [[Jan Opsomer]]
+  - [[Aristotle]]
+  - [[Plato]]
+  - [[Xenocrates]]
+  - [[Christopher Shields]]
+description: "Lecture notes on Aristotle's critique of self-moving soul theories in De Anima I.3-5, including Plato's Timaeus and the theory of soul as harmony/attunement. (gen. by Gemini)"
 literature:  [[De Anima]]
 ---
 

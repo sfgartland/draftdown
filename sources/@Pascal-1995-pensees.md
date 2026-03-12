@@ -11,8 +11,9 @@ citation_key: PascalPenseesWeek5
 tags: [ "#ReMA/coursework", "#philosophy/god" ]
 status: #status/reading
 created: 2026-03-09
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Blaise Pascal]]
+description: "Reflections on epistemic humility, skepticism, and the finitude of human knowledge in relation to the infinitely grand and small. Discusses spirit-matter dualism and its implications for knowledge. (gen. by Gemini)"
 ---
 
 # Reading notes for Pensées by Blaise Pascal

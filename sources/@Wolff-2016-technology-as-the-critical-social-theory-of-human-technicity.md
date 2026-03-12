@@ -12,7 +12,17 @@ citation_key: wolffTechnologyCriticalSocial2016
 tags: [ "#philosophy/social", "#philosophy/technology", "research-paper", "ReMA/Research-Paper/Primary-Literature" ]
 status: #status/read
 created: 2026-02-22
-zotero_link: zotero://select/items/0_wolffTechnologyCriticalSocial2016
+mentioned_thinkers:
+  - [[Ernst Wolff]]
+  - [[Paul Ricœur]]
+  - [[Edmund Husserl]]
+  - [[Martin Heidegger]]
+  - [[Aristotle]]
+  - [[Robert Bernasconi]]
+  - [[Hans Joas]]
+  - [[Wolfgang Knöbl]]
+  - [[Charles Taylor]]
+description: "Extensive reading notes on Wolff's integrated theory of human technicity, engaging with Aristotle's distinction between praxis and poiesis, Ricœur's hermeneutics, and Joas's theory of creative action. (gen. by Gemini)"
 ---
 
 # Reading notes for "Technology" as the Critical Social Theory of Human Technicity by Ernst Wolff

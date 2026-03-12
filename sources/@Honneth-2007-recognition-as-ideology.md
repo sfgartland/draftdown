@@ -15,8 +15,7 @@ mentioned_thinkers:
   - [[Judith Butler]]
   - [[Immanuel Kant]]
 created: 2025-11-15
-zotero_link: zotero://select/items/0_honnethRecognitionIdeology2007
-description: "Axel Honneth examines the conditions under which social recognition acts as a form of ideology by providing a positive self-image that facilitates social obedience rather than autonomy (gen. by gemini)."
+description: "Axel Honneth examines the conditions under which social recognition acts as a form of ideology by providing a positive self-image that facilitates social obedience rather than autonomy (gen. by Gemini)."
 ---
 # Recognition as Ideology
 

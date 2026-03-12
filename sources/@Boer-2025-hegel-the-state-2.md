@@ -12,10 +12,11 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Hegel]]
-  - [[Westphal]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Kenneth Westphal]]
+  - [[Karin de Boer]]
 raw: [[\\@Boer-2025-hegel-the-state-2.pdf]]
-description: "Notes on Hegel's conception of the State, emphasizing the exclusion of arbitrariness, the role of the monarch, and the importance of a written constitution."
+description: "Notes on Hegel's conception of the State, emphasizing the exclusion of arbitrariness, the role of the monarch, and the importance of a written constitution. (gen. by Gemini)"
 literature:
 ---
 

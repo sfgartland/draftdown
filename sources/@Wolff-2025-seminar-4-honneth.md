@@ -5,14 +5,17 @@ subtype: seminar
 title: "Seminar 4: Honneth"
 author: [[Ernst Wolff]]
 date: 2025-10-13
+created: 2026-02-16
 citation_key: 
 tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political", "#philosophy/ethics" ]
 status: "#status/attended"
 mentioned_thinkers:
   - [[Axel Honneth]]
-created: 2026-02-16
-literature: 
----
+  - [[Jürgen Habermas]]
+  - [[Bruno Latour]]
+  - [[George Rude]]
+  - [[Barrington Moore Jr.]]
+description: "Seminar notes on Axel Honneth, focusing on procedural moral theory, immanent critique, and the problem of legitimacy in moral criticism. Discusses Habermas's evolutionary theory and the concept of 'consciousness of injustice'. (gen. by Gemini)"
 
 # Seminar 4: Honneth by Ernst Wolff
 

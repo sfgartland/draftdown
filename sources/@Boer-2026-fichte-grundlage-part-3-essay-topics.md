@@ -10,7 +10,12 @@ tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianis
 status: "#status/attended"
 created: 2026-03-05
 upstream: [[research-seminar-early-reception-of-kant]]
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Johann Gottlieb Fichte]]
+  - [[Karin de Boer]]
+  - [[Salomon Maimon]]
+  - [[Immanuel Kant]]
+  - [[Karl Leonhard Reinhold]]
 raw: [  ]
 description: "Week 4. First discussion of possible essay topics"
 literature:  [[Grundlage Der Gesammten Wissenschaftslehre]]

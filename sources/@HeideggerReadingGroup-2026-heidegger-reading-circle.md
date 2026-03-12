@@ -13,7 +13,7 @@ upstream:
 mentioned_thinkers:
   - [[Martin Heidegger]]
 raw: [ [[\@Heidegger-2026-heidegger-reading-circle.pdf]] ]
-description: "Notes from a reading circle discussing Heidegger's concepts of anxiety, signification, obtrusiveness, and the disclosure of the nothing."
+description: "Notes from a reading circle discussing Heidegger's concepts of anxiety, signification, obtrusiveness, and the disclosure of the nothing. (gen. by Gemini)"
 literature:
 ---
 

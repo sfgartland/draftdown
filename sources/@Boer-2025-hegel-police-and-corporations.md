@@ -12,10 +12,13 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Hegel]]
+  - [[Georg Wilhelm Friedrich Hegel]]
   - [[Frank Ruda]]
+  - [[Karin de Boer]]
+  - [[T. M. Knox]]
+  - [[Karl Marx]]
 raw: [[\\@Boer-2025-hegel-police-and-corporations.pdf]]
-description: "Analysis of Hegel's treatment of the police, corporations, and estates in the Philosophy of Right, examining the tension between rational deduction and the phenomenological reality of the market economy."
+description: "Analysis of Hegel's treatment of the police, corporations, and estates in the Philosophy of Right, examining the tension between rational deduction and the phenomenological reality of the market economy. (gen. by Gemini)"
 literature:
 ---
 

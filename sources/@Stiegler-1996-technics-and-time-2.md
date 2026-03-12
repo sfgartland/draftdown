@@ -9,7 +9,6 @@ citation_key: stieglerTechnicsTime22009
 tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social"]
 status: #status/reading
 created: 2025-10-25
-zotero_link: zotero://select/items/0_stieglerTechnicsTime22009
 ---
 
 # Technics and Time, 2: Disorientation

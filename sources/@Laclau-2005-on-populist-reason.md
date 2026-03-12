@@ -9,7 +9,6 @@ citation_key: laclauPopulistReason2005
 tags: [ "#ReMA/coursework", "#philosophy/social", "#post-marxism", "#discourse-theory" ]
 status: #status/paused
 created: 2026-11-08
-zotero_link: zotero://select/items/0_laclauPopulistReason2005
 ---
 
 # Reading notes for On Populist Reason by Ernesto Laclau

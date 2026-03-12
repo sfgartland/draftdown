@@ -12,7 +12,6 @@ status: #status/read
 mentioned_thinkers:
   - [[Hegel]]
 created: 2025-11-22
-zotero_link: zotero://select/items/0_WolffHonneth2024
 ---
 
 # Reading notes for Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms by Ernst Wolff

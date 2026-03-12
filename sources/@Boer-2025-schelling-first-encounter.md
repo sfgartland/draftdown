@@ -12,14 +12,14 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Schelling]]
-  - [[Kant]]
-  - [[Fichte]]
-  - [[Stiegler]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Immanuel Kant]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Bernard Stiegler]]
   - [[Karin de Boer]]
-  - [[Spinoza]]
+  - [[Baruch Spinoza]]
 raw: [[\\@Boer-2025-schelling-first-encounter.pdf]]
-description: "Lecture notes on Schelling's early philosophy, contrasting his Philosophy of Nature with Kantian transcendental idealism and Fichtean subjectivity."
+description: "Lecture notes on Schelling's early philosophy, contrasting his Philosophy of Nature with Kantian transcendental idealism and Fichtean subjectivity. (gen. by Gemini)"
 literature:
 ---
 

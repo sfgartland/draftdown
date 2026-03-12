@@ -2,10 +2,9 @@
 id: 202602171056
 title: "Philosophy of God: Advanced Course"
 created: 2026-02-17
-updated: 
+tags: ["#ReMA/coursework", "#philosophy/god"]
+description: "Overview and schedule for the Advanced Course in Philosophy of God (2026), including key topics and readings from Aristotle to contemporary analytic theology. (gen. by Gemini)"
 ---
-
-# Philosophy of God: Advanced Course
 
 # Philosophy of God: Advanced Course
 

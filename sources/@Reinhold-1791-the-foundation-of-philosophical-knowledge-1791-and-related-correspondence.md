@@ -12,8 +12,7 @@ citation_key: ReinholdKantWeek5and6
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
 status: #status/read
 created: 2025-10-15
-zotero_link: zotero://select/items/0_ReinholdKantWeek5and6
-description: "Reinhold systematizes and seeks a unified foundation for Kantian philosophy by deriving the nature of cognition and the boundaries of metaphysics from a single, self-evident principle of consciousness (gen. by gemini)."
+description: "Reinhold systematizes and seeks a unified foundation for Kantian philosophy by deriving the nature of cognition and the boundaries of metaphysics from a single, self-evident principle of consciousness (gen. by Gemini)."
 mentioned_thinkers:
   - [[Karl Leonhard Reinhold]]
   - [[Immanuel Kant]]

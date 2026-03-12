@@ -11,8 +11,9 @@ citation_key: heideggerKantUndProblem1929
 tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/phenomenology", "#ReMA/Research-Paper/Secondary-Literature", "#research-paper" ]
 status: #status/reading
 created: 2026-03-01
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Immanuel Kant]]
+description: "In-depth reading notes on Heidegger's 'Kant and the Problem of Metaphysics', focusing on §33 and the threefold synthesis (apprehension, reproduction, recognition) as expressions of time. (gen. by Gemini)"
 ---
 
 # Reading notes for Kant Und Das Problem Der Metaphysik by Martin Heidegger

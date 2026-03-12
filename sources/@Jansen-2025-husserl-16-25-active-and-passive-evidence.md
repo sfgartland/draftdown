@@ -12,9 +12,10 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
-  - [[Husserl]]
+  - [[Edmund Husserl]]
+  - [[Julia Jansen]]
 raw: [[\@Jansen-2025-husserl-16-25-active-and-passive-evidence.pdf]]
-description: "Analysis of Husserl's distinction between active and passive evidence, the synthesis of empty intention and fulfillment, and the dynamic teleology of consciousness."
+description: "Analysis of Husserl's distinction between active and passive evidence, the synthesis of empty intention and fulfillment, and the dynamic teleology of consciousness. (gen. by Gemini)"
 literature:
 ---
 

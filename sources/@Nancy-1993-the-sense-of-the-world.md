@@ -11,7 +11,13 @@ citation_key: nancySenseWorld1997
 tags: [ "#philosophy/phenomenology", "#research-paper", "#material-turn" ]
 status: #status/reading
 created: 2026-02-16
-zotero_link: zotero://select/items/0_nancySenseWorld1997
+mentioned_thinkers:
+  - [[Jean-Luc Nancy]]
+  - [[Ludwig Wittgenstein]]
+  - [[Baruch Spinoza]]
+  - [[Immanuel Kant]]
+  - [[Martin Heidegger]]
+description: "Reading notes on Nancy's 'The Sense of the World', exploring the relationship between world, sense, and matter, with reflections on Spinoza, Kant, and Heidegger. (gen. by Gemini)"
 ---
 
 # Reading notes for The Sense of the World by Jean-Luc Nancy

@@ -10,11 +10,15 @@ status: "#status/attended"
 created: 2026-02-19
 upstream: 
 mentioned_thinkers:
-  - [[Fichte]]
-  - [[Schelling]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
   - [[Immanuel Kant]]
+  - [[Karin de Boer]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Friedrich Heinrich Jacobi]]
+  - [[Georg Wilhelm Friedrich Hegel]]
 raw: [  ]
-description: "Seminar on Fichte's Metaphysics, focusing on the deduction of categories."
+description: "Seminar on Fichte's Metaphysics, focusing on the deduction of categories. (gen. by Gemini)"
 citation_key: FichteGrundlageGermanWeek3
 literature:
 ---

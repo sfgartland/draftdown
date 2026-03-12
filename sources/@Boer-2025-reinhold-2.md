@@ -12,12 +12,13 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Reinhold]]
-  - [[Kant]]
-  - [[Hegel]]
-  - [[Schelling]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Immanuel Kant]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Karin de Boer]]
 raw: [[\\@Boer-2025-reinhold-2.pdf]]
-description: "Notes on Reinhold's critique of Kant regarding the derivation of cognitions from concepts and the definition of Tatsache as the differentiation between subject and object."
+description: "Notes on Reinhold's critique of Kant regarding the derivation of cognitions from concepts and the definition of Tatsache as the differentiation between subject and object. (gen. by Gemini)"
 literature:
 ---
 

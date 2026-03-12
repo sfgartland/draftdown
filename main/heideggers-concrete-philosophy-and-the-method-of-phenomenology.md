@@ -7,7 +7,12 @@ tags: ["#philosophy/phenomenology"]
 status: #status/seed
 created: 2026-02-16
 updated: 
-upstream: [[History of the Concept of Time]]
+upstream: [[sources/@Heidegger-1925-history-of-the-concept-of-time-excerpts]]
+mentioned_thinkers:
+  - [[Martin Heidegger]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Immanuel Kant]]
+description: "Reflections on the methodological status of Heidegger's phenomenology, questioning the 'concreteness' of his approach and its relationship to Hegelian and Kantian concepts. (gen. by Gemini)"
 claim: "Heidegger's claim to do concrete philosophy is frail and leads towards post-structuralist engagements with his work"
 ---
 

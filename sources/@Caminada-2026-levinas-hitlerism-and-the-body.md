@@ -11,14 +11,17 @@ status: "#status/attended"
 created: 2026-03-05
 upstream: [[research-seminar-continental-philosophy]]
 mentioned_thinkers:
-  - [[Levinas]]
-  - [[Husserl]]
-  - [[Heidegger]]
-  - [[Cassirer]]
+  - [[Emmanuel Levinas]]
+  - [[Edmund Husserl]]
+  - [[Martin Heidegger]]
+  - [[Ernst Cassirer]]
   - [[Elmer Holenstein]]
   - [[Hermann Cohen]]
+  - [[Hedwig Conrad-Martius]]
+  - [[Theodor Conrad]]
+  - [[Emanuele Caminada]]
 raw: [ [[\@Caminada-2026-levinas-hitlerism-and-the-body.pdf]] ]
-description: "Notes from a seminar on Levinas's 'Reflections on the Philosophy of Hitlerism', analyzing the phenomenological distinction between Leib and Körper, the irreparability of the past, and the political implications of embodiment in relation to Marxism and Hitlerism (gen. by gemini)."
+description: "Seminar notes on Levinas's 'Reflections on the Philosophy of Hitlerism', analyzing the phenomenological distinction between Leib and Körper, the irreparability of the past, and the political implications of embodiment in relation to Marxism and Hitlerism (gen. by Gemini)."
 literature:
 ---
 

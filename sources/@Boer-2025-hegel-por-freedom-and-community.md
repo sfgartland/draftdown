@@ -12,9 +12,10 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Hegel]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Karin de Boer]]
 raw: [[\\@Boer-2025-hegel-por-freedom-and-community.pdf]]
-description: "Lecture notes on Hegel's Philosophy of Right focusing on the progression of freedom through Family, Civil Society, and the State."
+description: "Lecture notes on Hegel's Philosophy of Right focusing on the progression of freedom through Family, Civil Society, and the State. (gen. by Gemini)"
 literature:
 ---
 

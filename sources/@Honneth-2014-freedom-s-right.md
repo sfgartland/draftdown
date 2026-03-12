@@ -18,8 +18,7 @@ mentioned_thinkers:
   - [[Freud]]
   - [[Hans Kelsen]]
 created: 2025-11-25
-zotero_link: zotero://select/items/0_honnethFreedomsRightSocial2014
-description: "This note provides a detailed summary of Axel Honneth's normative reconstruction of the democratic public sphere and the constitutional state, focusing on the interdependence of social freedom across the private, economic, and political domains (gen. by gemini)."
+description: "This note provides a detailed summary of Axel Honneth's normative reconstruction of the democratic public sphere and the constitutional state, focusing on the interdependence of social freedom across the private, economic, and political domains (gen. by Gemini)."
 ---
 # Reading notes for Freedom's Right: The Social Foundations of Democratic Life by Axel Honneth
 

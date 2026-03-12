@@ -14,7 +14,7 @@ upstream: [[lecture-course-husserl-in-context]]
 mentioned_thinkers:
   - [[Husserl]]
 raw: [[\\@Jansen-2025-husserl-modalization-5-15-22-10-25.pdf]]
-description: "Notes from a lecture on Husserl regarding modalization, examining the conditions of possibility for transcendental logic and the interplay between passive and active consciousness."
+description: "Notes from a lecture on Husserl regarding modalization, examining the conditions of possibility for transcendental logic and the interplay between passive and active consciousness. (gen. by Gemini)"
 literature:
 ---
 

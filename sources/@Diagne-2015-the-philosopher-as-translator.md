@@ -11,8 +11,9 @@ citation_key: diagne2015philosopher
 tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/phenomenology", "#philosophy/post-structuralism", "#philosophy/political", "#politi" ]
 status: #status/reading
 created: 2026-03-11
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Souleymane Bachir Diagne]]
+description: "Note on the relationship between concepts and words in Diagne's work. (gen. by Gemini)"
 ---
 
 # Reading notes for The Philosopher as Translator by Souleymane Bachir Diagne

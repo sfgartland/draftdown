@@ -11,8 +11,16 @@ citation_key: merleauponty1964mauss
 tags: [ "#ReMA/coursework", "#philosophy/social" ]
 status: #status/reading
 created: 2026-03-10
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Maurice Merleau-Ponty]]
+  - [[Émile Durkheim]]
+  - [[Lucien Lévy-Bruhl]]
+  - [[Marcel Mauss]]
+  - [[Claude Lévi-Strauss]]
+  - [[Ferdinand de Saussure]]
+  - [[Sigmund Freud]]
+  - [[Nikolai Trubetzkoy]]
+description: "Detailed reading notes on Merleau-Ponty's essay, discussing the transition from Mauss to Lévi-Strauss, the concept of lateral universality, and the relationship between structuralism and phenomenology. (gen. by Gemini)"
 ---
 
 # Reading notes for From Mauss to Levi-Strauss by Maurice Merleau-Ponty

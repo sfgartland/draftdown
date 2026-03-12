@@ -12,12 +12,13 @@ status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]
 mentioned_thinkers:
-  - [[Hegel]]
-  - [[Fries]]
-  - [[Kant]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Jakob Friedrich Fries]]
+  - [[Immanuel Kant]]
   - [[Plato]]
+  - [[Karin de Boer]]
 raw: [[\\@Boer-2025-hegel-pr-preface.pdf]]
-description: "Notes from a lecture on the Preface to Hegel's Philosophy of Right, covering the historical context of 1815-1822, the critique of Fries, and the structure of Ethical Life."
+description: "Notes from a lecture on the Preface to Hegel's Philosophy of Right, covering the historical context of 1815-1822, the critique of Fries, and the structure of Ethical Life. (gen. by Gemini)"
 literature:
 ---
 

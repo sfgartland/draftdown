@@ -11,11 +11,11 @@ citation_key: aristotleAnima2016
 tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: #status/reading
 created: 2026-02-19
-zotero_link: zotero://select/items/0_aristotleAnima2016
-description: "Aristotle explores the soul as the first principle of living things, examining its relationship with the body, the nature of perception and reasoning, and the views of predecessors like Anaxagoras. (gen. by gemini)"
 mentioned_thinkers:
   - [[Aristotle]]
   - [[Anaxagoras]]
+  - [[Plato]]
+description: "Aristotle's primary investigation into the soul as the principle of life, exploring its relationship with the body, the nature of perception, and a critique of predecessors including Plato's theory of motion. (gen. by Gemini)"
 ---
 # Reading notes for De Anima by Aristotle
 

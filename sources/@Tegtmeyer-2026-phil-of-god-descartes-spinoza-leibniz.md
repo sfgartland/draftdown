@@ -21,7 +21,7 @@ mentioned_thinkers:
   - [[Malebranche]]
   - [[Plantinga]]
 raw: [ [[\@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.pdf]] ]
-description: "Lecture notes on Rationalist theology covering Descartes' ontological argument and omniscience, Spinoza's radicalization of substance, and Leibniz's critique and eventual harmony (gen. by gemini)."
+description: "Lecture notes on Rationalist theology covering Descartes' ontological argument and omniscience, Spinoza's radicalization of substance, and Leibniz's critique and eventual harmony (gen. by Gemini)."
 literature:
 ---
 

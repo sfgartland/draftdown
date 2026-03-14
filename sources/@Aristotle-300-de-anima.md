@@ -161,3 +161,50 @@ Q: Is there a sort of infinite regress plausible in Aristotle's conception of ho
 > "It happens 25 rather in this way, in conformity with reason: the actuality of each thing comes about naturally in what has it in potentiality, that is, in its appropriate matter." (Aristotle, 2016, p. 26)
 
 
+
+### Chapter 3
+
+
+What is the form of potentiality with which the faculties all relate to each other. Is it that some are required for the most basic functioning (e.g. touch for the other senses and the nutritive faculty for the pother faculties), but that logically speaking they do not rely on each other; that is, the functioning of the rational faculity does not rely on the way of functioning of the nutritive faculty.
+
+
+### Chapter 4
+
+To say what the activities of the different faculties are, we need to first look to the object of their activity, e.g. what perception is, or what reasoning is, then one can understand the activity of the faculties.
+> "And if one ought to say what each of these is, for example, what the intellective or perceptual or nutritive faculty is, then one should first say what reasoning is and what perceiving is, since actualities and actions are prior in account to potentialities" (Aristotle, 2016, p. 28)
+
+
+Q: Is Aristotle here claiming that the nutritive soul is the first aspect of the soul, and to understand the others we must also fully understand this part?
+>"This is both the first and most common capacity of the soul, 25 in virtue of which living belongs to all living things, a capacity whose functions are generating and making use of nutrition." (Aristotle, 2016, p. 29)
+
+
+The argument about reproduction as a way to reach towards the infinite/everlasting and divine.
+> "is this: to make another such as itself, an animal an animal and a plant a plant, so that it may, insofar as it is able, partake of the everlasting and the divine. For that is 415b what everything desires, and for the sake of that everything does whatever it does in accordance with nature. 'That for the sake of which' is spoken of in two ways: that on account of which and that for which.) Since, then, these things are incapable of sharing in the everlasting and the divine by existing continuously (because among perishable things nothing can remain the same and one in number), each has a share insofar as it is able to partake in this, 5 some more and some less, and remains not itself but such as it is, not one in number but one in form." (Aristotle, 2016, p. 29)
+
+Threefold cause: substance(endurance), cause of motion, and cause as for the sake of which.
+> "The soul is the cause and principle of the living body. As these things are spoken of in many ways, so the soul is spoken of as a cause in the three of the ways delineated: for the soul is a cause as IO the source of motion, as that for the sake of which, and as the substance of ensouled bodies." (Aristotle, 2016, p. 29)
+
+
+Argument for soul as substantial cause: because the being of living things is to alive, and the soul is the principle of being alive.
+> "That it is a cause as substance is clear: for substance is the cause of being for all things, and living is being for living things, while the cause and principle of living is the soul. Further, actuality is the organization (logos) of that which is potentially." (Aristotle, 2016, p. 29)
+
+
+Argument for the soul as teleological cause:
+> "It is evident that the soul is a cause as that for the sake of which: 15 just as reason acts for the sake of something, in the same way nature does so as well; and this is its end. And in living beings the soul is naturally such a thing.18 For all ensouled bodies are organs of the soul-just as it is for the bodies of animals, so is it for the bodies of plants-since they are for the sake of the soul." (Aristotle, 2016, p. 29)
+
+Q: I don't quite get this distinction between _for_ the sake of which and on _account_ of which: #followup
+> "'That 20 for the sake of which' is spoken of in two ways: that on account of which and that for which." (Aristotle, 2016, p. 29)
+
+
+This stuff about a limit to growth in living things implying a logos is interesting. What exactly does he mean by logos here? #followup
+> "It is, however, a sort of co-cause, and most surely not a cause without qualification; the cause is, rather, the 15 soul. For fire's growth is without limit, so long as there is some thing combustible. By contrast, for all things naturally consti tuted, there is a limit and an organization (logos) of both size and growth. These things belong to the soul, and not to fire, and to the organization (logos) rather than to the matter." (Aristotle, 2016, p. 30)
+
+What is meant by co-incidentally here, why doesn't relative equal co-incidental as in non-essential? #followup
+> "Since nothing which does not partake of life is nourished, what is nourished would be the ensouled body, insofar as it is ens- IO ouled, with the result that nourishment is relative-and not co-incidentally-to what is ensouled." (Aristotle, 2016, p. 31)
+
+
+I don't quite get the point of this distinction? #followup
+> "There is a difference, however, between being nourishment and being able to produce growth in something. For insofar as an ensouled thing is a particular quantity, something is capable of producing growth in it, while insofar as it is some this and a substance, something is nourishment for it. **For what is ensouled preserves its substance and exists as long as it is nourished; and it is capable of generating not the very thing which is nourished, but 15 rather something like what is nourished, since its substance already exists and nothing generates itself, but rather preserves itself.**" (Aristotle, 2016, p. 31)
+
+
+

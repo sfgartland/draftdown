@@ -78,6 +78,8 @@ Published in 1964, "the title of the paper" by "Joe Travolta" outlined the theor
 
 # To be integrated
 
+**The difference between my claim of the spatializing of time is not the same as the similar claim from the metaphysical traditions which many 20th century philosophers were critical. Their critique is of a metaphysical concept of time as accessed through philosophical reflection. While my idea is not about some account of time accessed through reflection, but rather the actual existence and _experience_ of time! That is, that we experience time in a partially spatialized manner.**
+
 - Stiegler sees technics as time arrested in space, e.g. the temporal becoming of an experience leading up to the creation of the hammer is arrested in the spatial existence of the hammer. (I guess it is arrested in the sense that technics is defined as organized _inorganic_ matter, i.e. it is dead and does not have its own temporal horizon) #todo
 
 

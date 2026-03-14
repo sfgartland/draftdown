@@ -2,7 +2,7 @@
 # Files listed here will be processed by template_watcher.py on every save.
 
 [watcher]
-debounce_seconds = 0.5
+debounce_seconds = 5
 watch_directory = "."
 
 [templates]
@@ -10,4 +10,6 @@ watch_directory = "."
 whitelist = [
     "index.md",
     "sources/authors/*",
+    "inbox/todo_test.md",
+    "projects/Research Paper/Research Paper MOC.md",
 ]

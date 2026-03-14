@@ -9,6 +9,7 @@ import time
 import subprocess
 import glob
 import bibtexparser
+import inspect
 
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
@@ -24,9 +25,9 @@ DEPLOY_SCRIPT = os.path.join(VAULT_ROOT, "../quartz/deploy.py")
 
 
 # Regex: matches <!--_start: script.py [arg1 arg2 ...]-->...<!--_end-->
-# Group 1: full start marker, Group 2: everything after "_start: ", Group 3: end marker
+# Group 1: full start marker, Group 2: script + args, Group 3: block content, Group 4: end marker
 TEMPLATE_RE = re.compile(
-    r"(<!--_start:\s*(.+?)-->)[\s\S]*?(<!--_end-->)",
+    r"(<!--_start:\s*(.+?)-->)([\s\S]*?)(<!--_end-->)",
     re.MULTILINE,
 )
 
@@ -165,7 +166,7 @@ def resolve_script_path(raw_script: str, file_dir: str) -> str | None:
     return None
 
 
-def execute_template_script(script_path: str, args: list[str], caller_filepath: str | None = None) -> str:
+def execute_template_script(script_path: str, args: list[str], caller_filepath: str | None = None, block_content: str | None = None) -> str:
     """
     Dynamically loads a Python script and calls its render(*args) function.
     The template_scripts directory is added to sys.path so scripts can do
@@ -199,7 +200,20 @@ def execute_template_script(script_path: str, args: list[str], caller_filepath: 
         if not hasattr(module, "render"):
             return f"<!-- template error: {os.path.basename(script_path)} has no render() function -->"
 
-        result = module.render(*args, caller_filepath=caller_filepath)
+        # Dynamically determine arguments supported by the render() function
+        sig = inspect.signature(module.render)
+        params = sig.parameters
+        
+        kwargs = {}
+        # Only pass caller_filepath if it's in the signature or if the function takes **kwargs
+        if "caller_filepath" in params or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            kwargs["caller_filepath"] = caller_filepath
+            
+        # Only pass block_content if it's in the signature or if the function takes **kwargs
+        if "block_content" in params or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            kwargs["block_content"] = block_content
+
+        result = module.render(*args, **kwargs)
         return str(result).strip()
 
     except Exception as e:
@@ -220,7 +234,8 @@ def process_file(filepath: str):
     def replacer(match):
         start_marker = match.group(1)
         raw_content = match.group(2).strip()  # e.g. "followup.py" or "tags.py todo followup"
-        end_marker = match.group(3)
+        block_content = match.group(3)
+        end_marker = match.group(4)
 
         # Split into script name + optional args (respects quoting)
         try:
@@ -242,7 +257,7 @@ def process_file(filepath: str):
                 f"{end_marker}"
             )
 
-        output = execute_template_script(script_path, args, caller_filepath=filepath)
+        output = execute_template_script(script_path, args, caller_filepath=filepath, block_content=block_content)
         return f"{start_marker}\n{output}\n{end_marker}"
 
     new_content = TEMPLATE_RE.sub(replacer, content)

@@ -9,27 +9,27 @@
 
  
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/rambling-draft-2026-03-07.md|Rambling-draft-2026-03-07]] (2026-03-08)
-- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-03-08)
-- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-01-31)
+- [[projects/Research Paper/rambling-draft-2026-03-07.md|Rambling-draft-2026-03-07]] (2026-03-14)
+- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-03-12)
+- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-03-12)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Diagne-2015-the-philosopher-as-translator.md|The Philosopher as Translator]] (by Souleymane Bachir Diagne) (2026-03-11)
-- [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-11)
-- [[sources/@Vater-1978-introduction.md|Introduction]] (by Michael Vater) (2026-03-11)
-- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) (2026-03-11)
-- [[sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md|From Mauss to Levi-Strauss]] (by Maurice Merleau-Ponty) (2026-03-11)
+- [[sources/@Norman-2004-schelling-and-nietzsche-willing-and-time.md|Schelling and Nietzsche: Willing and Time]] (by Judith Norman) (2026-03-14)
+- [[sources/@Michaelsen-2020-auto-affection-and-the-curvature-of-spacetime.md|Auto-Affection and the Curvature of Spacetime: Derrida Reading Heidegger Reading Kant]] (by Cathrine Bjørnholt Michaelsen) (2026-03-14)
+- [[sources/@Desmond-2004-religion-and-the-poverty-of-philosophy.md|Religion and the Poverty of Philosophy]] (by William Desmond) (2026-03-14)
+- [[sources/@Derrida-2016-of-grammatology.md|Of Grammatology]] (by Jacques Derrida) (2026-03-14)
+- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-14)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Névot-2026-presentation-at-raadzaal-hiw.md|Presentation at Raadzaal, HIW]] (by Aurélie Névot) [mentioned_thinkers:] (2026-03-11)
-- [[sources/@Boer-2026-session-with-luis-garcia.md|Session with Luis Garcia]] (by Karin de Boer) [research-seminar-early-reception-of-kant] (2026-03-11)
-- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (by Henning Tegtmeyer) [projects/philosophy-of-god-advanced-course] (2026-03-11)
-- [[sources/@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.md|Phil of God: Descartes, Spinoza, Leibniz]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
-- [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-10)
+- [[sources/@DerridaReadingCircle-2026.md|Of Grammatology first chapter]] (by DerridaReadingCircle) [mentioned_thinkers:] (2026-03-14)
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (by Henning Tegtmeyer) [projects/philosophy-of-god-advanced-course] (2026-03-14)
+- [[sources/@Opsomer-2026-de-anima-ii-3-4.md|De Anima II.3-4]] (by Jan Opsomer) [admin/KU Leuven Courses/lecture-course-de-anima] (2026-03-14)
+- [[sources/@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.md|Phil of God: Descartes, Spinoza, Leibniz]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-14)
+- [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-03-14)
 <!--_end-->
 
 ## To read
@@ -92,6 +92,11 @@
 - [[sources/@Opsomer-2026-de-anima-i-3-5.md]]
 
   > (#todo fix this chapter division)
+
+
+- [[sources/@Opsomer-2026-de-anima-ii-3-4.md]]
+
+  > The definable aspect of an animal is its soul, that is, it is its _logos_. (Does this answer one of my questions on logos from my reading notes #todo)
 
 
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
@@ -194,6 +199,15 @@
   > Read the stuff around 5:25 about the transcendental synthesis and the a transcendental #todo
 
 
+- [[sources/@Michaelsen-2020-auto-affection-and-the-curvature-of-spacetime.md]]
+
+  > Q: What is the connection between passivity/activity and the idea of an origin? #followup
+
+  > #followup on exactly what this entails!
+
+  > #followup read up on Kant's argument in this _refutation_
+
+
 - [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md]]
 
   > Q: Who was Lessing who was a big inspiration for Fichte and Hegel, esp. on itnegrating Lutherian faith with enligthenment thought? #followup
@@ -210,6 +224,14 @@
   > Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
 
   > Q: How can the soul be a substance but still _belong_ to the body? #followup
+
+  > Q: I don't quite get this distinction between _for_ the sake of which and on _account_ of which: #followup
+
+  > This stuff about a limit to growth in living things implying a logos is interesting. What exactly does he mean by logos here? #followup
+
+  > What is meant by co-incidentally here, why doesn't relative equal co-incidental as in non-essential? #followup
+
+  > I don't quite get the point of this distinction? #followup
 
 
 - [[sources/@Opsomer-2026-de-anima-i-3-5.md]]
@@ -240,9 +262,9 @@
   > Q: Is Aristotle here saying that the soul is the first actuality capable of recieiving forms such as health and knowledge? #followup
 
 
-- [[sources/@DerridaReadingGroup-2026-derridareadinggroup-reading-circle-chapter-2-of-of-gramatology.md]]
+- [[sources/@Opsomer-2026-de-anima-ii-3-4.md]]
 
-  > Writing is the meeting of two absences: the author and the referent. The necessity of the author here (or better translation: the penholder) is interesting given the deconstruction of the subject and the refusal of a closed totality that encapsulates its meaning. Can we here understand the author as what confers unity to an manifold here? It is what unifies a set of signs into a meaningful text. #followup
+  > Q: Is there a reference to an idea of nous or logos here where what is known itself is what is capable of being known in the first place? #followup
 
 
 - [[sources/@Boer-2026-fichte-grundlage-part-1.md]]
@@ -314,13 +336,9 @@
   > (Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
 
 
-- [[sources/@Névot-2026-presentation-at-raadzaal-hiw.md]]
+- [[sources/@DerridaReadingCircle-2026.md]]
 
-  > Descola effqces Strauss functional structuralism for a egoism through his shift ... #followup
-
-  > Does Descola reduce the body to the körper and not the Leib, this making it a realist and not idealist Account? #followup it this lacks any transcendental aspect, how does this relate to the above shift way from Strauss's functionalism?
-
-  > Chinese thought appear as a transcendental phenomenology, specifically the post 60s phenomenology they effeace the transcendental ego for thought processes. (Who are the western thinkers here and how does Descola relate to this #followup )
+  > Writing is the meeting of two absences: the author and the referent. The necessity of the author here (or better translation: the penholder) is interesting given the deconstruction of the subject and the refusal of a closed totality that encapsulates its meaning. Can we here understand the author as what confers unity to an manifold here? It is what unifies a set of signs into a meaningful text. #followup
 
 
 - [[sources/@Aquinas-1274-summa-theologica.md]]
@@ -340,10 +358,6 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Friday, Mar 13**
-- **13:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula MSI1.00.0014)
-- **15:00**: De Anima II.3-4 cite key: @[opsomer2026da4] (@ aula C HIW1.00.0016)
-
 **Monday, Mar 16**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
@@ -352,7 +366,15 @@
 - **12:00**: Transcendental Philosophy (Kant) cite key: @[tegtmeyer2026kant] (@ aula PI.00.0038)
 - **16:00**: Schelling (Part 1) cite key: @[resem_deboer_schelling_1] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
 
+**Friday, Mar 20**
+- **13:00**: De Anima II.5 cite key: @[opsomer2026da5] (@ aula MSI1.00.0014)
+- **15:00**: De Anima II.5 cite key: @[opsomer2026da5] (@ aula C HIW1.00.0016)
+
 ### Previous Classes (Last 7 Days)
+
+**Friday, Mar 13**
+- **15:00**: De Anima II.3-4 [[@Opsomer-2026-de-anima-ii-3-4]] (@ aula C HIW1.00.0016)
+- **13:00**: De Anima II.3-4 [[@Opsomer-2026-de-anima-ii-3-4]] (@ aula MSI1.00.0014)
 
 **Wednesday, Mar 11**
 - **16:00**: Session with Luis Garcia [[@Boer-2026-session-with-luis-garcia]] (@ leslokaal N HIW1.01.0020)
@@ -361,10 +383,6 @@
 
 **Monday, Mar 09**
 - **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-
-**Friday, Mar 06**
-- **15:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula C HIW1.00.0016)
-- **13:00**: De Anima II.1-2 [[@Opsomer-2026-de-anima-ii-1-2]] (@ aula MSI1.00.0014)
 <!--_end-->
 
  

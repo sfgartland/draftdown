@@ -17,8 +17,8 @@ description: "Entity file for Jacques Derrida, founder of deconstruction. (gen. 
 <!--_start: lecturer_notes.py-->
 ### mentioned_thinkers:, Jacques Derrida
 
-- [[sources/@DerridaReadingCircle-2026-of-grammatology-first-chapter.md|Of Grammatology first chapter]] (2026-02-19) | #status/attended
-  > Notes from a reading circle on Derrida's 'Of Grammatology' Chapter 1, discussing the relationship between writing, Judaism, and Christianity. (gen. by Gemini)
+- [[sources/@DerridaReadingCircle-2026.md|Of Grammatology first chapter]] (2026-02-19) | #status/attended
+  > literature:
 <!--_end-->
 
 # Bibliography

@@ -13,6 +13,10 @@ description: "Entity file for Jan Opsomer. (gen. by Gemini)"
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### admin/KU Leuven Courses/lecture-course-de-anima
+
+- [[sources/@Opsomer-2026-de-anima-ii-3-4.md|De Anima II.3-4]] (2026-03-13) | #status/attended
+
 ### lecture-course-de-anima
 
 - [[sources/@Opsomer-2026-de-anima-ii-1-2.md|De Anima II.1-2]] (2026-03-06) | #status/attended

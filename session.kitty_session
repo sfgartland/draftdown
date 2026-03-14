@@ -1,0 +1,34 @@
+new_tab Derrida
+layout horizontal
+cd ~/Study/_Zettlekasten
+launch nu
+
+
+new_tab Research Paper
+layout horizontal
+cd ~/Study/_Zettlekasten
+launch nu
+
+
+new_tab Schelling
+layout horizontal
+cd ~/Study/_Zettlekasten
+launch nu
+
+
+new_tab Gemini
+layout horizontal
+cd ~/Study/_Zettlekasten
+launch nu
+launch gemini
+
+
+new_tab Git and config
+layout horizontal
+launch nu
+launch lg
+
+new_tab Caminada class
+layout horizontal
+launch nu
+

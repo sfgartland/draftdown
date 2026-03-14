@@ -13,16 +13,20 @@ upstream:
 mentioned_thinkers:
   - [[Jacques Derrida]]
 raw: [  ]
-description: "Notes from a reading circle on Derrida's 'Of Grammatology' Chapter 1, discussing the relationship between writing, Judaism, and Christianity. (gen. by Gemini)"
+description:
 literature:
 ---
 
-# Of Grammatology first chapter by DerridaReadingCircle
+# Of Grammatology reading circle
 
-
+## 2026-02-19 -- Chapter 1
 Judaism is built on the dead letter while Christianity is a lived experience
 
 The Jewish tradition have codes instead of a enclosed book, which is much closer to what Derrida means that e.g. the bible is.
+
+
+## 2026-03-01 -- Chapter 2
+Writing is the meeting of two absences: the author and the referent. The necessity of the author here (or better translation: the penholder) is interesting given the deconstruction of the subject and the refusal of a closed totality that encapsulates its meaning. Can we here understand the author as what confers unity to an manifold here? It is what unifies a set of signs into a meaningful text. #followup
 
 
 

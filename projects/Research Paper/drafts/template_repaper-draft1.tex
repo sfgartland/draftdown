@@ -1,0 +1,229 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+\documentclass[
+  12pt
+  ]{article} % Should I change this to use apa7?
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{color}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes} % Adds support for quotation?
+
+\usepackage{noindentafter}
+\NoIndentAfterEnv{quote}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{quote}{\small}
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={$title$},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+
+% \usepackage{xcharter} % Sets font to a nice one
+% \usepackage{ebgaramond}
+
+% \usepackage{newtxtext} % Sets times new roman as the font
+% \usepackage{newtxmath} % Sets times new roman as the font
+\usepackage[normalem]{ulem} % strikeout support
+
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+%Fix section spacing
+% \usepackage[compact]{titlesec}
+
+
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{%  the preset of fancyhdr
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[L]{$date$}
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{$course$}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+% \usepackage[style=apa,backend=biber]{biblatex}
+% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
+% \addbibresource{/home/sfgartland/windows/Users/sfgar/Documents/Study/_KU Leuven/KU Leuven Classes Notes/Lec - Husserl in Context/Essay Drafts/second attempt/husserl_final_essay.bib}
+
+% \DeclareFieldFormat{shorthandintro}{%
+%   \mkbibparens{henceforth, #1}%
+% }
+
+\usepackage{fancyvrb}
+\VerbatimFootnotes % allow verbatim text in footnotes
+
+% Make links footnotes instead of hotlinks:
+% \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\usepackage{csquotes}
+
+
+\usepackage{epigraph}
+\setlength\epigraphwidth{0.4\textwidth}
+\setlength\epigraphrule{0pt}
+
+
+
+\pagestyle{empty}
+\pagenumbering{gobble}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep}
+\setlist[enumerate]{nosep}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+\begin{document}
+
+
+\begin{tikzpicture}[remember picture,overlay]
+
+\node[anchor=north west, text width=\textwidth, align=left, black] at ([xshift=1.5cm,yshift=-4cm]current page.north west) {
+    {\fontsize{22pt}{24pt}\selectfont\bfseries \thetitle}
+};
+
+
+\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-7cm]current page.north west){
+    {\fontsize{12pt}{10pt}\selectfont \theauthor}
+};
+
+
+\end{tikzpicture}
+
+
+% Main paragraph at bottom-right position
+\vfill
+\begin{flushright}
+\begin{minipage}{0.85\textwidth}
+\setstretch{1.2}
+\setlength\parskip{0pt}
+\setlength\parskip{15pt} % Your desired space
+{
+% $abstract$
+
+\textbf{Note:} \emph{This is obviously the first attempt at a
+draft with no revisions made. The details of the writing and its
+precision is not in a state worthy of feedback, but I would like some
+feedback on the more general following questions:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  I've attempted to write a phenomenological description of an everyday
+  example to give an initial motivation to my research question. I might
+  rewrite the specific example (any ideas?), but I wonder if this
+  general idea of a concrete relatable phen. description works well in
+  the thesis format?
+\item
+  Does the logical structure of the table-of-contents and the current
+  body given to it make sense? I'm guessing it is hard to evaluate at
+  this point as the content is not actually there, but some general
+  pointers would be appreciated?
+\item
+  Finally, Does the general formulation of the problem at hand -- I
+  guess only fully treated in the abstract at this moment -- make sense?
+  If not, what makes it unclear?
+\end{enumerate}
+
+(Also, the abstract is simply a placeholder for the introduction copied
+from the Grad. Conf. submission.)
+}
+\end{minipage}
+\end{flushright}
+
+\vspace{1.5cm}
+
+{\fontsize{10pt}{12pt}\selectfont
+\noindent
+\begin{minipage}[t]{0.5\textwidth}
+    \centering
+    % Førsteårssatsningen ved IFIKK -- UiO 
+    % Here I can add a small text to the bottom of front page
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\textwidth}
+    \centering
+    \thedate
+\end{minipage}
+}
+
+\clearpage
+
+
+% \vspace{\fill}
+
+% \emph{LLM er benyttet for å korrigere setningsstruktur og grammatikk i
+% seksjonene "Executive Summary" og "Hvordan hjelper NotebookLM oss å se
+% FoU-ene i sammenheng?" med sikte på å forbedre lesbarhet. LLM's er også benyttet for å generer latex kode for dokumentstilen og forsidebilde.}
+
+
+% \newpage
+
+\tableofcontents
+\thispagestyle{empty}
+
+\clearpage
+
+
+\pagestyle{plain}
+% \setcounter{page}{1}
+\pagenumbering{arabic}
+
+
+\begin{center}
+	{\large \thetitle \par}
+
+	\vskip 1em
+\end{center}
+
+
+$body$
+
+\newpage
+% \printshorthands
+% \printbibliography[title={Bibliography}]
+
+\end{document}

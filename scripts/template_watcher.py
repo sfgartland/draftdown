@@ -140,6 +140,12 @@ def get_debounce_seconds() -> float:
     return float(cfg.get("watcher", {}).get("debounce_seconds", 0.5))
 
 
+def is_quartz_enabled() -> bool:
+    """Checks if quartz deployment is enabled in the config."""
+    cfg = get_config()
+    return cfg.get("watcher", {}).get("enable_quartz", True)
+
+
 def resolve_script_path(raw_script: str, file_dir: str) -> str | None:
     """
     Resolve a script path using two strategies:
@@ -419,6 +425,9 @@ _deploy_process: subprocess.Popen | None = None
 
 def _trigger_deploy():
     """Start a new deployment, cancelling any currently running one."""
+    if not is_quartz_enabled():
+        return
+        
     global _deploy_process
     if not os.path.exists(DEPLOY_SCRIPT):
         return

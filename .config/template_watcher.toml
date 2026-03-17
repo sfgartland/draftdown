@@ -4,6 +4,7 @@
 [watcher]
 debounce_seconds = 5
 watch_directory = "."
+enable_quartz = false
 
 [templates]
 # List of markdown files to process (relative to vault root)

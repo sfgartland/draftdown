@@ -72,6 +72,7 @@ We do not need to understand nature as _produced_ by mind in order to explain ho
 
 The last sentence does confuse me a bit however. Schelling appear to say that our capacity for intuition cannot recieve itself or any higher form. Is there then a hierarchy at play in nature? #followup
 > "For, inasmuch as all thinking ultimately comes down to a producing and reproducing, there is nothing impossible in the thought that the same activity by which nature reproduces itself anew in each successive phase, is reproductive in thought only through the medium of the organism (in roughly the same manner in which nature, which exists independently of light, **is really created immaterially, and as it were for a second time, through the effect and play of light**). **It is natural, however, that what constitutes the limit of our faculty of intuition no longer falls within the sphere of our intuition itself**." (Schelling, 2004, p. 4)
+**Comment upon review 2026-03-18:** Here the idea of differences in _Potenz_ reappears from earlier in the semester. Was this also Schelling or was it Fichte? The general idea being that a Potenz can only encompass lower other Potenz's.
 
 
 ### §.3. Philosophy of Nature is Speculative Physics

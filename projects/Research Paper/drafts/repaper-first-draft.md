@@ -63,6 +63,8 @@ Integrate: As will become evident, Stiegler's theoretical framework will not onl
 
 ### 1.2 General introduction to the philosophy of Stiegler
 
+**An idea here would be to use Stiegler's intial discussion of the emergence of the human being to introduce the basic ideas of this theory, then further support the novelty of the internet by trying to bridge the account to the current experience of the internet**
+
 To be written:
 
 Here I will need to cover:

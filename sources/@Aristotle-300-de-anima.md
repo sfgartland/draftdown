@@ -207,4 +207,16 @@ I don't quite get the point of this distinction? #followup
 > "There is a difference, however, between being nourishment and being able to produce growth in something. For insofar as an ensouled thing is a particular quantity, something is capable of producing growth in it, while insofar as it is some this and a substance, something is nourishment for it. **For what is ensouled preserves its substance and exists as long as it is nourished; and it is capable of generating not the very thing which is nourished, but 15 rather something like what is nourished, since its substance already exists and nothing generates itself, but rather preserves itself.**" (Aristotle, 2016, p. 31)
 
 
+### Chapter 5
+
+> "Perception arises in both being moved and being affected, just as was said; for it seems to be a kind of 417a alteration." (Aristotle, 2016, p. 32)
+
+
+Aristotle asks why we can't percieve the senses themselves, and why they cannot generate their own percetions without an external object. **Based on this fact it is supposed to be evident that the perceptual faculty is only potential and not actual.** (417a)
+
+
+There was a long discussion of the different senses of potentiality and actuality which I should look back upon. #followup
+
+> "Actually perceiving is spoken of in a way similar to contemplation. **But there is a difference: what is capable 20 of producing this actuality, the object of sight and hearing and so on for the remaining objects of perception, is external**. The reason is that actual perception is of particulars, whereas knowledge is of universals, which are in a sense in the soul itself." (Aristotle, 2016, p. 34)
+
 

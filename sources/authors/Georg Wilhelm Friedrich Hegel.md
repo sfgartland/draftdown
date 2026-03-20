@@ -21,4 +21,5 @@ description: "Entity file for Georg Wilhelm Friedrich Hegel, major figure in Ger
 # Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Hegel-2012-elements-of-the-philosophy-of-right.md|Elements of the Philosophy of Right]] (Book) (2012)
+- [[sources/@Hegel-1830-enzyklopadie-iii.md|Enzyklopädie Der Philosophischen Wissenschaften Im Grundrisse (1830). Dritter Teil: Die Philosophie Des Geistes]] (Book) (1830)
 <!--_end-->

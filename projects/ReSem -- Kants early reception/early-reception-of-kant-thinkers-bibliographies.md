@@ -1,6 +1,16 @@
 ---
 id: 202603171255
 title: "Early Reception of Kant -- Thinkers Bibliographies"
+mentioned_thinkers:
+  - [[Immanuel Kant]]
+  - [[Karl Leonhard Reinhold]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Baruch Spinoza]]
+  - [[Plato]]
+  - [[Giordano Bruno]]
+description: "Bibliographies and key works of major figures in the early reception of Kantian philosophy. (gen. by Gemini)"
 created: 2026-03-17
 updated: 
 tags: []
@@ -66,6 +76,8 @@ tags: []
 
 ## [[F.W.J. Schelling]]
 
+### Early Phase & *Naturphilosophie* (1795–1799)
+
 * **Of the I as Principle of Philosophy or on the Unconditioned in Human Knowledge (1795)**
     Written during his early Fichtean phase, this essay argues that the absolute ego—rather than any objective thing-in-itself—is the unconditioned ground of all human knowledge and reality. 
 
@@ -75,14 +87,28 @@ tags: []
 * **Ideas for a Philosophy of Nature (1797)**
     This text marks the beginning of his influential *Naturphilosophie*. In it, he argues against purely mechanistic views of the universe, positing instead that nature is "visible spirit" and spirit is "invisible nature."
 
+* **On the World Soul (1798)**
+    Expanding on his philosophy of nature, Schelling proposes a universal organizing principle (a "world soul") that unites organic and inorganic nature. This work was massively influential on the Romantic science and literature of the era.
+
+* **First Outline of a System of the Philosophy of Nature (1799)**
+    A foundational and highly systematic text for his *Naturphilosophie*. Here, Schelling famously distinguishes between nature as active, unconditioned productivity (*natura naturans*) and nature as a static, conditioned product (*natura naturata*).
+
+
+### Philosophy of Identity & Aesthetics (1800–1803)
+
 * **System of Transcendental Idealism (1800)**
     Considered the magnum opus of his early career, this work synthesizes Fichte's subjective idealism with Schelling's own objective philosophy of nature. It famously concludes that art and aesthetic intuition are the ultimate culmination of philosophy.
 
+* **Presentation of My System of Philosophy (1801)**
+    This is the definitive text that launched his "Philosophy of Identity." Here, he formally breaks away from Fichte by arguing that the Absolute is the total, indistinguishable indifference of Subject and Object (the ideal and the real).
+
 * **Bruno, or On the Natural and the Divine Principle of Things (1802)**
-    Written as a Platonic dialogue, this work explores his "Philosophy of Identity." Heavily influenced by Spinoza and Giordano Bruno, Schelling argues for the absolute, indistinguishable unity of the ideal and the real within the Absolute.
+    Written as a Platonic dialogue, this work further explores his Philosophy of Identity. Heavily influenced by Spinoza and Giordano Bruno, Schelling argues for the absolute unity of the ideal and the real within the Absolute.
 
 * **The Philosophy of Art (Produced 1802–1803; Posthumously published 1859)**
     Derived from his lecture notes, this text elevates aesthetics to the absolute pinnacle of human understanding. Schelling argues that art is the only true, eternal "organon" (instrument) and document of philosophy.
+
+### Middle Period & Late Philosophy (1809–1854)
 
 * **Philosophical Inquiries into the Essence of Human Freedom (1809)**
     A pivotal, highly influential work marking his middle period, often called the *Freiheitsschrift*. It tackles the problem of evil and human freedom by introducing the concept of a dark, irrational "ground" that exists within God but is not God himself.
@@ -92,7 +118,6 @@ tags: []
 
 * **Philosophy of Mythology and Philosophy of Revelation (Produced 1841–1854; Posthumously published 1856–1858)**
     Derived from his late Berlin lectures, these works define his final "Positive Philosophy." He critiques purely rationalistic ("negative") philosophy and interprets world mythologies and Christian revelation as necessary, historical stages in God's actualization in the world.
-
 
 ---
 

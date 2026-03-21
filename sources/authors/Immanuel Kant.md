@@ -20,6 +20,11 @@ description: "Entity file for Immanuel Kant, central figure in modern philosophy
 - [[sources/@Unknown-2025-transition-from-negative-to-positive-philosophy-in-schelling.md|Transition from Negative to Positive Philosophy in Schelling]] (2025-11-22) | #status/attended
   > Conference notes on Schelling's transition from negative to positive philosophy, exploring the myth of the given, the relation between 'what' and 'that', and the role of the individual will. (gen. by Gemini)
 
+### ReSem – Early Reception of Kant
+
+- [[sources/@Boer-2026-schelling-part-1.md|Schelling (Part 1)]] (2026-03-18) | #status/attended
+  > Lecture notes on Schelling's transcendental philosophy and his relationship with Fichte and Kant. (gen. by Gemini)
+
 ### lecture-course-husserl-in-context
 
 - [[sources/@Jansen-2025-husserl-in-context-15-10-25.md|Husserl in Context (15-10-25)]] (2025-10-15) | #status/attended
@@ -47,6 +52,11 @@ description: "Entity file for Immanuel Kant, central figure in modern philosophy
 
 - [[sources/@Boer-2026-metaphysics-and-modern-philosophy-fichte-s-deduction-of-categories.md|Metaphysics and Modern Philosophy: Fichte's Deduction of Categories]] (2026-02-19) | #status/attended
   > Seminar on Fichte's Metaphysics, focusing on the deduction of categories. (gen. by Gemini)
+
+### projects/philosophy-of-god-advanced-course
+
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (2026-03-11) | #status/attended
+  > Readings: Blaise Pascal, Pensées; W. Desmond, Religion and the Poverty of Philosophy (gen. by Gemini)
 
 ### research-seminar-early-reception-of-kant
 

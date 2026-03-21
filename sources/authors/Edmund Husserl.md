@@ -14,6 +14,11 @@ description: "Entity file for Edmund Husserl, the founder of phenomenology. (gen
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### admin/KU Leuven Courses/research-seminar-continental-philosophy
+
+- [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (2026-03-18) | #status/attended
+  > Lecture notes on Levinas's 'Meaning and Sense', exploring themes of ethics, alterity, and the critique of Platonism. (gen. by Gemini)
+
 ### lecture-course-husserl-in-context
 
 - [[sources/@Jansen-2025-husserl-in-context-passive-synthesis-and-habit.md|Husserl in Context: Passive Synthesis and Habit]] (2025-11-26) | #status/attended

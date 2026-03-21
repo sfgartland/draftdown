@@ -18,6 +18,11 @@ description: "Entity file for Baruch Spinoza. (gen. by Gemini)"
 - [[sources/@Tegtmeyer-2026-phil-of-god-descartes-spinoza-leibniz.md|Phil of God: Descartes, Spinoza, Leibniz]] (2026-03-04) | #status/attended
   > Lecture notes on Rationalist theology covering Descartes' ontological argument and omniscience, Spinoza's radicalization of substance, and Leibniz's critique and eventual harmony (gen. by Gemini).
 
+### projects/philosophy-of-god-advanced-course
+
+- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (2026-03-11) | #status/attended
+  > Readings: Blaise Pascal, Pensées; W. Desmond, Religion and the Poverty of Philosophy (gen. by Gemini)
+
 ### research-seminar-early-reception-of-kant
 
 - [[sources/@Boer-2026-schelling-and-fichte-dialectics-and-potentiality.md|Schelling and Fichte: Dialectics and Potentiality]] (2026-02-12) | #status/attended

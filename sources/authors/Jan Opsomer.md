@@ -13,9 +13,15 @@ description: "Entity file for Jan Opsomer. (gen. by Gemini)"
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### Advanced Course in Ancient Philosophy
+
+- [[sources/@Opsomer-2026-de-anima-ii-5.md|De Anima II.5]] (2026-03-20) | #status/attended
+  > Lecture notes on Aristotle's 'De Anima' Book II, chapters 3-5, exploring the common account of the soul and its faculties. (gen. by Gemini)
+
 ### admin/KU Leuven Courses/lecture-course-de-anima
 
 - [[sources/@Opsomer-2026-de-anima-ii-3-4.md|De Anima II.3-4]] (2026-03-13) | #status/attended
+  > Lecture notes on Aristotle's 'De Anima' Book II, chapters 2-4, discussing the definition of the soul and its faculties. (gen. by Gemini)
 
 ### lecture-course-de-anima
 

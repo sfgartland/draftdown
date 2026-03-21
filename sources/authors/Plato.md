@@ -14,6 +14,11 @@ description: "Entity file for Plato. (gen. by Gemini)"
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### admin/KU Leuven Courses/research-seminar-continental-philosophy
+
+- [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (2026-03-18) | #status/attended
+  > Lecture notes on Levinas's 'Meaning and Sense', exploring themes of ethics, alterity, and the critique of Platonism. (gen. by Gemini)
+
 ### lecture-course-de-anima
 
 - [[sources/@Opsomer-2026-de-anima-i-3-5.md|De Anima I.3-5]] (2026-02-27) | #status/attended

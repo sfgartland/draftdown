@@ -17,6 +17,11 @@ description: "Entity file for Karin de Boer, philosopher specializing in Kant an
 
 # Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### ReSem – Early Reception of Kant
+
+- [[sources/@Boer-2026-schelling-part-1.md|Schelling (Part 1)]] (2026-03-18) | #status/attended
+  > Lecture notes on Schelling's transcendental philosophy and his relationship with Fichte and Kant. (gen. by Gemini)
+
 ### lecture-course-rousseau-hegel-marx-social-cohesion
 
 - [[sources/@Boer-2025-hegel-the-state-2.md|Hegel: The State 2]] (2025-11-19) | #status/attended
@@ -71,5 +76,5 @@ description: "Entity file for Karin de Boer, philosopher specializing in Kant an
 
 # Bibliography
 <!--_start:bibliography.py-->
-*No authored works found.*
+- [[projects/ReSem -- Kants early reception/@Boer_and_Severin-2026-discussion-of-thesis-paper.md|Discussion of Thesen Paper]] (Discussion)
 <!--_end-->

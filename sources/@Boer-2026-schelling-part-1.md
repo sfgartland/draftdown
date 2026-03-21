@@ -10,9 +10,12 @@ tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianis
 status: "#status/attended"
 created: 2026-03-18
 upstream: ReSem – Early Reception of Kant
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Immanuel Kant]]
 raw: [  ]
-description: "Week 6"
+description: "Lecture notes on Schelling's transcendental philosophy and his relationship with Fichte and Kant. (gen. by Gemini)"
 literature:  [[Introduction to the Outline of a System of the Philosophy of Nature]]
 ---
 

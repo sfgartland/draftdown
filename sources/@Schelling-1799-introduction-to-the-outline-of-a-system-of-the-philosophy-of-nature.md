@@ -11,8 +11,10 @@ citation_key: schelling2004introduction
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism", "#kanti" ]
 status: #status/reading
 created: 2026-03-17
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Johann Gottlieb Fichte]]
+  - [[Immanuel Kant]]
+description: "Reading notes on Schelling's 'Introduction to the Outline of a System of the Philosophy of Nature', discussing speculative physics and the relationship between the real and the ideal. (gen. by Gemini)"
 ---
 
 # Reading notes for Introduction to the Outline of a System of the Philosophy of Nature by Schelling

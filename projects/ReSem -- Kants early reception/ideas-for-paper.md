@@ -4,6 +4,13 @@ title: "Ideas for Paper"
 created: 2026-03-10
 updated: 
 tags: ["#ReMA/coursework", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism"]
+mentioned_thinkers:
+  - [[Immanuel Kant]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Luis Fellipe Garcia]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+description: "Research notes and ideas for a paper on the concept of intuition and schematism in Kant, Fichte, and Schelling. (gen. by Gemini)"
 ---
 
 **Formulation:** Write on the topic of intuition in Kant--Fichte--Schelling, comparing their views. I would be interested to focus on the emergence of time and space in their respective philosophies.

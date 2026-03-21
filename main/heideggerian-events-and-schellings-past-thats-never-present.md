@@ -8,9 +8,12 @@ status: #status/seed
 created: 2026-03-12
 updated: 
 upstream: [[sources/@Norman-2004-schelling-and-nietzsche-willing-and-time]]
-mentioned_thinkers: 
+mentioned_thinkers:
   - [[Martin Heidegger]]
-  - [[Schelling]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Alain Badiou]]
+  - [[Gilles Deleuze]]
+description: "Exploring the parallels between Schelling's transcendental past and the Heideggerian notion of the Event, with additional perspectives on Badiou and Deleuze. (gen. by Gemini)"
 claim: "The Schellingian notion of a (transcendental) past that has never been present is a good model for understanding the Heideggerian and later french notion of _the event_"
 ---
 

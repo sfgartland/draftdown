@@ -11,8 +11,15 @@ citation_key: levinas1987meaning
 tags: [ "#ReMA/coursework", "#philosophy/phenomenology" ]
 status: #status/reading
 created: 2026-03-15
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Immanuel Kant]]
+  - [[Maurice Merleau-Ponty]]
+  - [[Bruno Latour]]
+  - [[Plato]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Henri Bergson]]
+  - [[Paul Valéry]]
+description: "Levinas's essay exploring the relationship between meaning, sense, and ethics, critiquing anti-Platonism and proposing the 'trace' as a way to understand the encounter with the Other. (gen. by Gemini)"
 ---
 
 # Reading notes for Meaning and Sense by Emmanuel Levinas

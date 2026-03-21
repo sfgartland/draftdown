@@ -9,10 +9,16 @@ citation_key: caminada2026mar18
 tags: [ "#ReMA/coursework", "#philosophy/phenomenology", "#philosophy/ethics" ]
 status: "#status/attended"
 created: 2026-03-18
-upstream: WOR05a Research Seminar: Continental Philosophy
-mentioned_thinkers: 
+upstream: [[admin/KU Leuven Courses/research-seminar-continental-philosophy]]
+mentioned_thinkers:
+  - [[Emmanuel Levinas]]
+  - [[Edmund Husserl]]
+  - [[Maurice Merleau-Ponty]]
+  - [[Martin Heidegger]]
+  - [[Jacques Derrida]]
+  - [[Plato]]
 raw: [  ]
-description: ""
+description: "Lecture notes on Levinas's 'Meaning and Sense', exploring themes of ethics, alterity, and the critique of Platonism. (gen. by Gemini)"
 literature: [[sources/@Levinas-1987-meaning-and-sense]]
 ---
 

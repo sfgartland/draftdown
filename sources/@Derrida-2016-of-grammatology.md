@@ -16,6 +16,8 @@ mentioned_thinkers:
   - [[Gayatri Chakravorty Spivak]]
   - [[Sigmund Freud]]
   - [[Ferdinand de Saussure]]
+  - [[Edmund Husserl]]
+  - [[Georg Wilhelm Friedrich Hegel]]
 description: "Reading notes on chapters 1 and 2 of Derrida's 'Of Grammatology', exploring the logos, the history of writing, and the Saussurian concept of the arbitrary sign. (gen. by Gemini)"
 ---
 

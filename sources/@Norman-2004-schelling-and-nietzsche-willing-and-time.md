@@ -11,8 +11,11 @@ citation_key: norman2004schelling
 tags: [ "#philosophy/time", "#philosophy/german-idealism" ]
 status: #status/reading
 created: 2026-03-12
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Friedrich Nietzsche]]
+  - [[Baruch Spinoza]]
+description: "Comparative study of Schelling and Nietzsche's conceptions of time and willing, focusing on the role of the past as a transcendental ground. (gen. by Gemini)"
 ---
 
 # Reading notes for Schelling and Nietzsche: Willing and Time by Judith Norman

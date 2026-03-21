@@ -13,7 +13,7 @@ upstream:
 mentioned_thinkers:
   - [[Jacques Derrida]]
 raw: [  ]
-description:
+description: "Notes from a reading circle on Derrida's 'Of Grammatology', discussing chapters 1 and 2, including comparisons between Jewish and Christian traditions and the role of the author. (gen. by Gemini)"
 literature:
 ---
 

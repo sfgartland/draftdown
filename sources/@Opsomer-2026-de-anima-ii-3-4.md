@@ -10,10 +10,10 @@ tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-03-13
 upstream: [[admin/KU Leuven Courses/lecture-course-de-anima]]
-mentioned_thinkers: 
-raw: [  ]
-description: ""
-literature:  [[sources/@Aristotle-300-de-anima]]
+mentioned_thinkers:
+  - [[Aristotle]]
+description: "Lecture notes on Aristotle's 'De Anima' Book II, chapters 2-4, discussing the definition of the soul and its faculties. (gen. by Gemini)"
+literature: [[sources/@Aristotle-300-de-anima]]
 ---
 
 # De Anima II.3-4 by Jan Opsomer

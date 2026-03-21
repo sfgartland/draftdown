@@ -11,8 +11,12 @@ citation_key: garciaImportanceKantsSchematism2024
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism" ]
 status: #status/reading
 created: 2026-03-18
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Immanuel Kant]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Eckart Förster]]
+  - [[Dalia Nassar]]
+description: "Analysis of how Kant's schematism influenced Schelling's development of a philosophy of nature and his concept of materiality. (gen. by Gemini)"
 ---
 
 # Reading notes for The Importance of Kant’s Schematism for Schelling’s Project of a Philosophy of Nature by Luis Fellipe Garcia

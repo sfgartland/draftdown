@@ -10,9 +10,10 @@ tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
 status: "#status/attended"
 created: 2026-03-20
 upstream: Advanced Course in Ancient Philosophy
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Aristotle]]
 raw: [  ]
-description: "Readings: DA II.5"
+description: "Lecture notes on Aristotle's 'De Anima' Book II, chapters 3-5, exploring the common account of the soul and its faculties. (gen. by Gemini)"
 literature:  [[sources/@Aristotle-300-de-anima]]
 ---
 

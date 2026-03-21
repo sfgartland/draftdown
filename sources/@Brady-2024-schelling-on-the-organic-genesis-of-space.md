@@ -11,8 +11,12 @@ citation_key: SchellingOrganicGenesis
 tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#material-turn", "#materi" ]
 status: #status/reading
 created: 2026-03-19
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Immanuel Kant]]
+  - [[Frederick Beiser]]
+  - [[René Descartes]]
+description: "Reading notes on Brady's analysis of the organic genesis of space in Schelling's philosophy of nature. (gen. by Gemini)"
 ---
 
 # Reading notes for Schelling on the Organic Genesis of Space by John C. Brady

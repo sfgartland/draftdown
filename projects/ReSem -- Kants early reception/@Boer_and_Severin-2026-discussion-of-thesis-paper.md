@@ -11,10 +11,11 @@ status: "#status/attended"
 created: 2026-03-19
 upstream: [[admin/KU Leuven Courses/research-seminar-early-reception-of-kant]]
 mentioned_thinkers:
-  - [[Schelling]]
-  - [[Kant]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Immanuel Kant]]
+  - [[Karin de Boer]]
 raw: [[\@Boer_and_Severin-2026-discussion-of-thesis-paper.pdf]]
-description: "Notes from a discussion with Karin de Boer regarding a thesis paper comparing Schelling and Kant's concepts of nature, referencing Schelling's 1794 Timaeus text (gen. by gemini)."
+description: "Notes from a discussion with Karin de Boer regarding a thesis paper comparing Schelling and Kant's concepts of nature, referencing Schelling's 1794 Timaeus text (gen. by Gemini)."
 literature:
 ---
 

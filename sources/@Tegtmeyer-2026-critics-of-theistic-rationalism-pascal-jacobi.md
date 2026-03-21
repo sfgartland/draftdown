@@ -10,8 +10,28 @@ tags: [ "#ReMA/coursework", "#philosophy/god" ]
 status: "#status/attended"
 created: 2026-03-11
 upstream: [[projects/philosophy-of-god-advanced-course]]
-mentioned_thinkers: 
-raw: [  ]
+mentioned_thinkers:
+  - [[Blaise Pascal]]
+  - [[Friedrich Heinrich Jacobi]]
+  - [[Gottfried Wilhelm Leibniz]]
+  - [[Aristotle]]
+  - [[René Descartes]]
+  - [[William Desmond]]
+  - [[Martin Luther]]
+  - [[Augustine of Hippo]]
+  - [[Michel de Montaigne]]
+  - [[Friedrich Schleiermacher]]
+  - [[Gotthold Ephraim Lessing]]
+  - [[Johann Gottlieb Fichte]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Baruch Spinoza]]
+  - [[Ludwig Wittgenstein]]
+  - [[Søren Kierkegaard]]
+  - [[Martin Heidegger]]
+  - [[David Hume]]
+  - [[Thomas Reid]]
+  - [[Immanuel Kant]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
 description: "Readings: Blaise Pascal, Pensées; W. Desmond, Religion and the Poverty of Philosophy (gen. by Gemini)"
 literature: 
   - [[Pensées]]

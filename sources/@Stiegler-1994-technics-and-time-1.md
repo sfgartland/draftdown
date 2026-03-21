@@ -9,6 +9,21 @@ citation_key: stieglerTechnicsTime11998
 tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social" ]
 status: #status/reading
 created: 2025-10-11
+mentioned_thinkers:
+  - [[Martin Heidegger]]
+  - [[Jürgen Habermas]]
+  - [[Herbert Marcuse]]
+  - [[Gilbert Simondon]]
+  - [[Ferdinand de Saussure]]
+  - [[Aristotle]]
+  - [[Bertrand Gille]]
+  - [[André Leroi-Gourhan]]
+  - [[Henri Bergson]]
+  - [[Paul Ricoeur]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Emmanuel Levinas]]
+  - [[Jacques Derrida]]
+description: "Comprehensive reading notes on Stiegler's 'Technics and Time, 1', exploring the relationship between technology, time, and human evolution. (gen. by Gemini)"
 ---
 
 

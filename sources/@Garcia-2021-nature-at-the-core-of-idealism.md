@@ -12,9 +12,11 @@ tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianis
 status: #status/reading
 created: 2026-03-17
 mentioned_thinkers:
-  - [[Fichte]]
-  - [[Schelling]]
-description: 
+  - [[Johann Gottlieb Fichte]]
+  - [[Friedrich Wilhelm Joseph Schelling]]
+  - [[Immanuel Kant]]
+  - [[Friedrich Heinrich Jacobi]]
+description: "Analysis of the rupture between Fichte and Schelling regarding the independence of nature, exploring Fichte's transcendental approach and Schelling's dynamical approach. (gen. by Gemini)"
 ---
 
 # Reading notes for Nature at the Core of Idealism: The Birth of Two Strands of Post-Kantian Philosophy by Luis Fellipe Garcia

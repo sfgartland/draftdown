@@ -11,8 +11,16 @@ citation_key: michaelsenAutoaffectionCurvatureSpacetime2020
 tags: [ "#research-paper", "#ReMA/Research-Paper/Secondary-Literature", "#philosophy/transcendental", "#philosophy/phenomenology", "#philosophy/time", "#philosophy/post-structuralism" ]
 status: #status/reading
 created: 2026-03-13
-mentioned_thinkers: 
-description: 
+mentioned_thinkers:
+  - [[Jacques Derrida]]
+  - [[Martin Heidegger]]
+  - [[Immanuel Kant]]
+  - [[Aristotle]]
+  - [[Georg Wilhelm Friedrich Hegel]]
+  - [[Jean Hyppolite]]
+  - [[Albert Einstein]]
+  - [[Gottfried Wilhelm Leibniz]]
+description: "Exploration of the relationship between auto-affection, time, and space through a reading of Derrida's engagement with Heidegger and Kant. (gen. by Gemini)"
 related_texts:
   - [[sources/@Derrida-2016-of-grammatology]]
   - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik]]

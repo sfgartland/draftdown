@@ -110,3 +110,19 @@ However, to understand the unique augmenting power of digital networks, a crucia
 ### 3.3 Competing tendencies: de-centralized spatializing and centralizing temporalizing
 
 ## 4. Conclusion
+
+
+
+To be integrated: (copied from TT1 reading notes)
+
+The evolution of technical consciosuness is not a rupture with life or nature, that is, it is not a difference from life, rather it is a differance within life itself. **I think I can use this quote and idea to argue for the significance of the internet in comparison to other technologies. I.e. the internet is a emergence of a new mode of differance from before, and as such reconstitutes our relation to the world. I could argue that global networks like these can be seen as pre-dating the internet, but it comes into its own with the internet (e.g. the establishment of news-agencies). However, the internet is unique in its efficacy. There is also a way to argue for it augmenting nature in here, i.e. it augments how we relate to time and space in the first place and how we relate to it.**
+> "Nature must be understood differently, and the greatest vigilance with respect to oppositions is calledfor-even if-and nothing is more difficult-the contestation ofoppositions must not eliminate the genetics ofdifferences. How is the evolution of techniques to be imagined without a play, without a degree of latitude-a precise degree, however minute-in the general behavioral stereotypes that implement the instinct of conservation? Leroi-Gourhan himself said as·much in conceding awkwardly that "individual intelligence ... certainly plays some role" in the morphogenesis of stereotypes. A distinction should perhaps be made here between anticipation for survival and anticipation qua the production of difference, or qua the productive repetition of a divergence. There is certainly a kind of "privative" form of anticipation. But this is only possible to the extent that the possibility of an anticipation in the full sense of the term is already opened up (as productive of difference, as "differance differed and deferred," as a rupture in life in general qua differance, but not with life), a possibility that is opened however minutely, in a darkness as black as one will, but that is already the possibility of a divergence and therefore something of a projection of a "symbolic" type rather than of a type of "survival behavior."" (Stiegler, 1998, p. 161)
+
+
+
+Stiegler ties technics and language tightly together which allows him to directly tie Derrida's notion of differance back to technics through language. Relating to the notion of concrete language, Stiegler argues that any sequential step of doing something has a generalizing feature (just like any sign) and therefore is already linguistic because it allows for generalization by its combinatory rules. Now they might be very simple, like the flint-nipping of early humans, or become highly complex (e.g. like the internet). (p. 167-8)
+
+Idea: is the idea of concepts as schematisizng themselves in time, i.e. of equating them with temporal structures, saying that concepts are inherent to the speaking/writing and of certain ways of remembering?
+
+
+Could I say that that the notion of differance of differance and Simondon's notion of concretion and indviduation is sort of the same, marking rather tow distinctive appoaches to the same problem of understanding the process of namely "individuation" and collectivity?

@@ -377,17 +377,38 @@ Differentiation is only possible once the memory is external. **Question:** Is t
 > "**Exteriorization means that genetic memory and its transformation do not coincide with the memory of the stereotype and its transformation. ... The question then becomes: where is the memory of the stereotype kept, if not in the material trace ofthe stereotype in which the preexisting tool itselfconsists, repeated, duplicated by its "maker" and guiding the latter much more than being guided by him or her**?" (Stiegler, 1998, p. 156)
 
 
-
-
 #### Always and Again the Second Origin
 
+The evolution of technical consciosuness is not a rupture with life or nature, that is, it is not a difference from life, rather it is a differance within life itself. **I think I can use this quote and idea to argue for the significance of the internet in comparison to other technologies. I.e. the internet is a emergence of a new mode of differance from before, and as such reconstitutes our relation to the world. I could argue that global networks like these can be seen as pre-dating the internet, but it comes into its own with the internet (e.g. the establishment of news-agencies). However, the internet is unique in its efficacy. There is also a way to argue for it augmenting nature in here, i.e. it augments how we relate to time and space in the first place and how we relate to it.**
+> "Nature must be understood differently, and the greatest vigilance with respect to oppositions is calledfor-even if-and nothing is more difficult-the contestation ofoppositions must not eliminate the genetics ofdifferences. How is the evolution of techniques to be imagined without a play, without a degree of latitude-a precise degree, however minute-in the general behavioral stereotypes that implement the instinct of conservation? Leroi-Gourhan himself said as·much in conceding awkwardly that "individual intelligence ... certainly plays some role" in the morphogenesis of stereotypes. A distinction should perhaps be made here between anticipation for survival and anticipation qua the production of difference, or qua the productive repetition of a divergence. There is certainly a kind of "privative" form of anticipation. But this is only possible to the extent that the possibility of an anticipation in the full sense of the term is already opened up (as productive of difference, as "differance differed and deferred," as a rupture in life in general qua differance, but not with life), a possibility that is opened however minutely, in a darkness as black as one will, but that is already the possibility of a divergence and therefore something of a projection of a "symbolic" type rather than of a type of "survival behavior."" (Stiegler, 1998, p. 161)
+
+
+Ref to the end of the above quote again, Stiegler seems to argue that the differance of differance that technics represents (as a differance of life with is the originary differance) opens up for a type of free play that can be called "symbolic".
+
+
+> "This new reference to cortical development, which offers no explanation but is given as a fact concealing that pre-sapian technical development, remaining completely determined by the zoological, remains itself and in the same stroke unexplained; **this final state of cortex development opens "a new world," which is also the opening of a language already our own.**" (Stiegler, 1998, p. 162)
+
+
+
 #### The Language of the Almost Human
+
+Stiegler argues that we cannot have such a thing as a _concrete_ language, because if each symbol had a direct referent (designating something concrete) and not consist in an abstraction, there would be an infinity of signs. One needs to have some sort of conceptual signs so that language can form a totality. (p. 166)
+
+
+Stiegler ties technics and language tightly together which allows him to directly tie Derrida's notion of differance back to technics through language. Relating to the notion of concrete language, Stiegler argues that any sequential step of doing something has a generalizing feature (just like any sign) and therefore is already linguistic because it allows for generalization by its combinatory rules. Now they might be very simple, like the flint-nipping of early humans, or become highly complex (e.g. like the internet). (p. 167-8)
+
 
 #### Memories of the Rupture
 
 #### Idiomatic Indifference
 
 #### The Already-There, Différance, Epiphyliogenesis
+
+Stiegler distinguishes three types of memory: genetic memory, epigenetic memory, and epiphyliogenetic memory. (I think the middle one refers to e.g. the learned behavior stored in a individuals cortex)
+
+
+> "Epipylogenesis, a recapitulating, dynamic, and morphogenetic (phylogenetic) accumulation of individual experience (epi), designates the appearance of a new relation between the organism and its environment, which is also a new state of matter." (Stiegler, 1998, p. 175)
+
 
 #### The *Who* and the *What*
 

@@ -292,6 +292,13 @@ Stiegler appears to link the notions of technology, geography and ethnic unity a
 
 ### Chapter 3: Who? What? The Invention of the Human
 
+#### Notes from listening
+
+Anticipation requires a non determination by a biological program. It needs to not be predetermined but an act of spirit?
+
+Spirituality emerges as a second origin. This is the first breaking free from the biological origin of the tool where it maps onto the Cortex, instead it can now be ascribed to spirituality. (What is meant by the emergence of the gramme here?)
+
+
 #### the Différance of the Human
 
 Seems that Stiegler attempts to expand the notion of différance to encompass a history of all life in general. This then allows him to talk about a history of _gramme_ (the basic block of meaning for Derrida) beyond just writing or language, but also to encompass the general milieu -- and importantly for Stiegler, also technics. (p. 136-7)

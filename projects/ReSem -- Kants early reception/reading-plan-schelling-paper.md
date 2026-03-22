@@ -10,10 +10,10 @@ tags: []
 
 ## System of transcendental philosophy
 
-- Some sections from introduction (~10 pages)
+- ~Some sections from introduction~ (~10 pages)
 - Part 1
-  - Section II -- The Self is Intelectual Intuition (~4 pages)
-  - General observations on Thing-in-Itself (~3 pages)
+  - ~Section II -- The Self is Intelectual Intuition~ (~4 pages)
+  - ~General observations on Thing-in-Itself~ (~3 pages)
 - Part 3
   - First Epoch
     - intuit itself as limited (~5 pages)

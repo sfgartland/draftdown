@@ -16,25 +16,25 @@ tags: ["#overview"]
 
 - Week 2 (2026-03-04): Levinas and Heidegger
   - _Reading:_ Levinas, "Reflections on Hitlerism"
-    - [Reading notes](sources/@Caminada-2026-levinas-hitlerism-and-the-body.md)
+    - [Reading notes](<sources/@Caminada-2026-levinas-hitlerism-and-the-body.md>)
   - _Reading:_ Heidegger, "Self-Assertion..."
-    - [Reading notes](sources/@Heidegger-1933-die-selbstbehauptung-der-deutschen-universitat.md)
+    - [Reading notes](<sources/@Heidegger-1933-die-selbstbehauptung-der-deutschen-universitat.md>)
   - Seminar Note:
-    - [Levinas and Heidegger](sources/@Caminada-2026-levinas-hitlerism-and-the-body.md)
+    - [Levinas and Heidegger](<sources/@Caminada-2026-levinas-hitlerism-and-the-body.md>)
 
 - Week 3 (2026-03-11): Merleau-Ponty and Diagne
   - _Reading:_ Merleau-Ponty, "From Mauss to Levi-Strauss"
-    - [Reading notes](sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md)
+    - [Reading notes](<sources/@Merleau-Ponty-1964-from-mauss-to-levi-strauss.md>)
   - _Reading:_ Diagne, "The Philosopher as Translator"
-    - [Reading notes](sources/@Diagne-2015-the-philosopher-as-translator.md)
+    - [Reading notes](<sources/@Diagne-2015-the-philosopher-as-translator.md>)
   - Seminar Note:
-    - [Merleau-Ponty and Diagne](sources/@Caminada-2026-merleau-ponty-and-diagne.md)
+    - [Merleau-Ponty and Diagne](<sources/@Caminada-2026-merleau-ponty-and-diagne.md>)
 
 - Week 4 (2026-03-18): Meaning, Sense, and Humanism
   - _Reading:_ Levinas, "Meaning and Sense"
-    - [Reading notes](sources/@Levinas-1987-meaning-and-sense.md)
+    - [Reading notes](<sources/@Levinas-1987-meaning-and-sense.md>)
   - Seminar Note:
-    - [Meaning, Sense, and Humanism](sources/@Caminada-2026-meaning-sense-and-humanism.md)
+    - [Meaning, Sense, and Humanism](<sources/@Caminada-2026-meaning-sense-and-humanism.md>)
 
 - Week 5 (2026-03-25): Decoloniality and Phenomenology
   - _Reading:_ Maldonado-Torres, "Coloniality of Being"
@@ -42,7 +42,7 @@ tags: ["#overview"]
   - _Reading:_ Mignolo, "Decoloniality and Phenomenology"
     - No reading notes
   - Seminar Note:
-    - [Assmann and Waldenfels](sources/@Caminada-2026-resem-continental-phil-assmann-and-waldenfels.md) (Related)
+    - [Assmann and Waldenfels](<sources/@Caminada-2026-resem-continental-phil-assmann-and-waldenfels.md) (Related>)
 
 - Week 6 (2026-04-01): Fanon and Violence
   - _Reading:_ Fanon, _Wretched of the Earth_ (_No reading notes_)
@@ -62,7 +62,7 @@ tags: ["#overview"]
 
 ## Research Materials
 
-- [In-class notes (Mar 18)](inbox/caminada-seminar-2026-03-18.md)
-- [Note on Levinas/Sense](sources/@Caminada-2026-meaning-sense-and-humanism.md)
-- [Note on Merleau-Ponty/Diagne](sources/@Caminada-2026-merleau-ponty-and-diagne.md)
-- [Note on Levinas/Body](sources/@Caminada-2026-levinas-hitlerism-and-the-body.md)
+- [In-class notes (Mar 18)](<inbox/caminada-seminar-2026-03-18.md>)
+- [Note on Levinas/Sense](<sources/@Caminada-2026-meaning-sense-and-humanism.md>)
+- [Note on Merleau-Ponty/Diagne](<sources/@Caminada-2026-merleau-ponty-and-diagne.md>)
+- [Note on Levinas/Body](<sources/@Caminada-2026-levinas-hitlerism-and-the-body.md>)

@@ -1,6 +1,6 @@
 ---
 id: 202603141613
-title: "RePaper First Draft"
+title: "Severin's Soup: an attempt at defering my duties"
 created: 2026-03-14
 updated: 
 tags: ["#research-paper"]
@@ -8,18 +8,6 @@ author: "Severin Gartland"
 abstract: ""
 date: 16.03.2026
 ---
-
-<!-- **Note to reader:** _This is obviously the first attempt at a draft with no revisions made. The details of the writing and its precision is not in a state worthy of feedback, but I would like some feedback on the more general following questions:_ -->
-
-<!-- 1. I've attempted to write a phenomenological description of an everyday example to give an initial motivation to my research question. I might rewrite the specific example (any ideas?), but I wonder if this general idea of a concrete relatable phen. description works well in the thesis format? -->
-
-<!-- 2. Does the logical structure of the table-of-contents and the current body given to it make sense? I'm guessing it is hard to evaluate at this point as the content is not actually there, but some general pointers would be appreciated? -->
-
-<!-- 3. Finally, Does the general formulation of the problem at hand -- I guess only fully treated in the abstract at this moment -- make sense? If not, what makes it unclear? -->
-
-
-<!-- (Also, the abstract is simply a placeholder for the introduction copied from the Grad. Conf. submission.) -->
-
 
 ## Abstract
 <!-- Copied from [[projects/Research Paper/graduate-conference/abstract]]-->
@@ -77,6 +65,18 @@ The central locus of the différance of phusis is _genetic memory_. Encoding the
 Oposed to the purely genetic memory, Stiegler introduces the notion of epi-genetic memory. Literaly meaning what is "added upon" (epi) genetic memory. As modifications of the genetic memory which inscribes the initial instincts and drives of the organism, epi-genetic memory allows for learning on the individual level of the organism. By "adding upon" the genetic memory, the invividual is capable of returning its experience to itself and learning from the events and activites it undertakes. Thus, epi-genesis allows for a new form of self-relation: the organism no longer relates to itself mediately through its species, but _immediately_ to its own self. Epi-genetics therefore allows for a new différance of phusis on the individual level. However, unlike genetic memory, epi-genetic memory does not survive the individual. Thus, Stiegler has identified two contrary modes of différance emerging with life. Genetic memory defers the spatial existence of matter, but does not allow for the proper incription of experience into the trace. In this sense, genetic memory is a blind spirit incapable of returning to itself. Contrary to the genetic memory, epi-genetic memory allows the indvivdiual to inscribe its experience into its own body thus returning to itself. However, this inscription washes away with the death of the individual; epi-genetic memory is only added-_upon_ the trace of the past, it is not properly inscribed into it.^[Add discussion of new findings with epi-genetics] The learning indvidiual therefore remains detatched from the _already-there_;^[introduce this term in discussing genetic memory] the organism therefore remains in a constant state of insanity. It remains incapable of rendering its environment intelligible -- it remains haunted by a past that can never become _its_. This history of life forms the background from which the emergence of early tool using hominids bursts out into the foreground.
 
 
+Anchored in the anthropology of Rousseau and Leroi-Gourhan, Stiegler attempts to arrive at a conception of the human that does not require positing a second (spiritual) origin in the manner that Rousseau does. That is, Stiegler aims to provide a account of the human genesis void of appeals to a supplementary origin besides the natural; a intention Stiegler shared with Leroi-Gourhan. However, Stiegler sees a failure of Leroi-Gourhan to fulfill this intention; eventually falling implicitly back into relying on just such a second origin. Stiegler, as we will see, solves this challenge by rendering the origin ambigious. Specifically, the human emerges in the _différance of différance_. Whereas life emerged as the différance of nature, the deferral of the spaced but inert nature, _humanity is the deferal and spacing of this initial deferal of differing_. This deferal and spacing of the already spaced and defered happens through a process of _exteriorization_ (as opposed to the initial deferal of the already differed, which happened through a process of establishing an internality).
+
+Leroi-Gourhan -- and following him: Stiegler -- places the origin of the human in the Zinjanthropian species -- the first toolmaker. Or as Leroi-Gourhan names it: _homo faber_. Leroi-Gourhan argues, that this capacity for tool making was a result of a longer evolutionary process beginning of the evolution of the skeleton to facilitate bipedalism. By freeing the hands, early hominids freed their hands from the task of locomotion and their mouth from the task of carrying. With these now undetermined organs, they were free to take up new functions through the slow process of evolution driven by genetic drift. Specifically, it allowed for new developments of genetically determined cortical structures. A process that eventually lead up to the emergence of cortical structures mapping out what appears to have been the first human industry: knapping flint into rudamentary cutting-edges. 
+
+
+
+ The remains of Zinjanthropian speciments have been found around large deposits of knapped flint tools. Leroi-Gourhan argues that this species marks the first emergence of the uniquely human capacity for toolmaking. 
+
+
+
+**Note Question:** Is abstraction the differance of differance?
+
 
 ##### Current writing
 
@@ -85,7 +85,7 @@ To be written:
 Here I will need to cover:
 1. the general idea of no human essence, and the question being a matter of **deferral between the who and the what**.
 
-2. The Simondonian notion of **concretion** and to an extend **individuation** (important for my treatment of the internet as concrete and singular).
+~2. The Simondonian notion of **concretion** and to an extend **individuation** (important for my treatment of the internet as concrete and singular).~
 
 3. I should treat Stiegler's reading of the transcendental **imagination** (because it is important for his ideas of broadcast technologies)
 
@@ -114,7 +114,8 @@ Here I will need to cover:
 
 ## 4. Conclusion
 
-
+---
+\newpage
 
 To be integrated: (copied from TT1 reading notes)
 

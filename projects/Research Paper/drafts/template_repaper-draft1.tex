@@ -67,14 +67,14 @@
 \date{$date$}
 
 
+\definecolor{mediumgray}{gray}{0.6}
 \usepackage{fancyhdr}
 \setlength{\headheight}{14.5pt}
 \fancypagestyle{plain}{%  the preset of fancyhdr
     \fancyhf{} % clear all header and footer fields
-    \fancyfoot[L]{$date$}
     \fancyfoot[R]{\thepage}
-    \fancyhead[R]{\theauthor}
-    \fancyhead[L]{$course$}
+    \fancyhead[R]{\theauthor \ | \ $course$}
+    \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
 }
 
 \pagestyle{plain}
@@ -186,7 +186,7 @@ from the Grad. Conf. submission.)
 \end{minipage}\hfill
 \begin{minipage}[t]{0.5\textwidth}
     \centering
-    \thedate
+    % \thedate
 \end{minipage}
 }
 
@@ -225,5 +225,7 @@ $body$
 \newpage
 % \printshorthands
 % \printbibliography[title={Bibliography}]
+
+\IfFileExists{git-history.tex}{\input{git-history.tex}}{}
 
 \end{document}

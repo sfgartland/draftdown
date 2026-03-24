@@ -17,72 +17,77 @@ def get_git_history(file_path):
     # Find path relative to git root
     git_root = run_command("git rev-parse --show-toplevel")
     current_abs_path = os.path.abspath(file_path)
-    rel_path_to_git_root = os.path.relpath(current_abs_path, git_root)
+    rel_path_to_git_root = os.path.relpath(current_abs_path, git_root).replace('\\', '/')
 
     history = []
 
-    # 1. Check for uncommitted changes
-    diff_check = run_command(f'git diff HEAD -- "{file_path}"')
-    if diff_check:
-        # Get current word count
-        with open(file_path, 'r') as f:
-            content = f.read()
-            word_count = len(content.split())
-        
-        # Calculate diff stats from HEAD
-        added = 0
-        removed = 0
-        cmd = f'git diff --word-diff=porcelain HEAD -- "{file_path}"'
-        diff_output = run_command(cmd)
-        if diff_output:
-            for d_line in diff_output.split('\n'):
-                if d_line.startswith('+') and not d_line.startswith('+++'):
-                    added += len(d_line[1:].split())
-                elif d_line.startswith('-') and not d_line.startswith('---'):
-                    removed += len(d_line[1:].split())
-        
-        now = datetime.now()
-        history.append({
-            'hash': 'Working Copy',
-            'date': now.strftime('%d %b %Y'),
-            'time': now.strftime('%H:%M'),
-            'message': '[UNCOMMITTED CHANGES]',
-            'word_count': word_count,
-            'added': added,
-            'removed': removed
-        })
+    # 1. Get history from git log
+    log_cmd = f'git log --follow --name-only --format="COMMIT|%h|%p|%ai|%s" -- "{file_path}"'
+    log_output = run_command(log_cmd)
+    
+    # Fallback for uncommitted rename to preserve history before commit
+    if not log_output and file_path == 'repaper-working-draft.md':
+        log_cmd = f'git log --follow --name-only --format="COMMIT|%h|%p|%ai|%s" -- repaper-first-draft.md'
+        log_output = run_command(log_cmd)
 
-    # 2. Get history from git log
-    log_output = run_command(f'git log --follow --format="%h|%p|%ai|%s" {file_path}')
+    commits = []
     if log_output:
-        lines = log_output.split('\n')
-        for line in lines:
+        current_commit = None
+        for line in log_output.split('\n'):
+            line = line.strip()
             if not line: continue
-            parts = line.split('|', 3)
-            commit_hash = parts[0]
-            parents = parts[1].split(' ')
-            parent_hash = parents[0] if (len(parents) > 0 and parents[0]) else None
-            full_date = parts[2]
-            message = parts[3]
             
-            # Format date and time
-            raw_date = full_date.split(' ')[0]
-            try:
-                dt = datetime.strptime(raw_date, '%Y-%m-%d')
-                date_part = dt.strftime('%d %b %Y')
-            except:
-                date_part = raw_date
-            time_part = full_date.split(' ')[1][:5] # HH:MM
+            if line.startswith('COMMIT|'):
+                if current_commit:
+                    commits.append(current_commit)
+                parts = line[7:].split('|', 3)
+                commit_hash = parts[0]
+                parents = parts[1].split(' ')
+                parent_hash = parents[0] if (len(parents) > 0 and parents[0]) else None
+                full_date = parts[2]
+                message = parts[3]
+                
+                # Format date and time
+                raw_date = full_date.split(' ')[0]
+                try:
+                    from datetime import datetime
+                    dt = datetime.strptime(raw_date, '%Y-%m-%d')
+                    date_part = dt.strftime('%d %b %Y')
+                except:
+                    date_part = raw_date
+                time_part = full_date.split(' ')[1][:5] # HH:MM
+                
+                current_commit = {
+                    'hash': commit_hash,
+                    'parent': parent_hash,
+                    'date': date_part,
+                    'time': time_part,
+                    'message': message,
+                    'path': None # Will be filled by next line
+                }
+            elif current_commit and current_commit['path'] is None:
+                # The line following the COMMIT line is the path
+                current_commit['path'] = line
+
+        if current_commit:
+            commits.append(current_commit)
+
+        for commit in commits:
+            commit_hash = commit['hash']
+            parent_hash = commit['parent']
+            commit_path = commit['path'] if commit['path'] else rel_path_to_git_root
+            commit_path = commit_path.replace('\\', '/')
             
             # Get total word count at that commit
-            content = run_command(f'git show {commit_hash}:"{rel_path_to_git_root}"')
+            content = run_command(f'git show {commit_hash}:"{commit_path}"')
             word_count = len(content.split()) if content is not None else 0
             
             # Calculate diff stats
             added = 0
             removed = 0
             if parent_hash:
-                cmd = f'git diff --word-diff=porcelain {parent_hash} {commit_hash} -- "{file_path}"'
+                # Need :/ to ensure path is relative to root
+                cmd = f'git diff --word-diff=porcelain {parent_hash} {commit_hash} -- ":/{commit_path}"'
                 diff_output = run_command(cmd)
                 if diff_output:
                     for d_line in diff_output.split('\n'):
@@ -96,13 +101,53 @@ def get_git_history(file_path):
 
             history.append({
                 'hash': commit_hash,
-                'date': date_part,
-                'time': time_part,
-                'message': message,
+                'date': commit['date'],
+                'time': commit['time'],
+                'message': commit['message'],
                 'word_count': word_count,
                 'added': added,
                 'removed': removed
             })
+
+    # 2. Check for uncommitted changes
+    head_path = commits[0]['path'] if commits and commits[0]['path'] else rel_path_to_git_root
+    head_path = head_path.replace('\\', '/')
+    
+    # We diff between HEAD path and current working tree path
+    diff_check = run_command(f'git diff HEAD -- ":/{head_path}" ":/{rel_path_to_git_root}"')
+    if diff_check:
+        # Get current word count
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                word_count = len(content.split())
+        except FileNotFoundError:
+            word_count = 0
+        
+        # Calculate diff stats from HEAD
+        added = 0
+        removed = 0
+        cmd = f'git diff -M --word-diff=porcelain HEAD -- ":/{head_path}" ":/{rel_path_to_git_root}"'
+        diff_output = run_command(cmd)
+        if diff_output:
+            for d_line in diff_output.split('\n'):
+                if d_line.startswith('+') and not d_line.startswith('+++'):
+                    added += len(d_line[1:].split())
+                elif d_line.startswith('-') and not d_line.startswith('---'):
+                    removed += len(d_line[1:].split())
+        
+        from datetime import datetime
+        now = datetime.now()
+        history.insert(0, {
+            'hash': 'Working Copy',
+            'date': now.strftime('%d %b %Y'),
+            'time': now.strftime('%H:%M'),
+            'message': '[UNCOMMITTED CHANGES]',
+            'word_count': word_count,
+            'added': added,
+            'removed': removed
+        })
+
     return history
 
 def generate_tex_history(history):
@@ -160,7 +205,7 @@ def get_created_date(file_path):
     return "Unknown"
 
 def main():
-    target_file = 'repaper-first-draft.md'
+    target_file = 'repaper-working-draft.md'
     template_file = 'template_repaper-draft1.tex'
     
     if not os.path.exists(target_file):
@@ -198,10 +243,18 @@ def main():
     created_date = get_created_date(target_file)
     output_pdf = f"repaper-{latest_hash}.pdf"
     
+    # Compile frontmatter.md to frontmatter.tex if it exists
+    frontmatter_file = 'frontmatter.md'
+    frontmatter_tex = 'frontmatter.tex'
+    if os.path.exists(frontmatter_file):
+        print("Compiling frontmatter.md...")
+        run_command(f'pandoc "{frontmatter_file}" -o "{frontmatter_tex}"', capture_output=False)
+
     print(f"Generating {output_pdf}...")
     # Pass created and last_edited as variables to pandoc
     pandoc_cmd = (
         f'pandoc "{target_file}" -o "{output_pdf}" --template "{template_file}" '
+        f'--lua-filter="div-to-env.lua" '
         f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
     )
     run_command(pandoc_cmd, capture_output=False)
@@ -209,6 +262,8 @@ def main():
     # Cleanup
     if os.path.exists('git-history.tex'):
         os.remove('git-history.tex')
+    if os.path.exists(frontmatter_tex):
+        os.remove(frontmatter_tex)
     
     print("Done!")
 

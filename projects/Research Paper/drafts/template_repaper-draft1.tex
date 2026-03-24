@@ -73,7 +73,7 @@
 \fancypagestyle{plain}{%  the preset of fancyhdr
     \fancyhf{} % clear all header and footer fields
     \fancyfoot[R]{\thepage}
-    \fancyhead[R]{\theauthor \ | \ $course$}
+    \fancyhead[R]{\theauthor}
     \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
 }
 
@@ -117,20 +117,43 @@
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 
+\usepackage[breakable, skins]{tcolorbox}
+\usepackage{comment}
+
+\newtcolorbox{draftnote}{
+  enhanced,
+  colback=black!3,       % Very light gray background
+  colframe=black!3,      % Border color matches background
+  boxrule=0pt,           % No outline
+  arc=2pt,               % Slight rounded corners
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{black!20}, % Sleek left bar
+  enlarge left by=0.5cm, % Custom indent
+  width=\linewidth-0.5cm,% Adjust width to prevent overflow
+  breakable,             % Allow page breaks
+  fontupper=\small\color{black!75}, % Slightly smaller and lighter text
+  top=4pt, bottom=4pt, left=8pt, right=8pt % Inner padding
+}
+
+\usepackage{microtype} % Added for letter spacing
+
 \begin{document}
 
 
 \begin{tikzpicture}[remember picture,overlay]
 
 \node[anchor=north west, text width=\textwidth, align=left, black] at ([xshift=1.5cm,yshift=-4cm]current page.north west) {
-    {\fontsize{22pt}{24pt}\selectfont\bfseries \thetitle}
+    {\fontsize{24pt}{28pt}\selectfont\bfseries\textls[130]{\thetitle}}
+    
+    $if(subtitle)$
+    \vspace{0.4cm}
+    {\fontsize{18pt}{19pt}\selectfont\color{darkgray} $subtitle$}
+    $endif$
 };
 
-
-\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-7cm]current page.north west){
-    {\fontsize{12pt}{10pt}\selectfont \theauthor}
+\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-6.5cm]current page.north west){
+    {\fontsize{12pt}{10pt}\selectfont\color{mediumgray} \theauthor}
 };
-
 
 \end{tikzpicture}
 
@@ -145,32 +168,7 @@
 {
 % $abstract$
 
-\textbf{Note:} \emph{This is obviously the first attempt at a
-draft with no revisions made. The details of the writing and its
-precision is not in a state worthy of feedback, but I would like some
-feedback on the more general following questions:}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  I've attempted to write a phenomenological description of an everyday
-  example to give an initial motivation to my research question. I might
-  rewrite the specific example (any ideas?), but I wonder if this
-  general idea of a concrete relatable phen. description works well in
-  the thesis format?
-\item
-  Does the logical structure of the table-of-contents and the current
-  body given to it make sense? I'm guessing it is hard to evaluate at
-  this point as the content is not actually there, but some general
-  pointers would be appreciated?
-\item
-  Finally, Does the general formulation of the problem at hand -- I
-  guess only fully treated in the abstract at this moment -- make sense?
-  If not, what makes it unclear?
-\end{enumerate}
-
-(Also, the abstract is simply a placeholder for the introduction copied
-from the Grad. Conf. submission.)
+\IfFileExists{frontmatter.tex}{\input{frontmatter.tex}}{}
 }
 \end{minipage}
 \end{flushright}

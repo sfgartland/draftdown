@@ -53,8 +53,6 @@ The french philosopher Bernard Stiegler integrates Simondon's idea of concretion
 
 ^[**An idea here would be to use Stiegler's intial discussion of the emergence of the human being to introduce the basic ideas of this theory, then further support the novelty of the internet by trying to bridge the account to the current experience of the internet**]
 
-##### Current writing
-
 Stiegler's defining commitment is his rejection of a human essence. He argues, that the human does not define the tool by employing it as an instrument for premediated means. The flint is not first knipped into a sharp point because of a desire for deer meat. Rather, the tool itself opens up a new horizion of anticipation, thus opening up a new world to the hominid and re-constituting the hominid itself. The human cannot therefore be strictly said to invent the tool. But the neither is the human reduced down to its industries and invented out of its tools. Rather, the ascription of the _who_ which invents _what_ remains ambiguous. This ambiguity emerges in an attempt at avoiding a second origin in explaining the emergence of humans: namely, ascribing the uniquely human as distinguished from animals to a spiritual origin. Attempting to avoid a dual origin of the human -- one natural and one spiritual -- Stiegler relies on Derrida's notion of _différance_ as the history of life.
 
 Following Derrida, Stiegler concieves of life as the différance of nature(phusis).^[Insert quote] That is, a self-relation of nature characterized by both a differing and a deferal. Life is nature which relates to itself both as present (space) and as non-present(time). The living organism is not fully present because it is constituted by its capacity to relate to its own past and future in its drive towards survival both of the individual and the species. Thus, nature moves from a completely indifferent spatiality to a mode of existence where meaning remains not only spatially differentiated, but also temporally deferred -- _afte life, the world could no longer be contained in a snapshot_. With this deferal, we see the first emergence of something akin to a world forming. That is, the world transitions from a open infinity to a totality closing in on itself forming a meaningful whole. To the amoeba, atoms of sulfur no longer remain in a contingent external relation to other matter, it becomes a essential building-block circulating in an economy of life.
@@ -74,11 +72,9 @@ Rather than seeing a inflection point in the aquisition of a speicfic form of co
 Whereas the attribution of the origin of humans to an explosion of cultural production traceable to a specific structural development of the cortex, Stiegler's argument relies on a co-determination between the tool and its user. That is, it is neither the user who creates the tool, nor the tool which creates the user. The human appears through the reflective relation that the who forms with the what.
 
 
-
+::: draftnote
 **Note Question:** Is abstraction the differance of differance?
 
-
-##### Current writing
 
 To be written:
 
@@ -90,8 +86,7 @@ Here I will need to cover:
 3. I should treat Stiegler's reading of the transcendental **imagination** (because it is important for his ideas of broadcast technologies)
 
 4. Small point, but I should also mention **the distinction between technology and _mnemo_-technology**.
-
-
+:::
 
 ### 1.3 Section conclusion: technical conditioning of experience
 
@@ -114,12 +109,16 @@ Here I will need to cover:
 
 ## 4. Conclusion
 
----
 \newpage
+
+
+
+::: draftnote
 
 To be integrated: (copied from TT1 reading notes)
 
 The evolution of technical consciosuness is not a rupture with life or nature, that is, it is not a difference from life, rather it is a differance within life itself. **I think I can use this quote and idea to argue for the significance of the internet in comparison to other technologies. I.e. the internet is a emergence of a new mode of differance from before, and as such reconstitutes our relation to the world. I could argue that global networks like these can be seen as pre-dating the internet, but it comes into its own with the internet (e.g. the establishment of news-agencies). However, the internet is unique in its efficacy. There is also a way to argue for it augmenting nature in here, i.e. it augments how we relate to time and space in the first place and how we relate to it.**
+
 > "Nature must be understood differently, and the greatest vigilance with respect to oppositions is calledfor-even if-and nothing is more difficult-the contestation ofoppositions must not eliminate the genetics ofdifferences. How is the evolution of techniques to be imagined without a play, without a degree of latitude-a precise degree, however minute-in the general behavioral stereotypes that implement the instinct of conservation? Leroi-Gourhan himself said as·much in conceding awkwardly that "individual intelligence ... certainly plays some role" in the morphogenesis of stereotypes. A distinction should perhaps be made here between anticipation for survival and anticipation qua the production of difference, or qua the productive repetition of a divergence. There is certainly a kind of "privative" form of anticipation. But this is only possible to the extent that the possibility of an anticipation in the full sense of the term is already opened up (as productive of difference, as "differance differed and deferred," as a rupture in life in general qua differance, but not with life), a possibility that is opened however minutely, in a darkness as black as one will, but that is already the possibility of a divergence and therefore something of a projection of a "symbolic" type rather than of a type of "survival behavior."" (Stiegler, 1998, p. 161)
 
 
@@ -130,3 +129,5 @@ Idea: is the idea of concepts as schematisizng themselves in time, i.e. of equat
 
 
 Could I say that that the notion of differance of differance and Simondon's notion of concretion and indviduation is sort of the same, marking rather tow distinctive appoaches to the same problem of understanding the process of namely "individuation" and collectivity?
+
+:::

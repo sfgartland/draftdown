@@ -67,14 +67,10 @@ The self does not exist because it is what gives existence, it is the timeless e
 **Schelling asserts that his principle needs to be both theoretical and practical for it to ground his transcendental philosophy. This dual status is the demand of purely theoretical nature. Which is the demand for an intellectual intuition.**
 > "There is no possibility of our principle forming the basis of both theoretical and practical philosophy if it be not itself at once theoretical and practical. Now since a theoretical principle is a theorem, while a practical one is a command, there must lie something in the middle between the two—and this is the postulate which borders on practical philosophy, since it is simply a demand, and on theoretical, since its demand is for a purely theoretical construction. ... Intellectual intuition is something that one can demand and expect; anyone who lacks the capacity for such an intuition ought at least to possess it." (Schelling, 1978, p. 74)
 
+
 ## Part 3: System of Theoretical Philosophy
 
 ### Third Epoche: Reflection to Absolute Will
-
-"he whole topic of our enquiry is simply the elucidation ofselfconsciousness." (Schelling, 1978, p. 135) Is space as such or time as such only parts of self-consciousness?
-
-"Since our whole philosophy proceeds from the standpoint of intuition, not that of reflection, occupied, for instance, by Kant and his philosophy, we shall also derive the now incipient series of acts of the intelligence as acts, and not, say, as concepts of acts, or as categories. For how these acts attain to reflection is the problem for a later epoch of self-consciousness." (Schelling, 1978, p. 136) What is meant by this opposition to Kant? It seems very interesting!!
-
 
 > "Thus the concept is not, as is commonly alleged, the universal, but rather the rule, the restrictive factor, the determinant of the intuition; and if the concept can be called undetermined, it is so only insofar as it is not the determinate but the determinant. It is thus the intuiting, or producing, that is universal, and it is only because a concept enters into this intrinsically indeterminate intuiting that it becomes the intuition of an object." (Schelling, 1978, p. 180)
 
@@ -102,5 +98,10 @@ This seems important for understanding the relation between space and time, **bu
 > "If then, to begin with the first, we remove everything intuitive from the category of unity, which stands first in the class of quantity, we are left only with logical unity. If this is to be combined with intuition, the determination of time must be added. But now quantity combined with time is number. Hence only by way of the second category (that of plurality) does the determination of time come to be appended." (Schelling, 1978, p. 187) 
 
 
+**Intelligence is pure activity, it is not some static entity with given capacities, it only exists in its movement.**
+"The intelligence, however, is not a sleeping power that has first been actuated, for if so it would have to be something other than activity, would have to be activity conjoined with a product, much as the organism is, in being an intuition of the intelligence already endowed with potentiality." (Schelling, 1978, p. 194)
+
+
+> "**Nor is this all; for the third possible presupposition, whereby the objective world and the intelligence are presented in the manner of two clocks which, while knowing nothing of each other and being completely separated, agree together in that each goes regularly on its own, maintains a claim that is utterly superfluous and violates a cardinal principle of all explanation: namely that what can be explained by one thing should not be explained by many; not to mention the fact that even this objective world, lying quite outside the presentations of the intelligence, can still, since it is the expression of concepts, exist once more only through and for an intelligence**." (Schelling, 1978, p. 195)
 
 

@@ -30,6 +30,9 @@ build.log
 .zk/notebook.db-journal
 
 
+.fuse*
+
+
 #### Latex build artifacts ####
 build-latex/
 latex-aux/

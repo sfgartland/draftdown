@@ -6,29 +6,32 @@ launch nu
 
 new_tab Research Paper
 layout horizontal
-cd ~/Study/_Zettlekasten
+cd ~/Study/_Zettlekasten/projects/Research Paper
 launch nu
+launch hxm overview-research-paper.md
 
 
 new_tab Schelling
 layout horizontal
-cd ~/Study/_Zettlekasten
+cd ~/Study/_Zettlekasten/projects/ReSem -- Kants early reception
 launch nu
-
+launch hxm overview-resem-early-reception-of-kant.md
+ 
+new_tab Caminada class
+layout horizontal
+cd ~/Study/_Zettlekasten/projects/Lecture Course -- Continental Philosophy Caminada
+launch nu
+launch hxm overview-resem-continental-philosophy-caminada.md
 
 new_tab Gemini
 layout horizontal
 cd ~/Study/_Zettlekasten
 launch nu
-launch gemini
 
 
 new_tab Git and config
 layout horizontal
+cd ~/Study/_Zettlekasten
 launch nu
 launch lg
-
-new_tab Caminada class
-layout horizontal
-launch nu
 

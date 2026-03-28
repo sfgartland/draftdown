@@ -67,5 +67,40 @@ The self does not exist because it is what gives existence, it is the timeless e
 **Schelling asserts that his principle needs to be both theoretical and practical for it to ground his transcendental philosophy. This dual status is the demand of purely theoretical nature. Which is the demand for an intellectual intuition.**
 > "There is no possibility of our principle forming the basis of both theoretical and practical philosophy if it be not itself at once theoretical and practical. Now since a theoretical principle is a theorem, while a practical one is a command, there must lie something in the middle between the two—and this is the postulate which borders on practical philosophy, since it is simply a demand, and on theoretical, since its demand is for a purely theoretical construction. ... Intellectual intuition is something that one can demand and expect; anyone who lacks the capacity for such an intuition ought at least to possess it." (Schelling, 1978, p. 74)
 
+## Part 3: System of Theoretical Philosophy
+
+### Third Epoche: Reflection to Absolute Will
+
+"he whole topic of our enquiry is simply the elucidation ofselfconsciousness." (Schelling, 1978, p. 135) Is space as such or time as such only parts of self-consciousness?
+
+"Since our whole philosophy proceeds from the standpoint of intuition, not that of reflection, occupied, for instance, by Kant and his philosophy, we shall also derive the now incipient series of acts of the intelligence as acts, and not, say, as concepts of acts, or as categories. For how these acts attain to reflection is the problem for a later epoch of self-consciousness." (Schelling, 1978, p. 136) What is meant by this opposition to Kant? It seems very interesting!!
+
+
+> "Thus the concept is not, as is commonly alleged, the universal, but rather the rule, the restrictive factor, the determinant of the intuition; and if the concept can be called undetermined, it is so only insofar as it is not the determinate but the determinant. It is thus the intuiting, or producing, that is universal, and it is only because a concept enters into this intrinsically indeterminate intuiting that it becomes the intuition of an object." (Schelling, 1978, p. 180)
+
+
+**Space is conceptless intuition**, i.e. immediate representation.
+> "If intuition becomes wholly indeterminate, absolutely without concepts, nothing else remains of it save the general intuiting itself, which, if it is itself intuited once more, is space." (Schelling, 1978, p. 181)
+
+> "**Space is conceptless intuiting**, and thus in no way a concept that might have been first abstracted, say, from the relationships of things; for although space arises for me through abstraction, it is still no abstract concept either in the sense that categories are, or in the sense that empirical or specific concepts are; for if there was a specific concept of space, there would have to be many spaces, instead of which there is but one infinite space, which is presupposed by every limitation in space, that is, by every individual space." (Schelling, 1978, p. 181)
+
+
+**Question:** Can this be the reason we so clearly divide between inner and outer sense: because persistence requires space and we can only perceive persistence outside of ourselves?
+> "Seen from the standpoint of reflection, time is merely a form of intuition of inner sense, since it comes about only in regarding the succession of our presentations, which from this point of view exists solely in ourselves; whereas the coexistence of substances, which is the condition of inner and outer sense, we can only intuit outside us. From the standpoint of intuition, on the other hand, time at the outset is already an outer intuition, since from that point of view there is indeed no difference between presentations and objects. So although time, for reflection, is merely an inner form of intuition, for intuition it is both at once." (Schelling, 1978, p. 184)
+
+
+This is pretty cool, _it makes sense with Aristotle's conception of substance being that which persists through change. That is, it is perceived through seeing something non-changing in the thing that changes._
+> "Substance is intuitable as such only by being intuited as persisting in time, but it cannot be intuited as persistent unless time, which has so far designated only the absolute boundary, flows (extends itself in one dimension), which in fact comes about only through the succession of the causal sequence. But conversely, too, that any succession occurs in time is intuitable only in contrast to something that persists therein, or, since time arrested in its flow = space, that persists in space, and this in fact is substance. Hence these two categories are possible only mutually through one another, that is, they are possible only in a third, which is reciprocity." (Schelling, 1978, p. 187)
+
+
+This seems important for understanding the relation between space and time, **but I need to look into it to understand it better:**
+> "Substance is intuitable as such only by being intuited as persisting in time, but it cannot be intuited as persistent unless time, which has so far designated only the absolute boundary, flows (extends itself in one dimension), which in fact comes about only through the succession of the causal sequence. But conversely, too, that any succession occurs in time is intuitable only in contrast to something that persists therein, or, since time arrested in its flow = space, that persists in space, and this in fact is substance. Hence these two categories are possible only mutually through one another, that is, they are possible only in a third, which is reciprocity." (Schelling, 1978, p. 187)
+
+
+
+**Question: So is the general structure for the categories that you have a purely conceptual determination, then the second is this concepual determination added with time (i.e. schematism) which allows it to be applied to intuition, and then where does the third part come in?**
+> "If then, to begin with the first, we remove everything intuitive from the category of unity, which stands first in the class of quantity, we are left only with logical unity. If this is to be combined with intuition, the determination of time must be added. But now quantity combined with time is number. Hence only by way of the second category (that of plurality) does the determination of time come to be appended." (Schelling, 1978, p. 187) 
+
+
 
 

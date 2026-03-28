@@ -9,6 +9,12 @@ author: "Severin Gartland"
 date: 16.03.2026
 ---
 
+
+### Notes from reading Schelling 2026-03-28
+
+The internet is similar to the forms of intuition in that they are singular, there is only one of them. This could be interesting in tying it to the imagination and some sort of schematism.
+
+
 ## Abstract
 <!-- Copied from [[projects/Research Paper/graduate-conference/abstract]]-->
 The proliferation of robust packet routing protocols and accompanying infrastructure has brought about an immense technological shift. Differing from the one-to-many television and radio broadcasting technology, packet routing technologies have enabled the establishment of an _inter_-net: a network of networks allowing for bidirectional many-to-many communication -- a network that has become so intertwined into modern forms of life that it is hard to conceive of what life would be without it. In his attempt to rethink the question of technology and its constitutive role for experience in _Technics and Time_ (1994,1996,2001), Bernard Stiegler focuses on television and radio's capacity to synchronize consciousness on a mass scale. The topology of the internet complicates the imposition of a singular _now_ upon the network's participants. Stiegler touches upon the emergence of packet routing networks. However, like the technology at his time of writing, Stiegler's treatment remains nascent. Because it lacks a central synchronizing ticker, the internet allows for the simultaneous side-by-side existence of multiple _now_s. That is, a partial _spatializing_ of time. This paper will work out the complex temporal structures that emerge from this partial spatialization and investigate its integration in the broader technical system within which consciousness is embedded.

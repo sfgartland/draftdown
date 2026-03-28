@@ -14,6 +14,9 @@ def run_command(command, capture_output=True):
         return None
 
 def get_git_history(file_path):
+    # Commits to ignore in the revision history
+    IGNORE_COMMITS = ['34c016c']
+
     # Find path relative to git root
     git_root = run_command("git rev-parse --show-toplevel")
     current_abs_path = os.path.abspath(file_path)
@@ -74,6 +77,9 @@ def get_git_history(file_path):
 
         for commit in commits:
             commit_hash = commit['hash']
+            if commit_hash in IGNORE_COMMITS:
+                continue
+
             parent_hash = commit['parent']
             commit_path = commit['path'] if commit['path'] else rel_path_to_git_root
             commit_path = commit_path.replace('\\', '/')

@@ -33,6 +33,8 @@ Individuation
 [Stiegler/Husserl](<projects/Research Paper/Literature Notes/forgetting-of-the-origin-and-technics-in-stiegler-and-husserl.md>)
 Forgetting origin
 
+[Relevant Zettle Entries](zettles-relevant-for-repaper.md)
+
 ## Reading and Bibliography
 
 [Living Bibliography](<projects/Research Paper/living-bibliography.md>)

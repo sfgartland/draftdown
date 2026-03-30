@@ -12,7 +12,9 @@ alias: ["Husserl"]
 description: "Entity file for Edmund Husserl, the founder of phenomenology. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Edmund Husserl
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### admin/KU Leuven Courses/research-seminar-continental-philosophy
 
@@ -60,7 +62,7 @@ description: "Entity file for Edmund Husserl, the founder of phenomenology. (gen
   > Lecture notes on Schulze's critique of Reinhold and Kant, focusing on the faculty of representation and the problem of objectifying the human mind. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Husserl-1966-analyses-concerning-passive-and-active-synthesis-lectures-on-transcendental-logic.md|Analyses Concerning Passive and Active Synthesis: Lectures on Transcendental Logic]] (Book) (1966)
 <!--_end-->

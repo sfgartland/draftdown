@@ -10,12 +10,14 @@ alias: ["Latour"]
 description: "Entity file for Bruno Latour, philosopher, sociologist, anthropologist. Founded STS, ANT, and also an influential critic of post-modernist theory."
 ---
 
-# Lectures/Seminars
+# Author Note for Bruno Latour
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 *No relevant lectures or seminars found.*
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

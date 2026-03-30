@@ -13,12 +13,14 @@ alias: ["Yuk Hui"]
 description: "Entity file for Yuk Hui, philosopher of technology. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Yuk Hui
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 *No relevant lectures or seminars found.*
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

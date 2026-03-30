@@ -2,6 +2,8 @@
 alias: ["Heidegger"]
 ---
 
+# Author Note for Martin Heidegger
+
 
 <!--_start:bibliography.py-->
 - [[sources/@Heidegger-2007-being-and-time.md|Being and Time]] (Book) (2007)

@@ -12,7 +12,9 @@ alias: ["Tangorra"]
 description: "Entity file for Manuel Tangorra, philosopher specializing in social and political philosophy, particularly the tradition from Rousseau to Marx. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Manuel Tangorra
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-rousseau-hegel-marx-social-cohesion
 
@@ -28,7 +30,7 @@ description: "Entity file for Manuel Tangorra, philosopher specializing in socia
   > Notes comparing Rousseau's and Marx's stages of societal development and discussing Rousseau's conception of the Social Contract and freedom. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

@@ -11,7 +11,9 @@ alias: ["Spinoza"]
 description: "Entity file for Baruch Spinoza. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Baruch Spinoza
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-philosophy-of-god
 
@@ -31,7 +33,7 @@ description: "Entity file for Baruch Spinoza. (gen. by Gemini)"
   > Lecture notes on Schelling's early philosophy, contrasting his Philosophy of Nature with Kantian transcendental idealism and Fichtean subjectivity. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

@@ -12,7 +12,9 @@ alias: ["Caminada"]
 description: "Entity file for Emanuele Caminada, philosopher specializing in phenomenology and its relation to the social sciences. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Emanuele Caminada
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### admin/KU Leuven Courses/research-seminar-continental-philosophy
 
@@ -32,7 +34,7 @@ description: "Entity file for Emanuele Caminada, philosopher specializing in phe
   > Seminar notes discussing Aleida Assmann and Bernhard Waldenfels regarding post-Holocaust narratives and the normative foundation of society as the avoidance of atrocities. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (Book) (2026)
 <!--_end-->

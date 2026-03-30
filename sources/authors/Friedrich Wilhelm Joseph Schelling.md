@@ -14,12 +14,14 @@ alias: ["Schelling", "F.W.J. Schelling"]
 description: "Entity file for Friedrich Wilhelm Joseph Schelling. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Friedrich Wilhelm Joseph Schelling
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 *No relevant lectures or seminars found.*
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (Book) (1800)
 - [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (Book) (1797)

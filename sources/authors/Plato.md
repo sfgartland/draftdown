@@ -12,7 +12,9 @@ alias: ["Plato"]
 description: "Entity file for Plato. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Plato
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### admin/KU Leuven Courses/research-seminar-continental-philosophy
 
@@ -32,7 +34,7 @@ description: "Entity file for Plato. (gen. by Gemini)"
   > Notes from a lecture on the Preface to Hegel's Philosophy of Right, covering the historical context of 1815-1822, the critique of Fries, and the structure of Ethical Life. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

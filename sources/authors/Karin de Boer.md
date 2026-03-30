@@ -15,7 +15,9 @@ alias: ["de Boer"]
 description: "Entity file for Karin de Boer, philosopher specializing in Kant and German Idealism. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Karin de Boer
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### ReSem – Early Reception of Kant
 
@@ -76,7 +78,7 @@ description: "Entity file for Karin de Boer, philosopher specializing in Kant an
 - [[sources/@Boer-2025-seminar-4-jacobi-and-review.md|Seminar 4: Jacobi and Review]] (2025-10-14) | #status/attended
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[projects/ReSem -- Kants early reception/@Boer_and_Severin-2026-discussion-of-thesis-paper.md|Discussion of Thesen Paper]] (Discussion)
 <!--_end-->

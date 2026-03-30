@@ -14,7 +14,9 @@ alias: ["Stiegler"]
 description: "Entity file for Bernard Stiegler, philosopher of technology and time. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Bernard Stiegler
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-husserl-in-context
 
@@ -27,7 +29,7 @@ description: "Entity file for Bernard Stiegler, philosopher of technology and ti
   > Lecture notes on Schelling's early philosophy, contrasting his Philosophy of Nature with Kantian transcendental idealism and Fichtean subjectivity. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Stiegler-2001-technics-and-time-3.md|Technics and Time, 3: Cinematic Time and the Question of Malaise]] (Book) (2001)
 - [[sources/@Stiegler-2001-new-industrial-temporal-objects.md|New Industrial Temporal Objects]] (Book) (2001)

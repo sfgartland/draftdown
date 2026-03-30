@@ -13,7 +13,9 @@ alias: ["Honneth"]
 description: "Entity file for Axel Honneth, key figure in the third generation of the Frankfurt School. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Axel Honneth
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### research-seminar-continental-philosophy
 
@@ -33,7 +35,7 @@ description: "Entity file for Axel Honneth, key figure in the third generation o
   > Analysis of Honneth's reading of early Hegel in Chapter 5, emphasizing the displacement of metaphysics by an intersubjective theory of recognition and the primary role of disrespect. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Honneth-2014-freedom-s-right.md|Freedom's Right: The Social Foundations of Democratic Life]] (Book) (2014)
 - [[sources/@Honneth-2007-recognition-as-ideology.md|Recognition as Ideology]] (Book) (2007)

@@ -13,7 +13,9 @@ alias: ["Derrida"]
 description: "Entity file for Jacques Derrida, founder of deconstruction. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Jacques Derrida
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### admin/KU Leuven Courses/research-seminar-continental-philosophy
 
@@ -26,8 +28,9 @@ description: "Entity file for Jacques Derrida, founder of deconstruction. (gen. 
   > Notes from a reading circle on Derrida's 'Of Grammatology', discussing chapters 1 and 2, including comparisons between Jewish and Christian traditions and the role of the author. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Derrida-2016-of-grammatology.md|Of Grammatology]] (Book) (2016)
+- [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md|Ousia and Gramme: Note on a Note from Being and Time]] (Book) (1982)
 - [[sources/@Derrida-1982-diff-rance.md|Différance]] (Book) (1982)
 <!--_end-->

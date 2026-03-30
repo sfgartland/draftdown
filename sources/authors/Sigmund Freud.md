@@ -11,7 +11,9 @@ alias: ["Freud"]
 description: "Entity file for Sigmund Freud. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Sigmund Freud
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### research-seminar-early-reception-of-kant
 
@@ -21,7 +23,7 @@ description: "Entity file for Sigmund Freud. (gen. by Gemini)"
   > Lecture notes on Schulze's critique of Reinhold and Kant, focusing on the faculty of representation and the problem of objectifying the human mind. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

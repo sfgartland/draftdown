@@ -12,7 +12,9 @@ alias: ["Reinhold"]
 description: "Entity file for Karl Leonhard Reinhold. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Karl Leonhard Reinhold
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-rousseau-hegel-marx-social-cohesion
 
@@ -42,7 +44,7 @@ description: "Entity file for Karl Leonhard Reinhold. (gen. by Gemini)"
   > Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

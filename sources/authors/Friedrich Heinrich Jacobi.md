@@ -13,7 +13,9 @@ alias: ["Jacobi"]
 description: "Entity file for Friedrich Heinrich Jacobi. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Friedrich Heinrich Jacobi
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### mentioned_thinkers:, Johann Gottlieb Fichte, Friedrich Wilhelm Joseph Schelling, Immanuel Kant, Karin de Boer, Karl Leonhard Reinhold, Friedrich Heinrich Jacobi, Georg Wilhelm Friedrich Hegel
 
@@ -31,7 +33,7 @@ description: "Entity file for Friedrich Heinrich Jacobi. (gen. by Gemini)"
   > Seminar notes on Fichte's Grundlage Part 1, discussing the Reinholdian project, the derivation of categories, and the challenge posed by Jacobi. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

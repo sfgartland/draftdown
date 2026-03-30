@@ -14,7 +14,9 @@ alias: ["Fichte"]
 description: "Entity file for Johann Gottlieb Fichte, major figure in German Idealism and developer of the Wissenschaftslehre. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Johann Gottlieb Fichte
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### ReSem – Early Reception of Kant
 
@@ -51,7 +53,7 @@ description: "Entity file for Johann Gottlieb Fichte, major figure in German Ide
   > Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md|Grundlage Der Gesammten Wissenschaftslehre]] (Book) (1794)
 <!--_end-->

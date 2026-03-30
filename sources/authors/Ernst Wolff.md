@@ -13,7 +13,9 @@ alias: ["Wolff"]
 description: "Entity file for Ernst Wolff, philosopher specializing in social philosophy, hermeneutics, and technicity. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Ernst Wolff
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### research-seminar-continental-philosophy
 
@@ -33,7 +35,7 @@ description: "Entity file for Ernst Wolff, philosopher specializing in social ph
   > Analysis of Honneth's reading of early Hegel in Chapter 5, emphasizing the displacement of metaphysics by an intersubjective theory of recognition and the primary role of disrespect. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Wolff-2024-theory-of-society-as-theory-of-justice-axel-honneth-and-the-politics-of-norms.md|Theory of Society as Theory of Justice: Axel Honneth and the Politics of Norms]] (Book) (2024)
 - [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md|"Technology" as the Critical Social Theory of Human Technicity

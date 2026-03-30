@@ -12,7 +12,9 @@ alias: ["Ruda"]
 description: "Entity file for Frank Ruda, philosopher specializing in Hegel and contemporary theory. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Frank Ruda
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-rousseau-hegel-marx-social-cohesion
 
@@ -20,7 +22,7 @@ description: "Entity file for Frank Ruda, philosopher specializing in Hegel and 
   > Analysis of Hegel's treatment of the police, corporations, and estates in the Philosophy of Right, examining the tension between rational deduction and the phenomenological reality of the market economy. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Ruda-2013-hegel-s-rabble.md|Hegel's Rabble: An Investigation into Hegel's Philosophy of Right]] (Book) (2013)
 <!--_end-->

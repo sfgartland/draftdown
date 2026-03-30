@@ -11,7 +11,9 @@ alias: ["Jansen"]
 description: "Entity file for Julia Jansen, philosopher specializing in Husserlian phenomenology and transcendental logic. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Julia Jansen
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### lecture-course-husserl-in-context
 
@@ -37,7 +39,7 @@ description: "Entity file for Julia Jansen, philosopher specializing in Husserli
 - [[sources/@Jansen-2025-lecture-6-passive-synthesis.md|Lecture 6: Passive Synthesis]] (2025-11-05) | #status/attended
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 *No authored works found.*
 <!--_end-->

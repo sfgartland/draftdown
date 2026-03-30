@@ -11,12 +11,14 @@ alias: ["Zahavi"]
 description: "Entity file for Dan Zahavi, phenomenologist and director of the Center for Subjectivity Research. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Dan Zahavi
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 *No relevant lectures or seminars found.*
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Zahavi-2008-husserl-s-phenomenology.md|Husserl's Phenomenology]] (Book) (2008)
 <!--_end-->

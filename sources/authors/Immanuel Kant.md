@@ -13,7 +13,9 @@ alias: ["Kant"]
 description: "Entity file for Immanuel Kant, central figure in modern philosophy. (gen. by Gemini)"
 ---
 
-# Lectures/Seminars
+# Author Note for Immanuel Kant
+
+## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
 ### KU Leuven conference on Schelling and Hegel
 
@@ -78,7 +80,7 @@ description: "Entity file for Immanuel Kant, central figure in modern philosophy
   > Analysis of Reinhold's singular principle in German Idealism, his distinction between intuition and judgment, and the bridge between Wolffian rational psychology and Fichte's Tathandlung. (gen. by Gemini)
 <!--_end-->
 
-# Bibliography
+## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Kant-1781-critique-of-pure-reason-conclusions-and-architectonic-excerpts.md|Critique of Pure Reason: Conclusions and Architectonic (Excerpts)]] (Book) (1781)
 <!--_end-->

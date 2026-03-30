@@ -19,6 +19,11 @@ description: "Entity file for Emanuele Caminada, philosopher specializing in phe
 - [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (2026-03-18) | #status/attended
   > Lecture notes on Levinas's 'Meaning and Sense', exploring themes of ethics, alterity, and the critique of Platonism. (gen. by Gemini)
 
+### admin/KU Leuven Courses/research-seminar-continental-philosophy.md
+
+- [[sources/@Caminada-2026-decoloniality-and-phenomenology.md|Decoloniality and Phenomenology]] (2026-03-25) | #status/attended
+  > literature:
+
 ### research-seminar-continental-philosophy
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (2026-03-04) | #status/attended

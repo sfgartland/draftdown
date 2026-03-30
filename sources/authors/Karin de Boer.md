@@ -19,6 +19,8 @@ description: "Entity file for Karin de Boer, philosopher specializing in Kant an
 <!--_start: lecturer_notes.py-->
 ### ReSem – Early Reception of Kant
 
+- [[sources/@Boer-2026-schelling-part-2.md|Schelling (Part 2)]] (2026-03-25) | #status/attended
+  > Week 7
 - [[sources/@Boer-2026-schelling-part-1.md|Schelling (Part 1)]] (2026-03-18) | #status/attended
   > Lecture notes on Schelling's transcendental philosophy and his relationship with Fichte and Kant. (gen. by Gemini)
 

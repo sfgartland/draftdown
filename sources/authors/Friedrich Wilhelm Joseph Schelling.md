@@ -21,5 +21,6 @@ description: "Entity file for Friedrich Wilhelm Joseph Schelling. (gen. by Gemin
 
 # Bibliography
 <!--_start:bibliography.py-->
+- [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (Book) (1800)
 - [[sources/@Schelling-1797-ideas-for-a-philosophy-of-nature-excerpts.md|Ideas for a Philosophy of Nature (Excerpts)]] (Book) (1797)
 <!--_end-->

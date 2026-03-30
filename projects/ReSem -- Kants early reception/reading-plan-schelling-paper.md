@@ -69,7 +69,7 @@ tags: []
   - Not really sure, smth about explosion in the beginning of time and planets being in a balance of expansion and contraction showing that the same holds for matter. _All in all, not that relevant._
 - ~187–88~
   - Discussion of the two forces of nature as relating to filling of space and limiting through time. **Could be useful**
-- 190–91
+- ~190–91~
   - I think I read this and did not find anything interesting, but I might be wrong
 - ~203~
   - Definitely relevant, discussing the difference between time in intuition and reflection as difference between continuity and non-continuity in order to make his system compatible with traditional discrete physics

@@ -2,7 +2,7 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/drafts/repaper-first-draft.md|RePaper First Draft]] (by Severin Gartland) (2026-03-21)
+- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-03-28)
 - [[projects/Research Paper/rambling-draft-2026-03-07.md|Rambling-draft-2026-03-07]] (2026-03-14)
 - [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-03-12)
 - [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-03-12)
@@ -10,20 +10,20 @@
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-21)
+- [[sources/@Garcia-2024-the-importance-of-kants-schematism-for-schellings-project-of-a-philosophy-of-nature.md|The Importance of Kant’s Schematism for Schelling’s Project of a Philosophy of Nature]] (by Luis Fellipe Garcia) (2026-03-29)
+- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-28)
+- [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-28)
+- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-22)
 - [[sources/@Schelling-1799-introduction-to-the-outline-of-a-system-of-the-philosophy-of-nature.md|Introduction to the Outline of a System of the Philosophy of Nature]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-21)
-- [[sources/@Norman-2004-schelling-and-nietzsche-willing-and-time.md|Schelling and Nietzsche: Willing and Time]] (by Judith Norman) (2026-03-21)
-- [[sources/@Michaelsen-2020-auto-affection-and-the-curvature-of-spacetime.md|Auto-Affection and the Curvature of Spacetime: Derrida Reading Heidegger Reading Kant]] (by Cathrine Bjørnholt Michaelsen) (2026-03-21)
-- [[sources/@Levinas-1987-meaning-and-sense.md|Meaning and Sense]] (by Emmanuel Levinas) (2026-03-21)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
+- [[sources/@Boer-2026-schelling-part-2.md|Schelling (Part 2)]] (by Karin de Boer) [ReSem – Early Reception of Kant] (2026-03-28)
+- [[sources/@Desmond-2026-german-idealism-i-fichte-schelling.md|German Idealism I (Fichte, Schelling)]] (by William Desmond) [admin/KU Leuven Courses/lecture-course-philosophy-of-god.md] (2026-03-28)
+- [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (by Emanuele Caminada) [admin/KU Leuven Courses/research-seminar-continental-philosophy] (2026-03-28)
+- [[sources/@Caminada-2026-decoloniality-and-phenomenology.md|Decoloniality and Phenomenology]] (by Emanuele Caminada) [admin/KU Leuven Courses/research-seminar-continental-philosophy.md] (2026-03-28)
 - [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (by Henning Tegtmeyer) [projects/philosophy-of-god-advanced-course] (2026-03-21)
-- [[sources/@Opsomer-2026-de-anima-ii-5.md|De Anima II.5]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-03-21)
-- [[sources/@Opsomer-2026-de-anima-ii-3-4.md|De Anima II.3-4]] (by Jan Opsomer) [admin/KU Leuven Courses/lecture-course-de-anima] (2026-03-21)
-- [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (by Emanuele Caminada) [admin/KU Leuven Courses/research-seminar-continental-philosophy] (2026-03-21)
-- [[sources/@Boer-2026-schelling-part-1.md|Schelling (Part 1)]] (by Karin de Boer) [ReSem – Early Reception of Kant] (2026-03-21)
 <!--_end-->
 
 
@@ -59,15 +59,12 @@
 
 # Inbox Overview
 <!--_start: inbox.py-->
-**Handnotes to process:** 1
+**Handnotes to process:** 2
 
 
-#### Inbox notes (5)
+#### Inbox notes (2)
 - [[inbox/New idea.md]]
-- [[inbox/Reading note tt1.md]]
-- [[inbox/caminada-seminar-2026-03-18.md]]
 - [[inbox/schelling-reading-notes-week-6.md]]
-- [[inbox/todo_test.md]]
 <!--_end-->
 
 
@@ -106,6 +103,18 @@
   > In order to understand faculties, one needs to understand the activities eclsoed in them, and to understand the activities one has to look a the objects with which these activites consern themselves. This is the general methodology for Aristotle to understand the faculties of the soul. We see this general structure (I think) in the chapters that deal with these different faculties. In greek he uses dynamis for faculty, energia/praxis for activity, and antikemeina for object. Q: Look into the meaning of dynamis here, I find it interesting. #todo
 
   > That which nurishes the body is the soul..... I got lost here, should be at 416b Something about the different agencies of nurishment and what acts upon the other. #todo
+
+
+- [[sources/@Caminada-2026-decoloniality-and-phenomenology.md]]
+
+  > Might need to rename and change some metadata since we are dealing with the last bit of the text by Levinas and smth about Diagne I think he said last week. #todo/practical
+
+  > **Q:** How does this relate to the difference between protestantism vs. catholicism? #todo
+
+
+- [[sources/@Desmond-2026-german-idealism-i-fichte-schelling.md]]
+
+  > **Q:** search and read up on the line from Kojeve to Derrida! #todo
 
 
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
@@ -377,13 +386,13 @@
 
 - [[sources/@Caminada-2026-meaning-sense-and-humanism.md]]
 
-  > Levinas arguiment about economy is that you can have a globalization of the world economy, but even if that happens, we do not have a universilization of _sense_. So not a universilization of meaning? #followup
+  > Levinas argument about economy is that you can have globalization of the world economy, but even if that happens, we do not have a universilization of _sense_. So not a universilization of meaning? #followup
 
-  > The appeal of the other is irreducbile to any form of phenomenological description. This is partly because it is what allows for being to appear in the first place? It is also what offers the possibility of a beyond history. This encounter is not possible to reflect upon. Sounds like what Derrida was all about! #followup
+  > The appeal of the other is irreducible to any form of phenomenological description. This is partly because it is what allows for being to appear in the first place? It is also what offers the possibility of a beyond history. This encounter is not possible to reflect upon. Sounds like what Derrida was all about! #followup
 
-  > The distiance between the given and the other as the thing in itself is infinite, and no translation is possible. But this gap is also what makes meaning possible in the first place. **Look further into this!!** #followup/!!!
+  > The distance between the given and the other as the thing in itself is infinite, and no translation is possible. But this gap is also what makes meaning possible in the first place. **Look further into this!!** #followup/1
 
-  > Could an approach to my paper for this class be to try to answer my own skepticism towards the foundational value of ethics in philosophy and life more generally? #followup/!!!
+  > Could an approach to my paper for this class be to try to answer my own skepticism towards the foundational value of ethics in philosophy and life more generally? #followup/1
 
 
 - [[sources/@Boer-2026-metaphysics-and-modern-philosophy-fichte-s-deduction-of-categories.md]]
@@ -417,6 +426,13 @@
   > (Q) Is this an argument based in Platonism, or alternatively, does it sort of change how we think about God by making him into a genus and not an individual? #followup
 
 
+- [[sources/@Schelling-1800-system-of-transcendental-idealism.md]]
+
+  > **Q: Is Schelling here saying that the self objectify itself here?** #followup
+
+  > **Q:** Schelling's description of the self's activity there sounds a lot like the activity of the absolute activity that comes prior to both subjective and objective philosophy. How can I understand him treating it here directly as the self, is it because it is before his turn to identity philosophy, or should I understand it more like a treatment of this "thing" from the perspective of subjectivity, and he will equally treat it from the natural angle in his work on phil. of nature? #followup
+
+
 - [[sources/@Stiegler-1994-technics-and-time-1.md]]
 
   > Stiegler quotes [[Ricoeur]] and seem to argue that **the transition he is marking here is the transition form nature to spirit for Hegel**. Ref. [[sources/@Hegel-1830-enzyklopadie-iii]] He further elaborates that this first present of the pre-ethical man is a present that have so-to-speak _died_, and thus can never become present. Thus it is a past that can never become present. Question: how does this relate to [[Levinas]] and his [[sources/@Levinas-1987-meaning-and-sense]]? #followup
@@ -442,31 +458,26 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Monday, Mar 23**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+**Wednesday, Apr 01**
+- **09:00**: Fanon and Violence cite key: @[caminada2026apr01] (@ leslokaal N HIW1.01.0020)
+- **11:00**: German Idealism II (Hegel, Schelling) cite key: @[tegtmeyer2026idealism2] (@ aula PI.00.0038)
+- **15:00**: Schelling: Preface Presentation \& Correspondence II cite key: @[resem_deboer_corr_2] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
 
-**Wednesday, Mar 25**
-- **10:00**: Decoloniality and Phenomenology cite key: @[caminada2026mar25] (@ leslokaal N HIW1.01.0020)
-- **12:00**: German Idealism I (Fichte, Schelling) cite key: @[tegtmeyer2026idealism1] (@ aula PI.00.0038)
-- **16:00**: Schelling (Part 2) cite key: @[resem_deboer_schelling_2] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
-
-**Friday, Mar 27**
-- **13:00**: French for Reading Knowledge: Beginner’s Level (@ aula MSI1.00.0014)
-- **15:00**: Ancient Philosophy: Advanced Course (@ aula C HIW1.00.0016)
+**Friday, Apr 03**
+- **07:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ aula Patricia De Martelaere HIW1.00.0014)
+- **12:00**: De Anima II.6-9 cite key: @[opsomer2026da6] (@ aula MSI1.00.0014)
+- **14:00**: De Anima II.6-9 cite key: @[opsomer2026da6] (@ aula C HIW1.00.0016)
 
 ### Previous Classes (Last 7 Days)
 
-**Friday, Mar 20**
-- **15:00**: De Anima II.5 [[@Opsomer-2026-de-anima-ii-5]] (@ aula C HIW1.00.0016)
-- **13:00**: De Anima II.5 [[@Opsomer-2026-de-anima-ii-5]] (@ aula MSI1.00.0014)
+**Friday, Mar 27**
+- **15:00**: Ancient Philosophy: Advanced Course (@ aula C HIW1.00.0016)
+- **13:00**: French for Reading Knowledge: Beginner’s Level (@ aula MSI1.00.0014)
 
-**Wednesday, Mar 18**
-- **16:00**: Schelling (Part 1) [[@Boer-2026-schelling-part-1]] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
-- **12:00**: Transcendental Philosophy (Kant) cite key: @[tegtmeyer2026kant] (@ aula PI.00.0038)
-- **10:00**: Meaning, Sense, and Humanism [[@Caminada-2026-meaning-sense-and-humanism]] (@ leslokaal N HIW1.01.0020)
-
-**Monday, Mar 16**
-- **12:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+**Wednesday, Mar 25**
+- **16:00**: Schelling (Part 2) [[@Boer-2026-schelling-part-2]] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
+- **12:00**: German Idealism I (Fichte, Schelling) [[@Desmond-2026-german-idealism-i-fichte-schelling]] (@ aula PI.00.0038)
+- **10:00**: Decoloniality and Phenomenology [[@Caminada-2026-decoloniality-and-phenomenology]] (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

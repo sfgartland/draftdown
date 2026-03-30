@@ -9,7 +9,7 @@ import json
 
 import argparse
 from zk_utils import (
-    ZK_ROOT, SOURCES_DIR, 
+    ZK_ROOT, SOURCES_DIR, ZK_BINARY,
     get_recent_tags, select_tags, format_tags_for_frontmatter, 
     finalize_field, normalize_authors, escape_zk_arg,
     sanitize_filename_part, format_wikilinks_for_frontmatter,
@@ -273,7 +273,7 @@ def main():
     # Run inside ZK_ROOT so zk resolves paths correctly
     try:
         subprocess.run([
-            "zk", "new", "sources",
+            ZK_BINARY, "new", "sources",
             "--no-input",
             "--notebook-dir", ZK_ROOT,
             "--template", "literature.md",

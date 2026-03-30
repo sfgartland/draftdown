@@ -8,13 +8,14 @@ from iterfzf import iterfzf
 # Configuration
 ZK_ROOT = os.path.expanduser("~/Study/_Zettlekasten")
 SOURCES_DIR = os.path.join(ZK_ROOT, "sources")
+ZK_BINARY = os.environ.get("ZK_BINARY", "zk")
 
 def get_recent_tags():
     """Fetch tags from zk, sorted by most recently modified note."""
     try:
         # Get notes sorted by modified time, as JSON
         result = subprocess.run(
-            ["zk", "list", "--sort", "modified-", "--format", "json", "--limit", "500"],
+            [ZK_BINARY, "list", "--sort", "modified-", "--format", "json", "--limit", "500"],
             capture_output=True,
             text=True,
             cwd=ZK_ROOT
@@ -187,7 +188,7 @@ def normalize_authors(s):
 
 def get_zk_notes(notebook_dir=ZK_ROOT, match=None, extra_args=[]):
     """Wrapper for zk list to get notes as JSON."""
-    cmd = ["zk", "list", "--notebook-dir", notebook_dir, "--format", "json"]
+    cmd = [ZK_BINARY, "list", "--notebook-dir", notebook_dir, "--format", "json"]
     if match:
         cmd.extend(["--match", match])
     cmd.extend(extra_args)

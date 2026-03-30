@@ -17,7 +17,7 @@ import os
 import json
 import subprocess
 from collections import defaultdict
-from _lib import VAULT_ROOT, extract_aliases, extract_strings, extract_field_raw
+from _lib import VAULT_ROOT, extract_aliases, extract_strings, extract_field_raw, ZK_BINARY
 
 def render(*args: str, caller_filepath: str | None = None) -> str:
     # 1. Determine the author name and aliases
@@ -46,7 +46,7 @@ def render(*args: str, caller_filepath: str | None = None) -> str:
     for name in search_names:
         # Avoid literal [[ ]] blocks in zk's --match query, as it can be parsed as a regex char class
         cmd = [
-            "zk", "list",
+            ZK_BINARY, "list",
             "--match", name, 
             "--format=json"
         ]

@@ -9,10 +9,10 @@ from bibtexparser.middlewares import LatexDecodingMiddleware
 import time
 from iterfzf import iterfzf
 from zk_utils import (
-    ZK_ROOT, SOURCES_DIR, 
+    ZK_ROOT, SOURCES_DIR, ZK_BINARY,
     get_zk_notes, select_tags, format_tags_for_frontmatter, 
     finalize_field, escape_zk_arg, normalize_authors, sanitize_filename_part, format_wikilinks_for_frontmatter,
-    format_author_string
+    format_author_string, slugify
 )
 
 # --- CONFIG ---
@@ -512,7 +512,7 @@ def main():
                 print(f"Moved to: {path}")
                 
             if not args.no_edit:
-                subprocess.run(["zk", "edit", path, "--notebook-dir", ZK_ROOT])
+                subprocess.run([ZK_BINARY, "edit", path, "--notebook-dir", ZK_ROOT])
             
         except Exception as e:
             print(f"Error post-processing note: {e}")

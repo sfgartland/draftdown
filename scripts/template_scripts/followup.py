@@ -8,7 +8,7 @@ Each item is rendered as a block-quoted excerpt under its source note link.
 
 import re
 import subprocess
-
+from _lib import VAULT_ROOT, ZK_BINARY, get_note_paths_for_tag, extract_tagged_lines
 
 # Tags to scan for and their display labels
 TAGS = {
@@ -18,49 +18,6 @@ TAGS = {
 
 # Matches a #tag at the end of a line (or anywhere inline)
 TAG_INLINE_RE = re.compile(r"#(todo|followup)\b", re.IGNORECASE)
-
-
-def get_note_paths_for_tag(tag: str) -> list[tuple[str, str]]:
-    """
-    Returns list of (relative_path, abs_path) for notes tagged with `tag`.
-    """
-    try:
-        result = subprocess.run(
-            ["zk", "list", "--tag", tag, f"--format={{{{path}}}}\t{{{{absPath}}}}"],
-            capture_output=True, text=True, check=True,
-        )
-        pairs = []
-        for line in result.stdout.strip().splitlines():
-            if "\t" in line:
-                rel, abs_p = line.split("\t", 1)
-                pairs.append((rel.strip(), abs_p.strip()))
-        return pairs
-    except subprocess.CalledProcessError:
-        return []
-    except FileNotFoundError:
-        return []
-
-
-def extract_tagged_lines(abs_path: str, tag: str) -> list[str]:
-    """
-    Read a note file and return lines that contain the inline #tag marker.
-    The tag marker itself is stripped from the returned text.
-    """
-    try:
-        with open(abs_path, "r", encoding="utf-8") as f:
-            lines = f.readlines()
-    except OSError:
-        return []
-
-    results = []
-    for line in lines:
-        if re.search(rf"#{tag}\b", line, re.IGNORECASE):
-            # Strip the tag and surrounding whitespace from the line
-            clean = re.sub(rf"\s*#{tag}\b", "", line, flags=re.IGNORECASE).strip()
-            # Skip YAML frontmatter lines (tags: field)
-            if clean and not clean.startswith("tags:") and not clean.startswith("-"):
-                results.append(clean)
-    return results
 
 
 def render_section(tag: str, label: str) -> str:

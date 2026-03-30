@@ -5,7 +5,7 @@ import subprocess
 from datetime import datetime
 from collections import defaultdict
 
-from _lib import VAULT_ROOT, extract_field_raw
+from _lib import VAULT_ROOT, extract_field_raw, ZK_BINARY
 
 def render(*args: str, caller_filepath: str | None = None) -> str:
     parser = argparse.ArgumentParser(prog="recent", description="List recent notes.", add_help=False)
@@ -26,7 +26,7 @@ def render(*args: str, caller_filepath: str | None = None) -> str:
     except SystemExit:
         return "<!-- recent.py: invalid arguments -->"
 
-    cmd = ["zk", "list", "--format=json"]
+    cmd = [ZK_BINARY, "list", "--format=json"]
     if parsed_args.path:
         cmd.append(parsed_args.path)
     if parsed_args.exclude:

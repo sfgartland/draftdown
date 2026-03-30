@@ -22,7 +22,7 @@ from rich.table import Table
 from rich import box
 from rich.table import Table
 from rich import box
-from zk_utils import ZK_ROOT, slugify, load_env, escape_zk_arg, format_tags_for_frontmatter
+from zk_utils import ZK_ROOT, ZK_BINARY, slugify, load_env, escape_zk_arg, format_tags_for_frontmatter
 
 # Initialize Rich Console
 console = Console()
@@ -265,7 +265,7 @@ def get_zk_tags():
     try:
         # Try JSON format first
         result = subprocess.run(
-            ["zk", "tag", "list", "--format", "json"],
+            [ZK_BINARY, "tag", "list", "--format", "json"],
             capture_output=True, text=True, cwd=ZK_ROOT
         )
         if result.returncode == 0:
@@ -282,7 +282,7 @@ def get_zk_tags():
         
         # Fallback to plain list
         result = subprocess.run(
-            ["zk", "tag", "list", "--quiet"],
+            [ZK_BINARY, "tag", "list", "--quiet"],
             capture_output=True, text=True, cwd=ZK_ROOT
         )
         if result.returncode == 0:
@@ -795,7 +795,7 @@ def main():
             # Use zk new sources --template literature.md with ESCAPED arguments
             sanitized_author = slugify(author_raw)
             cmd = [
-                "zk", "new", 
+                ZK_BINARY, "new", 
                 "--no-input",
                 "--print-path", 
                 "--template", "literature.md",
@@ -810,7 +810,7 @@ def main():
         else:
             # General / Default with ESCAPED arguments
             cmd = [
-                "zk", "new",
+                ZK_BINARY, "new",
                 "--no-input",
                 "--print-path", 
                 "--template", "default.md",

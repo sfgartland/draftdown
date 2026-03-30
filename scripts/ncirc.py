@@ -3,7 +3,7 @@ import subprocess
 import argparse
 from datetime import datetime
 from zk_utils import (
-    ZK_ROOT, SOURCES_DIR,
+    ZK_ROOT, SOURCES_DIR, ZK_BINARY,
     get_zk_notes, extract_metadata_from_notes, finalize_field, 
     select_tags, format_tags_for_frontmatter, escape_zk_arg,
     sanitize_filename_part, format_wikilinks_for_frontmatter,
@@ -103,7 +103,7 @@ def main():
 
     try:
         cmd = [
-            "zk", "new", "sources",
+            ZK_BINARY, "new", "sources",
             "--print-path",
             "--no-input",
             "--notebook-dir", ZK_ROOT,

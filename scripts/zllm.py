@@ -12,6 +12,7 @@ from openai import OpenAI
 import bibtexparser
 from zk_utils import (
     ZK_ROOT,
+    ZK_BINARY,
     format_wikilinks_for_frontmatter, 
     format_author_string, 
     escape_zk_arg, 
@@ -68,11 +69,11 @@ def get_zk_help() -> str:
     help_text = "ZK CLI HELP:\n"
     try:
         # Main help
-        help_text += subprocess.run(["zk", "--help"], capture_output=True, text=True).stdout + "\n"
+        help_text += subprocess.run([ZK_BINARY, "--help"], capture_output=True, text=True).stdout + "\n"
         # Subcommands help
         for cmd in ["new", "list", "edit", "tag"]:
             help_text += f"\n--- zk {cmd} ---\n"
-            help_text += subprocess.run(["zk", cmd, "--help"], capture_output=True, text=True).stdout + "\n"
+            help_text += subprocess.run([ZK_BINARY, cmd, "--help"], capture_output=True, text=True).stdout + "\n"
     except Exception as e:
         help_text += f"Error fetching help: {e}"
     return help_text
@@ -199,7 +200,7 @@ def create_literature_note(title: str, author: str, year: str,
 
         # Construct zk new command
         cmd = [
-            "zk", "new", "sources",
+            ZK_BINARY, "new", "sources",
             "--no-input",
             "--notebook-dir", ZK_ROOT,
             "--template", "literature.md",
@@ -229,7 +230,7 @@ def search_notes(query: str) -> str:
     """Searches ZK notes using `zk list` with a match query."""
     try:
         result = subprocess.run(
-            ["zk", "list", "--format", "json", "--match", query],
+            [ZK_BINARY, "list", "--format", "json", "--match", query],
             capture_output=True, text=True, cwd=ZK_ROOT
         )
         if result.returncode != 0:
@@ -264,7 +265,7 @@ def read_note(path_or_filename: str) -> str:
             # Let's try to be specific.
             try:
                 result = subprocess.run(
-                    ["zk", "list", "--format", "path", "--match", query, "--limit", "1"],
+                    [ZK_BINARY, "list", "--format", "path", "--match", query, "--limit", "1"],
                     capture_output=True, text=True, cwd=ZK_ROOT
                 )
                 if result.returncode == 0 and result.stdout.strip():
@@ -301,13 +302,13 @@ def open_note(path_or_filename: str) -> str:
                  # Search for it once to get an exact path if possible
                  # to avoid zk edit fuzzy finding 300+ files
                  result = subprocess.run(
-                    ["zk", "list", "--format", "path", "--match", path, "--limit", "1"],
+                    [ZK_BINARY, "list", "--format", "path", "--match", path, "--limit", "1"],
                     capture_output=True, text=True, cwd=ZK_ROOT
                  )
                  if result.returncode == 0 and result.stdout.strip():
                      path = result.stdout.strip()
 
-        cmd = ["zk", "edit", "--limit", "1", path]
+        cmd = [ZK_BINARY, "edit", "--limit", "1", path]
         
         console.print(f"[dim]Opening editor for '{path}'...[/dim]")
         subprocess.run(cmd, cwd=ZK_ROOT, check=True)
@@ -454,7 +455,7 @@ def add_note_content(path_or_filename: str, content: str) -> str:
             else:
                 # Try finding it
                 result = subprocess.run(
-                    ["zk", "list", "--format", "path", "--match", path, "--limit", "1"],
+                    [ZK_BINARY, "list", "--format", "path", "--match", path, "--limit", "1"],
                     capture_output=True, text=True, cwd=ZK_ROOT
                 )
                 if result.returncode == 0 and result.stdout.strip():
@@ -501,8 +502,8 @@ def run_restricted_command(cmd: str, content: str = None) -> str:
         import shlex
         args = shlex.split(cmd)
         
-        if args[0] != "zk":
-             return "Error: Command must start with 'zk'"
+        if args[0] not in ["zk", ZK_BINARY]:
+             return f"Error: Command must start with 'zk' or {ZK_BINARY}"
 
         if len(args) > 1 and args[1] == "new":
             # Reconstruct args to put critical flags early

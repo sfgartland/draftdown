@@ -5,8 +5,7 @@ import json
 from datetime import datetime, timedelta
 import bibtexparser
 
-# Vault root: two levels up from template_scripts/
-VAULT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from _lib import VAULT_ROOT, ZK_BINARY
 ADMIN_DIR = os.path.join(VAULT_ROOT, "admin")
 BIB_PATH = os.path.expanduser("~/ku_leuven_library.bib")
 
@@ -93,7 +92,7 @@ def get_existing_notes():
     try:
         sources_path = os.path.join(VAULT_ROOT, "sources")
         cmd = [
-            "zk", "list", sources_path,
+            ZK_BINARY, "list", sources_path,
             "--format", "json",
             "--notebook-dir", VAULT_ROOT
         ]

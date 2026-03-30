@@ -15,6 +15,7 @@ import subprocess
 
 # Vault root is three levels up from this file: _lib.py -> template_scripts/ -> scripts/ -> vault
 VAULT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ZK_BINARY = os.environ.get("ZK_BINARY", "zk")
 
 def extract_aliases(filepath: str) -> list[str]:
     """Extracts the 'alias' array from the YAML frontmatter of a markdown file without external libraries."""
@@ -134,7 +135,7 @@ def zk_list(
     Returns:
         Markdown string, or None if no notes found, or an error block if zk fails.
     """
-    cmd = ["zk", "list", f"--format={fmt}"]
+    cmd = [ZK_BINARY, "list", f"--format={fmt}"]
 
     if tag:
         cmd += ["--tag", tag]
@@ -167,7 +168,7 @@ def get_note_paths_for_tag(tag: str) -> list[tuple[str, str]]:
     """
     try:
         result = subprocess.run(
-            ["zk", "list", "--tag", tag, "--format={{path}}"],
+            [ZK_BINARY, "list", "--tag", tag, "--format={{path}}"],
             capture_output=True, text=True, check=True, cwd=VAULT_ROOT,
         )
         pairs = []

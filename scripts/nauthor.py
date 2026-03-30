@@ -5,7 +5,7 @@ import json
 import re
 from iterfzf import iterfzf
 # Import shared utilities
-from zk_utils import ZK_ROOT, SOURCES_DIR, get_zk_notes, escape_zk_arg, sanitize_filename_part
+from zk_utils import ZK_ROOT, SOURCES_DIR, ZK_BINARY, get_zk_notes, escape_zk_arg, sanitize_filename_part
 
 AUTHORS_DIR = os.path.join(SOURCES_DIR, "authors")
 
@@ -70,7 +70,7 @@ def get_zk_authors():
 
 def open_author_note(path):
     print(f"Opening existing note: {path}")
-    subprocess.run(["zk", "edit", path, "--notebook-dir", ZK_ROOT])
+    subprocess.run([ZK_BINARY, "edit", path, "--notebook-dir", ZK_ROOT])
 
 def create_author_note(name):
     print(f"Creating new author note: {name}")

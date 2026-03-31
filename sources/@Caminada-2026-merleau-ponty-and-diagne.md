@@ -8,7 +8,7 @@ author:
   - [[Emanuele Caminada]]
 year: 2026
 citation_key: caminada2026mar11
-tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/phenomenology", "#phen" ]
+tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/phenomenology" ]
 status: #status/reading
 created: 2026-03-11
 mentioned_thinkers:

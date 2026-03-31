@@ -6,7 +6,7 @@ title: "Hegel's Rabble: An Investigation into Hegel's Philosophy of Right"
 author: [[Frank Ruda]]
 year: 2013
 citation_key: rudaHegelsRabbleInvestigation2013
-tags: [ "#ReMA/coursework", "#lubljiana-school" ]
+tags: [ "#ReMA/coursework", "#ljubljana-school" ]
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]

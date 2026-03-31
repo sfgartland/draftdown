@@ -6,7 +6,8 @@ title: "Seminar 4: Honneth"
 author: [[Ernst Wolff]]
 date: 2025-10-13
 created: 2026-02-16
-citation_key: 
+citation_key:
+upstream: [[admin/KU Leuven Courses/research-seminar-continental-philosophy.md]]
 tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political", "#philosophy/ethics" ]
 status: "#status/attended"
 mentioned_thinkers:

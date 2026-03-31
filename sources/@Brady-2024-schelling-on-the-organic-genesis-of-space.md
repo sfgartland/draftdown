@@ -8,7 +8,7 @@ author:
   - [[John C. Brady]]
 year: 2024
 citation_key: SchellingOrganicGenesis
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#material-turn", "#materi" ]
+tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#material-turn" ]
 status: #status/reading
 created: 2026-03-19
 mentioned_thinkers:

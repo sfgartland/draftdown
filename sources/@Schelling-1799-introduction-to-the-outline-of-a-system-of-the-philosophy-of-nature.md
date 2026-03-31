@@ -8,7 +8,7 @@ author:
   - [[Friedrich Wilhelm Joseph Schelling]]
 year: 1799
 citation_key: schelling2004introduction
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism", "#kanti" ]
+tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism" ]
 status: #status/reading
 created: 2026-03-17
 mentioned_thinkers:

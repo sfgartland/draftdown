@@ -7,7 +7,7 @@ author:
   - [[Karin de Boer]]
 date: 2025-12-16
 citation_key: 
-tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework", "#philosophy/german-idealism" ]
+tags: ["#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/german-idealism"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-early-reception-of-kant]]

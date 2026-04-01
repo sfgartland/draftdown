@@ -3,7 +3,7 @@ id: 202603221218
 title: "Overview -- ReSem Continental Philosophy Caminada"
 created: 2026-03-22
 updated:
-tags: ["#overview"]
+tags: ["#meta/overview"]
 ---
 
 # Overview -- ReSem Continental Philosophy Caminada

@@ -8,7 +8,7 @@ author:
   - [[Thomas Aquinas]]
 year: 1274
 citation_key: aquinas_summa_theologica
-tags: [ "#ReMA/coursework", "#philosophy/god" ]
+tags: ["#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/god"]
 status: #status/reading
 created: 2026-02-25
 mentioned_thinkers:

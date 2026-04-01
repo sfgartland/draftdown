@@ -6,7 +6,7 @@ title: "On Populist Reason"
 author: [[Ernesto Laclau]]
 year: 2005
 citation_key: laclauPopulistReason2005
-tags: [ "#ReMA/coursework", "#philosophy/social", "#post-marxism", "#discourse-theory" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/social", "#philosophy/social/post-marxism", "#philosophy/social/discourse-theory"]
 status: #status/paused
 created: 2026-11-08
 ---

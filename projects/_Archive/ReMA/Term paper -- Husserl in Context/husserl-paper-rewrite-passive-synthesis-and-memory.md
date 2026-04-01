@@ -3,7 +3,7 @@ id: 202602171538
 title: "Husserl Paper Rewrite: Passive Synthesis and Memory"
 created: 2026-02-17
 updated: 
-tags: ["#Husserl/Passive-Syntehsis", "#philosophy/phenomenology", "#ReMA/coursework"]
+tags: ["#philosophy/phenomenology/husserlian/passive-synthesis", "#ReMA/coursework/lecture-husserl-in-context"]
 ---
 
 # Husserl Paper Rewrite: Passive Synthesis and Memory

@@ -6,7 +6,7 @@ title: "Decoloniality and Phenomenology"
 author: [[Emanuele Caminada]]
 date: 2026-03-25
 citation_key: caminada2026mar25
-tags: [ "#philosophy/social", "#philosophy/phenomenology", "#philosophy/ethics", "#ReMA/coursework" ]
+tags: ["#philosophy/social", "#philosophy/phenomenology", "#philosophy/ethics", "#ReMA/coursework/resem-continental-philosophy"]
 status: "#status/attended"
 created: 2026-03-25
 upstream: [[admin/KU Leuven Courses/research-seminar-continental-philosophy.md]]
@@ -15,7 +15,6 @@ raw: [  ]
 description: 
 literature:
 ---
-
 
 Might need to rename and change some metadata since we are dealing with the last bit of the text by Levinas and smth about Diagne I think he said last week. #todo/practical
 

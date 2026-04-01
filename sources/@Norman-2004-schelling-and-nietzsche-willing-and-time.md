@@ -8,7 +8,7 @@ author:
   - [[Judith Norman]]
 year: 2004
 citation_key: norman2004schelling
-tags: [ "#philosophy/time", "#philosophy/german-idealism" ]
+tags: ["#philosophy/temporality", "#philosophy/german-idealism"]
 status: #status/reading
 created: 2026-03-12
 mentioned_thinkers:

@@ -8,7 +8,7 @@ author:
   - [[Emmanuel Levinas]]
 year: 1987
 citation_key: levinas1987meaning
-tags: [ "#ReMA/coursework", "#philosophy/phenomenology" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/phenomenology"]
 status: #status/reading
 created: 2026-03-15
 mentioned_thinkers:

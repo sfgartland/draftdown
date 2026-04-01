@@ -267,7 +267,7 @@ Major namespaces in use:
 - `philosophy/` — `phenomenology` (41), `transcendental` (40), `kantianism` (42), `social` (41), `political` (34), `german-idealism` (32)
 - `ReMA/` — coursework tags (`ReMA/coursework` covers 92 notes)
 - `status/` — `seed`, `reading`, `attended`
-- `todo`, `followup`, `followup/research-paper` — inline action items
+- `todo`, `followup`, `research-paper/followup` — inline action items
 
 ---
 

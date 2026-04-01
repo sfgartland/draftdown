@@ -6,7 +6,7 @@ title: "Elements of the Philosophy of Right"
 author: [[Georg Wilhelm Friedrich Hegel]]
 year: 2012
 citation_key: hegelElementsPhilosophyRight2012
-tags: [ "#ReMA/coursework", "#philosophy/political", "#philosophy/social" ]
+tags: ["#ReMA/coursework/lecture-rousseau-hegel-marx", "#philosophy/political", "#philosophy/social"]
 status: #status/read
 created: 2026-10-11
 description: "Comprehensive reading notes and analysis of Hegel's political philosophy, focusing on the rationality of the state, the organic nature of constitutions, and critiques of Enlightenment and Romantic political theories (gen. by Gemini)."

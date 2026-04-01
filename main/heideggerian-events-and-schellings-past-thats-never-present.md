@@ -3,7 +3,7 @@ id: 202603120902
 type: zettel
 title: "Heideggerian Events and Schelling's past thats never present"
 aliases: []
-tags: ["#philosophy/time", "#philosophy/german-idealism"]
+tags: ["#philosophy/temporality", "#philosophy/german-idealism"]
 status: #status/seed
 created: 2026-03-12
 updated: 

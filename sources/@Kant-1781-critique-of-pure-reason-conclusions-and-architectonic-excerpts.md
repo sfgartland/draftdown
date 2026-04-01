@@ -7,7 +7,7 @@ original-title:
 author: [[Immanuel Kant]]
 year: 1781
 citation_key: KantWeek3Conclusions
-tags: [ "#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework" ]
+tags: ["#philosophy/transcendental", "#philosophy/kantianism", "#ReMA/coursework/resem-early-reception-of-kant"]
 status: #status/read
 created: 2025-10-09
 ---

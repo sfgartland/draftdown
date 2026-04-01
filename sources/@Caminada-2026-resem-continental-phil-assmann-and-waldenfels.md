@@ -6,7 +6,7 @@ title: "Resem - Continental Phil - Assmann and Waldenfels"
 author: [[Emanuele Caminada]]
 date: 2026-02-19
 citation_key: 
-tags: [ "#philosophy/phenomenology", "#philosophy/political", "#philosophy/social", "#ReMA/coursework" ]
+tags: ["#philosophy/phenomenology", "#philosophy/political", "#philosophy/social", "#ReMA/coursework/resem-continental-philosophy"]
 status: "#status/attended"
 created: 2026-02-19
 upstream: [[research-seminar-continental-philosophy]]

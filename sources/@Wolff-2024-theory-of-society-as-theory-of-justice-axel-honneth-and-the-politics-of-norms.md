@@ -7,7 +7,7 @@ original-title:
 author: [[Ernst Wolff]]
 year: 2024
 citation_key: WolffHonneth2024
-tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/critical-theory/frankfurt-school", "#philosophy/social", "#philosophy/political"]
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]

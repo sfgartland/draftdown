@@ -6,7 +6,7 @@ title: "Technics and Time, 2: Disorientation"
 author: [[Bernard Stiegler]]
 year: 1996
 citation_key: stieglerTechnicsTime22009
-tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social"]
+tags: ["#ReMA/research-paper/primary-literature", "#philosophy/technology", "#philosophy/social"]
 status: #status/reading
 created: 2025-10-25
 ---

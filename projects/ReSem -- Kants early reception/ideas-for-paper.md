@@ -3,7 +3,7 @@ id: 202603102201
 title: "Ideas for Paper"
 created: 2026-03-10
 updated: 
-tags: ["#ReMA/coursework", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism"]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/german-idealism", "#philosophy/kantianism"]
 mentioned_thinkers:
   - [[Immanuel Kant]]
   - [[Johann Gottlieb Fichte]]

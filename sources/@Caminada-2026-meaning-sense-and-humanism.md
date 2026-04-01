@@ -6,7 +6,7 @@ title: "Meaning, Sense, and Humanism"
 author: [[Emanuele Caminada]]
 date: 2026-03-18
 citation_key: caminada2026mar18
-tags: [ "#ReMA/coursework", "#philosophy/phenomenology", "#philosophy/ethics" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/phenomenology", "#philosophy/ethics"]
 status: "#status/attended"
 created: 2026-03-18
 upstream: [[admin/KU Leuven Courses/research-seminar-continental-philosophy]]

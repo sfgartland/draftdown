@@ -6,7 +6,7 @@ title: "German Idealism I (Fichte, Schelling)"
 author: [[William Desmond]]
 date: 2026-03-25
 citation_key: tegtmeyer2026idealism1
-tags: [ "#philosophy/god", "#ReMA/coursework", "#philosophy/german-idealism" ]
+tags: ["#philosophy/god", "#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/german-idealism"]
 status: "#status/attended"
 created: 2026-03-25
 upstream: [[admin/KU Leuven Courses/lecture-course-philosophy-of-god.md]]

@@ -6,7 +6,7 @@ title: "Passive Synthesis, as a Concept in Phenomenology"
 author: [[Lanei M. Rodemeyer]]
 year: 2025
 citation_key: rodemeyerPassiveSynthesisConcept2025
-tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
+tags: ["#ReMA/coursework/lecture-husserl-in-context", "#philosophy/phenomenology/husserlian/passive-synthesis", "#philosophy/phenomenology"]
 status: #status/read
 created: 2025-11-19
 description: "An examination of Edmund Husserl's concept of passive synthesis, highlighting its ability to integrate consciousness structures with hyletic content through affectivity, habituality, and time-consciousness (gen. by Gemini)."

@@ -8,7 +8,7 @@ author:
   - [[Anselm of Canterbury]]
 year: 1077-78
 citation_key: anselm_proslogium
-tags: [ "#philosophy/god", "#ReMA/coursework" ]
+tags: ["#philosophy/god", "#ReMA/coursework/lecture-philosophy-of-god"]
 status: #status/reading
 created: 2026-02-25
 mentioned_thinkers:

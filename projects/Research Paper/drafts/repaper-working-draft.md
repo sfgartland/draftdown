@@ -4,7 +4,7 @@ title: "Severin's Soup"
 subtitle: "An Attempt at Deferring My Duties"
 created: 2026-03-14
 updated: 
-tags: ["#research-paper"]
+tags: ["#ReMA/research-paper"]
 author: "Severin Gartland"
 date: 16.03.2026
 ---

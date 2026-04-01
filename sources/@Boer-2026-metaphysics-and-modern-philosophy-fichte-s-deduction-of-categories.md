@@ -5,7 +5,7 @@ subtype: seminar
 title: "Metaphysics and Modern Philosophy: Fichte's Deduction of Categories"
 author: [[Karin de Boer]]
 date: 2026-02-19
-tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/transcendental" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/kantianism", "#philosophy/transcendental"]
 status: "#status/attended"
 created: 2026-02-19
 upstream: 

@@ -6,7 +6,7 @@ title: "Session with Luis Garcia"
 author: [[Karin de Boer]]
 date: 2026-03-11
 citation_key: resem_deboer_garcia
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism"]
 status: "#status/attended"
 created: 2026-03-11
 upstream: [[research-seminar-early-reception-of-kant]]

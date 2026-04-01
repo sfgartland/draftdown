@@ -4,7 +4,7 @@ type: entity
 subtype: author
 created: 2026-03-11
 updated: 
-tags: ["#frankfurt-school", "#philosophy/social"]
+tags: ["#philosophy/critical-theory/frankfurt-school", "#philosophy/social"]
 related-authors:
   - [[Jürgen Habermas]]
   - [[Axel Honneth]]
@@ -17,6 +17,11 @@ description: "Entity file for Axel Honneth, key figure in the third generation o
 
 ## Lectures/Seminars
 <!--_start: lecturer_notes.py-->
+### admin/KU Leuven Courses/research-seminar-continental-philosophy.md
+
+- [[sources/@Wolff-2025-seminar-4-honneth.md|Seminar 4: Honneth]] (2025-10-13) | #status/attended
+  > Seminar notes on Axel Honneth, focusing on procedural moral theory, immanent critique, and the problem of legitimacy in moral criticism. Discusses Habermas's evolutionary theory and the concept of 'consciousness of injustice'. (gen. by Gemini)
+
 ### research-seminar-continental-philosophy
 
 - [[sources/@Wolff-2025-honneth-final-session.md|Honneth Final Session]] (2025-12-15) | #status/attended

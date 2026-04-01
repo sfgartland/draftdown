@@ -9,7 +9,7 @@ author:
   - [[Ernst Wolff]]
 year: 2016
 citation_key: wolffTechnologyCriticalSocial2016
-tags: [ "#philosophy/social", "#philosophy/technology", "research-paper", "ReMA/Research-Paper/Primary-Literature" ]
+tags: ["#philosophy/social", "#philosophy/technology", "#ReMA/research-paper/primary-literature"]
 status: #status/read
 created: 2026-02-22
 mentioned_thinkers:

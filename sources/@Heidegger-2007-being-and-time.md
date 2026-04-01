@@ -7,7 +7,7 @@ original-title:
 author: [[Martin Heidegger]]
 year: 2007
 citation_key: heideggerBeingTime2007
-tags: [ "#ReMA/coursework", "#philosophy/phenomenology" ]
+tags: ["#ReMA/coursework/lecture-husserl-in-context", "#philosophy/phenomenology"]
 status: #status/reading
 created: 2025-10-09
 ---

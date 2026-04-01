@@ -4,7 +4,7 @@ type: entity
 subtype: author
 created: 2026-03-11
 updated: 
-tags: ["#philosophy/phenomenology", "#anthropology"]
+tags: ["#philosophy/phenomenology", "#interdisciplinary/anthropology"]
 related-authors:
   - [[Maurice Merleau-Ponty]]
   - [[Edmund Husserl]]

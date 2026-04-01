@@ -3,7 +3,7 @@ id: 202603221207
 title: "Overview -- ReSem Early Reception of Kant"
 created: 2026-03-22
 updated:
-tags: ["#overview"]
+tags: ["#meta/overview"]
 ---
 
 # Overview -- ReSem Early Reception of Kant

@@ -6,7 +6,7 @@ title: "Aristotelian Motion and Potency"
 author: [[Henning Tegtmeyer]]
 date: 2026-02-18
 citation_key: tegtmeyer2026aristotle
-tags: [ "#ReMA/coursework", "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god" ]
+tags: ["#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/metaphysics", "#philosophy/ancient", "#philosophy/god"]
 status: "#status/attended"
 created: 2026-02-18
 upstream: [[lecture-course-philosophy-of-god]]

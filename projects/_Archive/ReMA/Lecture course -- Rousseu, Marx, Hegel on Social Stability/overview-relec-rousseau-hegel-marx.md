@@ -3,7 +3,7 @@ id: 202603221220
 title: "Overview -- ReLec Rousseau, Hegel, Marx"
 created: 2026-03-22
 updated:
-tags: ["#overview"]
+tags: ["#meta/overview"]
 ---
 
 # Overview -- ReLec Rousseau, Hegel, Marx

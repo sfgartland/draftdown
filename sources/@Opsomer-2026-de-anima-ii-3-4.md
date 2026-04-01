@@ -6,7 +6,7 @@ title: "De Anima II.3-4"
 author: [[Jan Opsomer]]
 date: 2026-03-13
 citation_key: opsomer2026da4
-tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
+tags: ["#ReMA/coursework/lecture-de-anima", "#philosophy/ancient"]
 status: "#status/attended"
 created: 2026-03-13
 upstream: [[admin/KU Leuven Courses/lecture-course-de-anima]]

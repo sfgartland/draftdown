@@ -6,7 +6,7 @@ title: "Schelling (Part 1)"
 author: [[Karin de Boer]]
 date: 2026-03-18
 citation_key: resem_deboer_schelling_1
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism"]
 status: "#status/attended"
 created: 2026-03-18
 upstream: ReSem – Early Reception of Kant

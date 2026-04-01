@@ -8,7 +8,7 @@ author:
   - [[Tarun Jose Kattumana]]
 date: 2025-11-06
 citation_key: 
-tags: [ "#philosophy/phenomenology", "#broad-ideas" ]
+tags: ["#philosophy/phenomenology", "#meta/broad-ideas"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-husserl-in-context]]

@@ -6,7 +6,7 @@ title: "Fichte: Grundlage (Part 3) & Essay Topics"
 author: [[Karin de Boer]]
 date: 2026-03-04
 citation_key: resem_deboer_grundlage_3
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism"]
 status: "#status/attended"
 created: 2026-03-05
 upstream: [[research-seminar-early-reception-of-kant]]

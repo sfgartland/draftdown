@@ -6,7 +6,7 @@ title: "On the Existence of Digital Objects"
 author: [[Yuk Hui]]
 year: 2016
 citation_key: huiExistenceDigitalObjects2016
-tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
+tags: [ "#ReMA/research-paper/secondary-literature" ]
 status: #status/reading
 created: 2025-12-14
 ---

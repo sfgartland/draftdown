@@ -6,7 +6,7 @@ title: "Différance"
 author: [[Jacques Derrida]]
 year: 1982
 citation_key: derrida1982differance
-tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
+tags: [ "#ReMA/research-paper/secondary-literature" ]
 status: #status/read
 created: 2025-11-06
 description: "An exploration of the neologism 'différance' as the pre-conceptual condition of language and presence, distinguishing it from negative theology and structuralist taxonomy. (gen. by Gemini)"

@@ -3,7 +3,7 @@ id: 202602231017
 title: "Husserl, Husserl, Husserl"
 created: 2025-12-17
 updated: 
-tags: ["#Husserl/Passive-Syntehsis", "#philosophy/phenomenology", "#philosophy/temporality"]
+tags: ["#philosophy/phenomenology/husserlian/passive-synthesis", "#philosophy/temporality"]
 raw: [Husserl-term-paper-ideas.pdf]
 ---
 

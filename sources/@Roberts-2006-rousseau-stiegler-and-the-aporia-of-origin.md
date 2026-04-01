@@ -6,7 +6,7 @@ title: "Rousseau, Stiegler and the Aporia of Origin"
 author: [[Ben Roberts]]
 year: 2006
 citation_key: robertsRousseauStieglerAporia2006
-tags: [ "#ReMA/Research-Paper/Secondary-Literature" ]
+tags: [ "#ReMA/research-paper/secondary-literature" ]
 status: #status/read
 created: 2025-10-10
 description: "An exploration of Bernard Stiegler's critique of Jean-Jacques Rousseau's account of human origins, focuses on the paradoxical relationship between technics, temporality, and the disappearance of the origin (gen. by Gemini)."

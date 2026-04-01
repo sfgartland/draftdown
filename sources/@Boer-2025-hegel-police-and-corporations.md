@@ -7,7 +7,7 @@ author:
   - [[Karin de Boer]]
 date: 2025-11-05
 citation_key: 
-tags: [ "#ReMA/coursework","#philosophy/political", "#philosophy/social" ]
+tags: ["#ReMA/coursework/lecture-rousseau-hegel-marx", "#philosophy/political", "#philosophy/social"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]

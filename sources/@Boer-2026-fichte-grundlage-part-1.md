@@ -5,7 +5,7 @@ subtype: seminar
 title: "Fichte: Grundlage (Part 1)"
 author: [[Karin de Boer]]
 date: 2026-02-19
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism"]
 status: "#status/attended"
 created: 2026-02-19
 upstream: [[research-seminar-early-reception-of-kant]]

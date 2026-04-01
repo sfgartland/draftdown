@@ -6,7 +6,7 @@ title: "Critics of Theistic Rationalism (Pascal, Jacobi)"
 author: [[Henning Tegtmeyer]]
 date: 2026-03-11
 citation_key: tegtmeyer2026critics
-tags: [ "#ReMA/coursework", "#philosophy/god" ]
+tags: ["#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/god"]
 status: "#status/attended"
 created: 2026-03-11
 upstream: [[projects/philosophy-of-god-advanced-course]]

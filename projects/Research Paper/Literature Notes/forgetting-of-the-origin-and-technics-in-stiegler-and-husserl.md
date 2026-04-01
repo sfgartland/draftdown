@@ -7,7 +7,7 @@ other_titles:
 author:
 year: 
 citation_key: 
-tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis" ]
+tags: ["#philosophy/phenomenology/husserlian/passive-synthesis"]
 status: #status/reading
 created: 2026-02-17
 ---

@@ -3,7 +3,7 @@ id: 202602171536
 title: "Husserl Feedback"
 created: 2026-02-17
 updated: 
-tags: ["#Husserl/Passive-Syntehsis", "#philosophy/phenomenology", "#ReMA/Research-Paper/Primary-Literature", "#broad-ideas"]
+tags: ["#philosophy/phenomenology/husserlian/passive-synthesis", "#ReMA/research-paper/primary-literature", "#meta/broad-ideas"]
 ---
 
 # Husserl first draft of paper Feedback

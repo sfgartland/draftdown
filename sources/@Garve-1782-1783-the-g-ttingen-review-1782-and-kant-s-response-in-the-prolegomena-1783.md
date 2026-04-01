@@ -10,7 +10,7 @@ author:
   - [[Immanuel Kant]]
 year: 1782/1783
 citation_key: GarveKantEnglish1782
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism"]
 status: #status/read
 created: 2025-10-13
 description: "An analysis of the critical exchange between Kant and his early reviewers, focusing on the misunderstanding of transcendental idealism as Berkeleyan dogmatic idealism and the subsequent defense in the Prolegomena. (gen. by Gemini)."

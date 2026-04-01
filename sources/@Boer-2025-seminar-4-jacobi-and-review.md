@@ -6,7 +6,7 @@ title: "Seminar 4: Jacobi and Review"
 author: [[Karin de Boer]]
 date: 2025-10-14
 citation_key: 
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism"]
 status: "#status/attended"
 created: 2026-02-16
 literature: [[The Göttingen Review (1782) and Kant’s Response in the Prolegomena (1783)]]

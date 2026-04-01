@@ -8,7 +8,7 @@ author:
   - [[Jean-Luc Nancy]]
 year: 1993
 citation_key: nancySenseWorld1997
-tags: [ "#philosophy/phenomenology", "#research-paper", "#material-turn" ]
+tags: ["#philosophy/phenomenology", "#philosophy/material-turn"]
 status: #status/reading
 created: 2026-02-16
 mentioned_thinkers:

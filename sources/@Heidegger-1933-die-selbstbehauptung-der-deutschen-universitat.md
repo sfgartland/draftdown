@@ -8,7 +8,7 @@ author:
   - [[Martin Heidegger]]
 year: 1933
 citation_key: HeideggerSelbstbehauptungGermanWeek2
-tags: [ "#ReMA/coursework", "#philosophy/phenomenology", "#philosophy/political" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/phenomenology", "#philosophy/political"]
 status: #status/reading
 created: 2026-03-03
 mentioned_thinkers:

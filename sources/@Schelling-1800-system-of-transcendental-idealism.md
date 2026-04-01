@@ -8,7 +8,7 @@ author:
   - [[Friedrich Wilhelm Joseph Schelling]]
 year: 1800
 citation_key: schelling1978system
-tags: [ "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental", "#ReMA/coursework" ]
+tags: ["#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental", "#ReMA/coursework/resem-early-reception-of-kant"]
 status: #status/reading
 created: 2026-03-22
 mentioned_thinkers: 

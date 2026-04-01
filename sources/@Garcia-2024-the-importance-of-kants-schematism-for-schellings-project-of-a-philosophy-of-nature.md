@@ -8,7 +8,7 @@ author:
   - [[Luis Fellipe Garcia]]
 year: 2024
 citation_key: garciaImportanceKantsSchematism2024
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism"]
 status: #status/reading
 created: 2026-03-18
 mentioned_thinkers:

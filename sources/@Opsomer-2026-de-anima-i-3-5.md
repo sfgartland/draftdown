@@ -6,7 +6,7 @@ title: "De Anima I.3-5"
 author: [[Jan Opsomer]]
 date: 2026-02-27
 citation_key: opsomer2026da2
-tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
+tags: ["#ReMA/coursework/lecture-de-anima", "#philosophy/ancient"]
 status: "#status/attended"
 created: 2026-02-27
 upstream: [[lecture-course-de-anima]]

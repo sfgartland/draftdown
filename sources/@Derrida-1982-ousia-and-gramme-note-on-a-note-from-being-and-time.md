@@ -8,7 +8,7 @@ author:
   - [[Jacques Derrida]]
 year: 1982
 citation_key: bass1982
-tags: [ "#followup/research-paper", "#philosophy/phenomenology", "#philosophy/temporality", "#philosophy/time", "#philosophy/post-structuralism", "#philosophy/metaphysics" ]
+tags: ["#research-paper/followup", "#philosophy/phenomenology", "#philosophy/temporality", "#philosophy/post-structuralism", "#philosophy/metaphysics"]
 status: #status/reading
 created: 2026-03-30
 mentioned_thinkers:

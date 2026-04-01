@@ -6,11 +6,12 @@ title: "Schelling (Part 2)"
 author: [[Karin de Boer]]
 date: 2026-03-25
 citation_key: resem_deboer_schelling_2
-tags: [ "#philosophy/german-idealism", "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/nature" ]
+tags: ["#philosophy/german-idealism/kantianism", "#philosophy/german-idealism/nature", "#ReMA/coursework/resem-early-reception-of-kant"]
 status: "#status/attended"
 created: 2026-03-25
 upstream: ReSem – Early Reception of Kant
-mentioned_thinkers: 
+mentioned_thinkers:
+  - [[Schelling]]
 raw: [  ]
 description: "Week 7"
 literature:  [[sources/@Schelling-1799-introduction-to-the-outline-of-a-system-of-the-philosophy-of-nature.md]]

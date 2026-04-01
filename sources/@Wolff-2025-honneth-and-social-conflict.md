@@ -7,7 +7,7 @@ author:
   - [[Ernst Wolff]]
 date: 2025-11-17
 citation_key: 
-tags: [ "#ReMA/coursework", "#frankfurt-school", "#philosophy/social", "#philosophy/political" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/critical-theory/frankfurt-school", "#philosophy/social", "#philosophy/political"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[research-seminar-continental-philosophy]]

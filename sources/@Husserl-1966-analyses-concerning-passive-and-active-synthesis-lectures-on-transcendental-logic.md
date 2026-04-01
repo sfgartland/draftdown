@@ -7,7 +7,7 @@ original-title: "Analysen zur Passive Synthesis: Aus Vorlesungs- und Forschungsm
 author: [[Edmund Husserl]]
 year: 1966
 citation_key: husserlAnalysesConcerningPassive2001
-tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
+tags: ["#ReMA/coursework/lecture-husserl-in-context", "#philosophy/phenomenology/husserlian/passive-synthesis", "#philosophy/phenomenology"]
 status: #status/read
 created: 2025-10-07
 description: "Husserl’s lectures explore the transcendental-phenomenological foundations of logic by analyzing the genetic layers of consciousness, from passive associations and temporal synthesis to the active formation of judicative reason (gen. by Gemini)."

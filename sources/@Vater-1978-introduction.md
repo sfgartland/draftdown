@@ -8,7 +8,7 @@ author:
   - [[Michael Vater]]
 year: 1978
 citation_key: vater1978introduction
-tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental"]
 status: #status/reading
 created: 2026-03-11
 mentioned_thinkers:

@@ -3,7 +3,7 @@ id: 20230611000000
 type: zettel
 title: "Can Moral Deeds be Made Sense of in Isolation"
 aliases: []
-tags: [ "#philosophy/ethics", "#broad-ideas" ] 
+tags: ["#philosophy/ethics", "#meta/broad-ideas"]
 status: #status/seed
 created: 2023-06-11
 updated: 

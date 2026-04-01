@@ -8,7 +8,7 @@ author:
   - [[Cathrine Bjørnholt Michaelsen]]
 year: 2020
 citation_key: michaelsenAutoaffectionCurvatureSpacetime2020
-tags: [ "#research-paper", "#ReMA/Research-Paper/Secondary-Literature", "#philosophy/transcendental", "#philosophy/phenomenology", "#philosophy/time", "#philosophy/post-structuralism" ]
+tags: ["#ReMA/research-paper/secondary-literature", "#philosophy/transcendental", "#philosophy/phenomenology", "#philosophy/temporality", "#philosophy/post-structuralism"]
 status: #status/reading
 created: 2026-03-13
 mentioned_thinkers:

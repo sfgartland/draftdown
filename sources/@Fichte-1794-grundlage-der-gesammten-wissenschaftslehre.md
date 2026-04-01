@@ -8,7 +8,7 @@ author:
   - [[Johann Gottlieb Fichte]]
 year: 1794
 citation_key: Fichte1794
-tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/transcendental", "#philosophy/german-idealism" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/kantianism", "#philosophy/transcendental", "#philosophy/german-idealism"]
 status: #status/reading
 created: 2026-03-03
 mentioned_thinkers:

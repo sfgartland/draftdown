@@ -6,7 +6,7 @@ title: "Lecture 6: Passive Synthesis"
 author: [[Julia Jansen]]
 date: 2025-11-05
 citation_key: 
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis" ]
+tags: ["#ReMA/coursework/lecture-husserl-in-context", "#philosophy/transcendental", "#philosophy/phenomenology/husserlian/passive-synthesis"]
 status: "#status/attended"
 created: 2026-02-16
 literature:  [[Analyses Concerning Passive and Active Synthesis: Lectures on Transcendental Logic]]

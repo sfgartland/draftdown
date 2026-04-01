@@ -6,7 +6,7 @@ title: "The Act of Forgetting: Husserl on the Constitution of the Absent Past"
 author: [[Patrick Eldridge]]
 year: 2020
 citation_key: eldridgeActForgettingHusserl2020
-tags: [ "#ReMA/coursework", "#Husserl/Passive-Syntehsis", "#philosophy/phenomenology" ]
+tags: ["#ReMA/coursework/lecture-husserl-in-context", "#philosophy/phenomenology/husserlian/passive-synthesis", "#philosophy/phenomenology"]
 status: #status/read
 created: 2025-11-20
 description: "An investigation into Husserl's phenomenology of forgetting, arguing that it is a positive change in the mode of givenness rather than an elimination of sense, essential for the constitution of the past as an affective background (gen. by Gemini)."

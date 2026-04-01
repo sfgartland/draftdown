@@ -7,7 +7,7 @@ author:
   - [[Julia Jansen]]
 date: 2025-11-12
 citation_key: 
-tags: [ "#philosophy/phenomenology", "#Husserl/Passive-Syntehsis", "#philosophy/transcendental", "#ReMA/coursework" ]
+tags: ["#philosophy/phenomenology/husserlian/passive-synthesis", "#philosophy/transcendental", "#ReMA/coursework/lecture-husserl-in-context"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-husserl-in-context]]

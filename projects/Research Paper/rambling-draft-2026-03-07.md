@@ -3,7 +3,7 @@ id: 202603071230
 title: "Rambling-draft-2026-03-07"
 created: 2026-03-07
 updated: 
-tags: ["#research-paper"]
+tags: ["#ReMA/research-paper"]
 mentioned_thinkers:
   - [[Bernard Stiegler]]
   - [[Gilbert Simondon]]

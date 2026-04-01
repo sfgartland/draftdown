@@ -7,7 +7,7 @@ original-title:
 author: [[Axel Honneth]]
 year: 1995
 citation_key: honnethMoralConsciousnessClass1995
-tags: [ "#ReMA/coursework", "#philosophy/social", "#philosophy/political", "#frankfurt-school" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/social", "#philosophy/political", "#philosophy/critical-theory/frankfurt-school"]
 status: #status/read
 mentioned_thinkers:
   - [[Hegel]]

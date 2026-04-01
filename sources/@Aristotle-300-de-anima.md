@@ -8,7 +8,7 @@ author:
   - [[Aristotle]]
 year: 300
 citation_key: aristotleAnima2016
-tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
+tags: ["#ReMA/coursework/lecture-de-anima", "#philosophy/ancient"]
 status: #status/reading
 created: 2026-02-19
 mentioned_thinkers:

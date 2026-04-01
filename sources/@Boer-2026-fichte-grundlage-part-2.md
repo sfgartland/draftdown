@@ -6,7 +6,7 @@ title: "Fichte: Grundlage (Part 2)"
 author: [[Karin de Boer]]
 date: 2026-02-25
 citation_key: resem_deboer_grundlage_2
-tags: [ "#ReMA/coursework", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/transcendental"]
 status: "#status/attended"
 created: 2026-02-25
 upstream: [[research-seminar-early-reception-of-kant]]

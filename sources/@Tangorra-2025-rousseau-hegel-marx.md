@@ -7,7 +7,7 @@ author:
   - [[Manuel Tangorra]]
 date: 2025-10-01
 citation_key: 
-tags: [ "#philosophy/political", "#philosophy/kantianism", "#philosophy/political", "#ReMA/coursework" ]
+tags: ["#philosophy/political", "#philosophy/kantianism", "#ReMA/coursework/lecture-rousseau-hegel-marx"]
 status: "#status/attended"
 created: 2026-02-17
 upstream: [[lecture-course-rousseau-hegel-marx-social-cohesion]]

@@ -6,7 +6,7 @@ title: "Presentation at Raadzaal, HIW"
 author: [[Aurélie Névot]]
 date: 2026-03-11
 citation_key: nevot_2026_lecture
-tags: [ "#philosophy/phenomenology", "#philosophy/post-structuralism", "#philosophy/structuralism", "#anthropology" ]
+tags: ["#philosophy/phenomenology", "#philosophy/post-structuralism", "#philosophy/structuralism", "#interdisciplinary/anthropology"]
 status: "#status/attended"
 created: 2026-03-11
 upstream: 

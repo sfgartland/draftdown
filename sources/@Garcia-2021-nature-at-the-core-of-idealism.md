@@ -8,7 +8,7 @@ author:
   - [[Luis Fellipe Garcia]]
 year: 2021
 citation_key: garciaNatureCoreIdealism2021
-tags: [ "#ReMA/coursework", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#material-turn" ]
+tags: ["#ReMA/coursework/resem-early-reception-of-kant", "#philosophy/transcendental", "#philosophy/kantianism", "#philosophy/german-idealism", "#philosophy/material-turn/precursor"]
 status: #status/reading
 created: 2026-03-17
 mentioned_thinkers:

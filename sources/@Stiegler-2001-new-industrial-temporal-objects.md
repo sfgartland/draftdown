@@ -6,7 +6,7 @@ title: "New Industrial Temporal Objects"
 author: [[Bernard Stiegler]]
 year: 2001
 citation_key: stieglerNewIndustrialTemporal2001
-tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social"]
+tags: ["#ReMA/research-paper/primary-literature", "#philosophy/technology", "#philosophy/social"]
 status: #status/read
 created: 2025-10-22
 description: "Bernard Stiegler examines the transformation of industrial temporal objects like cinema and television through digitization, specifically how discretization and indexability alter the flux of consciousness (gen. by Gemini)."

@@ -8,7 +8,7 @@ author:
   - [[Gottfried Wilhelm Leibniz]]
 year: 1890
 citation_key: leibnizXXICartesianDemonstration2026
-tags: [ "#ReMA/coursework", "#philosophy/god" ]
+tags: ["#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/god"]
 status: #status/reading
 created: 2026-03-03
 mentioned_thinkers: 

@@ -6,7 +6,7 @@ title: "Technics and Time, 1: The Fault of Epimetheus"
 author: [[Bernard Stiegler]]
 year: 1994
 citation_key: stieglerTechnicsTime11998
-tags: [ "#ReMA/Research-Paper/Primary-Literature", "#research-paper", "#philosophy/technology", "#philosophy/social" ]
+tags: ["#ReMA/research-paper/primary-literature", "#philosophy/technology", "#philosophy/social"]
 status: #status/reading
 created: 2025-10-11
 mentioned_thinkers:
@@ -336,7 +336,7 @@ Stiegler appears to critique Gourhan for situating something like a second origi
 **Q**: Could Stiegler's rejection of a rupture(second origin) be challanged by the idea of natural man (or his precursor) constituting a past that could never be present to the spiritual man (the man of differance of differance)? No, rather, Stiegler relies on his notion of a rupture to argue against Gourhan. He thinks that in the tool there was already a mirroring of nature and a capacity for reflection, instead of seeing us first as zoological tool users, **then** as spiritual beings.
 
 
-Could be very interesting ref. my research paper. #followup/research-paper
+Could be very interesting ref. my research paper. #research-paper/followup
 > "**The conquest of mobility, qua supernatural mobility, qua speed, is more significant than intelligence-or rather, intelligence is but a rype of mobility, a singular relation of space and time, which must be thought from the standpoint of speed, as its decompositions, and not conversely (speed as the result of their conjunction). It would be necessary, moreover, to analyze the relation of differance to speed: differance is itself also a conjunction of space and time more originary than their separation. It is in this sense, then, that differance will, perhaps, have to be thought as speed**. 2" (Stiegler, 1998, p. 144)
 
 
@@ -352,7 +352,7 @@ Gourhan claims that early humans possessed a technical consciousness through whi
 
 There seems to be an idea of grades of anticipation in technical roduction. Compared to non-technical beings, early humans possessed a high degree of anticipation in collecting flint, and striking it in a way producing a tool they could use. But this mapping still allowed for a sort of 1-1 mapping onto the cortex, only later did the systems of anticipation operative in technics too complex for such a direct mapping. (pp. 151-2)
 
-**Question:** Can we see the becoming-space-of-time and vice versa the same as the co-constitution of inner-and-outer? #followup/research-paper
+**Question:** Can we see the becoming-space-of-time and vice versa the same as the co-constitution of inner-and-outer? #research-paper/followup
 
 
 **Important definition of pro-thesis**:

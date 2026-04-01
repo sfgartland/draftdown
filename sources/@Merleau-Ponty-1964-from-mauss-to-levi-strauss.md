@@ -8,7 +8,7 @@ author:
   - [[Maurice Merleau-Ponty]]
 year: 1964
 citation_key: merleauponty1964mauss
-tags: [ "#ReMA/coursework", "#philosophy/social" ]
+tags: ["#ReMA/coursework/resem-continental-philosophy", "#philosophy/social"]
 status: #status/reading
 created: 2026-03-10
 mentioned_thinkers:

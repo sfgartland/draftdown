@@ -8,7 +8,7 @@ author:
   - [[Blaise Pascal]]
 year: 1995
 citation_key: PascalPenseesWeek5
-tags: [ "#ReMA/coursework", "#philosophy/god" ]
+tags: ["#ReMA/coursework/lecture-philosophy-of-god", "#philosophy/god"]
 status: #status/reading
 created: 2026-03-09
 mentioned_thinkers:

@@ -6,7 +6,7 @@ title: "De Anima I.1-2"
 author: [[Jan Opsomer]]
 date: 2026-02-20
 citation_key: opsomer2026da1
-tags: [ "#ReMA/coursework", "#philosophy/ancient" ]
+tags: ["#ReMA/coursework/lecture-de-anima", "#philosophy/ancient"]
 status: "#status/attended"
 created: 2026-02-22
 upstream: [[lecture-course-de-anima]]

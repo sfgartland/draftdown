@@ -4,7 +4,7 @@ type: entity
 subtype: author
 created: 2026-03-11
 updated: 
-tags: ["#anthropology"]
+tags: ["#interdisciplinary/anthropology"]
 related-authors:
   - [[Maurice Merleau-Ponty]]
   - [[Claude Lévi-Strauss]]

@@ -9,3 +9,9 @@ model = "google/gemini-3-flash-preview"
 state_file = ".config/zllm_state.json"
 memory_file = ".config/zllm_memory.md"
 bib_file = "~/ku_leuven_library.bib"
+
+[grammar]
+# Backend for grammar correction: "openrouter", "gemini", or "claude"
+backend = "openrouter"
+# Model to use (only applies to openrouter backend)
+model = "google/gemini-3-flash-preview"

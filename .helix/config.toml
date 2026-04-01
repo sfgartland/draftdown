@@ -1,0 +1,11 @@
+[keys.select]
+# Grammar correct selection — replaces selection with CriticMarkup
+G = [":pipe /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents/Study/_Zettlekasten/scripts/grammar_correct.py"]
+# Accept all markup in selection
+A = [":pipe /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents/Study/_Zettlekasten/scripts/markup_action.py accept"]
+# Reject all markup in selection
+R = [":pipe /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents/Study/_Zettlekasten/scripts/markup_action.py reject"]
+
+[keys.normal]
+# Open interactive CriticMarkup reviewer for the whole file
+V = [":sh kitty --title 'Grammar Review' --hold /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents/Study/_Zettlekasten/scripts/review_markup.py \"%{buffer_name}\""]

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Correction Tools — Documentation</title>
+<style>
+  :root {
+    --bg: #1e1e2e; --surface: #313244; --overlay: #45475a;
+    --text: #cdd6f4; --subtext: #a6adc8; --accent: #89b4fa;
+    --green: #a6e3a1; --red: #f38ba8; --yellow: #f9e2af; --teal: #94e2d5;
+    --code-bg: #181825; --border: #585b70;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.7; max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem;
+  }
+  h1 { color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { color: var(--teal); font-size: 1.4rem; margin-top: 2.5rem; margin-bottom: 0.75rem;
+       border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { color: var(--yellow); font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+  p, li { color: var(--text); margin-bottom: 0.6rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    background: var(--code-bg); padding: 0.15em 0.4em; border-radius: 4px;
+    font-size: 0.9em; color: var(--green);
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.2rem; overflow-x: auto; margin: 0.75rem 0 1rem;
+    font-size: 0.88em; line-height: 1.55;
+  }
+  pre code { background: none; padding: 0; color: var(--text); }
+  .subtitle { color: var(--subtext); font-size: 1rem; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1rem; }
+  th, td { text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--border); }
+  th { background: var(--surface); color: var(--accent); font-weight: 600; }
+  td { background: var(--bg); }
+  .card {
+    background: var(--surface); border-radius: 8px; padding: 1.2rem 1.4rem;
+    margin: 1rem 0; border-left: 3px solid var(--accent);
+  }
+  .card.warn { border-left-color: var(--yellow); }
+  .card.ok { border-left-color: var(--green); }
+  .markup-ex { font-family: monospace; }
+  .markup-ex .del { background: #45262e; color: var(--red); padding: 0.1em 0.2em; border-radius: 3px; }
+  .markup-ex .add { background: #1e3a2e; color: var(--green); padding: 0.1em 0.2em; border-radius: 3px; }
+  .markup-ex .sub-old { background: #45262e; color: var(--red); padding: 0.1em 0.2em; border-radius: 3px; }
+  .markup-ex .sub-new { background: #1e3a2e; color: var(--green); padding: 0.1em 0.2em; border-radius: 3px; }
+  kbd {
+    display: inline-block; padding: 0.15em 0.5em; font-size: 0.85em;
+    background: var(--overlay); border: 1px solid var(--border); border-radius: 4px;
+    font-family: inherit; color: var(--yellow);
+  }
+  .toc { background: var(--surface); border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .toc ul { list-style: none; padding-left: 1rem; }
+  .toc > ul { padding-left: 0; }
+  .toc li { margin: 0.25rem 0; }
+  .toc a { color: var(--subtext); }
+  .toc a:hover { color: var(--accent); }
+  .flow { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  .flow-step {
+    background: var(--surface); padding: 0.4rem 0.8rem; border-radius: 6px;
+    font-size: 0.9rem; white-space: nowrap;
+  }
+  .flow-arrow { color: var(--accent); font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Grammar Correction Tools</h1>
+<p class="subtitle">LLM-powered grammar correction with CriticMarkup diff for Helix editor</p>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#quickstart">Quick Start</a></li>
+    <li><a href="#scripts">Scripts</a>
+      <ul>
+        <li><a href="#grammar-correct">grammar_correct.py</a></li>
+        <li><a href="#markup-action">markup_action.py</a></li>
+        <li><a href="#review-markup">review_markup.py</a></li>
+      </ul>
+    </li>
+    <li><a href="#helix">Helix Integration</a></li>
+    <li><a href="#criticmarkup">CriticMarkup Reference</a></li>
+    <li><a href="#config">Configuration</a></li>
+    <li><a href="#backends">LLM Backends</a></li>
+    <li><a href="#safety">Safety &amp; Recovery</a></li>
+    <li><a href="#testing">Testing</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+  </ul>
+</nav>
+
+<!-- ===================================================================== -->
+<h2 id="overview">Overview</h2>
+
+<p>This toolset provides grammar and spelling correction for academic philosophical writing. It sends text to an LLM, computes a deterministic word-level diff locally, and renders changes as <a href="https://criticmarkup.com/">CriticMarkup</a> for interactive review.</p>
+
+<div class="flow">
+  <span class="flow-step">Select text in Helix</span>
+  <span class="flow-arrow">&rarr;</span>
+  <span class="flow-step">Pipe to LLM</span>
+  <span class="flow-arrow">&rarr;</span>
+  <span class="flow-step">Word-diff (difflib)</span>
+  <span class="flow-arrow">&rarr;</span>
+  <span class="flow-step">CriticMarkup</span>
+  <span class="flow-arrow">&rarr;</span>
+  <span class="flow-step">Accept / Reject</span>
+</div>
+
+<div class="card">
+  <strong>Key design decision:</strong> The LLM returns plain corrected text. The diff is computed locally using <code>difflib.SequenceMatcher</code> with a whitespace-preserving tokenizer. This is deterministic and avoids the fragility of asking LLMs to produce CriticMarkup directly.
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="quickstart">Quick Start</h2>
+
+<h3>Stdin mode (Helix pipe)</h3>
+<pre><code># Select text in Helix, then press G in select mode
+# Or manually:
+echo "This sentance has erors." | python3 scripts/grammar_correct.py</code></pre>
+<p>Output: <code>This {~~sentance~>sentence~~} has {~~erors.~>errors.~~}</code></p>
+
+<h3>File mode</h3>
+<pre><code>python3 scripts/grammar_correct.py my_note.md
+# Creates my_note.md.grammar-bak, writes markup to my_note.md,
+# launches interactive reviewer in Kitty terminal</code></pre>
+
+<h3>Restore from backup</h3>
+<pre><code>python3 scripts/grammar_correct.py --restore my_note.md</code></pre>
+
+<!-- ===================================================================== -->
+<h2 id="scripts">Scripts</h2>
+
+<h3 id="grammar-correct">grammar_correct.py</h3>
+<p>The core script. Reads text, sends to LLM, computes word-diff, outputs CriticMarkup.</p>
+
+<pre><code>grammar_correct.py [OPTIONS] [FILE]
+
+Options:
+  --backend {openrouter,gemini,claude}   LLM backend (default: from config)
+  --model MODEL                          Model override (default: from config)
+  --prompt PROMPT                        Custom system prompt
+  --restore                              Restore file from .grammar-bak backup</code></pre>
+
+<table>
+  <tr><th>Mode</th><th>Input</th><th>Output</th><th>Safety</th></tr>
+  <tr>
+    <td>stdin</td>
+    <td>Piped text (e.g. from Helix <code>:pipe</code>)</td>
+    <td>CriticMarkup to stdout</td>
+    <td>Original saved to <code>/tmp/grammar_original_*.txt</code></td>
+  </tr>
+  <tr>
+    <td>file</td>
+    <td>File path argument</td>
+    <td>Markup written to file, reviewer launched in Kitty</td>
+    <td><code>.grammar-bak</code> sidecar created before changes</td>
+  </tr>
+</table>
+
+<h3 id="markup-action">markup_action.py</h3>
+<p>Batch accept or reject all CriticMarkup in stdin. Used as a Helix pipe command.</p>
+
+<pre><code># Accept all changes
+echo "a {~~sentance~>sentence~~}" | python3 scripts/markup_action.py accept
+# Output: a sentence
+
+# Reject all changes
+echo "a {~~sentance~>sentence~~}" | python3 scripts/markup_action.py reject
+# Output: a sentance</code></pre>
+
+<h3 id="review-markup">review_markup.py</h3>
+<p>Interactive terminal reviewer using Rich. Steps through each change showing context, prompts for accept/reject/quit.</p>
+
+<pre><code>python3 scripts/review_markup.py my_note.md</code></pre>
+
+<p>For each change, the reviewer shows surrounding context with the change highlighted:</p>
+<ul>
+  <li><kbd>y</kbd> &mdash; Accept the change</li>
+  <li><kbd>n</kbd> &mdash; Reject the change (keep original)</li>
+  <li><kbd>q</kbd> &mdash; Quit, leaving remaining changes as markup</li>
+</ul>
+<p>Prints a summary at the end: accepted, rejected, and skipped counts.</p>
+
+<!-- ===================================================================== -->
+<h2 id="helix">Helix Integration</h2>
+
+<p>Keybindings are configured in <code>.helix/config.toml</code>:</p>
+
+<table>
+  <tr><th>Mode</th><th>Key</th><th>Action</th></tr>
+  <tr><td>Select</td><td><kbd>G</kbd></td><td>Grammar-correct the selection (replaces with CriticMarkup)</td></tr>
+  <tr><td>Select</td><td><kbd>A</kbd></td><td>Accept all markup in selection</td></tr>
+  <tr><td>Select</td><td><kbd>R</kbd></td><td>Reject all markup in selection</td></tr>
+  <tr><td>Normal</td><td><kbd>V</kbd></td><td>Open interactive reviewer for the whole file (in Kitty)</td></tr>
+</table>
+
+<h3>Typical workflow</h3>
+<ol>
+  <li>Select a paragraph in Helix</li>
+  <li>Press <kbd>G</kbd> &mdash; selection is replaced with CriticMarkup showing corrections</li>
+  <li>Review changes:
+    <ul>
+      <li><strong>Per-change:</strong> Press <kbd>V</kbd> to open the interactive reviewer</li>
+      <li><strong>Batch:</strong> Select text with markup, press <kbd>A</kbd> to accept all or <kbd>R</kbd> to reject all</li>
+    </ul>
+  </li>
+  <li>If anything goes wrong, press <kbd>u</kbd> in Helix to undo</li>
+</ol>
+
+<!-- ===================================================================== -->
+<h2 id="criticmarkup">CriticMarkup Reference</h2>
+
+<p>The three markup types used:</p>
+
+<table>
+  <tr><th>Operation</th><th>Syntax</th><th>Example</th></tr>
+  <tr>
+    <td>Substitution</td>
+    <td><code>{~~old~&gt;new~~}</code></td>
+    <td>
+      <span class="markup-ex">a <span class="sub-old">{~~sentance</span><span style="color:var(--yellow)">~&gt;</span><span class="sub-new">sentence~~}</span></span>
+    </td>
+  </tr>
+  <tr>
+    <td>Addition</td>
+    <td><code>{++text++}</code></td>
+    <td>
+      <span class="markup-ex">should <span class="add">{++also ++}</span>consider</span>
+    </td>
+  </tr>
+  <tr>
+    <td>Deletion</td>
+    <td><code>[--text--]</code></td>
+    <td>
+      <span class="markup-ex">think <span class="del">[--that --]</span>we</span>
+    </td>
+  </tr>
+</table>
+
+<!-- ===================================================================== -->
+<h2 id="config">Configuration</h2>
+
+<p>Settings are read from <code>.config/zllm.toml</code>:</p>
+
+<pre><code>[grammar]
+# Backend: "openrouter", "gemini", or "claude"
+backend = "openrouter"
+# Model (only used by openrouter backend)
+model = "google/gemini-3-flash-preview"
+
+[ai]
+# Fallback model if [grammar].model is not set
+model = "google/gemini-3-flash-preview"</code></pre>
+
+<p>CLI flags <code>--backend</code> and <code>--model</code> override config values.</p>
+
+<h3>Environment variables</h3>
+<p>Loaded automatically from <code>.env</code> files in the vault root and <code>scripts/</code> directory.</p>
+<table>
+  <tr><th>Variable</th><th>Required for</th></tr>
+  <tr><td><code>OPENROUTER_API_KEY</code></td><td>OpenRouter backend</td></tr>
+</table>
+
+<!-- ===================================================================== -->
+<h2 id="backends">LLM Backends</h2>
+
+<table>
+  <tr><th>Backend</th><th>How it works</th><th>Requirements</th></tr>
+  <tr>
+    <td><code>openrouter</code></td>
+    <td>OpenAI SDK via <code>openrouter.ai/api/v1</code></td>
+    <td><code>OPENROUTER_API_KEY</code> env var, <code>openai</code> Python package</td>
+  </tr>
+  <tr>
+    <td><code>gemini</code></td>
+    <td>Pipes prompt via stdin to <code>gemini -o text</code></td>
+    <td><code>gemini</code> CLI installed and authenticated</td>
+  </tr>
+  <tr>
+    <td><code>claude</code></td>
+    <td>Pipes prompt via stdin to <code>claude --print --output-format text</code></td>
+    <td><code>claude</code> CLI installed and authenticated</td>
+  </tr>
+</table>
+
+<pre><code># Use a specific backend
+python3 scripts/grammar_correct.py --backend claude my_note.md
+
+# Use a specific model via OpenRouter
+python3 scripts/grammar_correct.py --model anthropic/claude-sonnet-4 my_note.md</code></pre>
+
+<!-- ===================================================================== -->
+<h2 id="safety">Safety &amp; Recovery</h2>
+
+<div class="card ok">
+  <strong>File mode:</strong> A <code>.grammar-bak</code> backup is created before any changes. Restore with <code>--restore</code>.
+</div>
+
+<div class="card ok">
+  <strong>Stdin mode:</strong> The original text is saved to <code>/tmp/grammar_original_YYYYMMDD_HHMMSS.txt</code>. Helix also has built-in undo (<kbd>u</kbd>).
+</div>
+
+<div class="card ok">
+  <strong>CriticMarkup itself</strong> serves as inline documentation &mdash; both old and new text are visible until you accept or reject.
+</div>
+
+<div class="card warn">
+  <strong>Debug log:</strong> All operations are logged to <code>/tmp/grammar_correct.log</code> for troubleshooting.
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="testing">Testing</h2>
+
+<p>Tests live in <code>scripts/tests/test_grammar_correct.py</code> (42 test cases). Run with:</p>
+
+<pre><code>.venv/bin/python -m pytest scripts/tests/test_grammar_correct.py -v</code></pre>
+
+<p>Test coverage:</p>
+<table>
+  <tr><th>Area</th><th>Tests</th><th>What's tested</th></tr>
+  <tr><td>Tokenizer</td><td>9</td><td>Word/whitespace splitting, roundtrip fidelity, edge cases</td></tr>
+  <tr><td>CriticMarkup diff</td><td>16</td><td>Substitution, insertion, deletion, mixed ops, whitespace handling, multiline, empty inputs, accept/reject roundtrips</td></tr>
+  <tr><td>markup_action.py</td><td>9</td><td>All three markup types for accept and reject, mixed markup, passthrough</td></tr>
+  <tr><td>Config loading</td><td>3</td><td>Defaults, [grammar] section, [ai] fallback</td></tr>
+  <tr><td>CLI modes</td><td>3</td><td>Stdin pipe, file mode with backup, restore</td></tr>
+</table>
+
+<!-- ===================================================================== -->
+<h2 id="architecture">Architecture</h2>
+
+<pre><code>scripts/
+  grammar_correct.py   ── Core: LLM dispatch + word-diff + CriticMarkup
+  markup_action.py     ── Batch accept/reject (Helix pipe)
+  review_markup.py     ── Interactive Rich-based reviewer (Kitty terminal)
+  tests/
+    test_grammar_correct.py  ── pytest suite (42 tests)
+
+.config/zllm.toml     ── Grammar backend + model config
+.helix/config.toml     ── Keybindings (G, A, R, V)</code></pre>
+
+<h3>Data flow</h3>
+<pre><code>                    ┌──────────────┐
+   Helix :pipe ───&gt; │              │ ───&gt; stdout (CriticMarkup)
+                    │  grammar_    │
+   file arg ──────&gt; │  correct.py  │ ───&gt; file (markup) + .grammar-bak
+                    │              │ ───&gt; Kitty: review_markup.py
+                    └──────┬───────┘
+                           │
+                    ┌──────┴───────┐
+                    │   call_llm() │
+                    ├──────────────┤
+                    │ openrouter   │  OpenAI SDK
+                    │ gemini       │  gemini CLI (stdin pipe)
+                    │ claude       │  claude CLI (stdin pipe)
+                    └──────────────┘
+
+  After markup is in the buffer:
+
+   Select + A ───&gt; markup_action.py accept ───&gt; clean text
+   Select + R ───&gt; markup_action.py reject ───&gt; original text
+   V ───────────&gt; review_markup.py (interactive y/n/q per change)</code></pre>
+
+<h3>Word-diff algorithm</h3>
+<ol>
+  <li>Strip leading/trailing whitespace from both texts (preserves original's whitespace for reattachment)</li>
+  <li>Tokenize with <code>re.findall(r'\S+|\s+', text)</code> &mdash; alternating word/whitespace tokens</li>
+  <li>Run <code>difflib.SequenceMatcher</code> on token lists</li>
+  <li>Map opcodes: <code>equal</code> &rarr; passthrough, <code>replace</code> &rarr; <code>{~~old~&gt;new~~}</code>, <code>insert</code> &rarr; <code>{++new++}</code>, <code>delete</code> &rarr; <code>[--old--]</code></li>
+  <li>Reattach original leading/trailing whitespace</li>
+</ol>
+
+<p style="margin-top: 3rem; color: var(--subtext); font-size: 0.85rem; text-align: center;">
+  Generated 2026-03-31 &mdash; open this file with any browser
+</p>
+
+</body>
+</html>

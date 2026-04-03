@@ -150,6 +150,17 @@ def main():
     primary_author = authors_list[0]
     author_last = sanitize_filename_part(primary_author.split(' ')[-1].strip())
 
+    # Convert straight double-quotes to typographic quotes so the title is
+    # safe to embed in the YAML frontmatter (template: title: "{{title}}").
+    # Straight quotes inside a YAML double-quoted string break parsing.
+    def to_smart_quotes(s):
+        import re
+        s = re.sub(r'(^|[\s(\[{<])"', r'\1\u201c', s)   # opening "
+        s = s.replace('"', '\u201d')                       # closing "
+        return s
+
+    final_title = to_smart_quotes(final_title)
+
     slug_base = selected.get('shorttitle') or final_title
     slug_title = slugify(slug_base) or "note"
 

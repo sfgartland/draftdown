@@ -33,6 +33,10 @@ description: "Entity file for Jan Opsomer. (gen. by Gemini)"
   > Lecture notes on Aristotle's critique of self-moving soul theories in De Anima I.3-5, including Plato's Timaeus and the theory of soul as harmony/attunement. (gen. by Gemini)
 - [[sources/@Opsomer-2026-de-anima-i-1-2.md|De Anima I.1-2]] (2026-02-20) | #status/attended
   > An introductory lecture on Aristotle's De Anima I.1-2, focusing on the soul as a principle of life, its relationship to physics, and the methodological problems of defining its essence and properties (gen. by Gemini).
+
+### mentioned_thinkers:
+
+- [[sources/@Opsomer-2026-de-anima-ii-6-9.md|De Anima II.6-9]] (2026-04-03) | #status/attended
 <!--_end-->
 
 ## Bibliography

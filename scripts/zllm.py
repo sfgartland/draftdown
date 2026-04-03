@@ -23,7 +23,7 @@ from zk_utils import (
 # --- Configuration ---
 app = typer.Typer()
 console = Console()
-ZK_ROOT = "/home/severingartland/Study/_Zettlekasten"
+# ZK_ROOT imported from zk_utils; do not override it here
 BIB_PATH = os.path.expanduser("~/ku_leuven_library.bib")
 
 # Load config from .config/zllm.toml (built-in tomllib, Python 3.11+)

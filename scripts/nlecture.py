@@ -4,147 +4,60 @@ import subprocess
 import re
 import argparse
 from datetime import datetime
-import bibtexparser
-from bibtexparser.middlewares import LatexDecodingMiddleware
-import time
 from iterfzf import iterfzf
 from zk_utils import (
     ZK_ROOT, SOURCES_DIR, ZK_BINARY,
-    get_zk_notes, select_tags, format_tags_for_frontmatter, 
-    finalize_field, escape_zk_arg, normalize_authors, sanitize_filename_part, format_wikilinks_for_frontmatter,
-    format_author_string, slugify
+    get_zk_notes, select_tags, format_tags_for_frontmatter,
+    finalize_field, escape_zk_arg, normalize_authors, sanitize_filename_part,
+    format_wikilinks_for_frontmatter, format_author_string, slugify,
+)
+from bib_utils import (
+    MANUAL_LABEL, FZF_EXTRA,
+    load_bib_library, build_bib_lookup, decode_entry,
+    get_val, get_year, get_author_bib,
 )
 
-# --- CONFIG ---
-BIB_PATH = os.path.expanduser("~/ku_leuven_library.bib")
-
-def get_val(entry, field_name, default=''):
-    """Robustly extract value from bibtexparser entry (v1 or v2)."""
-    val = entry.get(field_name)
-    if val is None:
-        return default
-    # v2 returns a Field object with .value attribute
-    if hasattr(val, 'value'):
-        return str(val.value).strip()
-    return str(val).strip()
-
-def get_author_lecture(entry):
-    """
-    Get author for lecture notes.
-    Prioritizes 'author', then 'namea' (collaborator), then 'editor'.
-    """
-    def parse_kv_author(s):
-        """Parse 'given=First, family=Last' style strings."""
-        if 'given=' in s and 'family=' in s:
-            parts = {}
-            for chunk in s.split(','):
-                if '=' in chunk:
-                    k, v = chunk.split('=', 1)
-                    parts[k.strip()] = v.strip()
-            
-            first = parts.get('given', '')
-            last = parts.get('family', '')
-            prefix = parts.get('prefix', '')
-            
-            full = f"{first} {prefix} {last}".replace('  ', ' ').strip()
-            return full
-        return s
-
-    # Try author
-    auth = get_val(entry, 'author')
-    if auth: return normalize_authors(auth)
-    
-    # Try namea (often used for collaborator/lecturer in some styles)
-    namea = get_val(entry, 'namea')
-    if namea: 
-        # Check for KV format
-        if 'given=' in namea:
-             # It might be multiple authors? simple hack for now
-             # if 'and' in namea: ... TODO
-             return parse_kv_author(namea)
-        return normalize_authors(namea)
-    
-    # Try editor
-    editor = get_val(entry, 'editor')
-    if editor: return normalize_authors(editor)
-    
-    return "Unknown"
-
-def get_year(entry):
-    """Extract year from date fields."""
-    for field in ['date', 'year', 'origdate']:
-        val = get_val(entry, field).strip()
-        if val:
-            matches = re.findall(r'\d{4}', val)
-            if matches:
-                return matches[0] # Just return first year for simplicity
-    return datetime.now().strftime("%Y")
 
 def get_zotero_selection():
     """
-    Interactive Zotero selection.
-    Returns a dict with extracted metadata or None if cancelled.
+    Interactive Zotero selection via fzf.
+    Returns a metadata dict, or None if cancelled/manual entry chosen.
     """
-    print("Parsing Zotero Library...", end="", flush=True)
-    start_parse = time.time()
-    try:
-        with open(BIB_PATH, encoding='utf-8') as f:
-            library = bibtexparser.parse_string(f.read())
-        print(f" Done ({time.time() - start_parse:.2f}s)")
-        
-        lookup = {}
-        # Add Manual Entry Option
-        MANUAL_LABEL = "✍️  MANUAL ENTRY (Skip Zotero Selection)"
-        lookup[MANUAL_LABEL] = None
+    library = load_bib_library()
+    if library is None:
+        return None
 
-        for entry in library.entries:
-            # Skip failed blocks or comments
-            if entry.__class__.__name__ == 'ParsingFailedBlock' or not hasattr(entry, 'key'):
-                continue
-                
-            title = get_val(entry, 'title', 'Untitled')
-            author = get_author_lecture(entry)
-            year = get_year(entry)
-            bibkey = entry.key
-            
-            label = f"{title} ({author}, {year}) [{bibkey}]"
-            lookup[label] = entry.key
-            
-        choice = iterfzf(lookup.keys(), __extra__=["--exact", "--height=40%", "--layout=reverse", "--prompt=Select Zotero Entry> "])
+    try:
+        lookup = build_bib_lookup(library)
+        choice = iterfzf(lookup.keys(), __extra__=FZF_EXTRA)
+
         if not choice or choice == MANUAL_LABEL:
             return None
-            
+
         key = lookup[choice]
-        entry = library.entries_dict[key]
-        
-        # Decode for clean text
-        decoder = LatexDecodingMiddleware()
-        decoded = decoder.transform_entry(entry, library)
-        
-        # Guess Subtype
-        subtype_guess = "Lecture" # Default
+        decoded = decode_entry(library.entries_dict[key], library)
+
+        # Subtype guessing from event/title text
         event = get_val(decoded, 'eventtitle', '')
         title_val = get_val(decoded, 'title', '')
-        
+        subtype_guess = "Lecture"
         if 'seminar' in event.lower() or 'seminar' in title_val.lower():
             subtype_guess = "Seminar"
         elif 'conference' in event.lower() or 'conference' in title_val.lower():
             subtype_guess = "Conference"
-        
-        # Extract fields for lecture note
+
         return {
             'title': title_val,
-            'author': get_author_lecture(decoded),
+            'author': get_author_bib(decoded),
             'year': get_year(decoded),
             'date': get_val(decoded, 'date', ''),
             'key': decoded.key,
             'upstream': event,
             'description': get_val(decoded, 'note', '') or get_val(decoded, 'abstract', ''),
-            'subtype': subtype_guess
+            'subtype': subtype_guess,
         }
-            
     except Exception as e:
-        print(f"Error parsing Zotero library: {e}")
+        print(f"Error during Zotero selection: {e}")
         return None
 
 def get_authors_from_types(subtypes):
@@ -158,7 +71,7 @@ def get_authors_from_types(subtypes):
     # We use {{metadata.author}} and {{metadata.subtype}} for robust access
     try:
         cmd = [
-            "zk", "list", 
+            ZK_BINARY, "list",
             os.path.join(ZK_ROOT, "sources"),
             "--format", "{{metadata.author}} | {{metadata.subtype}}",
             "--notebook-dir", ZK_ROOT
@@ -198,7 +111,7 @@ def get_literature_notes():
     # Format to extract title, path, citation_key and author
     try:
         cmd = [
-            "zk", "list", 
+            ZK_BINARY, "list",
             os.path.join(ZK_ROOT, "sources"),
             "--format", "{{metadata.title}} | {{path}} | {{metadata.citation_key}} | {{metadata.author}}",
             "--notebook-dir", ZK_ROOT
@@ -206,23 +119,29 @@ def get_literature_notes():
         result = subprocess.run(cmd, capture_output=True, text=True)
         if result.returncode == 0:
             for line in result.stdout.splitlines():
-                if "|" not in line: continue
+                if "|" not in line:
+                    continue
                 parts = [p.strip() for p in line.split("|")]
-                if len(parts) < 4: continue
-                
-                title = parts[0] or 'Untitled'
+                if len(parts) < 4:
+                    continue
+
+                title = parts[0]
                 path = parts[1]
                 key = parts[2] or ''
                 author = parts[3] or 'Unknown'
-                
+
+                # Skip notes with no title — a wikilink to them would be meaningless
+                if not title or title == 'null':
+                    continue
+
                 label = f"{title} ({author})"
                 if key:
                     label += f" [{key}]"
-                    
+
                 literature[label] = {
                     'title': title,
-                    'path': path, 
-                    'key': key
+                    'path': path,
+                    'key': key,
                 }
     except Exception as e:
         print(f"Error scanning literature: {e}")
@@ -241,7 +160,7 @@ def get_titles_by_author(author, subtypes):
     # Use {{metadata.title}} | {{metadata.author}} | {{metadata.subtype}}
     try:
         cmd = [
-            "zk", "list", 
+            ZK_BINARY, "list",
             os.path.join(ZK_ROOT, "sources"),
             "--format", "{{metadata.title}} | {{metadata.author}} | {{metadata.subtype}}",
             "--notebook-dir", ZK_ROOT
@@ -397,9 +316,9 @@ def main():
         pass
 
     # Proceed with creation
-    slug_title = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
-    
-    # Helper to clean author strings
+    slug_title = slugify(title) or "note"
+
+    # Clean author strings
     formatted_author_full = ", ".join([f"[[{a.replace('[[','').replace(']]','').strip()}]]" for a in author_list])
     author_name_string = " and ".join([a.replace('[[','').replace(']]','').strip() for a in author_list])
     primary_author_clean = author_list[0].replace("[[", "").replace("]]", "").strip()
@@ -420,12 +339,12 @@ def main():
     
     notebook_dir = ZK_ROOT
     
-    targets_args = [
-        "zk", "new", "sources", # Default group, we might move it later if output-dir is set
-        "--print-path", 
+    cmd = [
+        ZK_BINARY, "new", "sources",
+        "--print-path",
         "--notebook-dir", notebook_dir,
         "--template", "lecture.md",
-        "--extra", f"subtype={subtype.lower()}",
+        "--extra", f"subtype={str(subtype).lower()}",
         "--extra", f"author_full={escape_zk_arg(formatted_author_full)}",
         "--extra", f"author_name_string={escape_zk_arg(author_name_string)}",
         "--extra", f"author_last={escape_zk_arg(sanitize_filename_part(author_last))}",
@@ -435,16 +354,12 @@ def main():
         "--extra", f"tags={escape_zk_arg(tags_str)}",
         "--extra", f"slug_title={slug_title}",
         "--extra", f"upstream={escape_zk_arg(upstream)}",
-        "--extra", f"upstream={escape_zk_arg(upstream)}",
-        "--extra", "mentioned_thinkers=", # Post-processed later
-        "--extra", f"raw={escape_zk_arg(raw_files)}",
+        "--extra", "mentioned_thinkers=",  # post-processed after creation
         "--extra", f"raw={escape_zk_arg(raw_files)}",
         "--extra", f"description={escape_zk_arg(description)}",
         "--extra", f"bibkey={escape_zk_arg(bibkey)}",
-        "--title", title
+        "--title", title,
     ]
-    
-    cmd = targets_args
 
     if args.dry_run:
         print(" ".join(cmd))
@@ -454,9 +369,8 @@ def main():
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=ZK_ROOT)
     
     if result.returncode == 0:
-        # Check for created path
-        match_created = re.search(r'Created: (.+)', result.stdout)
-        path = match_created.group(1).strip() if match_created else result.stdout.strip()
+        # --print-path outputs the bare created file path
+        path = result.stdout.strip()
 
         print(f"Created: {path}")
         
@@ -467,7 +381,7 @@ def main():
             new_lines = []
             for line in lines:
                 if line.startswith("subtype:"):
-                    new_lines.append(f"subtype: {subtype.lower()}\n")
+                    new_lines.append(f"subtype: {str(subtype).lower()}\n")
                 elif line.startswith("literature:") and lit_val:
                     new_lines.append(f"literature: {lit_val}\n")
                 elif line.startswith("mentioned_thinkers:"):

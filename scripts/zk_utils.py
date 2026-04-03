@@ -3,6 +3,7 @@ import os
 import subprocess
 import json
 import re
+import unicodedata
 from iterfzf import iterfzf
 
 # Configuration
@@ -90,14 +91,14 @@ def format_tags_for_frontmatter(tags):
     """Format tags list into a string for frontmatter (quoted, comma-separated)."""
     return ", ".join([f"\"#{t.strip()}\"" for t in tags])
 
-def finalize_field(name, current_val, suggestions=[], prompt_prefix="", multi=False):
+def finalize_field(name, current_val, suggestions=None, prompt_prefix="", multi=False):
     """
     Prompt user to finalize a field value using iterfzf.
     - `current_val` is the default query.
     - `multi`: If True, allows multiple selections (TAB).
     - Returns the final string value (joined by commas if multi).
     """
-    candidate_list = list(suggestions)
+    candidate_list = list(suggestions) if suggestions is not None else []
     if not candidate_list and not current_val:
         res = input(f"{name}: ").strip()
         if multi:
@@ -160,38 +161,70 @@ def finalize_field(name, current_val, suggestions=[], prompt_prefix="", multi=Fa
         return final_values
     return final_values[0] if final_values else ""
 
+def _parse_kv_name(s):
+    """
+    Parse BibLaTeX given=/family= KV-format name strings such as
+    'given=First, family=Last, prefix=von'.
+    Returns a 'First [prefix] Last' string, or None if the input is not KV format.
+    """
+    if 'given=' not in s and 'family=' not in s:
+        return None
+    # Split on commas that precede a key= token (e.g. ', family=')
+    chunks = re.split(r',\s*(?=[a-zA-Z]+=)', s)
+    parts = {}
+    for chunk in chunks:
+        if '=' in chunk:
+            k, v = chunk.split('=', 1)
+            parts[k.strip()] = v.strip()
+    first = parts.get('given', '')
+    last = parts.get('family', '')
+    prefix = parts.get('prefix', '')
+    full = ' '.join(filter(None, [first, prefix, last]))
+    return full or None
+
+
 def normalize_authors(s):
-    """Clean author strings to 'First Last' format."""
+    """
+    Clean author strings to 'First Last' format, joined by ' and ' for multiple authors.
+    Handles:
+      - BibLaTeX 'given=First, family=Last' KV format
+      - 'Last, First' comma format
+      - Multiple authors separated by ' and ' or ';'
+    """
     if not s: return "Unknown"
     s = str(s).replace('{', '').replace('}', '').strip()
-    
+
     parts = s.split(' and ')
     if len(parts) == 1 and '., ' in s:
         parts = [p + '.' for p in s.split('., ')]
         if parts[-1].endswith('..'): parts[-1] = parts[-1][:-1]
     elif len(parts) == 1 and ';' in s:
         parts = s.split(';')
-            
+
     normalized = []
     for p in parts:
         p = p.strip()
-        if ',' in p:
+        kv = _parse_kv_name(p)
+        if kv:
+            normalized.append(kv)
+        elif ',' in p:
             try:
                 last, first = p.split(',', 1)
                 normalized.append(f"{first.strip()} {last.strip()}")
-            except:
+            except Exception:
                 normalized.append(p)
         else:
             normalized.append(p)
-            
+
     return ' and '.join(normalized)
 
-def get_zk_notes(notebook_dir=ZK_ROOT, match=None, extra_args=[]):
+def get_zk_notes(notebook_dir=ZK_ROOT, match=None, extra_args=None):
     """Wrapper for zk list to get notes as JSON."""
     cmd = [ZK_BINARY, "list", "--notebook-dir", notebook_dir, "--format", "json"]
     if match:
         cmd.extend(["--match", match])
-    cmd.extend(extra_args)
+    if extra_args:
+        cmd.extend(extra_args)
     
     try:
         result = subprocess.run(cmd, capture_output=True, text=True)
@@ -232,8 +265,6 @@ def format_author_string(items):
     if not items: return ""
     if len(items) == 1: return items[0]
     return ", ".join(items[:-1]) + " and " + items[-1]
-
-import unicodedata
 
 def slugify(text):
     """Create a URL-safe slug from text, handling Unicode and special characters."""

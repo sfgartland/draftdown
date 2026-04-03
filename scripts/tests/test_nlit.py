@@ -1,7 +1,8 @@
 
 import pytest
 from unittest.mock import MagicMock, patch
-from nlit import get_val, get_author, get_year, main
+from nlit import main
+from bib_utils import get_val, get_year, get_author_bib
 
 # --- Fixtures ---
 
@@ -40,7 +41,7 @@ def test_get_val(mock_entry_v1, mock_entry_v2):
 
 def test_get_author(mock_entry_v1):
     # Should normalize "Smith, John" -> "John Smith"
-    assert get_author(mock_entry_v1) == "John Smith"
+    assert get_author_bib(mock_entry_v1) == "John Smith"
 
 def test_get_year(mock_entry_v1):
     assert get_year(mock_entry_v1) == "2023"

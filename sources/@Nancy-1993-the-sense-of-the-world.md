@@ -44,8 +44,7 @@ Nancy arrives at this conclusion from a phenomenological account of world and se
 > ““Matter” is not above all an immanent density that is absolutely closed on itself. On the contrary, it is first the very difference through which something is possible, as thing and as some: that is, other than as the indistinct inherence or hardening of a one that would not be s o m e o n e” (Nancy, 1997, p. 57)
 
 
-> 
-“Matter means here: the reality of the differenc—e and différanc—e that is necessary in order for there to be something and some things and not merely the identity of a pure inherence (which to tell the truth -- neither differing from anything other than itself nor even differing from and within itself— could not even be characterized as identical...).” (Nancy, 1997, pp. 57-8)
+> “Matter means here: the reality of the differenc—e and différanc—e that is necessary in order for there to be something and some things and not merely the identity of a pure inherence (which to tell the truth -- neither differing from anything other than itself nor even differing from and within itself— could not even be characterized as identical...).” (Nancy, 1997, pp. 57-8)
 
 Matter is the condition for there being something. Without this difference, there could not be anything, pure inherence becomes indifference. Matter is the disjointness that opens up the world.
 

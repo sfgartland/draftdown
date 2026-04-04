@@ -243,7 +243,7 @@ This section deals with the immediate contact that seems to be necessary between
 
 
 > "All thought possibilities (Denkmöglichkeiten) established in the course of our investigation that we thought of, and that we thought of while being conscious of our thinking of them, were also facta (Facta) of our consciousness, insofar as we were engaged in philosophizing. But these were artificial (künstliche) facta, engendered by the spontaneity of our power of reflection according to the rules of reflection." (Fichte, 2026, p. 3)
-Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup-llm
+Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup/llm
 
 
 > "the only remaining thought possibility is, first and foremost, just such a spontaneously generated artificial factum; it is the latter insofar as it was raised to the consciousness (of the philosopher) by means of reflection—or, to be more precise, the consciousness of this factum is an artificially generated factum." (Fichte, 2026, p. 3)
@@ -251,7 +251,7 @@ I.e. the principle of consciousness was arrived at in an artificial manner, name
 
 
 > "Furthermore, the proposition is to be capable of truth only in the one way that has been established; consequently, something in our mind must, originally and independently of our reflection, correspond to our thought of this way; and it is in this higher sense of the word that I call that which has been established a ‘factum,’ whereas the other thought possibilities discussed above are not facta in this sense." (Fichte, 2026, p. 3)
-Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
+Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup/llm
 
 
 **Reading question B:** Which two senses of the term ‘factum’ does Fichte distinguish at 219–220 and what is the criterion that he attributes to the term ‘factum’ in the ‘higher sense’?

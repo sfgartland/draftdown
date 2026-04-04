@@ -32,10 +32,10 @@ After rejecting the general argument about the contradiction of something actual
 Leibniz critiques the traditional "Ontological Argument" for God's existence by insisting it must meet the same rigorous standards used in geometry. He argues that a definition alone does not prove something exists; one must first demonstrate that the thing defined is logically possible. (p. 135)
 
 
-Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup-llm
+Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup/llm
 
 
-There seems to be a interesting connection between apriori and possibility here. #followup-llm
+There seems to be a interesting connection between apriori and possibility here. #followup/llm
 
 
 _This could be a very interesting metaphysical definition of God_:

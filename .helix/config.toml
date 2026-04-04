@@ -9,3 +9,5 @@ R = [":pipe /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents
 [keys.normal]
 # Open interactive CriticMarkup reviewer for the whole file
 V = [":sh kitty --title 'Grammar Review' --hold /usr/bin/python3 /home/severingartland/windows/Users/sfgar/Documents/Study/_Zettlekasten/scripts/review_markup.py \"%{buffer_name}\""]
+# Preview current markdown file in glow (rendered in kitty window)
+P = [":sh kitty --title 'Markdown Preview' glow -l -p \"%{buffer_name}\""]

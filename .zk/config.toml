@@ -220,8 +220,7 @@ conf = '$EDITOR "$ZK_NOTEBOOK_DIR/.zk/config.toml"'
 
 e = "zk edit -s 'created' -i"
 
-
-
+open = '''hxm ${(f)"$(zk list --format '{{path}}' $@ )"}'''
 
 lit = "zk new --template literature.md --notebook-dir sources"
 

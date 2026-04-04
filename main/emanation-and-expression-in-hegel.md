@@ -2,6 +2,7 @@
 id: 20251013163147
 created: 2025-10-13
 title: "Emanation and Expression in Hegel"
+description: "Asks whether Hegel's development can be read as emanation (the Idea externalizing into nature) that becomes expression when reason recognizes itself in its own externalization. (gen. by opus-4.6)"
 ---
 
 What is the relation of emanation and expression in Hegel's philosophy?

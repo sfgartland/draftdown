@@ -13,6 +13,7 @@ mentioned_thinkers:
   - [[Hegel]]
   - [[Schelling]]
 claim: ""
+description: "Proposes that Kant's reliance on persistent matter for ordering the temporal manifold is a proto-version of Hegel's requirement that consciousness encounter itself in an other, with Schelling's transcendental philosophy as an intermediate development. (gen. by opus-4.6)"
 ---
 
 # Matter as a proto-mirror for Kantian Consciousness 

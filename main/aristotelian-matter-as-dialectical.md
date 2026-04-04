@@ -15,6 +15,7 @@ mentioned_thinkers:
   - [[Malabou]]
   - [[Kant]]
 claim: ""
+description: "Argues that Aristotle's matter and form are relational determinations — matter is the determinable, form the determining — forming a hierarchy resembling dialectics, with connections to Kant, Schelling, and Malabou's Hegel. (gen. by opus-4.6)"
 ---
 
 reconsider the speculative tag #todo/practical

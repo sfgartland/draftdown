@@ -87,11 +87,23 @@ paths = ["sources/authors"]
 [group."sources/authors".note]
 filename = "{{extra.author}}"
 
+[group."staging"]
+paths = ["staging"]
+template = "synthesis.md"
+[group."staging".note]
+filename = "synthesis-{{slug title}}"
+
 [group."main"]
 paths = ["main"]
 template="main.md"
 [group."main".note]
 filename = "{{slug title}}"
+
+[group."inbox/sketch"]
+paths = ["inbox/sketch"]
+template = "sketch.md"
+[group."inbox/sketch".note]
+filename = "sketch-{{format-date now '%Y%m%d-%H%M%S'}}"
 
 # MARKDOWN SETTINGS
 [format.markdown]
@@ -229,6 +241,8 @@ nauthor = "python ./scripts/nauthor.py"
 nlec = "python ./scripts/nlecture.py"
 ncirc = "python ./scripts/ncirc.py"
 nmain ="zk new --template main.md --title $@ main"
+nsynth = "python ./scripts/nsynthesis.py $@"
+sketch = "hxm $(zk new --print-path --no-input inbox/sketch $@)"
 a = "python3 ./scripts/zllm.py $@"
 process_handnotes = "python ./scripts/process_handnotes.py"
 

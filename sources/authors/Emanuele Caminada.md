@@ -26,6 +26,11 @@ description: "Entity file for Emanuele Caminada, philosopher specializing in phe
 - [[sources/@Caminada-2026-decoloniality-and-phenomenology.md|Decoloniality and Phenomenology]] (2026-03-25) | #status/attended
   > literature:
 
+### mentioned_thinkers:, Emanuele Caminada, Maurice Merleau-Ponty, Souleymane Bachir Diagne, Claude Lévi-Strauss, Ferdinand de Saussure, Jacques Derrida, Philippe Descola, Ernst Cassirer, Max Weber, John Searle, Émile Durkheim, Marcel Mauss, Herbert Spencer
+
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (2026-03-11)
+  > Lecture notes on Merleau-Ponty's support for Lévi-Strauss, exploring the concepts of structure, symbolic function, and lateral universality in French anthropology and phenomenology. (gen. by Gemini)
+
 ### research-seminar-continental-philosophy
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (2026-03-04) | #status/attended
@@ -36,5 +41,5 @@ description: "Entity file for Emanuele Caminada, philosopher specializing in phe
 
 ## Bibliography
 <!--_start:bibliography.py-->
-- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (Book) (2026)
+*No authored works found.*
 <!--_end-->

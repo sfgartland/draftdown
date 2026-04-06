@@ -9,6 +9,9 @@ author: "Severin Gartland"
 date: 16.03.2026
 ---
 
+### Note from 2026-04-06
+
+Could the notion of orientation play a bigger role for me? ThenI could give a more subjective signification to the notion of spatialization and temporalization as it happens in the internet. It is also something that runs through Stiegler's philosophy (e.g. in the original discussion of emergenc eof hominids as being about the new way of orienting in the landscape and its resulting developing of the cortical structure, as well as being the organizing metaphor at play in his critique of modern society and broadcast technology more specifically.) My idea is that I can give the term a more purely theoretical spin, contrasting it with the mere implicit theoretical spin Stiegler gives it and explicit practical spin that he does give it.
 
 ### Notes from reading Schelling 2026-03-28
 
@@ -96,6 +99,24 @@ Here I will need to cover:
 
 ### 1.3 Section conclusion: technical conditioning of experience
 
+
+::: draftnote
+What I have to work with on the side of theory:
+1. **Genetic** life as différance, epi-genetic memory as individual, **epi-phylio-genetic** memory as différance of différance.
+2. The human default -- the deferal between humans and the tool
+  - **Random idea here:** If Stiegler describes the human--tool relation as a deferal, could it also be considered as a differing, if so, how would one do so?
+3. The concept of concretion??
+4. Orientation
+
+
+What I have to work with on the side of technicality:
+1. **Singularity** and **globality**
+2. Decentralized nature, **multi-polarity**
+3. bare bones nature of packet routing
+4. Ingestability of everything (consequence of 3rd point)
+:::
+
+ 
 
 ## 2. Technical description
 

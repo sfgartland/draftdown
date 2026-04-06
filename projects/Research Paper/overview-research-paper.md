@@ -35,6 +35,14 @@ Forgetting origin
 
 [Relevant Zettle Entries](zettles-relevant-for-repaper.md)
 
+**Feedback on Drafts**
+
+[Feedback on Draft a9cc94a](<projects/Research Paper/drafts/feedback-on-drafts/feedback-on-draft-a9cc94a.md>)
+Notes from talk with Ivo + own re-reading (2026-03-26)
+
+[Claude's Independent Feedback on Draft a9cc94a](<projects/Research Paper/drafts/feedback-on-drafts/feedback-claude-2026-04-06.md>)
+Structural and argumentative feedback, updated with thesis reframing (2026-04-06)
+
 ## Reading and Bibliography
 
 [Living Bibliography](<projects/Research Paper/living-bibliography.md>)

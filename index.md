@@ -2,28 +2,29 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-03-28)
-- [[projects/Research Paper/rambling-draft-2026-03-07.md|Rambling-draft-2026-03-07]] (2026-03-14)
-- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-03-12)
-- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-03-12)
+- [[index.md|Current readings]] (2026-04-05)
+- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-04-05)
+- [[staging/synthesis-matter-and-sense.md|Synthesis: Matter and Sense Across the Vault]] (2026-04-04)
+- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-04-04)
+- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-04-04)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Garcia-2024-the-importance-of-kants-schematism-for-schellings-project-of-a-philosophy-of-nature.md|The Importance of Kant’s Schematism for Schelling’s Project of a Philosophy of Nature]] (by Luis Fellipe Garcia) (2026-03-29)
-- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-03-28)
-- [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-28)
-- [[sources/@Stiegler-1994-technics-and-time-1.md|Technics and Time, 1: The Fault of Epimetheus]] (by Bernard Stiegler) (2026-03-22)
-- [[sources/@Schelling-1799-introduction-to-the-outline-of-a-system-of-the-philosophy-of-nature.md|Introduction to the Outline of a System of the Philosophy of Nature]] (by Friedrich Wilhelm Joseph Schelling) (2026-03-21)
+- [[sources/@Dussel-1999-sensibility-and-otherness-in-emmanuel-levinas.md|"Sensibility" and "Otherness" in Emmanuel Levinas]] (by Enrique Dussel) (2026-04-05)
+- [[sources/@Nancy-1993-the-sense-of-the-world.md|The Sense of the World]] (by Jean-Luc Nancy) (2026-04-04)
+- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-04-04)
+- [[sources/@Aristotle-350-physics-viii-by-aristotle.md|Physics VIII by Aristotle]] (by Aristotle) (2026-04-04)
+- [[sources/@Aquinas-1274-summa-theologica.md|Summa Theologica]] (by Thomas Aquinas) (2026-04-04)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Boer-2026-schelling-part-2.md|Schelling (Part 2)]] (by Karin de Boer) [ReSem – Early Reception of Kant] (2026-03-28)
-- [[sources/@Desmond-2026-german-idealism-i-fichte-schelling.md|German Idealism I (Fichte, Schelling)]] (by William Desmond) [admin/KU Leuven Courses/lecture-course-philosophy-of-god.md] (2026-03-28)
-- [[sources/@Caminada-2026-meaning-sense-and-humanism.md|Meaning, Sense, and Humanism]] (by Emanuele Caminada) [admin/KU Leuven Courses/research-seminar-continental-philosophy] (2026-03-28)
-- [[sources/@Caminada-2026-decoloniality-and-phenomenology.md|Decoloniality and Phenomenology]] (by Emanuele Caminada) [admin/KU Leuven Courses/research-seminar-continental-philosophy.md] (2026-03-28)
-- [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md|Critics of Theistic Rationalism (Pascal, Jacobi)]] (by Henning Tegtmeyer) [projects/philosophy-of-god-advanced-course] (2026-03-21)
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-04-05)
+- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (by Emanuele Caminada) [research-seminar-continental-philosophy] (2026-04-05)
+- [[sources/@Boer-2025-fichte-on-kant-s-categorical-unity-and-apperception.md|Fichte on Kant's Categorical Unity and Apperception]] (by Karin de Boer) [research-seminar-early-reception-of-kant] (2026-04-04)
+- [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-04-04)
+- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-04-04)
 <!--_end-->
 
 
@@ -59,11 +60,13 @@
 
 # Inbox Overview
 <!--_start: inbox.py-->
-**Handnotes to process:** 2
+**Handnotes to process:** 5
 
 
-#### Inbox notes (2)
+#### Inbox notes (4)
 - [[inbox/New idea.md]]
+- [[inbox/dussel-text.md]]
+- [[inbox/followup-audit-2026-03-31.md]]
 - [[inbox/schelling-reading-notes-week-6.md]]
 <!--_end-->
 
@@ -74,6 +77,13 @@
 - [[sources/@Wolff-2016-technology-as-the-critical-social-theory-of-human-technicity.md]]
 
   > #todo follow up on this one, i.e. read it: "This move is necessitated not only by the aim of providing a plausible account of the technicity of action (including its non-technical origins) from the earliest infanthood, but to formulate this account of action in a manner that allows for non-rational and not (necessarily) normative action in later life. For the significance of this idea, see Hans Joas and Wolgang Knöbl‘s assessment of Herder‘s contribution on expressive acts in Joas and Knöbl 2004: 77-79." (Wolff, 2016, p. 39)
+
+
+- [[main/aristotelian-matter-as-dialectical.md]]
+
+  > reconsider the speculative tag #todo/practical
+
+  > This relates to [[main/matter-as-a-proto-mirror-for-kantian-consciousness.md]] and the different notions of matter at play in Kant and my reflections on it in Schelling. It also relates to [[Malabou]] reading of Hegel and possibly would be connected through that to [[Heidegger]] and the question of Being. #todo/practical (Add proper tags for these last ideas)
 
 
 - [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md]]
@@ -105,11 +115,25 @@
   > That which nurishes the body is the soul..... I got lost here, should be at 416b Something about the different agencies of nurishment and what acts upon the other. #todo
 
 
+- [[sources/@Opsomer-2026-de-anima-ii-6-9.md]]
+
+  > 417a10–30: Aristotle alternates between using _energeia_ and _entelecheia_, both translated as "actuality." Jan thinks Aristotle is saying the same thing with both here — they appear interchangeable in this context. There is a distinction involving _energeia_ in the _Physics_ which is rather complex, but it is not relevant here. (What is this distinction? #todo)
+
+  > Intellect is in some way analogous to perception, but directed at universals. (Does Aristotle use perceptual vocabulary here? #todo — around 417b20)^[The parallel is structural: just as perception actualizes the second potentiality through contact with an external object, so thinking activates the disposition for grasping universals. But unlike Platonic recollection, the universals are not innately present — they are formed through induction from experience. The soul has the _potentiality_ for universals, not the universals themselves. The comparison to perception is analogical, not literal.]
+
+
 - [[sources/@Caminada-2026-decoloniality-and-phenomenology.md]]
 
   > Might need to rename and change some metadata since we are dealing with the last bit of the text by Levinas and smth about Diagne I think he said last week. #todo/practical
 
   > **Q:** How does this relate to the difference between protestantism vs. catholicism? #todo
+
+
+- [[inbox/followup-audit-2026-03-31.md]]
+
+  > - **Your note (explicitly tagged `#todo move to zettel`):** "Spatiality is the infinity and time is the limit giving us determinations; it is only by limiting space (negating the infinite) that we arrive at the determinate."
+
+  > 5. **Remove stale followups:** Several `#followup` tags in the De Anima notes and the Aquinas note are reading comprehension questions that would be better resolved by re-reading the lecture notes than by creating zettels. Consider retagging them as `#todo/reread`.
 
 
 - [[sources/@Desmond-2026-german-idealism-i-fichte-schelling.md]]
@@ -157,11 +181,6 @@
   > _Answer:_ #todo
 
 
-- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
-
-  > #todo Expand on this (the goal of Levinas) and the diff. of ideas, identity, and force.
-
-
 - [[sources/@Levinas-1987-meaning-and-sense.md]]
 
   > I didn't quite get his notion of the economy of sense and the role it played in his argument. Look into it. #todo
@@ -169,21 +188,22 @@
 
 - [[sources/@Caminada-2026-merleau-ponty-and-diagne.md]]
 
-  > #todo read Strauss' idea of Ponty to get a view of the structuralist attitude to phenomenology
-
-  > #todo change to lecture!!
+  > #todo read Lévi-Strauss's account of Merleau-Ponty to get a view of the structuralist attitude to phenomenology
 
   > #todo change space+n shortcut to also open fix-menu
 
-  > According to [[Philippe Descola]] sees in Strauss two different kinds of structuralist approach. The first is the one that Ponty mentions, anchored in the example of kinship, this is a sort of mathematical approach. The second approach is a topological approach. The paradigm example here is mythology. Here the point is to understand how types are transformed into each other, a sort of morphology. That is, we try to see how we can move from one element to another without necessarily having a common metric. #todo add reference
+  > [[Philippe Descola]] sees in Lévi-Strauss two different kinds of structuralist approach. The first is the one that Merleau-Ponty mentions, anchored in the example of kinship -- this is a sort of mathematical approach. The second approach is a topological approach. The paradigm example here is mythology. The point is to understand how types are _transformed_ into each other, a sort of morphology. That is, we try to see how we can move from one element to another without necessarily having a common metric. #todo add reference for Descola's distinction
 
-  > (Somebody around this time) set forth an interpretation of Husserl's idea of essence as being a matter of structure. (Was this Ponty's idea or someone else?) #todo figure this out??
+  > (Somebody around this time) set forth an interpretation of Husserl's idea of essence as being a matter of structure. (Was this Merleau-Ponty's idea or someone else's?) #todo figure this out?? [This is very likely Merleau-Ponty himself. In the late writings, especially _The Visible and the Invisible_ and the working notes, he reinterprets Husserl's _Wesensschau_ in structuralist terms -- essence as a diacritical configuration rather than an invariant _eidos_. Cf. also his 1959 course summary "Husserl at the Limits of Phenomenology."]
 
-  > Durkheim was opposed to the methodological individualism of e.g. Weber by talking about social facts (as things) and social collectivity. There were some shortcomings here, but they were overcome by [[Marcel Mauss]] (#todo fill in how he overcame it here.)
+  > Q: Look into Derrida's notion of monolingualism and also his critique of the idea of one correct answer in _Of Grammatology_. #todo [Cf. Derrida, _Le monolinguisme de l'autre_ (1996) and _De la grammatologie_ (1967).]
 
-  > Q: Look into Derrida's notion of monolinguism and also his critique of the idea of one correct answer in Gramatology. #todo
+  > **Q: Is Merleau-Ponty's idea of a lateral universal more of a methodological assertion/approach than a metaphysical claim about universals?** #todo
 
-  > **Q: Is Ponty's idea of a lateral universal more of a methodological assertion/approach than a metaphysical claim about universals?** #todo
+
+- [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md]]
+
+  > The idea of the now as fundamentally the limit of being-with (my formulation) is interesting with a ref. back to [[Schelling]]! That is, spatiality is the infinity and time is the limit giving us determinations, it is only by limiting space (negating the infinite) that we arrive at the determinate. #todo (move to a zettle note and expand)
 
 
 - [[projects/Research Paper/rambling-draft-2026-03-07.md]]
@@ -302,6 +322,18 @@
   > Q: Is there a reference to an idea of nous or logos here where what is known itself is what is capable of being known in the first place? #followup
 
 
+- [[sources/@Opsomer-2026-de-anima-ii-6-9.md]]
+
+  > How does this distinction of potentialities for living vs. non-living things relate to Aristotle's notion of teleology? It would be interesting to link this to Hegel's teleology. #followup/1
+
+  > Again ref. Hegel. #followup/2
+
+
+- [[sources/@Caminada-2026-decoloniality-and-phenomenology.md]]
+
+  > For Levinas there is a priority for the pragmatic and performative dimention of speech. It is about the act of expression which is not simply about the content being expressed. Thus, the act of expressing something seems to be primary. #followup/1
+
+
 - [[sources/@Boer-2026-fichte-grundlage-part-1.md]]
 
   > (Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
@@ -318,15 +350,22 @@
   > (Q) Can different forms of cognition really be reduced to a matter of quantity of spontaneity and receptivity? #followup
 
 
+- [[sources/@Desmond-2026-german-idealism-i-fichte-schelling.md]]
+
+  > The communal spirit is god embodied on earth. Therefore Jesus is the emergence of spirit properly. **Q:** How does this relate to Malabou and also the stuff about habit as the emergence of spirit on earth? #followup/1
+
+  > **Q:** What is the difference between Schelling and Hegel's approach to bridging realism and idealism? #followup/2
+
+
 - [[sources/@Fichte-1794-grundlage-der-gesammten-wissenschaftslehre.md]]
 
   > (Q) Does this inability to limit the I mean that it cannot explain the passivity and finitude of the human subject? #followup
 
   > **I need to understand this quote, what does Fichte mean?** #followup
 
-  > Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup-llm
+  > Q: What do the fact of these factum (although artificail) say about their content? Are they still relevant in some sense? #followup/llm
 
-  > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup-llm
+  > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup/llm
 
 
 - [[projects/ReSem -- Kants early reception/ideas-for-paper.md]]
@@ -372,7 +411,17 @@
 
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
 
-  > Look up quote of Elmer Holenstein from his book "Philosophic Atlas" from the slides. #followup
+  > Look up quote of Elmer Holenstein from his book _Philosophie-Atlas_ from the slides. #followup/4
+
+  > > _Provisional answer from Claude:_ This is most likely Jacob Kaplan (1895–1994), the Grand Rabbi of France, who was involved in Jewish-French intellectual life during the period Levinas was writing. However, it could also be a mishearing of another name from the lecture — the context is insufficient to confirm. #followup/4
+
+  > In Judaism we find an awareness of the irreparability of the past, and then an understanding of human action given the triad: _remorse_, _repentance_, and _irreparability_. (#followup/2 how can this be elaborated?)
+
+  > **Question on revision:** Does Levinas recognize any value in this way of relating to the Lieb? I.e. is there some value in e.g. Heidegger's approach which one needs to recon with, or does Levinas rather just reject it outright? #followup/2
+
+  > There is an ambiguity in Levinas's life work. For Husserl, skepticism is a condition of possibility for Western philosophy. But for Levinas...^[the note trails off here; the point seems to be that Levinas's position risks being too moralistic, or that it can be reduced to a variant of Heidegger's _Seinsgeschichte_ (history of Being), which would undermine its claim to radical novelty]. #followup
+
+  > **Question on review:** How does Levinas relate to Ponty's phenomenology centering on the Leib given his reflections on Heidegger and Hitlerism? #followup/2
 
 
 - [[sources/@Levinas-1987-meaning-and-sense.md]]
@@ -405,6 +454,15 @@
   > Writing is the meeting of two absences: the author and the referent. The necessity of the author here (or better translation: the penholder) is interesting given the deconstruction of the subject and the refusal of a closed totality that encapsulates its meaning. Can we here understand the author as what confers unity to an manifold here? It is what unifies a set of signs into a meaningful text. #followup
 
 
+- [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md]]
+
+  > **The circle is, in a sense, the fully actualized point. The circle is the point because it is equally self-present and totally delimited. Thus, when the punctual-now becomes the circle of time, it in a sense returns to the punctual-now. Metaphysical thinking of time therefore becomes a circle of circles, which again are contained in each other as points.** This again is connected to the pair of potentia and actuality found in Aristotle, where potentia is only understood through the actuality, which again is only understood through the potential that it actualizes. (But somehow actuality is the primary of the pair. #followup/2)
+
+  > **Question:** Which metaphysical systems throughout history have embraced this idea of a circle of circles? Leibniz, with the fish in a pond example, comes to mind, as does [[Deleuze]] in his book on [[Leibniz]], "The Fold" #followup/1
+
+  > **Key synthesis of Derrida's argument that I need to understand better.** #followup/2 Very relevant for #research-paper
+
+
 - [[sources/@Nevot-2026-presentation-at-raadzaal-hiw.md]]
 
   > Descola effqces Strauss functional structuralism for a egoism through his shift ... #followup
@@ -412,6 +470,11 @@
   > Does Descola reduce the body to the körper and not the Leib, this making it a realist and not idealist Account? #followup it this lacks any transcendental aspect, how does this relate to the above shift way from Strauss's functionalism?
 
   > Chinese thought appear as a transcendental phenomenology, specifically the post 60s phenomenology they effeace the transcendental ego for thought processes. (Who are the western thinkers here and how does Descola relate to this #followup )
+
+
+- [[sources/@Boer-2026-schelling-part-2.md]]
+
+  > **Q:** What does this mean for the apporach of Schelling and e.g. Hegel? #followup/2
 
 
 - [[inbox/schelling-reading-notes-week-6.md]]
@@ -424,6 +487,21 @@
 - [[sources/@Aquinas-1274-summa-theologica.md]]
 
   > (Q) Is this an argument based in Platonism, or alternatively, does it sort of change how we think about God by making him into a genus and not an individual? #followup
+
+
+- [[staging/synthesis-matter-and-sense.md]]
+
+
+- [[staging/synthesis-matter-in-hegels-system.md]]
+
+  > Malabou's _destructive plasticity_ sharpens this: if destruction can return the organism to mere matter _without remainder_, then matter is not just Spirit's sublated ground but its permanent _threat_. The contingency that Spirit retroactively rationalizes can _reassert itself_ catastrophically. #followup Is matter the site where Hegel's retroactive necessity permanently fails to close? Does the irreducible contingency of nature (Enc. §248) function as an internal limit analogous to Derrida's différance?
+
+
+- [[staging/synthesis-retroactive-necessity.md]]
+
+  > If destructive plasticity is real, then the retroactive necessity the individual conferred on its history really _can_ be undone — not by reclassification as a moment of higher necessity, but by annihilation without remainder. This is an _internal_ limit of the Hegelian system: his own concept, pushed to its extreme, generates a counter-example the system cannot accommodate. #followup Does this connect to the irreducible contingency of nature in the bachelor thesis? If matter is the sphere of irreducible contingency, and destructive plasticity returns the organism to mere matter, then destruction is the _return_ of what was never fully sublated.
+
+  > **Connection to [[main/truth-as-social.md]]:** The truth zettel's pragmatist sketch — truth emerging from discussion, disrupted when a "more powerful instance" enters from outside — has structural parallels to Badiou but also a key divergence. For Badiou, truth is _not_ consensus but fidelity to rupture. The "more powerful instance" that dominates the discussion is closer to what Badiou calls the _state of the situation_ reasserting itself, or a _simulacrum_ (a false event imposing itself through force). A genuine truth-event would be something _no one recognized as a participant_, carried by a militant minority _against_ the powerful instances. The zettel captures the vulnerability of truth to power, but from a Habermasian rather than Badiouian register. #followup Develop the distinction: Habermas (truth as ideal consensus distorted by power) vs. Badiou (truth as fidelity to rupture threatened by the state).
 
 
 - [[sources/@Schelling-1800-system-of-transcendental-idealism.md]]
@@ -439,10 +517,6 @@
 
   > So epi-phylio-genisis is the process through which the epi-genetic traces of experience of a organism is left behind after its death and retained as a sedimentation. In this way it is a **break with pure life** since it extends the logic of _organic_ life by _inorganic_ means. Stiegler claims that epigensisis must recapultulate itself in order to take place, in the same sense as the embryo recapitulates the evolution that preceeds it. What exactly does Stiegler mean here? #followup
 
-  > Could be very interesting ref. my research paper. #followup/research-paper
-
-  > **Question:** Can we see the becoming-space-of-time and vice versa the same as the co-constitution of inner-and-outer? #followup/research-paper
-
   > Differentiation is only possible once the memory is external. **Question:** Is there a specific spatial use of differnetiation here which makes it differ from the notion of deferal of internal memory? #followup/1
 
 
@@ -451,33 +525,35 @@
   > (Q) What is the critique Stiegler aims at Heidegger regarding world historicality and education ? Is it that Heidegger simply assumes the presence of this historicality to Dasein, but that he misses the way in which it is programmed, i.e. through education #followup
 
   > The idea of the internet being the first turning Global of the technical system could be a good jumping off point for my own thesis. #followup
+
+
+- [[staging/teleology-materialism-dynamis.md]]
+
+
+- [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md]]
+
+  > Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup/llm
+
+  > There seems to be a interesting connection between apriori and possibility here. #followup/llm
 <!--_end-->
 
 
 # Schedule
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
-
-**Wednesday, Apr 01**
-- **09:00**: Fanon and Violence cite key: @[caminada2026apr01] (@ leslokaal N HIW1.01.0020)
-- **11:00**: German Idealism II (Hegel, Schelling) cite key: @[tegtmeyer2026idealism2] (@ aula PI.00.0038)
-- **15:00**: Schelling: Preface Presentation \& Correspondence II cite key: @[resem_deboer_corr_2] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
-
-**Friday, Apr 03**
-- **07:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ aula Patricia De Martelaere HIW1.00.0014)
-- **12:00**: De Anima II.6-9 cite key: @[opsomer2026da6] (@ aula MSI1.00.0014)
-- **14:00**: De Anima II.6-9 cite key: @[opsomer2026da6] (@ aula C HIW1.00.0016)
+- No upcoming classes in the next 7 days.
 
 ### Previous Classes (Last 7 Days)
 
-**Friday, Mar 27**
-- **15:00**: Ancient Philosophy: Advanced Course (@ aula C HIW1.00.0016)
-- **13:00**: French for Reading Knowledge: Beginner’s Level (@ aula MSI1.00.0014)
+**Friday, Apr 03**
+- **14:00**: De Anima II.6-9 [[@Opsomer-2026-de-anima-ii-6-9]] (@ aula C HIW1.00.0016)
+- **12:00**: De Anima II.6-9 [[@Opsomer-2026-de-anima-ii-6-9]] (@ aula MSI1.00.0014)
+- **07:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ aula Patricia De Martelaere HIW1.00.0014)
 
-**Wednesday, Mar 25**
-- **16:00**: Schelling (Part 2) [[@Boer-2026-schelling-part-2]] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
-- **12:00**: German Idealism I (Fichte, Schelling) [[@Desmond-2026-german-idealism-i-fichte-schelling]] (@ aula PI.00.0038)
-- **10:00**: Decoloniality and Phenomenology [[@Caminada-2026-decoloniality-and-phenomenology]] (@ leslokaal N HIW1.01.0020)
+**Wednesday, Apr 01**
+- **15:00**: Schelling: Preface Presentation \& Correspondence II cite key: @[resem_deboer_corr_2] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
+- **11:00**: German Idealism II (Hegel, Schelling) cite key: @[tegtmeyer2026idealism2] (@ aula PI.00.0038)
+- **09:00**: Fanon and Violence cite key: @[caminada2026apr01] (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

@@ -76,6 +76,26 @@ Given the reframed thesis and space constraints:
 
 Key differences from the earlier suggestion: section 3 (broadcast) is now a distinct section rather than being folded into the Stiegler overview, because _the contrast_ between broadcast-synchronization and internet-spacing _is_ the argument. Sections 4 and 5 are where the original contribution lives and should receive the most space.
 
+### Refined plan for sections 1.2 and 1.3 (2026-04-06)
+
+The earlier structural suggestion left the internal architecture of 1.2 and 1.3 underspecified. After further discussion, the plan is:
+
+**Section 1.2 (Stiegler's framework)** should end with:
+
+- The dual structure of _différance_ as spacing (differing) and deferral (temporalizing) — always co-present but weightable differently
+- The three memories and how epiphylogenetic memory externalizes this dual structure into organized inorganic matter
+- _Différance of différance_: the move from genetic to epiphylogenetic memory
+- The who-what deferral: the human as constituted through this technical externalization
+- **Concretion (compressed paragraph):** Simondon's concept, inherited by Stiegler, of how technical systems become internally integrated and mutually conditioning with their milieu. Introduced here because it is part of the theoretical toolkit, not an application. This sets up 1.3's claim that the internet has become a concretized milieu.
+- Make explicit throughout: the _specific technical structure_ of a mnemo-technology determines how it modulates the spacing/deferral balance. This is the theoretical claim that licenses looking at the internet's topology in the first place.
+
+**Section 1.3 (bridge: technical conditioning of experience)** in two steps:
+
+- _1.3.1 — The internet as concretized milieu:_ Draw on the technical features established in 1.1 (packet routing, network of networks, interoperability, singularity) and show that through concretion they've become a unified, singular, global milieu — no longer a set of discrete tools but the _condition_ within which the who-what deferral now takes place. This is a _technical_ characterization of the internet using the theoretical vocabulary from 1.2.
+- _1.3.2 — The internet within the structure of différance:_ Not a new order of _différance_ (see the superseded section above), but a mnemo-technology that modulates the spacing/deferral balance in a _specific_ way. Set up the question that section 2 will answer: _how_ does the internet's topology modulate this balance, and how does it differ from broadcast's modulation? The question is articulated here; the answer comes in sections 2-3.
+
+This means 1.3 ends with a clearly grounded research question — the transition into section 2 is not a topic shift but a question that has been _earned_ by the theoretical work of 1.2 and the technical description of 1.1.
+
 ## Orientation as a guiding concept (2026-04-06)
 
 Severin proposed using the concept of _orientation_ as a thread running through the paper — not as the central concept, but as the phenomenological register that explains what the structural shifts (synchronization, spatialization) _mean for the subject_.

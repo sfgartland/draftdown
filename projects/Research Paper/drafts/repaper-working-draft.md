@@ -99,6 +99,15 @@ Here I will need to cover:
 
 ### 1.3 Section conclusion: technical conditioning of experience
 
+::: draftnote
+#### Outline plan for section 1.3 (two steps):
+
+1. **The internet as concretized milieu.** Using concretion (introduced in 1.2), show that the technical features from 1.1 (packet routing, network of networks, singularity, globality) have become a unified milieu — no longer discrete tools but the _condition_ within which the who-what deferral takes place. Technical characterization using theoretical vocabulary.
+
+2. **The internet within the structure of _différance_.** Not a new order of _différance_, but a mnemo-technology that modulates the spacing/deferral balance in a specific way. Articulate the question: _how_ does the internet's topology modulate this balance, and how does it differ from broadcast? Don't answer yet — set up the question that section 2 will pick up.
+
+NB: Concretion itself moves to 1.2 as part of the theoretical toolkit. 1.3 _applies_ it, doesn't introduce it.
+:::
 
 ::: draftnote
 What I have to work with on the side of theory:

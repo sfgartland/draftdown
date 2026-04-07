@@ -169,6 +169,8 @@ As a paradigmatic principle of a new constellation of the technical system, the 
 
 ### 2.1 Stiegler's conception of broadcasting mnemo-technics
 
+Modern broadcast mnemo-technologies are crucial to Stiegler's critical project as they mark an inflection point in the relation of consciousness to its own experience. Audio-visual recording technologies allowed for the repetition of sensory experiences with exactitude. By recording a piece of music, the experience of it could be repeated ad-infinitum. The new broadcast technologies of radio and, later, television converted the temporal repetability into a spatial repeatability. Through the manipulation of the electromagnetic field, audio-visual experience could now be repeated across space.^[Perhaps I could find a better word than repeat for this spatial extension, repetition has a temporal flavor to it] As with the internet, the introduction of these mnemo-technologies brought about a reconiguration of the technical system constitution epi-phylio-genetic memory by reconfiguring the interplay between the deferal and differing through which we access it. This is perhaps best exhibited by Stiegler in his analysis of live television broadcasting.
+
 
 
 ### 2.2 Internet topology: from one-to-many synchronicity to many-to-many spatialization

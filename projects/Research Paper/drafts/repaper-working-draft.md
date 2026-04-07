@@ -81,6 +81,15 @@ Rather than seeing a inflection point in the aquisition of a speicfic form of co
 Whereas the attribution of the origin of humans to an explosion of cultural production traceable to a specific structural development of the cortex, Stiegler's argument relies on a co-determination between the tool and its user. That is, it is neither the user who creates the tool, nor the tool which creates the user. The human appears through the reflective relation that the who forms with the what.
 
 
+Importantly, this process does not happen through a relation to one particular tool. But rather, between the indviduals and a greater technical system froming a concretized milieu through which they are individuated. All terminology which Stiegler borrows from Gilbert Simondon. By moving our analysis from the indvidual technical object to the technical system, we can understand how the defered constitution of the human happens on the socio-historical plane. The individual human uses particular technical objects, but these technical objects also exist as a part of a broader technical system forming the milieu into which the individual arrives and exists -- it is the _already-there_. It is in the function as epi-phylio-genetic memory that the technical system forms this already-there. It is the trace of the experience of consicousness preceeding our own, organized in the inorganic matter of technical objects, infrastructure, etc.
+
+
+This technical system forms through a process of _concretion_. The individual technical object does not arise in isolation, but as part of a greater whole. It might arise initiailly in abstraction from the greater system, but is eventually integrated into the whole through functional integration. Each element of the technical system -- each technical object -- becomes dependent on other elements in the system to function. Thus, the technical system becomes a whole consisting of inter-dependent parts. One part of which is the individuals designated by the question: _who?_ Thus, in Stiegler's appropriation of the Simondonian vocabolary, the technical system itself gains the instability discussed in the question of the who and the what. We cannot understand the question of the what nor the who without the other -- any attempt to ask about one of them inevitably collapses into an answer to the other. ^[I have to add the stuff about one technology forming the paradigm of the techical system]
+
+
+Thus, whereas evolution is the dynamic of genetic memory, epi-phylio-genetic memory can be understood through these dynamics of the technical system: concretion, individuation, etc.^[This is good, it could serve as a good bridge to introduce the notion of technical system and the Simondonian apparatus]
+
+
 ::: draftnote
 **Note Question:** Is abstraction the differance of differance?
 
@@ -99,14 +108,16 @@ Here I will need to cover:
 
 ### 1.3 Section conclusion: technical conditioning of experience
 
+
+
+
+
 ::: draftnote
 #### Outline plan for section 1.3 (two steps):
 
 1. **The internet as concretized milieu.** Using concretion (introduced in 1.2), show that the technical features from 1.1 (packet routing, network of networks, singularity, globality) have become a unified milieu — no longer discrete tools but the _condition_ within which the who-what deferral takes place. Technical characterization using theoretical vocabulary.
 
 2. **The internet within the structure of _différance_.** Not a new order of _différance_, but a mnemo-technology that modulates the spacing/deferral balance in a specific way. Articulate the question: _how_ does the internet's topology modulate this balance, and how does it differ from broadcast? Don't answer yet — set up the question that section 2 will pick up.
-
-NB: Concretion itself moves to 1.2 as part of the theoretical toolkit. 1.3 _applies_ it, doesn't introduce it.
 :::
 
 ::: draftnote

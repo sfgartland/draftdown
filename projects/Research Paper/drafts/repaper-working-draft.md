@@ -108,6 +108,8 @@ Here I will need to cover:
 
 ### 1.3 Section conclusion: technical conditioning of experience
 
+The name "the internet" designates just such a concreted technical system. It is the whole formed by the concretion of network protocols, switch firmware, ocean traversing fiber optic cables, and so much more. Through their functional inter-dependence, these technologies create a technical milieu through which both new technical objects and human consciousness itself finds its meaning. In other words, the capacity to robustly route packets carrying arbritrary chuncks of data has brought about a reconfiguration of the global technical system, and perhaps rendered it truly global for the first time.^[Not true, ref. China, also such a claim would have to deal with Hui's cosmotechnics] Specifically, packet routing technology has allowed for the functional integration of other data transmission technologies. That is, the formation of a network of networks -- the _inter_-net(work) -- happens through a process of _concretion_ of existing network communication technology. For instance, the functional integration of tele-networks, satellite communcations, and cable-networks. As such, the internet becomes the concrete condition under which human consciousness is individuated. A process taking place through a process of differing and deferal of this technical system itself.
+
 
 
 

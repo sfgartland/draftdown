@@ -86,8 +86,11 @@ Importantly, this process does not happen through a relation to one particular t
 
 This technical system forms through a process of _concretion_. The individual technical object does not arise in isolation, but as part of a greater whole. It might arise initiailly in abstraction from the greater system, but is eventually integrated into the whole through functional integration. Each element of the technical system -- each technical object -- becomes dependent on other elements in the system to function. Thus, the technical system becomes a whole consisting of inter-dependent parts. One part of which is the individuals designated by the question: _who?_ Thus, in Stiegler's appropriation of the Simondonian vocabolary, the technical system itself gains the instability discussed in the question of the who and the what. We cannot understand the question of the what nor the who without the other -- any attempt to ask about one of them inevitably collapses into an answer to the other. ^[I have to add the stuff about one technology forming the paradigm of the techical system]
 
-
 Thus, whereas evolution is the dynamic of genetic memory, epi-phylio-genetic memory can be understood through these dynamics of the technical system: concretion, individuation, etc.^[This is good, it could serve as a good bridge to introduce the notion of technical system and the Simondonian apparatus]
+
+::: draftnote
+Could I improve upon the section on concretion, milieu etc. by trying to cast it in the language of differing and defering? It could make my job in section 1.3 easier as it would better unify the two sets of vocab: the derridian and simononian
+:::
 
 
 ::: draftnote
@@ -110,7 +113,15 @@ Here I will need to cover:
 
 The name "the internet" designates just such a concreted technical system. It is the whole formed by the concretion of network protocols, switch firmware, ocean traversing fiber optic cables, and so much more. Through their functional inter-dependence, these technologies create a technical milieu through which both new technical objects and human consciousness itself finds its meaning. In other words, the capacity to robustly route packets carrying arbritrary chuncks of data has brought about a reconfiguration of the global technical system, and perhaps rendered it truly global for the first time.^[Not true, ref. China, also such a claim would have to deal with Hui's cosmotechnics] Specifically, packet routing technology has allowed for the functional integration of other data transmission technologies. That is, the formation of a network of networks -- the _inter_-net(work) -- happens through a process of _concretion_ of existing network communication technology. For instance, the functional integration of tele-networks, satellite communcations, and cable-networks. As such, the internet becomes the concrete condition under which human consciousness is individuated. A process taking place through a process of differing and deferal of this technical system itself.
 
+As a key aspect of the modern technical milieu, the inter-net has become a key concrete organizing principle^[I need to emphasize that it is a principle but a fully concrete principle, that is a ...] for the epi-phylio-genetic memory of human consciousness. That is, of the already-there of consciousness. Due to the functional integration of the technical system, the internet is not a mere abstract _possible_ way of engaging with this memory, but has become a functional condition for accessing it at all. In this manner, the concretion that establishes the internet reconfigures the already there, the epi-phylio-genetic memory into new constellations, giving us new conditions of access and engagement. A re-constitution we can describe by investigating the new modes of differing and deferal, i.e. the new mode of _différance_ of the original différance of nature which marked the emergence of life. The internet does not introduce another level of différance, but a new modus-operandi of the secondary (human) différance of genetic memory.
 
+
+As a paradigmatic principle of a new constellation of the technical system, the internet modulates the manner of differing and deferal which constitutes it as a system and which in the end individuates the human animal as human. Concretly, through its assigment of internet-protocol(IP) addresses to physical machines, the internet creates a new spatiality through which these machines can relate to each other. Through this spatiality, the internet is also a system of deferal, where it is only constituted as a network through the exchange of data. This flow of data through the addressable cyber-space is the manner in which the network temporalizes itself.
+
+
+::: draftnote
+I think I need to reflect carefully on how my writing works with a explicitly phenomenological methodology/tradition within which I am working
+:::
 
 
 

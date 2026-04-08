@@ -1,6 +1,9 @@
 import subprocess
 import os
 import sys
+import re
+import argparse
+import tempfile
 from datetime import datetime
 
 def run_command(command, capture_output=True):
@@ -210,26 +213,88 @@ def get_created_date(file_path):
                 return date_str
     return "Unknown"
 
+def strip_draftnotes(content):
+    """Remove ::: draftnote ... ::: blocks from markdown content."""
+    return re.sub(r'::: *draftnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
+
+def strip_inline_footnotes(content):
+    """Remove ^[...] inline footnotes from markdown content, handling nested brackets."""
+    result = []
+    i = 0
+    while i < len(content):
+        if content[i:i+2] == '^[':
+            # Walk forward matching brackets
+            depth = 0
+            j = i + 1
+            while j < len(content):
+                if content[j] == '[':
+                    depth += 1
+                elif content[j] == ']':
+                    depth -= 1
+                    if depth == 0:
+                        j += 1
+                        break
+                j += 1
+            i = j
+        else:
+            result.append(content[i])
+            i += 1
+    return ''.join(result)
+
+def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes):
+    """Read source, apply requested filters, return path to use for pandoc.
+
+    Returns (path_to_use, temp_file_or_None).
+    """
+    if not remove_draftnotes and not remove_footnotes:
+        return source_path, None
+
+    with open(source_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    if remove_draftnotes:
+        content = strip_draftnotes(content)
+    if remove_footnotes:
+        content = strip_inline_footnotes(content)
+
+    tmp = tempfile.NamedTemporaryFile(
+        mode='w', suffix='.md', dir='.', delete=False, encoding='utf-8'
+    )
+    tmp.write(content)
+    tmp.close()
+    return tmp.name, tmp.name
+
 def main():
+    parser = argparse.ArgumentParser(
+        description='Generate a PDF draft from repaper-working-draft.md with git revision history.'
+    )
+    parser.add_argument(
+        '--no-draftnotes', action='store_true',
+        help='Remove ::: draftnote blocks from the output'
+    )
+    parser.add_argument(
+        '--no-inlinenotes', action='store_true',
+        help='Remove ^[...] inline footnotes from the output'
+    )
+    args = parser.parse_args()
+
     target_file = 'repaper-working-draft.md'
     template_file = 'template_repaper-draft1.tex'
-    
+
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
         return
 
     print("Gathering git history...")
     history = get_git_history(target_file)
-    
+
     if not history:
         print("No git history found for this file.")
-        # We still want to run pandoc, but maybe without the history page?
-        # Let's just create an empty tex file or one saying no history.
         with open('git-history.tex', 'w') as f:
             f.write("\\newpage\\section*{Commit History}\nNo history found.")
     else:
         generate_tex_history(history)
-    
+
     if history:
         if history[0]['hash'] == 'Working Copy':
             if len(history) > 1:
@@ -239,16 +304,29 @@ def main():
                 latest_hash = "uncommited"
         else:
             latest_hash = history[0]['hash']
-        
+
         # Use the already formatted date and time from history
         last_edited = f"{history[0]['date']} {history[0]['time']}"
     else:
         latest_hash = "no-git"
         last_edited = "Unknown"
-        
+
+    # Build filename suffix from options
+    suffix_parts = []
+    if args.no_draftnotes:
+        suffix_parts.append('no-draftnotes')
+    if args.no_inlinenotes:
+        suffix_parts.append('no-inlinenotes')
+    suffix = '-' + '-'.join(suffix_parts) if suffix_parts else ''
+
     created_date = get_created_date(target_file)
-    output_pdf = f"repaper-{latest_hash}.pdf"
-    
+    output_pdf = f"repaper-{latest_hash}{suffix}.pdf"
+
+    # Preprocess markdown if needed
+    pandoc_input, tmp_file = preprocess_markdown(
+        target_file, args.no_draftnotes, args.no_inlinenotes
+    )
+
     # Compile frontmatter.md to frontmatter.tex if it exists
     frontmatter_file = 'frontmatter.md'
     frontmatter_tex = 'frontmatter.tex'
@@ -259,18 +337,20 @@ def main():
     print(f"Generating {output_pdf}...")
     # Pass created and last_edited as variables to pandoc
     pandoc_cmd = (
-        f'pandoc "{target_file}" -o "{output_pdf}" --template "{template_file}" '
+        f'pandoc "{pandoc_input}" -o "{output_pdf}" --template "{template_file}" '
         f'--lua-filter="div-to-env.lua" '
         f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
     )
     run_command(pandoc_cmd, capture_output=False)
-    
+
     # Cleanup
+    if tmp_file and os.path.exists(tmp_file):
+        os.remove(tmp_file)
     if os.path.exists('git-history.tex'):
         os.remove('git-history.tex')
     if os.path.exists(frontmatter_tex):
         os.remove(frontmatter_tex)
-    
+
     print("Done!")
 
 if __name__ == "__main__":

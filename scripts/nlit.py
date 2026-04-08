@@ -155,7 +155,7 @@ def main():
     # Straight quotes inside a YAML double-quoted string break parsing.
     def to_smart_quotes(s):
         import re
-        s = re.sub(r'(^|[\s(\[{<])"', r'\1\u201c', s)   # opening "
+        s = re.sub(r'(^|[\s(\[{<])"', '\1\u201c', s)    # opening "
         s = s.replace('"', '\u201d')                       # closing "
         return s
 

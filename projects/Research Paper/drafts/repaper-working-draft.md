@@ -257,6 +257,14 @@ _(Section 3.1 will be integrated into a rewritten and expanded section 1.2)_
 
 ### 3.2 Spatialized time remains temporal: the non-reduction
 
+#### Hypertext as a model for the temporality of the internet
+
+Hyper-text became the de-facto standard for transmittion user-readable content on the internet through the dominance of the HTML -- **h**yper-**t**ext **m**arkup **l**anguage -- and the associated HTTP -- **h**yper-**t**ext **t**ransmission **p**rotocol. The basic idea behind hyper-text is the ability to link between documents, creating an interconnected network of documents which breaks up the linearity of traditional text documents.^[It must be possible to find some secondary literature on this] Hyper-text thus introduces new dimentions into the deferal and differing at play in writing and reading. It is no longer merely a matter of the spacing of words on the page and the deferal of the meaning of each script on the page, but also the spacing and deferal within a new space of documents. This new form of referentiality goes beyond the traditional literary or scientific reference in its form of accessibility. Unlike the traditional citation or reference, the hypertext link connects documents with near immediacy. It is in this sense that _hyper_-text goes _beyond_ text. This beyond can primarily be understood as augmenting the spatiality of the text by establishing new paths of navigating simultanious co-existence across this network, paths along which meaning can be defered. In its implementation on the internet, this spacing of hyper-text relies upon the addressability secured by what is literally called the internet protocol (making up the IP of TCP/IP). As one of the most fundamental layers of the protocol stack facilitating the internet, this addressability renders the hyper-text spatiality an inherent form of spacing to the internet.
+
+However, as this spacing operates at the protocol level, it is not directly equatable to the internet as a concretized technical system. Rather, on the internet, this abstract spatiality cannot remain merely spatial, that is a system of differing. Instead, on the concrete internet, this differing must also turn into a deferal of just this spacing. That is, it cannot be a pure system of differing.
+
+#### The non-spatiality of hyper-textuality
+
 ::: draftnote
 My argument seem to rely on the idea that the internet (not packet routing technologies) rely on a continious stream of data to keep itself going as the concretized technical milieu that it is. A way of arguing this is that the internet as concretized relies on the continious stream of data keeping it synchronized in time, updated vis-a-vie the world events etc. Which are all necessary for it to exist as the singular global network, and not merely an abstract concept of a network of networks.
 :::

@@ -169,6 +169,12 @@ As a paradigmatic principle of a new constellation of the technical system, the 
 
 ### 2.1 Stiegler's conception of broadcasting mnemo-technics
 
+::: draftnote
+I should add the **etymology of broadcasting**, which comes from the agricultural practice of casting seeds widely by hand. Radio engineers adopted the term to differentiate radio transmission from point-to-point communication from e.g. telephone and telegraph networks.
+
+Ref. this I should also employ the terms uni-cast and multi-cast to describe the difference between TCP and UDP.
+:::
+
 Modern broadcast mnemo-technologies are crucial to Stiegler's critical project as they mark an inflection point in the relation of consciousness to its own experience. Audio-visual recording technologies allowed for the repetition of sensory experiences with exactitude. By recording a piece of music, the experience of it could be repeated ad-infinitum. The new broadcast technologies of radio and, later, television converted the temporal repetability into a spatial repeatability. Through the manipulation of the electromagnetic field, audio-visual experience could now be repeated across space.^[Perhaps I could find a better word than repeat for this spatial extension, repetition has a temporal flavor to it] As with the internet, the introduction of these mnemo-technologies brought about a reconfiguration of the technical system constitution epi-phylio-genetic memory by reconfiguring the interplay between the deferal and differing through which we access it. This is perhaps best exhibited by Stiegler in his analysis of _live television broadcasting_.
 
 For Stiegler, the live television broadcast gives the appearance of a collapse of the process of deferal operative both in the production and dissemination of media -- best exemplified by the media of writing. The process of writing is a slow process involving the slow gathering and selection of materials by the author, which gets processed into the final written work. Similarly, there is a clear (temporal) deferal and spatial differing in the dissemination of the written work, written at one point and time and read at another. Finally, there is the deferal and differing of the consumation through reading. The power of the written work lies exactly in the reflective distance enabled for the reader through the constant deferal and differing of the meaning making process of reading. The live television broadcast, on the other hand, provides a complete audio-visual experience that happens _right now_. That is, it obfsucates the deferal and differing inherent both in the production and in the consumation of the technical object.
@@ -266,4 +272,21 @@ Idea: is the idea of concepts as schematisizng themselves in time, i.e. of equat
 
 Could I say that that the notion of differance of differance and Simondon's notion of concretion and indviduation is sort of the same, marking rather tow distinctive appoaches to the same problem of understanding the process of namely "individuation" and collectivity?
 
+:::
+
+
+::: draftnote
+Can epi-phylio-genetic memory, i.e. technology be seen as the inscription of deferal in differing. That is, the temporal flow is inscribed into a differing. E.g. the hammer, there is a experience of using a hammer, wich is a temporal deferal of meaning which ends in a certain meaning of "using a hammer", this is then inscribed into the hammer, the way it is shaped, the distribution of its mass to balance the tool, etc.
+
+If we can understand epi-phylio-genetic memory in this way, the introduction of temporal objects as epi-phylio-genetic memory is then already slightly different. For it, the inscription into differing is secondary, and only by the engagement with the object does the memory come into being through a process of deferal. The question then becomes, how does the internet relate to these, because it then becomes a "dynamic" temporal object inscribed into differing.
+
+Note: this line of thinking would also pull me back into the notion of temporal objects which featured more heavily in my initial exploration for the thesis. Would it be possible to bring it back in a very minimal sense and introduce it by way of my emphasis on deferal and differing so to not take up too much space?
+:::
+
+
+::: draftnote
+Stiegler sees this primarily in terms of mass media, cultural     industries, programming consciousness. But you can extend the concept one step further: if industrialization meant taking physical production out of the direct hand of the craftsman, then recursive computation industrializes the operations of epi-phylo-genetic memory itself.
+
+
+Connected idea to be reworked: You can present the move as: Stiegler's  industrialization of memory thesis has a further implication he did not fully  draw out — with recursive computational systems, the industrialization reaches the point where the differing and deferring operations that constitute epi-phylo-genetic memory are themselves industrialized, performed by the technical system as part of its own self-operation.
 :::

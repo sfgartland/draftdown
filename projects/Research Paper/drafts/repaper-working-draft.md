@@ -232,6 +232,14 @@ We have seen how the differing topologies of radio and television broadcast netw
 
 ##  3. Time: part-space/part-time
 
+This crumpled time, the spatialized temporality, is a result of the interplay between the deferal and differing of _différance_; particularly, the différance of life -- the initial différance of life. Thus, to grasp the structure of this crumpled temporality, we must locate it within the second _différance_ -- the movement whose corresponding memory-form Stiegler names _epi-phylio-genetic memory_. This conceptual move will already have given us part of the answer. Namely, it allows us to build upon Stiegler's account of the deferal of the questions of the who and the what: neither invents the other, but they rather become together through exactly a process of differing and deferal. Specifically, technics is time spatialized into organic inorganic matter. Just as the spatiality of the hammer, its shape, the choice of materials, the distribution of weight, etc. are all results of a temporal unfolding coalecing in what is _means_ to _hammer_, the internet is a coalescing in space of what it means to store and communicate data. However, unlike the hammer, and like the radio and television broadcast, the internet only properly exists in the continious communication on the network. These technologies are spatialized as organized inorganic matter in the technologies that produce them, but the broadcast or the internet only properly exists as such in being produced as a temporal object. Now, unlike the hammer, the audio recording, and the radio/television broadcast, the internet also differs in its _internal structure_; namely, its recursive structure. In its unfolding, the broadcast _as_ epi-phylio-genetic memory unfolds as a linear temporal object. Similarly, the hammer remains indifferent to itself in its employment by the carpender. In unfolding as a temporal object, the internet, however, enters into a recursive self-relation. At each moment of its unfolding, the internet can work back on itself through namely the multipolar network structure. A clear example of this is something like the social media feed. In its unfolding, the feed can constantly react against both events out in the network and from the consumer itself, constantly updated and adjusting itself.^[This point relies on the notion of a concretized internet also involving computing infrasturcture. This is a point I need to make] Now, the internet is not the first time human technological systems have relied on such a recursivity -- systems including fermantation or farming come to mind^[Cut this point!] -- but it is the first time that such a system has appeared as organized _inorganic_ matter. The crumpled temporality of the internet is therefore a question of how this recursive self-temporalization of the internet augment the relation of differing and deferal of life that characterize humans. Specifically, it will turn out that the internet has a structure similar to writing in its reliance on differing and deferal, but in manner which goes _beyond_ this textuality. In this sense it is hyper-textual, giving a new meaning to the hypertext which is the main modality of text on the internet, differing from traditional writing in its ability to link both within the text and between texts.
+
+
+::: draftnote
+The defintion of epi-phylio-genetic memory as organized _inorganic_ matter and the recursivity of the internet compared to the self-relating of living systems of technology such as farming or brewing shows a possible challenge that the internet confronts Stiegler with. If the inorganic nature of technology is central to his account, then the quasi-organic nature of the internet might create a problem for Stiegler. 
+:::
+
+
 
 ::: draftnote
 **Hypertext as characterizing term:** The internet's mode of _différance_ could be described as _hyper-textual_ — it preserves writing's spacing (decontextualization, re-contextualization at the reader's own time/position) but adds instantaneity, bidirectionality, non-linearity, global reach. "Beyond-text": text freed from sequential constraint while retaining inscription-at-a-distance. Connects to Stiegler's own discussion of delinearization in "New Industrial Temporal Objects" and the book/recording distinction in TT2. **Caveat:** hypertext technically refers to linked documents (HTML/the web), while the internet is broader (email, streaming, IoT — all packet routing). Use in an extended/metaphorical sense and flag the distinction, or confine to a footnote.
@@ -245,7 +253,13 @@ We have seen how the differing topologies of radio and television broadcast netw
 
 ### 3.1 Expand the structural differences between space and time
 
+_(Section 3.1 will be integrated into a rewritten and expanded section 1.2)_
+
 ### 3.2 Spatialized time remains temporal: the non-reduction
+
+::: draftnote
+My argument seem to rely on the idea that the internet (not packet routing technologies) rely on a continious stream of data to keep itself going as the concretized technical milieu that it is. A way of arguing this is that the internet as concretized relies on the continious stream of data keeping it synchronized in time, updated vis-a-vie the world events etc. Which are all necessary for it to exist as the singular global network, and not merely an abstract concept of a network of networks.
+:::
 
 ### 3.3 Competing tendencies: de-centralized spatializing and centralizing temporalizing
 

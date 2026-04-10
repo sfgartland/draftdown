@@ -16,6 +16,8 @@ description: "Reflections on the methodological status of Heidegger's phenomenol
 claim: "Heidegger's claim to do concrete philosophy is frail and leads towards post-structuralist engagements with his work"
 ---
 
+#reading/reading/heidegger/followup/1 Integrate my notes from reading on Nancy and Touch regarding Heidegger's implicit commitment to a Kantian style of philosophy bound to conditions of possibility in Being and Time. [[sources/@James-2006-the-fragmentary-demand-an-introduction-to-the-philosophy-of-jean-luc-nancy.md]]
+
 # Heidegger's concrete philosophy and the method of phenomenology 
 
 These are quotes from my conversation with Gemini on the topic, all quotes by me. https://gemini.google.com/share/6dcd32bdb46e

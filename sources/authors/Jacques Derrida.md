@@ -36,6 +36,7 @@ description: "Entity file for Jacques Derrida, founder of deconstruction. (gen. 
 ## Bibliography
 <!--_start:bibliography.py-->
 - [[sources/@Derrida-2016-of-grammatology.md|Of Grammatology]] (Book) (2016)
+- [[sources/@Derrida-1982-signature-event-context.md|Signature Event Context]] (Book) (1982)
 - [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md|Ousia and Gramme: Note on a Note from Being and Time]] (Book) (1982)
 - [[sources/@Derrida-1982-diff-rance.md|Différance]] (Book) (1982)
 <!--_end-->

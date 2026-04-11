@@ -142,17 +142,24 @@
 
 \begin{tikzpicture}[remember picture,overlay]
 
-\node[anchor=north west, text width=\textwidth, align=left, black] at ([xshift=1.5cm,yshift=-4cm]current page.north west) {
-    {\fontsize{24pt}{28pt}\selectfont\bfseries\textls[130]{\thetitle}}
-    
+\begin{scope}
+\clip (current page.south west) rectangle (current page.north east);
+\node[anchor=center, inner sep=0pt] at (current page.center) {
+    \includegraphics[width=\paperwidth]{frontpage-bg.png}
+};
+\end{scope}
+
+\node[anchor=north west, text width=\textwidth, align=left, white] at ([xshift=1.5cm,yshift=-4cm]current page.north west) {
+    {\fontsize{24pt}{28pt}\selectfont\bfseries\textls[130]{\color{white}\thetitle}}
+
     $if(subtitle)$
     \vspace{0.4cm}
-    {\fontsize{18pt}{19pt}\selectfont\color{darkgray} $subtitle$}
+    {\fontsize{18pt}{19pt}\selectfont\color{white} $subtitle$}
     $endif$
 };
 
-\node[anchor=north west, text width=12cm, align=left, black] at ([xshift=1.5cm,yshift=-6.5cm]current page.north west){
-    {\fontsize{12pt}{10pt}\selectfont\color{mediumgray} \theauthor}
+\node[anchor=north west, text width=12cm, align=left, white] at ([xshift=1.5cm,yshift=-6.5cm]current page.north west){
+    {\fontsize{12pt}{10pt}\selectfont\color{white} \theauthor}
 };
 
 \end{tikzpicture}
@@ -165,6 +172,7 @@
 \setstretch{1.2}
 \setlength\parskip{0pt}
 \setlength\parskip{15pt} % Your desired space
+\color{white}
 {
 % $abstract$
 

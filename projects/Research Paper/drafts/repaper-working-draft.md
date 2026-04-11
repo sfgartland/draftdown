@@ -9,13 +9,19 @@ author: "Severin Gartland"
 date: 16.03.2026
 ---
 
-### Note from 2026-04-06
+::: draftnote
+### Note from 2026-04-11
 
+I can use the Landow, Hayes, and Aarseth literature (and hopefully find some newer engagement in that literature) to position myself in the landscape discussing hyper-media. In this way, I can also position myself with my use of Stiegler, e.g. by arguing that he functions as a materializing framework ref. Hayes' critique of typical post-structuralist engagemenet with digital media. I could then also position myself against Hui by focusing on the concretized topological aspect of the internet, sidestepping his focus on the objects and standards themselves. I could then refloat those aspects of Hui's discussion in my argument about the hyper-textuality of the internet in order to clarify what I mean by that term.
+
+
+### Note from 2026-04-06
 Could the notion of orientation play a bigger role for me? ThenI could give a more subjective signification to the notion of spatialization and temporalization as it happens in the internet. It is also something that runs through Stiegler's philosophy (e.g. in the original discussion of emergenc eof hominids as being about the new way of orienting in the landscape and its resulting developing of the cortical structure, as well as being the organizing metaphor at play in his critique of modern society and broadcast technology more specifically.) My idea is that I can give the term a more purely theoretical spin, contrasting it with the mere implicit theoretical spin Stiegler gives it and explicit practical spin that he does give it.
 
-### Notes from reading Schelling 2026-03-28
 
+### Notes from reading Schelling 2026-03-28
 The internet is similar to the forms of intuition in that they are singular, there is only one of them. This could be interesting in tying it to the imagination and some sort of schematism.
+:::
 
 
 ## Abstract
@@ -256,6 +262,10 @@ The defintion of epi-phylio-genetic memory as organized _inorganic_ matter and t
 _(Section 3.1 will be integrated into a rewritten and expanded section 1.2)_
 
 ### 3.2 Spatialized time remains temporal: the non-reduction
+
+::: draftnote
+**My thesis can be that internet epi-phylio-genetic memory is _hyper-textual_**
+:::
 
 #### Hypertext as a model for the temporality of the internet
 

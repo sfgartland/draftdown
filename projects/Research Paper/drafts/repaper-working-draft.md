@@ -286,6 +286,25 @@ If we now take a step back and look at this dynamic of flow and becoming at the 
 Do I need some theory of a quasi-closure of the internet against other technical systems/systems of meaning in order to make my argument about it being a temporal object work? I had an intuition that I need it in order to make the meaning of any event on the internet reliant on a deferal to other aspects of the internet?
 
 Or could the self-updating nature of the internet do this work for me instead? That is, arguing for the internet being like text, but because it constantly revises itself, it has other conditions for itterability than what normal text has.
+
+::: draftnote
+Expanding on the notion of itterability and the internet.
+
+The internet can be seen as different from previous temporal objects in that it is not a direct exposure to consciousness, but a temporal object that functions like writing in how we interact with it.
+
+Extra note on the idea of a new form of itterability: if the internet is hyper-writing, writing as a temporal object, how does it relate to Derrida's notion of speech, which is similarly ephemeral?
+:::
+
+::: draftnote
+for my idea on hyper-textuality and itterability I can pull on Derrida and Stigler's hesitation about calling audio-visual media technologies itterable and a form of writing to argue for the change with the internet as a concretized singular computational network where these media forms also become taggable and readable (ref. Hui On the Existence of Digital Objects).
+:::
+
+:::
+
+::: draftnote
+
+Stiegler's framework, the technical system (milieu, already-there) and the temporal object (broadcast, recording) operate at different levels. The milieu is the stable background; temporal objects play out within it. The internet disrupts this: the milieu itself is constituted as a temporal flow. The infrastructure doesn't just sit there while temporal objects run on top of it — the infrastructure is continually temporalizing through data flow, synchronization, updating, recursive self-modification. The network's existence as a milieu requires its continuous temporal operation. So it's not that the internet is a temporal object in addition to being a technical milieu — it's that the internet is a technical milieu whose mode of existence is that of a temporal object. The milieu has become temporal.
+
 :::
 
 

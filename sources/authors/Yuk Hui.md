@@ -22,5 +22,6 @@ description: "Entity file for Yuk Hui, philosopher of technology. (gen. by Gemin
 
 ## Bibliography
 <!--_start:bibliography.py-->
-*No authored works found.*
+- [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md|“We Are Living in a Gigantic Technological System”]] (Book) (2024)
+- [[sources/@Hui-2019-on-the-cosmotechnical-nature-of-writing.md|On the Cosmotechnical Nature of Writing]] (Book) (2019)
 <!--_end-->

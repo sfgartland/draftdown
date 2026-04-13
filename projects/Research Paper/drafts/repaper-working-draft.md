@@ -11,42 +11,44 @@ author: "Severin Gartland"
 
 ::: draftnote
 A overarching question as I write out my new outline: How does the concept of orientation fit in, I can see it be central in "1. Cyber-Experience", but after that I am a bit unsure. It could make a entrance again in the section on Stiegler's conception of broad-cast technology. But can I actually make it a guiding concept throughout my paper?
+
+Perhaps a good solution ot this problem would be to keep orientation as a guiding concept for the phenomenological aspects of my paper, and thus also ground my thesis in a phenomenological approach which branches out the the technical systems working to produce the phenomenon.
 :::
 
-## 0. Introduction
+# New attempt
 
-## 1. Cyber-Experience -- a phenomenological account
+## §0 Introduction
 
-## 2. The Technical ABC's of the internet and packet routing technology
+## §1 Delimiting my area of concern
+**Overall goal:** Establish the phenomenological significance of the internet through description and the concept of orientation and give a thin technical primer to what the internet is.
 
-## 3. Stiegler, Simondon, Derrida -- theoretical background
+### §1.1 Cyber-Experience -- a phenomenological account
 
-### 3.1 Stiegler's three memories: genetic, epi-genetic, and epi-phylio-genetic
+### §1.2 The Technical ABC's of the internet and packet routing technology
+
+_Conclusion:_ Internet as a singular global network of networks
+
+## §2 Technics and technical systems
+**Overall goal:** Introduce the concepts of epi-phylio-genetic memory understood through itterability, and to establish the Simondonian way of understanding the inner dynamics of these technical systems functioning as memory.
+
+### §2.1 The deferal through three types of memory -- différance as itterability
+_Conclusion:_ internet as epi-phylio-genetic memory
+
+### §2.2 The Dynamics of the Technical System
+_Conclusion:_ internet as a key organizing component of a global technical system. As such a organizing component, the internet is a singular global network.
 
 ::: draftnote
-Differance of differance of nature
+(Hui's cosmotechnics needs to be considered here)
 :::
 
-### 3.2 Derrida and Itterability
+The transition to mnemo-technolgoies need to happen through a provisional juxtaposition of the two
 
-::: draftnote
-Should I try to cast Stiegler's idea here through Derrida's notion of Itterability already here? Or is it better saved for when I introduce the notion of teritrary retention in connection with broadcasting and audio-visual mnemo-technics now?
-:::
+## §3 Broadcast Mnemo-technologies
+**Overall goal:** Introduce the vocabulary of temporal objects and tertirary retention again understood thorugh the concept of itterability and understanding the way Stiegler conceives of the dynamics of broadcast media and tracing it back to the question of topology.
 
-### 3.3 Simondon and the concretized technical system
+### §3.1 Audio-visual mnemo-technics: temporal objects and the concept of tertirary memory
+_Conclusion:_ audio-visual (temporal) technical objects required a re-orientation of Stiegler's conceptual apparatus, a phenomenological re-orientation of the notion of itterability.
 
-
-## 4. The internet as a concretized technical system integrating packet routing technology and computational nodes 
-
-::: draftnote
-Here I can articulate my thesis of the internet as hyper-textual epi-phylio-genetic memory.
-
-Would this also be a good place for my thesis of it being a temporal object?
-:::
-
-## 5. Stiegler on broadcast technology
-
-### Emergence of audio-visual mnemo-technics: the phonograph and photograph
 
 ::: draftnote
 Here I will get to treat temporal objects and the idea of a coincidence of consciousness as technology which will be important for understanding broadcast technologies.
@@ -54,42 +56,30 @@ Here I will get to treat temporal objects and the idea of a coincidence of consc
 In relation to audio-visual mnemo-technics I should discuss Derrida and Stiegler's apprehension about calling it a form of writing. **On this note, there also seems to be a general tension between the notion of itterability and temporal objects. Or I guess, between itterability and the idea of a flux, which is the problem of how one can have a stability capable of allowing for itterability in a temporal flux.**
 :::
 
-### Broadcast technologies: live-television broadcasting
 
-### Pivot to topology: the one-to-many paradigm
+### §3.2 The paradigm of live audio-visual broadcasting: manufactured now
+_Conclusion:_ the collapse of the mediation of epi-phylio-genetic memory through deferal and difference in the live audio-visual broadcast, leading to a manufactured now.
 
-::: draftnote
-This is where I start to introduce my own approach to the problem.
+### §3.3 Tendency of a broadcasting network topology
+_Conclusion:_ dentify a general tendency in the one-to-many topology of broadcast networks towards effacin the mediation mentioned above.
 
-Should I also introduce the notion of the two tendencies here?
-:::
+## §4 Internet as temporal object: distributed recursivity
+**Overall goal:** Using internet topology to argue for a hyper-textual organization of the technical system which results in the internet being a temporal object because of its distributed recursivity.
 
-## 6. Internet topology: many to many
+### §4.1 Internet topology (mirror §3.3)
 
-::: draftnote
-Here I can start my juxtaposition of the internet up-against broadcast technologies by first focusing on the difference in formal topology of packet routing technologies. This would allow me to set-up my discussion of the internet as a concretized temporal object later on.
-
-This section should end on introducing the notion of hyper-texutal crumpled-temporality.
-:::
-
-
-## 7. Analyzing the flow of data in the network: self-temporalizing networks
+### §4.2 Internet as hyper-textuality (mirror §3.2)
 
 ::: draftnote
-This move to analyzing how data flows through the internet will allow me to make the argument about the internet as a temporal object. Specifically, it should try to articulate this as a hyper-textuality.
+Here I can use the notion of hyper-textual temporality being a form of crumpled temporality.
 :::
 
-::: draftnote
-If I decide to make the concept of orientation central, this could also be a good point to re-introduce it into the discussion.
-:::
+### §4.3 Internet as temporal object (mirror §3.1)
 
 
-## 8. Expand on the internet as a hyper-textual self-temporalizing concrete network
-
-## 9. Hyper-textual itterability: conditions of return on the internet
-
-::: draftnote
-Here I can use my articulation of hyper-textuality to understand how consciousness can return to the same, i.e. remember epi-phylio-genetically. Again, the notion of orientation would be useful here.
-:::
+## §5 Hyper-textual iterability: the epi-phylio-genetic play of the internet
+**Overall goal:** understanding hyper-textuality as a form of itterability by juxtaposing it with the problem of itterability of audio-visual temporal objects and normal textuality.
 
 
+## §6. Conclusion
+**Overall goal:** Tie the itterability as hyper-textuality into the question of the deferal of the who and the what.

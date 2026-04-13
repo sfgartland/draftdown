@@ -19,6 +19,17 @@ Perhaps a good solution ot this problem would be to keep orientation as a guidin
 
 ## §0 Introduction
 
+::: draftnote
+A key question for the introduction is whether or not I should try to make it make rooted in philosophical problems, and not a mere empirical technological reflection
+:::
+
+For a few days in 2023, residence of Mayo county in Ireland was left without water. The reason: an attack on the industrial control system of the local water plant carried out remotely through the _internet_. In the years since the initial emergence of internet service as a public utility, the internet has become increasingly important in organizing the technological systems we live within. From our basic access to utilities such as electricity and water, to how we socialize, exercise, shop, and spend our lesiur time, it is hard to conceive of a facet of life left untouched by the proliferation of the internet and its infrastructure. The technical backbone of this infrastructure is the robust packet routing technology that first emerged in american defence industry labs in the 1960s and 70s. The permeation of our experience by these packet routing technologies raises the question of their effect upon this experience.
+
+
+This networking technology based on packets emerged from earlier routing and broadcasting technology such as radio and television broadcasting and telephone and telegraph routing; combining and augmenting these technologies in its own way. Namely, it allowed for information dissemination on the scale of radio and television broadcasting, but without being locked to the one-to-many topology of these earlier broadcasting technologies. Rather, it allowed for dissemination at their scale in the many-to-many paradigm previously reserved for telephone and telegraph communications.
+
+
+
 ## §1 Delimiting my area of concern
 **Overall goal:** Establish the phenomenological significance of the internet through description and the concept of orientation and give a thin technical primer to what the internet is.
 

@@ -65,6 +65,12 @@ Throughout my run, the device on my wrist continuously translates my exertion in
 
 The health, social, and phenomenal contexts outlined above oriented people's _sense_ of what running meant long before these internet-connected computational devices. However, these devices have transformed how this orienting takes place to such an extent that one cannot run without taking a stance on them. They re-orient the meaning of running for health by giving detailed physiological information and forecasts -- I no longer merely feel my level of exertion, I feel the exertion of exercise in heart rate zone 2. They re-orient the social dimension by opening up a (para-)social sphere of competition and sharing through which my physical isolation on the trail is augmented into a quasi-social event. And they re-orient the phenomenal experience of running by letting me interpret what I feel through data generated not only by my own activity, but by other runners across the network. Thus, the device on my wrist, and its integration into the global internet, _re-orients_ me within what it means to "go for a run".
 
+::: draftnote
+Three lose points in this subsection:
+ 1. A brief generalization beyond running (2-3 sentences showing this pattern isn't unique to fitness tracking)
+2. An explicit definition of orientation as a concept (the dual sens point currently lives in a footnote placeholder)
+3. A forward-pointing transition to §1.2
+:::
 
 
 

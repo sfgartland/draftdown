@@ -15,7 +15,9 @@ A overarching question as I write out my new outline: How does the concept of or
 Perhaps a good solution ot this problem would be to keep orientation as a guiding concept for the phenomenological aspects of my paper, and thus also ground my thesis in a phenomenological approach which branches out the the technical systems working to produce the phenomenon.
 :::
 
-# New attempt
+::: draftnote
+That _cyber-netics_ litteralliy means steering-art (i.e. art of steering) could be an interesting point for my argument about distributed recursivity.
+:::
 
 ## §0 Introduction
 
@@ -48,6 +50,23 @@ This networking technology based on packets emerged from earlier routing and bro
 **Overall goal:** Establish the phenomenological significance of the internet through description and the concept of orientation and give a thin technical primer to what the internet is.
 
 ### §1.1 Cyber-Experience -- a phenomenological account
+::: draftnote
+What I need to cover: Give one concrete example of what I am getting at.
+
+_What I need to introduce:_
+1. The need for computational nodes and the routing between them (concrete network)
+2. A sense of the flow of data through the network (which hopefully can be reused)
+3. **Most important:** the way the internet orients us and allows us to create a meaning (dual sense of "sens")
+:::
+
+One hand on the brick wall, my weight on my left foot, and my right left swinging swinging from high up front to far out back. I repeat the motion of the other side before I press a button on a device on my wrist, a beep is heard, and I set off. I am going for a run. This activity is guided by a multitude of reasons and goals: modern science has much to tell me about the health benefits of cardio-vascular exercise, from a social perspective it gives me a sense of community and an arena for competition, and on an phenomenal perspective it allows me to experience my body and the world in a particular modality. These perspectives congeal together into what running _means_ for me. Through this meaning I can _orient_ myself within the world of running, allowing me to choose how I pursue it.^[Add reflection about this being the dual meaning of _sens_ in French] Common to the multitude of goals and reasons that goes into orienting me within this world is that little device on my wrist, whos beep signals that my run has _really_ begun.
+
+Throughout my run, the smartwatch on my wrist continiously generate data covering a wast array of physiometric and geographic domains: hearth rate, hearth rate variability, step frequency, geographic location, altitude, speed, etc. This stream of data is processed locally, giving me real time feedback both on my movement through the landscape and the way this movement affects my body's inner physiological processes. This aggregated data is transmitted through the internet to computational notes, where it is further processed and further dissiminated through the internet. This data then shows back up on my personal devices as summaries of my activity, on my friends and aquaintances devices as notifications from a social network, and other commercial nodes as part of aggregated data commercially exploitable for advertising, market research, or a host of other use-cases.
+
+It is safe to say that the health, social, and phenomenal contexts outlined above were crucial in orienting most people _sense_ of what running meant both before and after these internet-connected computational devices. However, it is equally clear that these devices have augmented exactly how this orienting takes place too such an extent that one cannot run without taking a stance on it. These devices augment the meaning of running for health by giving detailed physiological information and forecasts, it augments the social aspect by opening up a whole new (para-)social sphere of competition and sharing of results through social media, and finally it augments my own phenomenal experience of running by letting me interpret what I feel through my own and others generated data -- I do not merely feel my level of exersion, I feel the exercion of exercise in hearth rate zone 2. Thus, the computational node attatched to my wrist, and its integration into the global internet, re-orients me within what it means to "go for a run".
+
+
+
 
 ### §1.2 The Technical ABC's of the internet and packet routing technology
 
@@ -58,6 +77,12 @@ _Conclusion:_ Internet as a singular global network of networks
 
 ### §2.1 The deferal through three types of memory -- différance as itterability
 _Conclusion:_ internet as epi-phylio-genetic memory
+
+### Interlude: Stiegler's method
+
+::: draftnote
+Move methodological reflections introduced in `@e7dc63efd55c` introduction here as a justification of my specific focus.
+:::
 
 ### §2.2 The Dynamics of the Technical System
 _Conclusion:_ internet as a key organizing component of a global technical system. As such a organizing component, the internet is a singular global network.

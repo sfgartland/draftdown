@@ -74,7 +74,27 @@ Three lose points in this subsection:
 
 
 
-### §1.2 The Technical ABC's of the internet and packet routing technology
+### §1.2 The Technical ABC's of the internet: robust packet routing technology
+
+::: draftnote
+_What I need to cover:_ the very basic technological developments making the internet possible and how it establishes the internet as a global network of networks.
+
+_What I need to introduce:_
+1. Basics of TCP/IP protocol stack
+ - Addressability
+ - Arbritrary data
+2. internet as designating the concrete global network of networks
+:::
+
+The modern internet is made possible by the breakthroughs in _packet_-routing technology that took place in American defense industry labratories in the 1960s and 70s. Previous tele-communication technologies such as telegraphs and telephone networks had relied on transmitting information through direct point-to-point connections. This meant that a single circuit had to be established between the sender and receiver. When Alexander Bell made the first inter-continental phonecall in 1915, the signal was carried through a single 5500 km long copper wire. Packet routing, on the other hand, functioned by dividing the data to be transmitted into chunks and transmitting these packets through the network. Because these packets can be routed individually, they can all take different routes through the network, arrive at different times, and still be reassembled at the receiver node. Thanks to this de-centralized nature and their capacity to carry _arbritrary data_, these packet routing networks proved superior to traditional point-to-point networks for reliably transmit large quantities of data.
+
+Packet routing technology was largely standardized as we know it today in 1983 with the switchover of ARPANET (the precursor to the modern internet) to the TCP/IP protocol stack which still underly the internet to this day. consisting of a complex layered system of protocols, the TCP/IP protocol stack establishes the rules by which packets are prepared, transmitted, and verified. Due to its breath and technical complexity, a full account o this system of protocols is out of the scope of this paper and would prove philosophically counter-productive. However, two aspects of its name-giving protocols will be philosophically relevant. Namely, the addressability of IP (internet protocol) and the de-centralized point-to-point routing of TCP (transmission control protocol).
+
+The _internet protocol_ establishes a standard for how to distribute and resolve addresses in a de-centralized packet routing network. Depending on the version of the protocol, nodes can be referenced by a segmented numeric or alphanumeric address. Importantly, these nodes can be individual computers or, more commonly, local networks. By integrating other local level networks, the *inter*net protocol allows for the formation of a network _inter_-linking networks -- which is the originary meaning of the term the *inter*net(work).
+
+The _transmission control protocol_ sits ontop of the internet protocol and establishes the standards for how packets are transmittet through this addressable space. Specifically, it establishes a standard for how packets can be transmitted from a single sender to a single reciever without the need for a direct enduring point-to-point connection. By establishing a standard for how to mark the destination and origin addresses of each packet, as well as metadata used to verify the packet's data integrity, TCP allows or a decentralized and trust based routing system. The sender does not need to resolve a complete path to its receiver, nor does every packet need to be delievered. Through TCP, packets can be handed of to the network to be delievered, and in the case of dropped packets, TCP ensures a mechanism for the re-transmission of the required data. In this manner, the network is no longer restricted by the bandwith of single links connecting its nodes. As a result, the whole network becomes directly accessible to every other node in the network.
+
+
 
 _Conclusion:_ Internet as a singular global network of networks
 

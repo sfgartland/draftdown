@@ -97,7 +97,7 @@ Series of protocols govern the way packets are transmitted throughout this addre
 Finally, the TCP/IP protocol stack remains _agnostic_ to the type of data encoded within the packets it transmits. Telephone networks employed aggressive compression and frequency modulation techniques to optimize the signal for encoding human voice signals. The TCP/IP standard has on the other hand been optimized for reliably transmit packets of digital data, irrespective of its content. In the early days of mass adoption, worries about the bandwidth needed to transmit audio-signals, such as voicecalls across the internet lead to the development of dedicated protocols. However, due to technical challenges such use-case specific protocols have lost out to carrying the same data across the data agnostic TCP/IP protocol stack.
 
 
-These three aspects of the TCP/IP protocol stack come together to create a networking standard where the data-transmission can remain indifferent to the networks physical limitations under normal operating conditions: _any_ data could be transmitted to _any_ node. Further, by its ability to inter-link networks, the *inter*net the TCP/IP protocol stack has allowed for the formation of a global and _singular_ network of networks. It is the materialization of this singular network of networks that we today refer to as _the internet_. A globe spanning infrastructure which has lead to a large scale re-organization both of most other technologies and how we lead our lives.
+These three aspects of the TCP/IP protocol stack come together to create a networking standard where the data-transmission can remain indifferent to the networks physical limitations under normal operating conditions: _any_ data could be transmitted to _any_ node. Further, by its ability to inter-link networks, the *inter*net the TCP/IP protocol stack has allowed for the formation of a global and _singular_ network of networks. It is the materialization of this singular network of networks that we today refer to as _the internet_. A globe spanning infrastructure which has lead to a large scale re-orient both of most other technologies and how we lead our lives.
 
 
 ::: draftnote
@@ -112,11 +112,17 @@ _Lose threads in this section:_
 #### Introducing section
 
 ::: draftnote
-_What I need to cover:_
+_What I need to cover:_ Why we need the Stieglerian-Simondonian framework to think the problem at hand in §1
 
 _What I need to introduce:_
-1. 
+1. Nothing?
+:::
 
+Our question have now become: how does this singular globespanning network of networks re-orient consciousness? Bernard Stiegler grapples with this question of orientation in relation to technics as such. Central to Stiegler's account is his interpretation of technology as externalized memory. In his initial treatment of the relation between humans and technics through a theory of anthropogenesis, Stiegler casts technology as an epi-phylio-genetic memory: a memory of the species(_phylio_) added upon(_epi_) the _genetic_ memory. Later on, in his treatment of audio-visual recording and broadcasting technology, Stiegler approaches the similar topic of technology-as-memory through the phenomenologically informed concept of tertirary retention -- a externalized form of memory allowin consciousness to return to the same. Both of these theoretical trajectories will prove useful in articulating the relation between the internet and conciousness. Specifically, the concept of tertirary retention will prove useful in articulating the internet as a temporal object and comparing it to the large scale radio and television broadcast networks that preceeded it. However, the notion of epi-phylio-genetic memory with its theoretical anchoring in Simondon's theory of technological development and Derrida's notion of différance; both of which will prove useful to (a) theorize the development of packet routing technology _into_ a singular globe spanning network and (b) how _meaning_ is constituted _within_ this network of data transmission. To explicitly unify these two different accounts of technics-as-memory, I will rely on Derrida's notion of itterability: a notion Derrida introduces to describe the difference produced through repetition of a sign. This approach of reading the two conceptions through itterability has the benefit of giving us a unified account of technology-as-memory, and thanks to its roots in theorizing the sign, it will prove vital in later articulating the internet as a _hyper-textual_ form of memory.
+
+::: draftnote
+_Loose threads from this section:_
+The main addition would perhaps be a footnote giving a reason for not engaging with post-phenomenological approaches (given the proximity to the issues Stiegler grapples with), and if there is a need more exposition of why not other approaches to thinking technology. I should also consider if I should have my opposition to Hui's On the existence... here, or rather in the interlude (the latter is what I prefer I think)
 :::
 
 

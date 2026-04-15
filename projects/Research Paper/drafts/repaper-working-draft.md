@@ -146,7 +146,7 @@ _Conclusion:_ internet as epi-phylio-genetic memory
 ### Interlude: Stiegler's method
 
 ::: draftnote
-Move methodological reflections introduced in `@e7dc63efd55c` introduction here as a justification of my specific focus.
+_What I need to cover:_ Two faces of the same methodological justification: (1) Stiegler's distinction between the _logic_ and the _history_ of the supplement (via Roberts) -- why attend to _this_ technology rather than technics in general; (2) the phenomenological methodology tension -- why describe technical structure rather than phenomenological experience, answered through the concept of orientation as structural conditions under which experience takes place. Together these justify the concrete approach of the rest of the paper: examining the internet's specific topology, specific conditions of iterability, and their specific consequences for consciousness.
 :::
 
 

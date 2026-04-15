@@ -105,11 +105,36 @@ _Lose threads in this section:_
 1. I need to highlight more clearly that I am here dealing with the level of standards/protocols (and make clear what a protocol is in the beginning)
 :::
 
+
 ## §2 Technics and technical systems
 **Overall goal:** Introduce the concepts of epi-phylio-genetic memory understood through itterability, and to establish the Simondonian way of understanding the inner dynamics of these technical systems functioning as memory.
 
+#### Introducing section
+
+::: draftnote
+_What I need to cover:_
+
+_What I need to introduce:_
+1. 
+
+:::
+
+
 ### §2.1 The deferal through three types of memory -- différance as itterability
+
+::: draftnote
+_What I need to cover:_ The history of differance as life->technology as anthropogenesis and epi-phylio-genetic memory as exteriorized memory all understood the concept of itterability
+
+_What I need to introduce:_
+1. Concept of orientation?
+2. différance
+3. genetic, epi-genetic, and epi-phylio-genetic memory
+4. Iterability
+:::
+
 _Conclusion:_ internet as epi-phylio-genetic memory
+
+
 
 ### Interlude: Stiegler's method
 
@@ -117,14 +142,28 @@ _Conclusion:_ internet as epi-phylio-genetic memory
 Move methodological reflections introduced in `@e7dc63efd55c` introduction here as a justification of my specific focus.
 :::
 
+
 ### §2.2 The Dynamics of the Technical System
+
+::: draftnote
+_What I need to cover:_ Simondon's theory of technological evolution as a process of concretion and re-organization
+
+_What I need to introduce:_
+1. Concretion
+2. Technical system and milieu
+3. Idea of a structuring principle (however Simondon conceives of it)
+:::
+
+
 _Conclusion:_ internet as a key organizing component of a global technical system. As such a organizing component, the internet is a singular global network.
 
 ::: draftnote
 (Hui's cosmotechnics needs to be considered here)
 :::
 
+::: draftnote
 The transition to mnemo-technolgoies need to happen through a provisional juxtaposition of the two
+:::
 
 ## §3 Broadcast Mnemo-technologies
 **Overall goal:** Introduce the vocabulary of temporal objects and tertirary retention again understood thorugh the concept of itterability and understanding the way Stiegler conceives of the dynamics of broadcast media and tracing it back to the question of topology.

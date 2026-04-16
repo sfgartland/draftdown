@@ -10,6 +10,15 @@ author: "Severin Gartland"
 
 
 ::: draftnote
+I can draw a parallel to hermeutics through my focus on memory and its conditions of interpretability. That is, the internet is the infrastructure of interprability of our shared memories in this day and age. I think this could be a strong angling making my thesis easier to justify and also making it more relevant for others
+:::
+
+::: draftnote
+A good way to tie the internet as a form of writing to Derrida's conception of writing could be the leverage his idea of DNA as writing, this would highlight that it is merely about inscription, and not about e.g. intentionality etc.
+:::
+
+
+::: draftnote
 A overarching question as I write out my new outline: How does the concept of orientation fit in, I can see it be central in "1. Cyber-Experience", but after that I am a bit unsure. It could make a entrance again in the section on Stiegler's conception of broad-cast technology. But can I actually make it a guiding concept throughout my paper?
 
 Perhaps a good solution ot this problem would be to keep orientation as a guiding concept for the phenomenological aspects of my paper, and thus also ground my thesis in a phenomenological approach which branches out the the technical systems working to produce the phenomenon.

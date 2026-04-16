@@ -139,6 +139,15 @@ _What I need to introduce:_
 4. Iterability
 :::
 
+In his account of anthropogenesis, Stiegler's discussion centers around 3 forms of memory: _genetic_ memory, _epi_-genetic memory, and epi-_phylio_-genetic memory. Three conceptions of memory that all rely on Derrida's conception of _différance_ as the history of life. Stiegler's reliance on the concept of différance is best understood by looking to the memory shared by all life: genetic memory.
+
+With the emergence of life, space and time no longer remain indifferent, but enter into a system of differing and deferal. It is in this sense, Derrida refers to life as the _différance of nature_(phusis). Life is nature which relates to itself both as present (space) and as non-present(time). The living organism is not fully present because it is constituted by its capacity to relate to its own past and future in its drive towards survival both of the individual and the species. Thus, nature moves from a completely indifferent spatiality to a mode of existence where meaning remains not only spatially differentiated, but also temporally deferred -- _after life, the world could no longer be contained in a snapshot_.
+
+The central locus of the différance of phusis is _genetic memory_. Encoding the history of life in molecular structures, genetic memory serves as a memory of a past that was never present to the indivdual organism. It is the trace of the random genetic drift and reproduction of its ancestors -- a series of events that the organism itself cannot live, but which nonetheless determine the organism. Furthermore, the building blocks of genetic code appear to be generative; that is, they can be combined to generate new meanings. As such a generative system of inscription capable of surviving the author, genetic memory functions as a system of writing in the Derridian sense. This generativity and capacity to survive the change of context is the very features which Derrida develops under the heading of "itterability" in his essay "Signature, Event, Context" [-@derridasignature], appearing some years after the articulation of his theory of writing in _Of Grammatology_ [-@derridagramm]. Crucially for Stiegler, genetic memory remains indifferent towards the experience of the indivdiual: the individual living being cannot make an inscription into its own genetic code.
+
+In learning new behaviour, the organism can merely _add upon_ its genetic memory, it can form epi-genetic memories. However, with the death of the individual organism, these added-on memories also die and are not transmitted to the offspring. Thus, in the realm of mere life the lived experience of the organism remains _its_ lived experience and not the shared experience of the species. In this manner the animal is illiterate; it is incapable of making an inscription that outlasts itself.^[I have to run, but I like this final point about the illiterate animal, and should develop it further to mean that it cannot inscribe its own experience into any sort of _system_ of differing and defering]
+
+
 _Conclusion:_ internet as epi-phylio-genetic memory
 
 

@@ -95,6 +95,11 @@ _What I need to introduce:_
 2. internet as designating the concrete global network of networks
 :::
 
+
+::: draftnote
+Here I should stress from the beginning the abstractness of this account as a way to grasp the basic principles of the internet; through this I can also explain what is a protocol (=standard) and jusitfy this initial focus by saying that a more concerete example will come in my discussion of Simondon.
+:::
+
 The modern internet is made possible by the breakthroughs in _packet_-routing technology that took place in American defense industry labratories in the 1960s and 70s. Previous tele-communication technologies such as telegraphs and telephone networks had relied on transmitting information through direct point-to-point connections. This meant that a single circuit had to be established between the sender and receiver. When Alexander Bell made the first trans-continental phonecall in 1915, the signal was carried through a single 5500 km long copper wire. Packet routing, on the other hand, functioned by dividing the data to be transmitted into chunks and transmitting these packets through the network. Because these packets can be routed individually, they can all take different routes through the network, arrive at different times, and still be reassembled at the receiver node. Thanks to this de-centralized nature and their capacity to carry _arbritrary data_, these packet routing networks proved superior to traditional point-to-point networks for reliably transmit large quantities of data.
 
 Packet routing technology was largely standardized as we know it today in 1983 with the switchover of ARPANET (the precursor to the modern internet) to the TCP/IP protocol stack which still underly the internet to this day. consisting of a complex layered system of protocols, the TCP/IP protocol stack establishes the rules by which packets are prepared, transmitted, and verified. Due to its breath and technical complexity, a full account o this system of protocols is out of the scope of this paper and would prove philosophically counter-productive. However, three key features of this protocol stack will be relevant: addressability, de-centralized point-to-point routing, and the content agnostic packet design.

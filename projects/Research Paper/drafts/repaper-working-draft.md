@@ -218,6 +218,13 @@ _Conclusion:_ internet as a key organizing component of a global technical syste
 The transition to mnemo-technolgoies need to happen through a provisional juxtaposition of the two
 :::
 
+::: draftnote
+I could make a reference to Hediegger's idea of modern technology as enframing and argue that his account is not specific enough, it is too general. Modern technology has a much more specific enframing role.
+:::
+
+
+
+
 ## §3 Broadcast Mnemo-technologies
 **Overall goal:** Introduce the vocabulary of temporal objects and tertirary retention again understood thorugh the concept of itterability and understanding the way Stiegler conceives of the dynamics of broadcast media and tracing it back to the question of topology.
 

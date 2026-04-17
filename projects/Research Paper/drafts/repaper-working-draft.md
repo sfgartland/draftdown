@@ -163,17 +163,9 @@ Crucially, Stiegler's argument relies on a co-determination between the tool and
 
 Importantly, singular technical objects -- like the flint-knapped spear -- do not constitute epiphyliogenetic memory on their own, but constitute such a memory as part of a _technical system_; a concept Stiegler imports from Simondon's theory of technical development. Nature differs and defers from itself in the organs of the organism, and life differs and defers from itself through the components of the technical system. Simondon himself developed a sophisitcated theory of these inorganic systems, describing both their inner dynamics, and the mechanisms of their evolution over time. Crucially, Simondon offers an account of technical development which does not rely on human intentions as the guiding force in their development. Rather, he conceives of technical objects and systems as driven by their own inner dynamics and developmental tendencies. Thus, in relation to consciousness, these technological systems can be cast as a form of memory, but that does not mean that they are exhausted by their relation to consciousness. To understand their functioning as memory, we must also understand these inner dynamics.
 
-This non-reduction of the realm of technical to a purely phenomenal experience help explain why Stiegler sees it necessary to include a history of technology into his philosophy. In this manner, Stiegler breaks in an important way with both the phenomenological and deconstructive traditions which he emerged out from. Namely, because human experience exists in a constant state of deferal to the tool (and vice versa), the very structure of experience itself relies upon the _concrete_ technical system within which it unfolds. One could therefore not approach any phenomenological account of experience in purely structural terms; such an account could not avoid a detour through the empirically existing technics of consciousness. Stiegler faces a similar problem in his inheretance from Derridian deconstruction. Derrida warns not to mistake the play _in_ the world for the play _of_ the world. However, for Stiegler, the play in the world is the play of the world. Followingly, it is not surprising that Stiegler repeatedly critiques Derrida's description of the différance of the world as quasi-transcendental.^[To late in the evening, keep going here]
-
 ::: draftnote
-These two critiques should be treated more like the same
-Specifially, I should treat the derridian critique derivative of the phenomenological critique, and I should use the phenomenological point to tie it back to my own project of describing the phenomenological time of the internet
-:::
-
-
-
 _Conclusion:_ internet as epi-phylio-genetic memory
-
+:::
 
 
 ### Interlude: Stiegler's method
@@ -181,6 +173,22 @@ _Conclusion:_ internet as epi-phylio-genetic memory
 ::: draftnote
 _What I need to cover:_ Two faces of the same methodological justification: (1) Stiegler's distinction between the _logic_ and the _history_ of the supplement (via Roberts) -- why attend to _this_ technology rather than technics in general; (2) the phenomenological methodology tension -- why describe technical structure rather than phenomenological experience, answered through the concept of orientation as structural conditions under which experience takes place. Together these justify the concrete approach of the rest of the paper: examining the internet's specific topology, specific conditions of iterability, and their specific consequences for consciousness.
 :::
+
+This non-reduction of the realm of technical to a purely phenomenal experience help explain why Stiegler sees it necessary to include a history of technology into his philosophy. Because human experience exists in a constant state of deferal to the tool (and vice versa), the very structure of experience itself relies upon the _concrete_ technical system within which it unfolds. One could therefore not approach any phenomenological account of experience in purely structural terms; such an account could not avoid a detour through the empirically existing technics of consciousness. The rendering of the _empirical_ technical system something akin to a transcendetal condition of experience, represents a schism between Stiegler's philosophical project, and the phenomenological and deconstructive traditions from which he takes his departure. This departure is the most clear from traditional phenomenology, as Stiegler's theory of epi-phylio-genetic memory renders experience dependent not only on the structure of experience and its object, but on a specificity of the technical object which cannot be described through a general structural account, as the structure of the structure of human experience is constantly evolving as the epi-phylio-genetic memory of the techical system. This conception of a structure of the structure is itself the Derridian notion of _différance_. However, Stiegler is also taking up a complex critical line towards this tradition. Specifically, by locating the play of structure of the world within the world itself, specifically, in the technical system. This move breaks with the tendency of Derrida to resist identification of the différance of the world with specific signifying structures within the world; a tendency that has led to the characterization of Derrida's methodology as quasi-transcendental. If we then accept Stiegler's theory of epiphyliogenetic memory, we would have to take careful note of the dynamics of the empirical technical systems through which consciousness experiences the world. Thus, to understand the temporal structure of contemporary consciousness, one could not avoid the question of the temporality of our technological paradigm: the internet. However, before we turn directly to this question, I would first want to recount the way that Stiegler, through Simondon, conceive of the _general_ developmental and structuring dynamics of technological systems.^[Make it more clear that this is in opposition to empirical investigation.]
+
+
+::: draftnote
+Perhaps the hardest challenge here is the problem of Stiegler appearing to render the trace present through a theoretical account of its functioning.
+:::
+
+
+::: draftnote
+These two critiques should be treated more like the same
+Specifially, I should treat the derridian critique derivative of the phenomenological critique, and I should use the phenomenological point to tie it back to my own project of describing the phenomenological time of the internet
+I have done this to a certain extent, do I still need to connect them tighter?
+:::
+
+
 
 
 ### §2.2 The Dynamics of the Technical System

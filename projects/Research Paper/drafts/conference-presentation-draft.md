@@ -8,11 +8,60 @@ tags: []
 
 # Graduate Conference Presentation Draft
 
+## First draft
+
+So this presentation is based on my Research Paper where I approach the question of time and the internet through Stiegler's philosophy of technology and a broader Derridian framework within which Stiegler is situated. Specifically, in this talk I hope to give an account of the conditions for meaning-making that the internet brings about: namely, the internet is a hyper-textual system of defering and differing which goes beyond the classical modes of différance as we know it from traditional writing.
+
+Now, any worthwhile philosophy require a certain degree of conceptual clarity. Which for me begins with my main object of interest: _the internet_. If I am to answer the question of the structure of the internet I would first need to have an answer to the question: what is the internet?
+
+My thesis itself deals more extensively with this problem than what I can present here. But I would like to give a quick pass at specifying the term before moving on, starting with a simple observation: when we talk about the internet, we treat it as a proper name. If you ask me where I found the two photos shown behind me, a perfectly adequate answer would be: on _the internet_. (The truth being that they are both in the 4 first hits on google images if you search for "map of the internet") Now these two representations of this place designated by the proper name -- the internet -- is interesting in their own ways. One maps the space of abstract internet addresses accessible through the internet -- a sort of map of _cyberspace_ if you will. While the second maps the physical cables and computational clusters that make up the internet as a global network. The key here is that they are both completely adequate representations of the internet. It is both this space of its own, abstracted away from the spatiality of physical reality, but simultaniously it is the very material flow of photons and electrical potentials through a vast global computational network. In making my thesis, I rely on a understanding of the internet that unify these two senses of it. The internet is a functionally integrated system of computational nodes (computers, smartphones, switches, etc.), routing standards/protocols (i.e. the rules of how to data is transmitted), the code that implements these protocols, process and read the data, etc. In this way, the connections on the abstract map also correspond to physical cables and computers, algorithms, etc. And the connections on the geographic map also correspond to connected addresses in "cyberspace".
+
+My question is then what conditions this complex technical system, functioning as a system of memory sets for the creation of meaning. Here it would be helpful to take a de-tour to a more well-discussed case study: that of writing. For Derrida, writing becomes meaningful through a system of constant differing and deferal of meaning. The written word gains a meaning through not being other words, it differs from them, and from a constant deferal of the words meaning by articulating it by means of other words. Derrida captures the specific modality of this system of differing and deferal in Derrida in his notion of _itterability_. The written sign is itterable because it can differ from itself in its own repetition. The written sign can be repeated outside the concrete context in which it was written down and still retain its meaning. But it can equally be re-interpreted or given new meaning in this repetition. The written sign can therefore both survive its original context and be the locus of the generation of meaning. My claim of the internet's hyper-textuality is therefore a claim that we now live in a technical system that goes beyond this form of productive repetition. Cheeckily put, the internet repeats the "itterability" of writing and produces a different "itterability"; the internet itterates "itterability". That is what it means to be hyper-textual.
+
+What is it about the internet that makes it go beyond the text in this way? I try to capture this aspect of the internet using the notion of _distributed recursivity_. It is recursive in the sense that it is a network exchanging data that constantly acts back upon the data that constitute it. However, as a globe spanning network, the internet cannot form a relation to itself, rather it acts recursively back upon itself by its parts acting upon themselves and other notes in the network. In short, the network can never become present to itself so to form a self-relation.^[Expand upon this?] An example will serve well to illustrate what I mean by this.
+
+Let us take an example of some data generated in relation to this presentation: my search history for these photos.
+
+The chain of events begin with a request being sent from my personal device, routed through a series of nodes, and arrves at a server run by google. This server then again likely interact with a series of other nodes within google's infrastructure containing already aggregated data collected by scouering the internet which is returned to my device. From my perspective this interaction has completed; i have recieved a series of linked images which I can follow. From my perspective this interaction has completed; i have recieved a series of linked images which I can follow or not. However, alongside returning the results of my search, the details of my search is also likely logged in a database within the search providers infrastructure. Crucially, this data does not remain dormant, but takes on a life on its own within the interconnected network that is the internet.
+
+Within the search providers own infrastructure, the data can be processed to select which ads which it serves you at the next visit, or it can be aggregated and used to improve the system which selects which results to show for which search queries. Thus, this data generated by the system itself acts back upon the data encoding the system. It is recursive.
+
+Furthermore, this data can be transmitted our from the search providers own infrastructure and made available to others nodes on the network. For instance, the data can be transmitted to other nodes, and be made available to the general public -- which it is as aggregated data on search volumes. Which in turn can be ingested by other nodes in the network, processed, and take new forms.
+
+The point of this example is not that someone is making a lot of money from aggregating our data. But rather, that the internet maintains itself as the internet through this continious processing and transmission of data through the network. If search providers did not continiously update their data, they would hardly be a search provider anymore. Similarly, the data produced through this continious exchange and processing is capable of being re-transmitted and processed to generate new data. If search providers did not continiously update their data, they would hardly be a search provider anymore. Similarly, the data produced through this continious exchange and processing is capable of being re-transmitted and processed to generate new data. In other words, the internet is a technical system which produces differences through the repetition of data. But it does so on its own. The internet is a text which reads and  re-writes itself. Data on the internet is itterable, but the internet only maintains its unity as a singular global network by constantly re-writing this data. The internet maintains itself as a system of meaning only in itterating its itterability.
+
+Let us abstract a little from our initial example to illustrate this point. The internet protocol, one of the fundamental building block of the internet, creates an addressable space within which packets of data can be exchanged. This is the space that is mapped out in the first image. This is the internet considered at its most abstract or potential: it is a space of possibly routed data. Let us take three nodes as examples: node A, B, C. These
+
+
+
+
+
+### Living notes for first draft
+
+Plan for rewrite, I should lead with the example of HTML as a example of hyper-text as a form of conceptual model to understand the process of meaning formation on the internet itself.
+
+
+1. The problem 
+2. Introduce the internet (proper name, the two maps) 
+3. Introduce iterability via writing -- this is what makes writing meaningful, signs survive and generate difference through repetition
+4. The search history as concrete example -- show how data on the internet is like writing (iterable) but also acts back on itself
+5. From the example, abstract distributed recursivity 
+6. Distributed recursivity → self-temporalization (the milieu is its temporal flow) 
+7. Punchline: the internet is hyper-textual -- it iterates its own iterability. The conditions of repetition are themselves revised.
+8. Implications 
+
+::: draftnote
+Should i cast my treatment of the internet as a quasi-flat ontology. That is, not a ontology that equalizes the subject and the object, but a ontology that does not introduce isolated levels within the internet itself. That is, the internet as technology is different from mere matter or organic matter, but cyberspace does not represent a new kind of organized inorganic matter. Digital entities are treated as part of the same ontological level as the silicone on which it runs.
+:::
+
+---
+
+
 ## First disposition
 
 1. **General intro:** Mention of the topic of the thesis and the role of my concept of hyper-textuality
-  - Thesis topic: The question of time and the internet
-  - Theoretical basis: Stiegler's account of technics-as-memory
+  - _Thesis topic:_ The question of time and the internet
+  - _Theoretical basis:_ Stiegler's account of technics-as-memory
   - **Hyper-textuality** describes the structure of the internet as memory
 2. **What is the internet:** not an abstract idea of a network of networks, but a globe-spanning singular digital network, consisting of the functional integration of network protocols (standards), computational resources, cables, cellular networks, etc. In short, _the internet_ should be considered a proper name.
 3. **Theoretical background:** writing as a form of memory and Stiegler's generalization of this fact

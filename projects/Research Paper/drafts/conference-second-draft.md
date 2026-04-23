@@ -1,67 +1,111 @@
-
-#### Plan for revisions
-
-- Make the point about the two maps of the internet more clear.
-
-- Switch out the example of node ABC with the social media post example
-
-- 
-
-
-Switch the itterability section to after the wikipedia example and switch the ABC example with the social media post example
-
-## Second draft
+## Script
 
 #### The problem (2 min approx)
-I will speak about the meaningfulness of the internet. Now, it might seem obvious that the things we encounter on the internet -- such as images, music, videos, and text -- can be meaningful, because they remain meaningful when we encounter them in other contexts. I agree, the text we encounter on the internet is just that text, the music we stream is just that music. However, I also hold that the internet augments the way in which something can become meaningful.
+I will speak about the meaningfulness of the internet. Now lots of things can be found "on the internet" so to speak. You can access images, music, plain text, games, and so on and so on. And these can all be meaningful also if you encounter them somewhere else. For instance, the meaning of a newspaper article does not seem to differ when reading it in a physical newspaper or online; the text remains the same. However, I hold that the internet augemnts the way in which something can become meaningful. So in a sense the internet opens up new horizons of meaning.
 
-Now this question of the meaningfulness of the internet is a part of the wider project of understanding the internet as a form of memory and its implications for time which I am pursuing in my research paper through the framework of Bernard Stiegler. There I argue that the internet as a system of memory exhibits a _hyper_-textual structure. That is, a form of différance that goes beyond the différance of writing. My aim in this talk is to, hopefully in 15 minutes, have explained to you what I mean by this claim.
 
-Now, any worthwile philosophical project has at least somewhat of a grasp of what its object of interest is. If I am to describe the structure of "the internet" I should first get clear on what I mean by this phrase.
+Now this question of the meaningfulness of the internet is a part of the wider project of understanding the internet as a form of memory and its implications for time; questions which I am pursuing in my research paper this year through the framework of Bernard Stiegler. There I argue that the internet as a system of memory exhibits a _hyper_-textual structure. By which I mean a form of différance that goes beyond the différance of writing as Derrida concieves it; that is, that goes beyond the system of differing and deferal of meaning which allows writing to become meaningful and not mere scribbles on a piece of paper. My aim in this talk is to, hopefully in 15 minutes, have explained what I mean by this notion of _hyper_-textuality -- and how it allows the internet to open up new horizons of meaning.
+
+Now, any worthwile philosophical project needs at least somewhat of a grasp of its object of interest. For me this object is "the internet". Before I can argue that the internet opens new horizions of meaningfulness, I must get clear on what I mean by "the internet".
 
 
 #### Introduce the internet (approx 3 min)
-My thesis itself deals more extensively with this problem than what I can present here. But let us start with a simple observation: when we talk about the internet, we treat it as a proper noun. A proper noun that seem to designate a place where you can spend time and find "things". Among them, you can find the two images shown behind me. Which both purport to be maps of this place we call the internet.
+My thesis itself deals more extensively with this problem than what I can present here. But we can start with a simple observation: when we talk about the internet, we treat it as a **proper noun**. A proper noun that seem to designate a sort of place where we can find text, videos, images, and all sorts of digital objects.
 
-One maps the space of abstract internet addresses accessible through the internet -- a sort of map of _cyberspace_ if you will. Which is an addressable space of computational nodes; where each node can both send and receive data to every other node on the internet.
+As we often do when we try to orient ourselves in a new place, we can try to orient ourselves in the internet by consulting a **map** of it. Now a problem with any map is that it cannot fully capture the terrain it purports to represent. I have therefore chosen two maps of the internet which I think represent two very different aspects of it.
 
-This second map represents the internet as the physical cables and the computational clusters that make up the internet as a global network. That is, it maps out the internet as a material network.
+One maps the space of abstract addresses accessible through the internet -- a sort of map of _cyberspace_ if you will. Which is a space that appears detatched from our physical reality, or at least so it is typically represented.
+
+This second map represents the internet as the physical cables and the computational clusters that make up the internet as a global network. That is, it maps out the internet as a material network as opposed to the immateriality of it considered as cyberspace.
 
 The key here is that they are both completely adequate representations of the internet. It is both this cybernetic space of its own, seemingly indifferent to the physcial space of material reality, but simultaniously it is the very material flow of photons and electrical potentials through a vast global computational network.
 
-In making my thesis, I rely on a understanding of the internet that unify these two senses of it. The internet is a functionally integrated system of computational nodes (computers, smartphones, switches, etc.), routing standards/protocols (i.e. the rules of how to data is transmitted), the code that implements these protocols, process and read the data, etc. In this way, the connections on the abstract map also correspond to physical cables and computers, algorithms, etc. And the connections on the geographic map also correspond to connected addresses in "cyberspace".
+In making my thesis, I understand the internet as a functionally integrated system of computational nodes, routing protocols, computer code, etc.
 
-Both the internet as a material network of computational nodes, and its more abstract nature as a cyberspace will be relevant for understanding the meaningfulness of the internet as going _beyond_ writing. But before arguing how it goes beyond the meaningfulness of text, we should first get clear on how writing itself can become meaningful.
+Crucially, this technical system is not a sort of material infrastructure on one level as in the second map, which then constitute this higher order spatiality of cyberspace of the first map; as if the internet was some sort of world within a world. Rather, each of these maps accurately represents the space of the internet according do different parameters. Each point on the first photo corresponds to a node on the geographically oriented map, and the surface of the first map represent a manner of traversing internet-augmented spatiality.^[This last sentence is confusing]
+
+However, despite the collapse of these two ways of viewing the internet into one reality which I am trying to enforce, keeping them separate will still prove analytically useful in my argument. I would therefore first want to expand upon the internet as cyberspace -- so the type of space that appear as if it is detatched from our reality -- and describe its structure.
+
+ <!-- before moving to Derrida's notion of itterability to start prodding at the question of the meaningfulness of the internet.^[Consider cutting out the part about derrida here!] -->
+
+
+#### Cyberspace as hypertext
+
+I've worked quite hard trying to find a way to explain the notion of cyberspace that remains accessible also for those of us who are not so technically inclined. And I think I have found an example we can all relate to: the experience of browsing Wikipedia.
+
+Wikipedia, at its core, consists of roughly 67 million pages of text -- that is, pages on different topics. However, in browsing through these articles, one does not get the impression that with each click forward to a new page, one is carefully selecting just one out of 67 million possible pages. Instead, we are able to find and access the pages covering the topics we are interest in with ease and at a near instantanious speed -- it is incredibly organized. And as such, wikipedia appears as a space of information where the friction of traversal is close to zero; a space where travel as become practically free of cost.
+
+Wikipedia's ability to organize this space of knowledge is in large part thanks to the **specific** format of text on these 67 million pages: namely, hypertext.
+
+I should be careful to distinguish this text-format called hyper-text from the notion of hyper-textuality which I use to describe a specific structure of externalized memory. They are related but not the same. So with that in mind, we can turn to the structure of hypertext as exemplifying the structure of the internet.
+
+Shortly put: hypertext is text with the ability to embed links, which, for instance leading to other hypertext documents. Thus, semantic links to other points in the space of these documents become an integral part of the text itself. These links differ from a normal textual reference in their immediacy: the blue text color in a wikipedia article that indicates such a link can be hovered to give an instant summary of the linked page, and clicking the link we are taken to the relevant page. It is this very interlinked structure which organize the space of wikipedia into a near frictionless space.
+
+Now I hope that I have been able to give a impression of the type of space I am trying to describe through these example of Wikipedia as hypertext.
+
+If we rid ourselves of the limitation natural language which text imposes upon us in favor of the broader notion of **data** as the inscription of any kind of information, we have an account of the general structure of the internet conceived of as cyberspace -- that is, the internet considered as it is in the first map behind me here. Namely, a space of inscription with an inherent ability to link to other areas of the space as a part of its inscription.
+
+Now, this is only a partial account of the structure of the internet and I will return to the question of the internet's temporal structure. But first, we can take stock of the possibility of meaning inherent in this structure of cyberspace and how it compares to the conditions of meaningfulness of more traditional forms of writing.
 
 
 #### Itterability (approx 2 min)
 
-The backdrop of Stiegler's theory of technology as externalized memory is Derrida's différance.
+Derrida, in his talk later published as "Signature Event Context", articulates the conditions needed for an inscription to function as a meaningful sign under the heading of **itterability**.
 
-For Derrida, writing becomes meaningful through a system of constant play of differing and deferal; what he calls différance. The written word gains a meaning through _not_ being other words -- that is, by differing from them -- and in turn being defined through these other words -- that is, by defering its meaning to them.
+Itterability denotes a productive form of repetition. In itterating some-thng, the thing is repeated, but in a manner that also makes it differ from itself. For instance, in writing a text, the second draft, in a certain sense, repeats the idea of the first draft, but hopefully it also differs from it in a substantial manner. Or perhaps more accurately for Derrida's example: in picking up my thesis draft after a month long hiatus and attempting to re-read it, it appears as a different text from the one I put down a month before.
 
-Derrida specifies this abstract structural account of meaningfulness through the notion of _itterability_: the capacity to produce difference in repetition. The written sign is repeatable because it survives the immediate context of its inscription. The spoken word fades as soon as it is uttered, but the written sign can be re-read long after the author is gone. Secondly, in returning to the written sign in absence of its author, it can be re-interpreted and generate new meaning. Thus, the written sign as a material inscription can be repeated ad-infinitum, and in this repetition generate new meaning.
-
-My claim that the internet is hyper-textual is therefore a claim that we now live in a technical system that goes _beyond_ this itterability of the written sign.
-
-To understand how the internet moves beyond this itterability, I will begin the process of meaning formation first in the internet considered as abstract cyberspace, then through its concrete material existence.
+Now, Derrida holds that it is this itterability which allows a material inscription to become a meaninful sign. Contrary to the spoken sound which fades away within the moment in which it is spoken, the material inscription **survives** both its immediate context and its author. We can return to the material inscription even after the author has left the sight, and crucially, the sign can remain intelligible beyond the event of its inscription. However, in the abscense of the author the material inscription, now functioning as a sign, becomes re-interpretable on each repetition. Thus this ability to be repeated in the abscence of its author allows the material inscription to generate a difference from itself.
 
 
+It is this capacity that allows the inscription to enter into a system of differing from other words on the page, and simultaniously defering its own meaning to them. Through this play of differing and deferal -- or what Derrida calls différance -- the blots of ink on a page -- or pixels on a screen -- can become meaningful and function as signs.
+
+In claiming that the internet is hyper-textual, I am therefore claiming that we live in a technical system that goes **beyond** this mode of itterability as we find it in conventional writing.
+
+
+#### The itterability of hypertext
+
+Having described the structure of cyberspace, we can now take stock of the possibilities of meaning-formation that the internet considered as cyberspace makes possible.
+
+Now, I think there might be something interesting in these new spatial relation that the hyperlink allows for. If we take the example of the interlinked wikipedia pages, we no longer have a system of inscription on a series of two dimentional surfaces, the space of inscription has gotten a new and more complex structure. However, and this is why I am not quite yet satisifed: this hyperlinked structures appears to remain merely a new mode of **differing**. It opens up a new way for signs to be spaced out, but as we've considered the internet so far, it remains **static**.
+
+
+ This could be interesting to investigate on its own, but I think that the internet goes beyond conventional writing in a more complete sense.
+
+To explain what I mean by hyper-textuality I will therefore consider this cyberspace in its a interconnected global network of computational nodes. Specifically, as a cyberspace which constitute itself by constantly reading and re-writing its own inscription and in so doing temporalizes itself. So in this sense, the internet does not only introduce a new way to space out the sign, but also a new way of defering.
+
+#### Self-writing
+
+Again, there is a rather technical and perhaps more accurate way of describing this phenomena I am trying to get at. But in the interest of making myself understood here today, I have tried to find a non-technical and relatable example. Which has landed me on the example of: a social media post.
+
+In making a social media post, I can use something like my smartphone, a tiny internet connected computer. And when I press send on my screen, my post is transmitted to a server running in some datacenter, and then the post is relayed to my friends and aquaintances devices the next time they connect to the network.
+
+As a mere transmission of data, this example is not very interested on its own. It becomes interesting when we first consider **what** happens to the data as it flows through the network and how it affects the network itself.
+
+In receiving the data I entered into my personal device -- which encodes my intended post -- the social media platforms servers can analyze the content of the post and dynamically decide who will see this post in the first place. Furthermore, it can use this information together with information it pulls from across the internet to generate new data which predicts what content to serve the next time both me and others visit the platform. In this way, the social media platform acts back upon itself and modifies the information it makes available on the internet based both on data it itself generates, as well as data it receives from other nodes on the network. In this sense the the data it makes available on the internet is itself a result of a constant re-writing of its own inscription.
+
+Similarly to how the computational nodes of the social media platform acts back upon their own data, it can similarly make its own data, including the hypothetical post I just submitted in this thought experiment, available for other nodes on the network to gather, act upon, and thus re-write.
+
+
+Now this structure can be generalized to the internet in general. A structure that I have tried to capture in the term **distributed recursivity**.
+
+The internet is **recursive** in that it constantly works back upon the data that constitute it to generate new data. This recursivity holds both on the level of content, so the "stuff" we access on the internet, but also on the more general level of how data is routed through the internet in the first place. Namely, the system dynamically adapts to its own flows.
+
+Now, this recursivity is **distributed** because the internet does not act back upon itself as a whole, nor does each node in the network act directly back upon themselves. Rather, each node pulls on other nodes in the network to act back upon themselves or other nodes. In this sense, the recursivity is distributed among the parts of the whole network. And it is through this distributed recursivity that the internet maintains itself as a unified global network.
+
+That is, the internet remains _the_ internet by constantly reading itself in order to re-write itself through this distributed recursive process.
+
+Whereas writing was itter*able* -- it had the capacity to be itterated -- the internet itterates -- it is the activity of itterating its own itterability. Thus, when we "read" the internet, we are reading a stream that continiously reads itself. The internet is still itterable, but this is a second degree itterability. And it is in this sense that it goes _beyond_ the textuality of writing and becomes _hyper-textual_.
+
+So to answer the question I started my presentation with, the internet is a globe spanning network of computers which functions as a text which constantly rewrites itself; and as such, its meaning is constantly evolving. It has become a sort of fluid text within which we live our lives; and it is only in its constant evolution that it can maintain its own unity.
+
+
+
+
+
+## Old
+---
 
 #### Hypertext as the abstract structure of the internet (approx 2 min)
-
-The abstract structure of the internet is well captured in the prefered text-format of the internet: hypertext -- a text format which I have to be careful to distinguish from the adjective -- hyper-text*uality* -- which I use to describe the structure of the internet as memory.
-
-Shortly put: hypertext is text with the ability to embed links, for instance leading to other hypertext documents. A quite "pure" example of hypertext on today's internet is Wikipedia; where each page consists of text filled with inline links to other pages. Together all these pages form a vast navigable space -- which, as a sidenote, I am sure we all have experienced how easy it is to get sucked into, and realize that you have spent hours following these small blue links.
-
-If we replace the notion of text here with the more general term "data", we will have an account of the structure of cyberspace. Namely, a vast space of addressable point accessible at close to imperceptible speeds. The text pages of wikipedia is only one example of the types of data that can be interlinked and accessed in this cyberspace.
-
-
-Now, it is not clear how this interlinked structure of data on the internet goes beyond the itterability of writing.
-
-The internet's spatial structure might have allowed for direct linking and embedding of data within other data; however, the conditions of itterability appear to have stayed largely the same, the sign might be more tightly interwoven into a network of references through its interlinking to other resources stored in the network, but it remains governed by the same dynamics of survivability and repeatability: the hyper-linked data is similarly a spatial inscription considered from this perspective.
-
-The real difference from the itterability of writing appears when we consider the internet not as a mere abstract cyberspace, but as a cyberspace of interlinked computational nodes.
 
 Particularly it is a concrete computational system that constantly reads and rewrites its own inscription through a process I have tried to capture in the notion of "distributive recursivity".
 

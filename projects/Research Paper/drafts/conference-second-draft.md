@@ -1,10 +1,10 @@
 ## Script
 
 #### The problem (2 min approx)
-I will speak about the meaningfulness of the internet. Now lots of things can be found "on the internet" so to speak. You can access images, music, plain text, games, and so on and so on. And these can all be meaningful also if you encounter them somewhere else. For instance, the meaning of a newspaper article does not seem to differ when reading it in a physical newspaper or online; the text remains the same. However, I hold that the internet augemnts the way in which something can become meaningful. So in a sense the internet opens up new horizons of meaning.
+I will speak about the meaningfulness of the internet. Now lots of things can be found "on the internet" so to speak. You can access images, music, plain text, games, and so on and so on. And these can all be meaningful also if you encounter them somewhere else. For instance, the meaning of a newspaper article does not seem to differ when reading it in a physical newspaper or online; the text remains the same. However, I hold that the internet augments the way in which something can become meaningful. So in a sense the internet opens up new horizons of meaning.
 
 
-Now this question of the meaningfulness of the internet is a part of the wider project of understanding the internet as a form of memory and its implications for time; questions which I am pursuing in my research paper this year through the framework of Bernard Stiegler. There I argue that the internet as a system of memory exhibits a _hyper_-textual structure. By which I mean a form of différance that goes beyond the différance of writing as Derrida concieves it; that is, that goes beyond the system of differing and deferal of meaning which allows writing to become meaningful and not mere scribbles on a piece of paper. My aim in this talk is to, hopefully in 15 minutes, have explained what I mean by this notion of _hyper_-textuality -- and how it allows the internet to open up new horizons of meaning.
+Now this question of the meaningfulness of the internet is a part of the wider project of understanding the internet as a form of memory and its implications for our experience of time; questions which I am pursuing in my research paper this year through the framework of Bernard Stiegler. There I argue that the internet as a system of memory exhibits a _hyper_-textual structure. By which I mean a form of différance that goes beyond the différance of writing as Derrida concieves it; that is, that goes beyond the system of differing and deferal of meaning which allows writing to become meaningful and not mere scribbles on a piece of paper. My aim in this talk is to, hopefully in 15 minutes, have explained what I mean by this notion of _hyper_-textuality -- and how it allows the internet to open up new horizons of meaning.
 
 Now, any worthwile philosophical project needs at least somewhat of a grasp of its object of interest. For me this object is "the internet". Before I can argue that the internet opens new horizions of meaningfulness, I must get clear on what I mean by "the internet".
 
@@ -35,7 +35,7 @@ I've worked quite hard trying to find a way to explain the notion of cyberspace 
 
 Wikipedia, at its core, consists of roughly 67 million pages of text -- that is, pages on different topics. However, in browsing through these articles, one does not get the impression that with each click forward to a new page, one is carefully selecting just one out of 67 million possible pages. Instead, we are able to find and access the pages covering the topics we are interest in with ease and at a near instantanious speed -- it is incredibly organized. And as such, wikipedia appears as a space of information where the friction of traversal is close to zero; a space where travel as become practically free of cost.
 
-Wikipedia's ability to organize this space of knowledge is in large part thanks to the **specific** format of text on these 67 million pages: namely, hypertext.
+Wikipedia's ability to organize this navigable space of knowledge is in large part thanks to the **specific** format of text on these 67 million pages: namely, hypertext.
 
 I should be careful to distinguish this text-format called hyper-text from the notion of hyper-textuality which I use to describe a specific structure of externalized memory. They are related but not the same. So with that in mind, we can turn to the structure of hypertext as exemplifying the structure of the internet.
 
@@ -52,10 +52,9 @@ Now, this is only a partial account of the structure of the internet and I will 
 
 Derrida, in his talk later published as "Signature Event Context", articulates the conditions needed for an inscription to function as a meaningful sign under the heading of **itterability**.
 
-Itterability denotes a productive form of repetition. In itterating some-thng, the thing is repeated, but in a manner that also makes it differ from itself. For instance, in writing a text, the second draft, in a certain sense, repeats the idea of the first draft, but hopefully it also differs from it in a substantial manner. Or perhaps more accurately for Derrida's example: in picking up my thesis draft after a month long hiatus and attempting to re-read it, it appears as a different text from the one I put down a month before.
+Itterability denotes a productive form of repetition. In itterating some-thing, the thing is repeated, but in a manner that also makes it differ from itself. For instance, in writing a text, the second draft, in a certain sense, repeats the idea of the first draft, but hopefully it also differs from it in a substantial manner. Or perhaps more accurately for Derrida's example: in picking up my thesis draft after a month long hiatus and attempting to re-read it, it appears as a different text from the one I put down a month before.
 
-Now, Derrida holds that it is this itterability which allows a material inscription to become a meaninful sign. Contrary to the spoken sound which fades away within the moment in which it is spoken, the material inscription **survives** both its immediate context and its author. We can return to the material inscription even after the author has left the sight, and crucially, the sign can remain intelligible beyond the event of its inscription. However, in the abscense of the author the material inscription, now functioning as a sign, becomes re-interpretable on each repetition. Thus this ability to be repeated in the abscence of its author allows the material inscription to generate a difference from itself.
-
+Now, Derrida holds that it is this itterability which allows a material inscription to become a meaninful sign. Contrary to the spoken sound which fades away within the moment in which it is spoken, the material inscription **survives** both its immediate context and its author. We can return to the material inscription even after the author has left the sight, and the sign can remain intelligible beyond the event of its inscription. However, in the abscense of the author the material inscription, now functioning as a sign, becomes re-interpretable on each repetition. Thus this ability to be repeated in the abscence of its author allows the material inscription to generate a difference from itself.
 
 It is this capacity that allows the inscription to enter into a system of differing from other words on the page, and simultaniously defering its own meaning to them. Through this play of differing and deferal -- or what Derrida calls différance -- the blots of ink on a page -- or pixels on a screen -- can become meaningful and function as signs.
 
@@ -66,33 +65,34 @@ In claiming that the internet is hyper-textual, I am therefore claiming that we 
 
 Having described the structure of cyberspace, we can now take stock of the possibilities of meaning-formation that the internet considered as cyberspace makes possible.
 
-Now, I think there might be something interesting in these new spatial relation that the hyperlink allows for. If we take the example of the interlinked wikipedia pages, we no longer have a system of inscription on a series of two dimentional surfaces, the space of inscription has gotten a new and more complex structure. However, and this is why I am not quite yet satisifed: this hyperlinked structures appears to remain merely a new mode of **differing**. It opens up a new way for signs to be spaced out, but as we've considered the internet so far, it remains **static**.
-
+Now, I think there might be something interesting in these new spatial relation that the hyperlink allows for. If we take the example of the interlinked wikipedia pages, we no longer have a system of inscription on a series of two dimentional surfaces, rather the space of inscription has gotten a new and more complex structure. However, and this is why I am not quite yet satisifed: this hyperlinked structure appears to remain merely a new mode of **differing**. It opens up a new way for signs to be spaced out, but as we've considered the internet so far, it remains **static**.
 
  This could be interesting to investigate on its own, but I think that the internet goes beyond conventional writing in a more complete sense.
 
-To explain what I mean by hyper-textuality I will therefore consider this cyberspace in its a interconnected global network of computational nodes. Specifically, as a cyberspace which constitute itself by constantly reading and re-writing its own inscription and in so doing temporalizes itself. So in this sense, the internet does not only introduce a new way to space out the sign, but also a new way of defering.
+To explain what I mean by hyper-textuality I will therefore consider this cyberspace as a interconnected global network of computational nodes. Specifically, as a cyberspace which constitute itself by constantly reading and re-writing its own inscription and in so doing temporalizes itself. So in this sense, the internet does not only introduce a new way to space out the sign, but also a new way of defering its meaning.
 
 #### Self-writing
 
 Again, there is a rather technical and perhaps more accurate way of describing this phenomena I am trying to get at. But in the interest of making myself understood here today, I have tried to find a non-technical and relatable example. Which has landed me on the example of: a social media post.
 
-In making a social media post, I can use something like my smartphone, a tiny internet connected computer. And when I press send on my screen, my post is transmitted to a server running in some datacenter, and then the post is relayed to my friends and aquaintances devices the next time they connect to the network.
+After pressing post on your smartphone, the social media post is sent to some datacenter somewhere to be stored and from where it is also distributed to your followers. However, what is interesting here is not realy how this data is transmitted -- we've already covered this in our discussion of cyberspace. Rather, the case of the social media post becomes interesting when we first consider **what** happens to the data as it flows through the network and how it affects the network itself.
 
-As a mere transmission of data, this example is not very interested on its own. It becomes interesting when we first consider **what** happens to the data as it flows through the network and how it affects the network itself.
+In receiving the post the platform itself reads and analyzes the data to decide to whom and how to distribute the post. In a sense, this is already a form of re-writing of my initial post. Although the platform, in this case, probably leaves content of my post as I intended it, the data-structure which it is a part of is modified in determining how it is to be distributed througout cyberspace.
 
-In receiving the data I entered into my personal device -- which encodes my intended post -- the social media platforms servers can analyze the content of the post and dynamically decide who will see this post in the first place. Furthermore, it can use this information together with information it pulls from across the internet to generate new data which predicts what content to serve the next time both me and others visit the platform. In this way, the social media platform acts back upon itself and modifies the information it makes available on the internet based both on data it itself generates, as well as data it receives from other nodes on the network. In this sense the the data it makes available on the internet is itself a result of a constant re-writing of its own inscription.
+Further, the content itself might also be directly rewritten by the platform by combining it with other posts and generating aggregate data.
 
-Similarly to how the computational nodes of the social media platform acts back upon their own data, it can similarly make its own data, including the hypothetical post I just submitted in this thought experiment, available for other nodes on the network to gather, act upon, and thus re-write.
+Crucially, in both of these examples, the platform's own servers -- so the computers running their code and broader infrastructure -- rely on a large array of other network resources in carrying out this rewriting. First of all, is of course my personal device from which the post was made. The service can then put together this data with large scale aggregate user data it has compiled from thoussands of other internet connected devices to decide how best to transmit my post across the internet. A process that importantly never stops, but constantly reitterates itself. 
 
 
-Now this structure can be generalized to the internet in general. A structure that I have tried to capture in the term **distributed recursivity**.
+Now this structure of reading and re-writing can be generalized to the internet in general. A structure that I have tried to capture in the term **distributed recursivity**.
 
 The internet is **recursive** in that it constantly works back upon the data that constitute it to generate new data. This recursivity holds both on the level of content, so the "stuff" we access on the internet, but also on the more general level of how data is routed through the internet in the first place. Namely, the system dynamically adapts to its own flows.
 
 Now, this recursivity is **distributed** because the internet does not act back upon itself as a whole, nor does each node in the network act directly back upon themselves. Rather, each node pulls on other nodes in the network to act back upon themselves or other nodes. In this sense, the recursivity is distributed among the parts of the whole network. And it is through this distributed recursivity that the internet maintains itself as a unified global network.
 
-That is, the internet remains _the_ internet by constantly reading itself in order to re-write itself through this distributed recursive process.
+That is, the internet remains _the_ internet by constantly reading itself in order to re-write itself through this distributed recursive process, the internet exists in a constant state of becoming.
+
+#### Conclusion
 
 Whereas writing was itter*able* -- it had the capacity to be itterated -- the internet itterates -- it is the activity of itterating its own itterability. Thus, when we "read" the internet, we are reading a stream that continiously reads itself. The internet is still itterable, but this is a second degree itterability. And it is in this sense that it goes _beyond_ the textuality of writing and becomes _hyper-textual_.
 

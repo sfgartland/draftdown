@@ -80,5 +80,5 @@ description: "Entity file for Karin de Boer, philosopher specializing in Kant an
 
 ## Bibliography
 <!--_start:bibliography.py-->
-- [[projects/ReSem -- Kants early reception/@Boer_and_Severin-2026-discussion-of-thesis-paper.md|Discussion of Thesen Paper]] (Discussion)
+- [[projects/ReSem -- Kants early reception/final-paper/initial-articulation/@Boer_and_Severin-2026-discussion-of-thesis-paper.md|Discussion of Thesen Paper]] (Discussion)
 <!--_end-->

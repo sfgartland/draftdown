@@ -83,13 +83,8 @@
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 
-% \usepackage[style=apa,backend=biber]{biblatex}
-% \usepackage[style=philosophy-modern,backend=biber]{biblatex}
-% \addbibresource{/home/sfgartland/windows/Users/sfgar/Documents/Study/_KU Leuven/KU Leuven Classes Notes/Lec - Husserl in Context/Essay Drafts/second attempt/husserl_final_essay.bib}
-
-% \DeclareFieldFormat{shorthandintro}{%
-%   \mkbibparens{henceforth, #1}%
-% }
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{repaper-bibliography.bib}
 
 \usepackage{fancyvrb}
 \VerbatimFootnotes % allow verbatim text in footnotes
@@ -229,8 +224,7 @@
 $body$
 
 \newpage
-% \printshorthands
-% \printbibliography[title={Bibliography}]
+\printbibliography[title={Bibliography}]
 
 \IfFileExists{git-history.tex}{\input{git-history.tex}}{}
 

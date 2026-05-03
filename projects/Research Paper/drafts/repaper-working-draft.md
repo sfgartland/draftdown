@@ -8,6 +8,10 @@ tags: ["#ReMA/research-paper/draft"]
 author: "Severin Gartland"
 ---
 
+::: draftnote
+Could one solution to the problem of trasncendental--empirical collapse be to say that the internet as technical system is not simply reducible to its presence, it is also something that cannot be fully rendered present. In this sense it is similar to e.g. genetic code as life that cannot be fully made present. As a system of archi-writing, it is always in a constant deferal and play. In this way it is similar to the Lubljiana argument about sex, it is the most free aspect of spiritual existence precisely because it is the most natural. Then I could make a similar argument about the internet, that it is never fully finished, it is a system can constantly evolves and it is precisely in its most material ways that it in a sense is free, namely, in the manner in which it augments the current world...? Here I could also possibly take in a discussion of the supplement as the condition of the phenomenon itself?
+:::
+
 
 ::: draftnote
 I can draw a parallel to hermeutics through my focus on memory and its conditions of interpretability. That is, the internet is the infrastructure of interpretability of our shared memories in this day and age. I think this could be a strong angling making my thesis easier to justify and also making it more relevant for others

@@ -335,13 +335,20 @@ def main():
         run_command(f'pandoc "{frontmatter_file}" -o "{frontmatter_tex}"', capture_output=False)
 
     print(f"Generating {output_pdf}...")
-    # Pass created and last_edited as variables to pandoc
+
+    # Stage 1: pandoc → .tex (with --biblatex so citations pass through to biber)
+    tex_output = output_pdf.replace('.pdf', '.tex')
     pandoc_cmd = (
-        f'pandoc "{pandoc_input}" -o "{output_pdf}" --template "{template_file}" '
+        f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
+        f'--biblatex '
         f'--lua-filter="div-to-env.lua" '
         f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
     )
     run_command(pandoc_cmd, capture_output=False)
+
+    # Stage 2: latexmk → PDF (handles pdflatex + biber passes automatically)
+    latexmk_cmd = f'latexmk -pdf -interaction=nonstopmode "{tex_output}"'
+    run_command(latexmk_cmd, capture_output=False)
 
     # Cleanup
     if tmp_file and os.path.exists(tmp_file):
@@ -350,6 +357,14 @@ def main():
         os.remove('git-history.tex')
     if os.path.exists(frontmatter_tex):
         os.remove(frontmatter_tex)
+    # Clean latexmk auxiliary files
+    for ext in ['.aux', '.bbl', '.bcf', '.blg', '.fdb_latexmk', '.fls', '.log', '.out', '.run.xml', '.toc']:
+        aux_file = output_pdf.replace('.pdf', ext)
+        if os.path.exists(aux_file):
+            os.remove(aux_file)
+    # Remove intermediate .tex
+    if os.path.exists(tex_output):
+        os.remove(tex_output)
 
     print("Done!")
 

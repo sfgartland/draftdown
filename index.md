@@ -2,29 +2,29 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[index.md|Current readings]] (2026-04-05)
-- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-04-05)
-- [[staging/synthesis-matter-and-sense.md|Synthesis: Matter and Sense Across the Vault]] (2026-04-04)
-- [[projects/Research Paper/graduate-conference/abstract.md|Packaged Imagination: Dynamic Temporal Objects and Shared Temporalities]] (2026-04-04)
-- [[projects/Research Paper/General Notes.md|30.01.2026]] (2026-04-04)
+- [[index.md|Current readings]] (2026-05-04)
+- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-05-04)
+- [[projects/Research Paper/Literature Notes/literature-review-stiegler-divergence.md|Literature Review: Stiegler's Divergence from the Quasi-Transcendental]] (2026-05-02)
+- [[projects/Research Paper/drafts/repaper-draft-revision_1.md|Severin's Soup]] (by Severin Gartland) (2026-04-20)
+- [[projects/Research Paper/drafts/feedback-on-drafts/reuse-guide-rev1-to-rev2-section2.md|Reuse Guide: Revision 1 material for §2 rewrite]] (2026-04-19)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Dussel-1999-sensibility-and-otherness-in-emmanuel-levinas.md|"Sensibility" and "Otherness" in Emmanuel Levinas]] (by Enrique Dussel) (2026-04-05)
-- [[sources/@Nancy-1993-the-sense-of-the-world.md|The Sense of the World]] (by Jean-Luc Nancy) (2026-04-04)
-- [[sources/@Aristotle-300-de-anima.md|De Anima]] (by Aristotle) (2026-04-04)
-- [[sources/@Aristotle-350-physics-viii-by-aristotle.md|Physics VIII by Aristotle]] (by Aristotle) (2026-04-04)
-- [[sources/@Aquinas-1274-summa-theologica.md|Summa Theologica]] (by Thomas Aquinas) (2026-04-04)
+- [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-05-04)
+- [[sources/@Kierkegaard-2026-kierkegaard-reading.md|Kierkegaard Reading]] (by Søren Kierkegaard) (2026-05-03)
+- [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md|“We Are Living in a Gigantic Technological System”]] (by Yuk Hui) (2026-04-13)
+- [[sources/@Hui-2019-on-the-cosmotechnical-nature-of-writing.md|On the Cosmotechnical Nature of Writing]] (by Yuk Hui) (2026-04-13)
+- [[sources/@Heidegger-2007-being-and-time.md|Being and Time]] (by Martin Heidegger) (2026-04-12)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-04-05)
+- [[sources/@Tegtmeyer-2026-materialism-feuerbach-marx.md|Materialism (Feuerbach, Marx)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-04-30)
+- [[sources/@Tegtmeyer-2026-german-idealism-ii-hegel-schelling.md|German Idealism II (Hegel, Schelling)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-04-19)
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-04-17)
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (by Emanuele Caminada) [research-seminar-continental-philosophy] (2026-04-05)
 - [[sources/@Boer-2025-fichte-on-kant-s-categorical-unity-and-apperception.md|Fichte on Kant's Categorical Unity and Apperception]] (by Karin de Boer) [research-seminar-early-reception-of-kant] (2026-04-04)
-- [[sources/@Tegtmeyer-2026-aristotelian-motion-and-potency.md|Aristotelian Motion and Potency]] (by Henning Tegtmeyer) [lecture-course-philosophy-of-god] (2026-04-04)
-- [[sources/@Tangorra-2025-rousseau-hegel-marx.md|Rousseau I]] (by Manuel Tangorra) [lecture-course-rousseau-hegel-marx-social-cohesion] (2026-04-04)
 <!--_end-->
 
 
@@ -63,11 +63,18 @@
 **Handnotes to process:** 5
 
 
-#### Inbox notes (4)
+#### Inbox notes (11)
 - [[inbox/New idea.md]]
-- [[inbox/dussel-text.md]]
+- [[inbox/elaboration-kant-refutation-differance.md]]
 - [[inbox/followup-audit-2026-03-31.md]]
+- [[inbox/phil-of-god-presentation.md]]
 - [[inbox/schelling-reading-notes-week-6.md]]
+- [[inbox/sketch/sketch-20260406-184406.md]]
+- [[inbox/sketch/sketch-20260411-123602.md]]
+- [[inbox/sketch/sketch-20260416-102502.md]]
+- [[inbox/sketch/sketch-20260416-185624.md]]
+- [[inbox/sketch/sketch-20260419-181820.md]]
+- [[inbox/sketch/sketch-20260427-124521.md]]
 <!--_end-->
 
 
@@ -129,6 +136,14 @@
   > **Q:** How does this relate to the difference between protestantism vs. catholicism? #todo
 
 
+- [[inbox/elaboration-kant-refutation-differance.md]]
+
+
+- [[main/emanation-and-expression-in-hegel.md]]
+
+  > **2026-04-16:** A relevant quote and citation from [[Yuk Hui]] book on recursivity: #todo/practical/llm link this to source note for the book
+
+
 - [[inbox/followup-audit-2026-03-31.md]]
 
   > - **Your note (explicitly tagged `#todo move to zettel`):** "Spatiality is the infinity and time is the limit giving us determinations; it is only by limiting space (negating the infinite) that we arrive at the determinate."
@@ -188,6 +203,8 @@
 
 - [[sources/@Caminada-2026-merleau-ponty-and-diagne.md]]
 
+  > #todo look over this one
+
   > #todo read Lévi-Strauss's account of Merleau-Ponty to get a view of the structuralist attitude to phenomenology
 
   > #todo change space+n shortcut to also open fix-menu
@@ -199,6 +216,11 @@
   > Q: Look into Derrida's notion of monolingualism and also his critique of the idea of one correct answer in _Of Grammatology_. #todo [Cf. Derrida, _Le monolinguisme de l'autre_ (1996) and _De la grammatologie_ (1967).]
 
   > **Q: Is Merleau-Ponty's idea of a lateral universal more of a methodological assertion/approach than a metaphysical claim about universals?** #todo
+
+
+- [[inbox/sketch/sketch-20260411-123602.md]]
+
+  > #todo/practical reference the actual talk and add as a source note
 
 
 - [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md]]
@@ -231,6 +253,11 @@
   > The Ideas (the text we read) have two editions. The Supplements belong only to the second edition and the vocab changes a lot, it is also after the Identitetsphilosohpie. #todo get the original dates (I think 1797/1803)
 
 
+- [[projects/ReSem -- Kants early reception/final-paper/sketchpad.md]]
+
+  > > "The chief problem of the philosophy of nature is not to explain the active in Nature ... but the resting, permanent" (FO p. 17). (quote from Brady) #todo find
+
+
 - [[projects/Research Paper/tt1-reading-list.md]]
 
   > ### Essential Reading List: Technics and Time, 1 #todo
@@ -259,6 +286,9 @@
   > #followup on exactly what this entails!
 
   > #followup read up on Kant's argument in this _refutation_
+
+
+- [[sources/@Roberts-2006-cinema-as-mnemotechnics.md]]
 
 
 - [[sources/@Tegtmeyer-2026-critics-of-theistic-rationalism-pascal-jacobi.md]]
@@ -334,6 +364,9 @@
   > For Levinas there is a priority for the pragmatic and performative dimention of speech. It is about the act of expression which is not simply about the content being expressed. Thus, the act of expressing something seems to be primary. #followup/1
 
 
+- [[sources/@Elmore-2022-deconstructive-realism-and-the-naturalization-of-bourgeois-metaphysics.md]]
+
+
 - [[sources/@Boer-2026-fichte-grundlage-part-1.md]]
 
   > (Q) Look into Jacobi's argumentation here and how Fichte specifically wants to figure it out. Could be interesting regarding my interest in imagination. #followup
@@ -368,7 +401,10 @@
   > Q: But how does Fichte prove that this one proposition and not the others (which are artificial in the same way save their truth in correspondence) are true/real factums? #followup/llm
 
 
-- [[projects/ReSem -- Kants early reception/ideas-for-paper.md]]
+- [[main/heideggers-concrete-philosophy-and-the-method-of-phenomenology.md]]
+
+
+- [[projects/ReSem -- Kants early reception/final-paper/initial-articulation/ideas-for-paper.md]]
 
   > > “Intellectual intuition cannot be realized except as process, as the ongoing flux of our experiencings. Transcendental philosophy cannot ascend to the Absolute Identity as such. The absolute synthesis, the reconciliation of freedom and necessity, lies outside its domain: Schelling can mention it at the conclusion of the practical philosophy only as a regulative idea, in the strict Kantian sense of the term.” (schelling-trans-intro, p. 22) #followup
 
@@ -409,6 +445,11 @@
   > Seems that Heidegger is arguing that the third synthesis is necessitated by the other two in order for them to take in and bring into the present a being at all. Because it is what allows us to return to the same as the same in the first place. That is, for us to take in an ipsity, or return to an ipsity, we must have a synthesis of recognition. But this synthesis is also forwardslooking because it ... (I'm not sure!) (Also, why is it conceptual again?) #followup
 
 
+- [[sources/@Kierkegaard-2026-kierkegaard-reading.md]]
+
+  > #followup/llm change title and filename to Against Proofs in Religion
+
+
 - [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md]]
 
   > Look up quote of Elmer Holenstein from his book _Philosophie-Atlas_ from the slides. #followup/4
@@ -422,6 +463,11 @@
   > There is an ambiguity in Levinas's life work. For Husserl, skepticism is a condition of possibility for Western philosophy. But for Levinas...^[the note trails off here; the point seems to be that Levinas's position risks being too moralistic, or that it can be reduced to a variant of Heidegger's _Seinsgeschichte_ (history of Being), which would undermine its claim to radical novelty]. #followup
 
   > **Question on review:** How does Levinas relate to Ponty's phenomenology centering on the Leib given his reflections on Heidegger and Hitlerism? #followup/2
+
+
+- [[sources/@Tegtmeyer-2026-materialism-feuerbach-marx.md]]
+
+  > Follow up on this and its role in modern logic #followup
 
 
 - [[sources/@Levinas-1987-meaning-and-sense.md]]
@@ -454,6 +500,9 @@
   > Writing is the meeting of two absences: the author and the referent. The necessity of the author here (or better translation: the penholder) is interesting given the deconstruction of the subject and the refusal of a closed totality that encapsulates its meaning. Can we here understand the author as what confers unity to an manifold here? It is what unifies a set of signs into a meaningful text. #followup
 
 
+- [[sources/@Hui-2019-on-the-cosmotechnical-nature-of-writing.md]]
+
+
 - [[sources/@Derrida-1982-ousia-and-gramme-note-on-a-note-from-being-and-time.md]]
 
   > **The circle is, in a sense, the fully actualized point. The circle is the point because it is equally self-present and totally delimited. Thus, when the punctual-now becomes the circle of time, it in a sense returns to the punctual-now. Metaphysical thinking of time therefore becomes a circle of circles, which again are contained in each other as points.** This again is connected to the pair of potentia and actuality found in Aristotle, where potentia is only understood through the actuality, which again is only understood through the potential that it actualizes. (But somehow actuality is the primary of the pair. #followup/2)
@@ -482,6 +531,14 @@
   > What is meant by _Weltanschauung_ here? It seems to be a form of intuition found in nature? It seems that Weltanschauung is the unconscious production of nature itself. Thus, it seems to be linked to the notion of productive intuition. #followup
 
   > The last sentence does confuse me a bit however. Schelling appear to say that our capacity for intuition cannot recieve itself or any higher form. Is there then a hierarchy at play in nature? #followup
+
+
+- [[sources/@Derrida-1982-signature-event-context.md]]
+
+  > **Q:** This passage seems to contain some interesting pointers by what exactly Derrida means by a sign!! #followup/2
+
+
+- [[sources/@Roberts-2005-stiegler-reading-derrida.md]]
 
 
 - [[sources/@Aquinas-1274-summa-theologica.md]]
@@ -530,30 +587,45 @@
 - [[staging/teleology-materialism-dynamis.md]]
 
 
+- [[sources/@James-2006-the-fragmentary-demand-an-introduction-to-the-philosophy-of-jean-luc-nancy.md]]
+
+
 - [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md]]
 
   > Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup/llm
 
   > There seems to be a interesting connection between apriori and possibility here. #followup/llm
+
+
+- [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md]]
 <!--_end-->
 
 
 # Schedule
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
-- No upcoming classes in the next 7 days.
+
+**Wednesday, May 06**
+- **09:00**: Racism, Apartheid, and the Law cite key: @[caminada2026may06] (@ leslokaal N HIW1.01.0020)
+- **11:00**: Theistic Existentialism (Kierkegaard, Marcel) cite key: @[tegtmeyer2026theistic] (@ aula PI.00.0038)
+
+**Friday, May 08**
+- **12:00**: De Anima III.4-5 cite key: @[opsomer2026da9] (@ aula MSI1.00.0014)
+- **14:00**: De Anima III.4-5 cite key: @[opsomer2026da9] (@ aula C HIW1.00.0016)
+
+**Monday, May 11**
+- **11:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
 ### Previous Classes (Last 7 Days)
 
-**Friday, Apr 03**
-- **14:00**: De Anima II.6-9 [[@Opsomer-2026-de-anima-ii-6-9]] (@ aula C HIW1.00.0016)
-- **12:00**: De Anima II.6-9 [[@Opsomer-2026-de-anima-ii-6-9]] (@ aula MSI1.00.0014)
-- **07:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ aula Patricia De Martelaere HIW1.00.0014)
+**Monday, May 04**
+- **11:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
-**Wednesday, Apr 01**
-- **15:00**: Schelling: Preface Presentation \& Correspondence II cite key: @[resem_deboer_corr_2] (@ Kardinaal Mercierzaal HIW1.01.0001 \nLokaal S aan Kardinaal Mercierzaal HIW1.01.0014)
-- **11:00**: German Idealism II (Hegel, Schelling) cite key: @[tegtmeyer2026idealism2] (@ aula PI.00.0038)
-- **09:00**: Fanon and Violence cite key: @[caminada2026apr01] (@ leslokaal N HIW1.01.0020)
+**Friday, May 01**
+- **14:00**: De Anima III.1-3 cite key: @[opsomer2026da8] (@ aula C HIW1.00.0016)
+
+**Wednesday, Apr 29**
+- **11:00**: Atheistic Existentialism (Nietzsche, Heidegger, Sartre) cite key: @[tegtmeyer2026atheistic] (@ aula PI.00.0038)
 <!--_end-->
 
  

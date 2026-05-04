@@ -12,6 +12,16 @@ author: "Severin Gartland"
 Could one solution to the problem of trasncendental--empirical collapse be to say that the internet as technical system is not simply reducible to its presence, it is also something that cannot be fully rendered present. In this sense it is similar to e.g. genetic code as life that cannot be fully made present. As a system of archi-writing, it is always in a constant deferal and play. In this way it is similar to the Lubljiana argument about sex, it is the most free aspect of spiritual existence precisely because it is the most natural. Then I could make a similar argument about the internet, that it is never fully finished, it is a system can constantly evolves and it is precisely in its most material ways that it in a sense is free, namely, in the manner in which it augments the current world...? Here I could also possibly take in a discussion of the supplement as the condition of the phenomenon itself?
 :::
 
+::: draftnote
+Stiegler's argument seems to be that one cannot do philosophy without technics, while my argument is also that a certain investigation of technics is also inherently philosophical. How can I argue this?
+
+In arguing for the openendedness of the internet for its philosophical value, I can also rely on my own time of writing being delayed, thus it being a sort of comprehension of what has already unfolded. This can also be justified by the simondonian framework of concretion and lack of invention
+:::
+
+::: draftnote
+I could also argue for the need to understand the internet philosohpically based on it taking place in how the world opens up to us, and its structural openness in its own transformation. E.g. how the internet is itself understandable as a development of other broadcast technology of e.g. television which shares much of its spatio-temporal sturcture, but develops it.
+:::
+
 
 ::: draftnote
 I can draw a parallel to hermeutics through my focus on memory and its conditions of interpretability. That is, the internet is the infrastructure of interpretability of our shared memories in this day and age. I think this could be a strong angling making my thesis easier to justify and also making it more relevant for others

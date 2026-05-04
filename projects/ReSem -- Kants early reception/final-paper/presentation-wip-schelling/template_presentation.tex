@@ -1,0 +1,49 @@
+\documentclass[12pt]{article}
+\usepackage{fullpage}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage[retainorgcmds]{IEEEtrantools}
+\usepackage[margin=3cm, headheight=20pt, headsep=0.5cm]{geometry}
+\usepackage{amsmath}
+\newlength{\tabcont}
+\setlength{\parindent}{0.0in}
+\setlength{\parskip}{0.5in}
+\usepackage{empheq}
+\usepackage{framed}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+
+
+\setcounter{secnumdepth}{0}
+
+\widowpenalties 1 10000
+\clubpenalties 1 10000
+\raggedbottom
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{0.15in}{-0.2in}
+\titlespacing*{\subsection}{0pt}{0.15in}{-0.2in}
+\titlespacing*{\subsubsection}{0pt}{0.15in}{-0.2in}
+
+
+\title{$title$}                                         
+\author{$author$}                                       
+\date{$date$}                                         
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{}                                            
+\lhead{$author$}
+\rhead{$date$ $location$}
+\fancyfoot[C]{\thepage}                                 
+   
+\vspace*{-\parskip}
+\begin{center}
+{\Large\bfseries $title$}
+\end{center}
+\vspace{-\parskip}
+
+$body$
+
+\end{document}

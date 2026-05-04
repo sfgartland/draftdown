@@ -9,6 +9,10 @@ author: "Severin Gartland"
 ---
 
 ::: draftnote
+I like my idea of structuring my question around Cybertime, cyberspace is better known, bit through my graduate conference talk I can arrive at a notion of **Cybertime**, which I in turn can link to the idea of opening up (one for the fundamental ways the world opens up) through the notion of a gramme and thus also link it directly to differance and itterability #ReMA/research-paper/secondary-literature/followup/1
+:::
+
+::: draftnote
 Could one solution to the problem of trasncendental--empirical collapse be to say that the internet as technical system is not simply reducible to its presence, it is also something that cannot be fully rendered present. In this sense it is similar to e.g. genetic code as life that cannot be fully made present. As a system of archi-writing, it is always in a constant deferal and play. In this way it is similar to the Lubljiana argument about sex, it is the most free aspect of spiritual existence precisely because it is the most natural. Then I could make a similar argument about the internet, that it is never fully finished, it is a system can constantly evolves and it is precisely in its most material ways that it in a sense is free, namely, in the manner in which it augments the current world...? Here I could also possibly take in a discussion of the supplement as the condition of the phenomenon itself?
 :::
 

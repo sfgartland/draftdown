@@ -70,6 +70,16 @@ The self does not exist because it is what gives existence, it is the timeless e
 
 ## Part 3: System of Theoretical Philosophy
 
+### First Epoch
+
+#### C Theory of Productive Intuition
+
+##### Introduction
+
+> "All productive intuition springs from a perpetual contradiction; the intelligence, which has no other urge but to revert into its identity, is thereby placed under a constant compulsion to activity, and is no less bound and fettered in the manner of its producing than nature in its engenderings appears to be; so much has already been partially deduced in the foregoing, and will be further elucidated by means of the full theory of intuition." (p. 75)
+
+So in this section Schelling seems to give an argument for idealism, arguing that we must have a sort of physics of forces which can help us deduce the world and the subject together; specifically, through these opposed forces which both are the activity (of what?) which as static products appear as forces. He then goes on to give a argument for idealism and how only idealism can give us complete knowledge, because any idea of an external cause of our representations inherently leads to mystisism. He then also talks a bit about the necessity of the subject (which is the retarding force?) needs to overspring itself, it is inherently restless because it is the activity of both infinite production as well as limitation. This is somewhat reminding me of Hegel and the restlessness of consciousness. Further, Schelling argues that any idealism like his must be able to account for how the subject can forget its own activity in a way, (or is he arguing against idealisms like Fichte which requires this type of forgetfullness?) He also notes that productive intuition is the first appearance of intelligence (I think??). There was also something about productive intuition being the initial unity of these two contradictory forces of consciousness, so these forces raised to a higher level somehow. Also, it seems that intuition is the very activity through which the intuitied is also produced. So what is intuited is itself the result of the going beyond its own limit of consciousness which is the activity of intuiting. Is it right that intuiting is the very self-over-going of its own imposed limit, and it is the unity of limiting and expanding in this self-over-going of the limit? I am also curious how this relates to the philosophy of nature, because this sounds very much like nature, and it sounds connected to the notion of intuiting as he developed it in either the ideas or the outline. 
+
 ### Third Epoche: Reflection to Absolute Will
 
 > "Thus the concept is not, as is commonly alleged, the universal, but rather the rule, the restrictive factor, the determinant of the intuition; and if the concept can be called undetermined, it is so only insofar as it is not the determinate but the determinant. It is thus the intuiting, or producing, that is universal, and it is only because a concept enters into this intrinsically indeterminate intuiting that it becomes the intuition of an object." (Schelling, 1978, p. 180)

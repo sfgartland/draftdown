@@ -1,7 +1,7 @@
 ---
 id: 202604131001
-title: "Severin's Soup"
-subtitle: "A Second Attempt at Deferring My Duties"
+title: "The Matter of Cyber-time"
+subtitle: "the internet as self-writing memory"
 created: 2026-04-13
 updated: 
 tags: ["#ReMA/research-paper/draft"]
@@ -9,7 +9,73 @@ author: "Severin Gartland"
 ---
 
 ::: draftnote
-I like my idea of structuring my question around Cybertime, cyberspace is better known, bit through my graduate conference talk I can arrive at a notion of **Cybertime**, which I in turn can link to the idea of opening up (one for the fundamental ways the world opens up) through the notion of a gramme and thus also link it directly to differance and itterability #ReMA/research-paper/secondary-literature/followup/1
+
+## Reflections on whole restructure of the research paper
+
+**New working title:** The Matter of Cyber-time: investigations into the self-authorship of the internet
+
+### The major sections
+
+#### The introduction
+
+Current structure is general introdcution of the internet->question of what the internet is -> introduction of the theoretical background (Stiegler, Memory, itterability, distributed recursivity) -> roadmap.
+
+I wonder if I should try to give a more precise but still reliable question of what the internet is, drop the empirical reflections. And still open the question of what the internet is, but also don't make it so central to begin with. Then introduce Stiegler and his conception of memory. How can I do this in a natural way. I guess the question of world opening up and explaining the function of technology is where. I need to think about this. Also my notion of cybertime could be useful here. Me asking the question of how the world opens up as a temporal manifold to consciousness, juxtapositing it with the more familiar notion of cyberspace. I could already introduce these concepts in my discussion of the material/immaterial nature of the internet, and then have them return with Stiegler. A final question here would be how much of the vocabulary to introduce, should I talk about distributed recursivity? I guess I should have enough to introduce the notion of hyper-textuality as my central claim, and a brief explanation of the temporal structure that this form of meaning brings about.
+
+
+#### Section 1
+
+##### Running
+
+As I remember, this section was pretty alright. What was loose was some minor refinements and the loose ends note at the end; esp. the pulling it out to a more general claim, and then the transition to the general account of the internet. Not too much else to do.
+
+##### Abstract account of the internet
+
+Here there was more of a structural rewrite needed. Esp. resturcture it to start with the philosophically important aspects of this abstract notion of the internet. And I should also be careful to mark the specific character of this account: namely its abstract nature in focusing on the protocols. And that this does not really exhaust the internet as such. I could try to play with the notion of essence, but say that it does not have such a essence, rahter that it simply appear like it.
+
+I think with my strucutral rewrite I will be able to get a much shorter section here. I could also use the notion of cyberspace to illustrate what is going on here, and in this way follow a similar structure as in my GSC presentation.
+
+#### Section 2
+
+##### Introduction
+
+My biggest worry here is the implicit distinction between the two concepts of memory as I put it up. Is it true that Stiegler himself treat them as somewhat separate? Other than that I think it works decently well. I like the formuation of the question at the opening of the section.
+
+Also, the structure is a bit interruptive, I need to have a more unified treatment of each type of memory, and then a unified treatment of both at the end of the section.
+
+I am also a bit curious if I should cut out the discussion of tertirary retention, it could be a useful way to both discuss the temporal structure of broadcasting and as a way of describing the relation between consciousness and technology as memory from a phenomenological angeling, and a way of showing how memory has become active. But I am a bit unsure about the overall usefulness and its placement here.
+
+##### Stiegler's memory
+
+In general good content I think, but requires a substantive tightening, so the most clear need for rewrite of the sections leading up here. Needs to be tightened so that paragraphs have a clear job, need to integrate the deferal of the human, and the treatment of the internet needs to be more integrated as examples.
+
+The larger question is also what this section aims to do for the whole. Surely, it introduces Stiegler's general theory. But it also needs to carry more substnative argumentative weight. **Could this be solved** by integrating some of the discussion of tertirary retention, but then using the memory talk as the bridge to also talk about the technical system? That is, it sort of bridges the discussion of the technical system as a whole and the phenomenology of the technology. I guess, furhter I need the talk about differance of differance to ground my later discussion of hyper-textuality.
+
+Could I solve this issue by first introducing the two forms of memory Stiegler discusses more explicitly in the section above, and then give a reason why I focus on the first formulation above grounded in my initial discussion of it as a global singular network to show that it is a technical system, and give a hint as to how I will discuss it later in relation to broadcast technology? I think this might be a good way of going about it. Then I can also pull on my two sections in section 1 to argue why I have it all set up like this, that differance of differance formulation deals with the sturcture of the memory as technical system (so section 1.2), while the later treatment of the internet as phenomenon through tertirary retention lets us see the phenomenology section better, and also explains why we have section 1.1.
+
+So where does this leave section 2.1? I think it should establish a view of the human as constituted through technics. That the very possibiltiy of its own meaning and what is meaningful for it is a question established through technology. And it should give me a way to think about the kind of structure the internet is. Here I could also help defend why the internet is a philosophical problem as well. That the very sturcture of it is part of the play which allows the internet to open up for us. So this section should also help set up this aspect of my methodological argument. that is, by showing how technology is the structure of experience (here I can use the notion of a a-transcendental field from the phen. treatment), and in this way justify why also specific technologies make up a philosophical problem, because it is not some general abstract movemenet of differance that is happening, but rather a general name for a play that can never be fully present. And investigating the internet as such a memory is then also philosophy. If I go down this road, I should then also try to say something about what exactly makes a philosophical vs. a technical account of the internet or e.g. a social scientific treatment from a philosophical one.
+
+_Is there anything else to treat here?_
+
+##### Methodological section
+
+Here I am currently focusing on the Stieglerian break with the phenomenological and deconstructive traditions. I think these two can be tightened and treated as the same. A bigger part of this section I think should also be the status of the internet as a philosophical problem (that was set up in the previous section) and a delimination of in what capacity I want to investigate the internet. I think this should be the real core of this methodological section. And this delimitation would also let me oppose myself against e.g. Hui.
+
+
+##### Simondon section
+
+I had a suggestion of foregrounding what Simondon's theory can and cannot explain. That is, it can explain the general tendencies, but also fails perhaps to think the speicifc nature of the internet as technical system. Is this still a good idea? Or would it pre-empt the vocab and theory too much?
+
+At least what I need to cover is the basic examples of concretion, and the notion of associate millieu and the technical object, and the status of the inventor in this. I could foreground this by focusing on the notion of organized inorganic matter as its own type of matter. (Perhaps I could end last section on it). Then in general the sections discussion needs to be tightened quite a lot from how it stands now. And I need to bring in the notion of technical system which Stiegler uses, and give an account of the limitations of Simondon's theory in distinguishing between the system and its objects esp. in light of modern technologies.
+
+
+A question is if I should have this before or after the methodology section. I feel like the method section would fit very nicely after Stiegler's general theory, but it is also a bit interruptive to have these two sections between each other.
+
+I should also figure out what the overall role of this section is. It is to designate the specific dynamics and note of the internet as a technical system and how it fits into the wider technical system. I guess it would be natural to develop this account as a part of this section itself. So that I have a notion of the concrete objects of the internet before I move forward. Would this also mean a pre-liminary discussion of it as a concrete globespanning network. I think this would sort of make sense in the overall structure, but I think that the problem of distributed recursivity could wait for the discussion of the internet's topology. I guess I could cast this as a working out of the structure of the internet as a technical object at the scale of a technical system. Thus, we get a more concrete account of the internet, but we are still not at an adequate account of it. The question is then how I should be able to properly walk this line of partial resolution. What could a conclusion of this section be: the internet is a concrete .... At bottom it seems hard to make an argument here that does not naturally also deals with the topology of the internet. I guess I could argue for the general topology of the internet, but does not go into a discussion of it as a temporal structure. Or a second alternative is to go through the topology analysis and explain distributive recursivity, then use this as a transition to the phenomenological analysis.
+:::
+
+::: draftnote
+I like my idea of structuring my question around Cybertime, cyberspace is better known, bit through my graduate conference talk I can arrive at a notion of **Cybertime**, which I in turn can link to the idea of opening up (one for the fundamental ways the world opens up) through the notion of a gramme and thus also link it directly to differánce and itterability #ReMA/research-paper/secondary-literature/followup/1
 :::
 
 ::: draftnote

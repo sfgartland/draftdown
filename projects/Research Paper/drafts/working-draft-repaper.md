@@ -23,7 +23,7 @@ I begin with a two-pronged naïve account of the internet: a phenomenological de
 ## §1 Cyber-experience and the architecture of cyberspace
 
 
-### §1.1 Cyber-Experience -- a phenomenological account^[This section is copied from revision 2 as is]
+### §1.1 Cyber-Experience -- a phenomenological account
 
 ::: draftnote
 Should I change this to be about orientation running, to have a subtly funny comparison to the philosophical concept of orientation?
@@ -54,10 +54,42 @@ _Three lose points in this subsection:_
 ~3. A forward-pointing transition to §1.2~
 :::
 
+### §1.2 Cyber-architectonics: protocols and the singular network^[This section is copied from revision 2 as is]
+
+::: draftnote
+_What I need to cover:_ the very basic technological developments making the internet possible and how it establishes the internet as a global network of networks.
+
+_What I need to introduce:_
+1. Basics of TCP/IP protocol stack
+ - Addressability
+ - Arbritrary data
+2. internet as designating the concrete global network of networks
+:::
+
+
+::: draftnote
+Here I should stress from the beginning the abstractness of this account as a way to grasp the basic principles of the internet; through this I can also explain what is a protocol (=standard) and justify this initial focus by saying that a more concrete example will come in my discussion of Simondon.
+:::
+
+The modern internet is made possible by the breakthroughs in _packet_-routing technology that took place in American defense industry laboratories in the 1960s and 70s. Previous tele-communication technologies such as telegraphs and telephone networks had relied on transmitting information through direct point-to-point connections. This meant that a single circuit had to be established between the sender and receiver. When Alexander Bell made the first trans-continental phone call in 1915, the signal was carried through a single 5500 km long copper wire. Packet routing, on the other hand, functioned by dividing the data to be transmitted into chunks and transmitting these packets through the network. Because these packets can be routed individually, they can all take different routes through the network, arrive at different times, and still be reassembled at the receiver node. Thanks to this decentralized nature and their capacity to carry _arbitrary data_, these packet routing networks proved superior to traditional point-to-point networks for reliably transmitting large quantities of data.
 
 
 
-### §1.2 Cyber-architectonics: protocols and the singular network
+Packet routing technology was largely standardized as we know it today in 1983 with the switchover of ARPANET (the precursor to the modern internet) to the TCP/IP protocol stack which still underlies the internet to this day. Consisting of a complex layered system of protocols, the TCP/IP protocol stack establishes the rules by which packets are prepared, transmitted, and verified. Due to its breadth and technical complexity, a full account of this system of protocols is out of the scope of this paper and would prove philosophically counterproductive. However, three key features of this protocol stack will be relevant: addressability, decentralized point-to-point routing, and the content agnostic packet design.
+
+The _internet protocol_ establishes a standard for how to distribute and resolve addresses in a decentralized packet routing network. Depending on the version of the protocol, nodes can be referenced by a segmented numeric or alphanumeric address. Importantly, these nodes can be individual computers or, more commonly, local networks. By integrating other local level networks, the *inter*net protocol allows for the formation of a network _inter_-linking networks -- which is the originary meaning of the term the *inter*net(work).
+
+A series of protocols governs the way packets are transmitted throughout this addressable _space_. Central to the internet's design is the decentralized mode of transmission: unlike the direct connections required by earlier network technology, the TCP/IP protocol stack operates more similarly to traditional postal services. By disseminating packets marked with the receiver and sender, the routing through the network is entrusted to the nodes that make it up. By continuously monitoring its connections, nodes in the network maintain an overview of the most optimal routes for different areas of the addressable network space. This has enabled decentralized point-to-point routing that is not subject to the same throughput challenges that direct point-to-point communication traditionally suffered. A single node would no longer be occupied by a single connection. In other words, the network is no longer restricted by the bandwidth of single links connecting its nodes. As a result, the whole network becomes in practice directly accessible to every other node in the network _at any given time_.
+
+Finally, the TCP/IP protocol stack remains _agnostic_ to the type of data encoded within the packets it transmits. Telephone networks employed aggressive compression and frequency modulation techniques to optimize the signal for encoding human voice signals. The TCP/IP standard has on the other hand been optimized for reliably transmitting packets of digital data, irrespective of its content. In the early days of mass adoption, worries about the bandwidth needed to transmit audio-signals, such as voice calls across the internet led to the development of dedicated protocols. However, due to technical challenges such use-case specific protocols have lost out to carrying the same data across the data agnostic TCP/IP protocol stack.
+
+These three aspects of the TCP/IP protocol stack come together to create a networking standard where the data-transmission can remain indifferent to the network's physical limitations under normal operating conditions: _any_ data could be transmitted to _any_ node. Further, by its ability to inter-link networks, the TCP/IP protocol stack has allowed for the formation of a global and _singular_ network of networks. It is the materialization of this singular network of networks that we today refer to as _the internet_ -- a globe-spanning infrastructure that has re-oriented other technologies and the way we lead our lives.
+
+::: draftnote
+_Lose threads in this section:_
+1. I need to highlight more clearly that I am here dealing with the level of standards/protocols (and make clear what a protocol is in the beginning)
+:::
+
 
 
 ## §2 Technics as memory^[This title needs to be more specific]

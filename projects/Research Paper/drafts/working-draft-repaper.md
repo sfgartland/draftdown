@@ -7,3 +7,97 @@ updated:
 tags: ["#ReMA/research-paper/draft"]
 author: "Severin Gartland"
 ---
+
+## §0 Introduction
+
+Sitting in a busy café you overhear someone saying: "the internet opens up _a_ world of its own to us." A statement seemingly so uncontroversial that its most remarkable feature is that it stood out from the background chatter of the cafe at all. The specific "world" referenced might depend on the speaker. Spoken by a child, we might assume they refer to the game world they spend their afternoons exploring with their friends. If spoken by a young adult you might assume they spend too much on social media. Most people would be familiar with the kind of realities on the internet that we are too easily sucked into. Be it video games, social media (or perhaps academic paper archives for those of us with special interests). Now imagine that the statement was the opening claim of a philosophy thesis. We would perhaps assume that the thesis deals with the struture of these internet-enabled worlds that allow us to have meaningful experiences within them. For instance, the structures allowing us to effortlessly navigate the web: cyberspace. The internet has a astonishing capacity to create such alternative realities and much philosophy has been written about it. But the internet does not only represent an escape from _our_ reality; it has also become ever-present in our daily lives. The internet has become a key infrastructure of our economic, cultural, and political activities. In short, the internet shapes the very world in which we live. The internet does not only open up _its_ own worlds, it also opens up _our_ own world to ourselves and gives it new meanings. It can create new spatio-temporal manifolds in which our experience can unfold, but it also alters our experience of space and time itself. Through the internet, physical space is made available at the speed of light. Any device can be reached by any other device on the internet irrespective of the geographic distance separating them; thus cyberspace becomes part of physical space. Similarly, we remember our past and project our futures by means of the internet, but its effect upon time is less clear than on space.
+
+^[From here on it is mostly copied from revision 2. I need to restructure it a bit for style, and also to make the point about cybertime, which I can reference back to the paragraph just above here.]
+Bernard Stiegler asks this same question of time starting from the broader notion of technology as such in the three volume work _Technics and Time_ [@tt1;@tt2;@tt3]. Technology, for Stiegler, is inorganic matter organized by experience; functioning, therefore, as externalized memory.  Stiegler touches upon the internet in the course of the three volumes, but much like the internet itself at his time of writing, Stiegler's account of the internet remains nascent. The internet has developed into a complex technical system that communicates and evolves at volumes and speeds never before seen. As a global _computational_ system, it has the capacity to act upon itself by re-processing and re-transmitting the data that passes through it -- a capacity I aim to capture with the notion of _distributed recursivity_. "Distributed" because this self-processing is not centrally governed but emerges from the operation of the network's nodes; "recursive" because the system's output continuously becomes its own input. Writing provides the relevant point of comparison to understand how this distributed recursivity shapes the internet as externalized memory. Like the written sign, the data that constitute the internet can generate new meaning by being re-composed. However, by constantly acting back upon itself, the "text" of the internet constantly rewrites itself. This amounts to the central claim of this paper: the internet as external memory is *hyper*-textual; it introduces conditions of _iterability_ that go beyond the paradigmatic case of writing, in which the inscription does not merely await repetition but recursively acts upon itself. When our capacity to return to the same becomes hyper-textual, the manifold of time itself is restructured.
+
+This claim sets out two requirements. Firstly, it requires an adequate account of its object of interest: the internet. Throughout my argument, I will develop an account of the internet as its own digital space, the material infrastructure of data-centers and cabels which sustain it, and the computer code and standards which govern the transmission of data through this material infrastructure. This will result in a conception of the internet as a concrete and singular globe spanning network of networks sustaining itself through its constant transmission of data, and in this capacity temporalizes itself. Second comes the temporal structure enacted by this network of networks in its capacity as a system of externalized memory. Each of these cannot be carried out without the other, and their fulfillment will therefore be a continious movement throughout this paper -- an endeavor proceeding in 5 sections.
+
+I begin with a two-pronged naïve account of the internet: a phenomenological description of how the internet reorients an ordinary activity and an abstract account of the technical structure of the internet. Section 2 develops this naïve account in a similar two-pronged movement: considering the internet as a externalized memory through Stiegler's notion of epi-phylio-genetic memory and understanding its inner dynamics through Simondon's theory of technical objects and their genesis. These two developments will be interrupted by the methodological problems generated by this kind of empirico-philosophical project. The ensuing sections deal with the internet's temporality through a chiastic structure. Section 3 traces Stiegler's own treatment of radio and television broadcasting systems from the phenomenological concepts of tertirary retention and temporal objects to the topology of these technologies. Section 4 traces this development in reverse from the topology of the internet, ending up at the internet considered as a hyper-textual temporal quasi-object. Section 5 works out the way in which this hyper-textual memory opens up the world to consciousness.
+
+
+## §1 Cyber-experience and the architecture of cyberspace
+
+
+### §1.1 Cyber-Experience -- a phenomenological account^[This section is copied from revision 2 as is]
+
+::: draftnote
+Should I change this to be about orientation running, to have a subtly funny comparison to the philosophical concept of orientation?
+:::
+
+
+::: draftnote
+_What I need to cover:_ Give one concrete example of what I am getting at.
+
+_What I need to introduce:_
+1. The need for computational nodes and the routing between them (concrete network)
+2. A sense of the flow of data through the network (which hopefully can be reused)
+3. **Most important:** the way the internet orients us and allows us to create a meaning (dual sense of "sens")
+:::
+
+One hand on the brick wall, my weight on my left foot, and my right leg swinging from high up front to far out back. I repeat the motion of the other side before I press a button on a device on my wrist, a beep is heard, and I set off. I am going for a run. This activity is guided by a multitude of reasons and goals: modern science has much to tell me about the health benefits of cardio-vascular exercise, from a social perspective it gives me a sense of community and an arena for competition, and on a phenomenal perspective it allows me to experience my body and the world in a particular modality. These perspectives congeal together into what running _means_ for me. Through this meaning I can _orient_ myself within the world of running, allowing me to choose how I pursue it.^[Add reflection about this being the dual meaning of _sens_ in French] Common to the multitude of goals and reasons that go into orienting me within this world is that little device on my wrist, whose beep signals that my run has _really_ begun.
+
+Throughout my run, the device on my wrist continuously translates my exertion into data: heart rate, heart rate variability, step frequency, geographic location, altitude, speed. This data is processed locally, giving me real time feedback on my movement through the landscape and the way this movement affects my body -- my heart rate reads 156, a physiometric figure that correlates with but does not replace the feeling of the hill being steep. However, this translation of bodily experience does not remain between me and my device. The aggregated data is transmitted through the internet to other computational nodes, where it is further processed and disseminated. Before long, my solitary run on the trail has taken on, if not a constantly social character, at least a para-social one -- showing up as a notification on a friend's phone, an entry in a shared social feed, or as a data point feeding into commercial algorithms that will in turn reshape what the internet offers me in the future.
+
+The health, social, and phenomenal contexts outlined above oriented people's _sense_ of what running meant long before these internet-connected computational devices. However, these devices have transformed how this orienting takes place to such an extent that one cannot run without taking a stance on them. They re-orient the meaning of running for health by giving detailed physiological information and forecasts -- I no longer merely feel my level of exertion, I feel the exertion of exercise in heart rate zone 2. They re-orient the social dimension by opening up a (para-)social sphere of competition and sharing through which my physical isolation on the trail is augmented into a quasi-social event. And they re-orient the phenomenal experience of running by letting me interpret what I feel through data generated not only by my own activity, but by other runners across the network. Thus, the device on my wrist, and its integration into the global internet, _re-orients_ me within what it means to "go for a run".
+
+::: draftnote
+_Three lose points in this subsection:_
+ 1. A brief generalization beyond running (2-3 sentences showing this pattern isn't unique to fitness tracking)
+2. An explicit definition of orientation as a concept (the dual sens point currently lives in a footnote placeholder)
+3. A forward-pointing transition to §1.2
+:::
+
+
+
+
+### §1.2 Cyber-architectonics: protocols and the singular network
+
+
+## §2 Technics as memory^[This title needs to be more specific]
+
+
+#### Introducing section
+
+
+### §2.1 The deferal through three types of memory -- différance as iterability
+
+
+### §2.2 The internet as a _philosophical_ problem
+
+
+### §2.3 Concretion and the technical system: Simondon on the internet
+
+
+## §3 Broadcast Mnemo-technologies
+
+
+### §3.1 Audio-visual mnemo-technics: temporal objects and the concept of tertiary memory
+
+
+### §3.2 The paradigm of live audio-visual broadcasting: manufactured now
+
+
+### §3.3 Synchronic tendencies: the one-to-many topology of broadcasting
+
+
+## §4 Internet as temporal object: distributed recursivity
+
+
+### §4.1 Internet topology (mirror §3.3)
+
+
+### §4.2 Internet as hyper-textuality (mirror §3.2)
+
+
+### §4.3 Internet as temporal object (mirror §3.1)
+
+
+## §5 Hyper-textual iterability: the epi-phylio-genetic play of the internet
+
+
+## §6. Conclusion

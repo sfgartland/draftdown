@@ -26,6 +26,11 @@ description: "Entity file for Emanuele Caminada, philosopher specializing in phe
 - [[sources/@Caminada-2026-decoloniality-and-phenomenology.md|Decoloniality and Phenomenology]] (2026-03-25) | #status/attended
   > literature:
 
+### mentioned_thinkers:
+
+- [[sources/@Caminada-2026-institutional-building-and-genocide.md|Institutional Building and Genocide]] (2026-05-06) | #status/attended
+  > Main reading: Bojanić. In-statuere. Figures of Institutional Building (Chapt. II. 2 Originary Institutionalization; Chapt. IV.3 The institution of group(s) and genocidal acts). Suggested readings: Lemkin, Raphael. Axis Rule in Occupied Europe. 1944. (Chapter on Genocide); Adorno, Theodor. Der Paragraph. (Anhang Minima Moralia); Adorno, Theodor. Erziehung nach Auschwitz.
+
 ### mentioned_thinkers:, Emanuele Caminada, Maurice Merleau-Ponty, Souleymane Bachir Diagne, Claude Lévi-Strauss, Ferdinand de Saussure, Jacques Derrida, Philippe Descola, Ernst Cassirer, Max Weber, John Searle, Émile Durkheim, Marcel Mauss, Herbert Spencer
 
 - [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (2026-03-11)

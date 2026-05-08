@@ -1,10 +1,10 @@
 import subprocess
 import os
-import sys
 import re
 import argparse
 import tempfile
-from datetime import datetime
+import zipfile
+import shutil
 
 def run_command(command, capture_output=True):
     try:
@@ -32,7 +32,7 @@ def get_git_history(file_path):
     log_output = run_command(log_cmd)
     
     # Fallback for uncommitted rename to preserve history before commit
-    if not log_output and file_path == 'repaper-working-draft.md':
+    if not log_output and file_path == 'working-draft-repaper.md':
         log_cmd = f'git log --follow --name-only --format="COMMIT|%h|%p|%ai|%s" -- repaper-first-draft.md'
         log_output = run_command(log_cmd)
 
@@ -264,9 +264,59 @@ def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes):
     tmp.close()
     return tmp.name, tmp.name
 
+def fix_docx_toc(docx_path):
+    """Patch a docx so Word auto-updates fields (TOC) on open."""
+    tmp_dir = docx_path + '_tmp'
+    with zipfile.ZipFile(docx_path, 'r') as z:
+        z.extractall(tmp_dir)
+
+    settings_path = os.path.join(tmp_dir, 'word', 'settings.xml')
+    with open(settings_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    # Add updateFields setting if not already present
+    if 'updateFields' not in content:
+        content = content.replace(
+            '</w:settings>',
+            '  <w:updateFields w:val="true"/>\n</w:settings>'
+        )
+        with open(settings_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+    # Repack the docx
+    with zipfile.ZipFile(docx_path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for root, _dirs, files in os.walk(tmp_dir):
+            for file in files:
+                file_path = os.path.join(root, file)
+                arcname = os.path.relpath(file_path, tmp_dir)
+                z.write(file_path, arcname)
+
+    shutil.rmtree(tmp_dir)
+
+
+def generate_docx_history(history):
+    """Generate a markdown string with revision history table for docx output."""
+    lines = [
+        '',
+        '# Revision History {.unnumbered}',
+        '',
+        '| Date | Time | Message | Words | +/- | Hash |',
+        '|------|------|---------|------:|-----|------|',
+    ]
+    for entry in history:
+        msg = entry['message']
+        lines.append(
+            f"| {entry['date']} | {entry['time']} | {msg} "
+            f"| {entry['word_count']} | +{entry['added']} -{entry['removed']} "
+            f"| `{entry['hash']}` |"
+        )
+    lines.append('')
+    return '\n'.join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description='Generate a PDF draft from repaper-working-draft.md with git revision history.'
+        description='Generate a PDF or DOCX draft from working-draft-repaper.md with git revision history.'
     )
     parser.add_argument(
         '--no-draftnotes', action='store_true',
@@ -276,10 +326,28 @@ def main():
         '--no-inlinenotes', action='store_true',
         help='Remove ^[...] inline footnotes from the output'
     )
+    parser.add_argument(
+        '--format', choices=['pdf', 'docx'], default='pdf',
+        help='Output format (default: pdf)'
+    )
+    parser.add_argument(
+        '--no-history', action='store_true',
+        help='Omit the revision history from the output'
+    )
+    parser.add_argument(
+        '--clean', action='store_true',
+        help='Clean output: activates --no-draftnotes, --no-inlinenotes, and --no-history'
+    )
     args = parser.parse_args()
 
-    target_file = 'repaper-working-draft.md'
+    if args.clean:
+        args.no_draftnotes = True
+        args.no_inlinenotes = True
+        args.no_history = True
+
+    target_file = 'working-draft-repaper.md'
     template_file = 'template_repaper-draft1.tex'
+    reference_doc = 'reference_repaper.docx'
 
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
@@ -287,13 +355,6 @@ def main():
 
     print("Gathering git history...")
     history = get_git_history(target_file)
-
-    if not history:
-        print("No git history found for this file.")
-        with open('git-history.tex', 'w') as f:
-            f.write("\\newpage\\section*{Commit History}\nNo history found.")
-    else:
-        generate_tex_history(history)
 
     if history:
         if history[0]['hash'] == 'Working Copy':
@@ -305,7 +366,6 @@ def main():
         else:
             latest_hash = history[0]['hash']
 
-        # Use the already formatted date and time from history
         last_edited = f"{history[0]['date']} {history[0]['time']}"
     else:
         latest_hash = "no-git"
@@ -320,51 +380,102 @@ def main():
     suffix = '-' + '-'.join(suffix_parts) if suffix_parts else ''
 
     created_date = get_created_date(target_file)
-    output_pdf = f"repaper-{latest_hash}{suffix}.pdf"
 
     # Preprocess markdown if needed
     pandoc_input, tmp_file = preprocess_markdown(
         target_file, args.no_draftnotes, args.no_inlinenotes
     )
 
-    # Compile frontmatter.md to frontmatter.tex if it exists
-    frontmatter_file = 'frontmatter.md'
-    frontmatter_tex = 'frontmatter.tex'
-    if os.path.exists(frontmatter_file):
-        print("Compiling frontmatter.md...")
-        run_command(f'pandoc "{frontmatter_file}" -o "{frontmatter_tex}"', capture_output=False)
+    if args.format == 'docx':
+        output_docx = f"repaper-{latest_hash}{suffix}.docx"
+        print(f"Generating {output_docx}...")
 
-    print(f"Generating {output_pdf}...")
+        # For docx, append revision history to the markdown input
+        docx_input = pandoc_input
+        docx_tmp = None
+        if history and not args.no_history:
+            history_md = generate_docx_history(history)
+            with open(pandoc_input, 'r', encoding='utf-8') as f:
+                content = f.read()
+            docx_tmp = tempfile.NamedTemporaryFile(
+                mode='w', suffix='.md', dir='.', delete=False, encoding='utf-8'
+            )
+            docx_tmp.write(content + '\n' + history_md)
+            docx_tmp.close()
+            docx_input = docx_tmp.name
 
-    # Stage 1: pandoc → .tex (with --biblatex so citations pass through to biber)
-    tex_output = output_pdf.replace('.pdf', '.tex')
-    pandoc_cmd = (
-        f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
-        f'--biblatex '
-        f'--lua-filter="div-to-env.lua" '
-        f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
-    )
-    run_command(pandoc_cmd, capture_output=False)
+        pandoc_cmd = (
+            f'pandoc "{docx_input}" -o "{output_docx}" '
+            f'--lua-filter="div-to-env.lua" '
+            f'--citeproc --bibliography="repaper-bibliography.bib" '
+            f'--csl=apa.csl '
+            f'--toc '
+        )
+        if os.path.exists(reference_doc):
+            pandoc_cmd += f'--reference-doc="{reference_doc}" '
 
-    # Stage 2: latexmk → PDF (handles pdflatex + biber passes automatically)
-    latexmk_cmd = f'latexmk -pdf -interaction=nonstopmode "{tex_output}"'
-    run_command(latexmk_cmd, capture_output=False)
+        run_command(pandoc_cmd, capture_output=False)
 
-    # Cleanup
-    if tmp_file and os.path.exists(tmp_file):
-        os.remove(tmp_file)
-    if os.path.exists('git-history.tex'):
-        os.remove('git-history.tex')
-    if os.path.exists(frontmatter_tex):
-        os.remove(frontmatter_tex)
-    # Clean latexmk auxiliary files
-    for ext in ['.aux', '.bbl', '.bcf', '.blg', '.fdb_latexmk', '.fls', '.log', '.out', '.run.xml', '.toc']:
-        aux_file = output_pdf.replace('.pdf', ext)
-        if os.path.exists(aux_file):
-            os.remove(aux_file)
-    # Remove intermediate .tex
-    if os.path.exists(tex_output):
-        os.remove(tex_output)
+        # Set Word to update fields (including TOC) on open
+        fix_docx_toc(output_docx)
+
+        # Cleanup
+        if tmp_file and os.path.exists(tmp_file):
+            os.remove(tmp_file)
+        if docx_tmp and os.path.exists(docx_tmp.name):
+            os.remove(docx_tmp.name)
+
+    else:
+        output_pdf = f"repaper-{latest_hash}{suffix}.pdf"
+
+        if args.no_history:
+            # Write empty file so \IfFileExists in template finds nothing meaningful
+            with open('git-history.tex', 'w') as f:
+                f.write('')
+        elif not history:
+            with open('git-history.tex', 'w') as f:
+                f.write("\\newpage\\section*{Commit History}\nNo history found.")
+        else:
+            generate_tex_history(history)
+
+        # Compile frontmatter.md to frontmatter.tex if it exists
+        frontmatter_file = 'frontmatter.md'
+        frontmatter_tex = 'frontmatter.tex'
+        if os.path.exists(frontmatter_file):
+            print("Compiling frontmatter.md...")
+            run_command(f'pandoc "{frontmatter_file}" -o "{frontmatter_tex}"', capture_output=False)
+
+        print(f"Generating {output_pdf}...")
+
+        # Stage 1: pandoc → .tex (with --biblatex so citations pass through to biber)
+        tex_output = output_pdf.replace('.pdf', '.tex')
+        pandoc_cmd = (
+            f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
+            f'--biblatex '
+            f'--lua-filter="div-to-env.lua" '
+            f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
+        )
+        run_command(pandoc_cmd, capture_output=False)
+
+        # Stage 2: latexmk → PDF (handles pdflatex + biber passes automatically)
+        latexmk_cmd = f'latexmk -pdf -interaction=nonstopmode "{tex_output}"'
+        run_command(latexmk_cmd, capture_output=False)
+
+        # Cleanup
+        if tmp_file and os.path.exists(tmp_file):
+            os.remove(tmp_file)
+        if os.path.exists('git-history.tex'):
+            os.remove('git-history.tex')
+        if os.path.exists(frontmatter_tex):
+            os.remove(frontmatter_tex)
+        # Clean latexmk auxiliary files
+        for ext in ['.aux', '.bbl', '.bcf', '.blg', '.fdb_latexmk', '.fls', '.log', '.out', '.run.xml', '.toc']:
+            aux_file = output_pdf.replace('.pdf', ext)
+            if os.path.exists(aux_file):
+                os.remove(aux_file)
+        # Remove intermediate .tex
+        if os.path.exists(tex_output):
+            os.remove(tex_output)
 
     print("Done!")
 

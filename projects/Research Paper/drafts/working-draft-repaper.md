@@ -165,7 +165,7 @@ Experience is not only externalized into the technical object, but externalized 
 
 
 
-[^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring. Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework. Similarly to how rudimentary language use, social institutions, and tool use among animals would.
+[^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring.^[Add citation] Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework. Similarly to how rudimentary language use, social institutions, and tool use among animals would.
 
 
 

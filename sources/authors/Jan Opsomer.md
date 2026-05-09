@@ -36,6 +36,8 @@ description: "Entity file for Jan Opsomer. (gen. by Gemini)"
 
 ### mentioned_thinkers:
 
+- [[sources/@Opsomer-2026-de-anima-iii-4-5.md|De Anima III.4-5]] (2026-05-08) | #status/attended
+  > Readings: DA III.4-5
 - [[sources/@Opsomer-2026-de-anima-ii-6-9.md|De Anima II.6-9]] (2026-04-03) | #status/attended
 <!--_end-->
 

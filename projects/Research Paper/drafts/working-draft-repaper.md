@@ -189,106 +189,39 @@ We have already seen how the TCP/IP protocol stack allows for the organized modu
 The deferral between the who and the what is equally the deferral between the transcendental and the empirical. The technical object is the meeting point of the empirical and the transcendental of the epiphyliogenetic consciousness. But this meeting does not entail a collapse of the empirico-transcendental distinction. Rather, the technical object is itself what has allowed for the distinction to be made. As the reflective mirror of consciousness, the technical object enables consciousness to ask the question of how its "who" differs from the empirical "what". Thus the empirical defers its meaning to the transcendental, and the transcendental equally defers itself to the empirical. By making their meeting point one of deferral, Stiegler retains the possibility of a philosophical analysis of technology. However, it requires an analysis that takes a great deal of care in analyzing the technical consciousness. The structure of consciousness cannot be grasped without an account of the organized inorganic matter through which it experiences the world. But equally, these structures cannot be reduced to this technical matter.
 
 
+[^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring.<!--^[Add citation]--> Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework. Similarly to how rudimentary language use, social institutions, and tool use among animals would.
+
+
+
 ::: draftnote
 
 **Drafting material:**
-
- An anlysis of TCP/IP protocols gives us an account of the abstract structure through which the internet can retain experience, but it cannot itself explain how this system of organized matter retains the who and re-constitute it. As Stiegler argues:
 
 > "Epipylogenesis, a recapitulating, dynamic, and morphogenetic (phylo-genetic) accumulation of individual experience (epi), designates the appearance of a new relation between the organism and its environment, which is also _a new state of matter_." [@tt1, p. 177, my emphasis]
 
 Just as organic matter is a state of matter requiring its own science: biology, Stiegler follows Simondon in arguing that technical matter requires its own mode of explanation.
 
 
-A new mode of differing through which the 
-
-
-In the preceeding account of the TCP/IP protocol stack, we have seen how 
-
-
 However, we should be careful to not lean to heavily into the associations of a layering of genesis inherent in the metaphors of "sedimentation" and "successive"; epiphyliogenesis is also a genesis of a new way of our own history to appear to ourselves. 
 :::
 
-::: draftnote
-Where should I go from here? I want to continue with some methodological reflections, starting with the idea of complicating the notion of layering and history which I think can open to the problems of phenomenology and Derridian methodology. Also the more general idea of mutual reflection here can help me argue for the need for a phenomenolgoical approach agumented by an engagement with the materiality of the technology. However, I also need to consider if I have a strong enough conclusion here yet about the internet as epiphyliogenetic memory and co-constitution, or if I need to expand that somewhat. Then I also need to move the argument towards the Simondonian section, which I think the materiality part could do, e.g. if I end my methodological reflections on it.
-
-Another question is if this section deals extensively enough with the internet, or if I need to change the balance somewhat?
-:::
-
-
-
-
-
-[^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring.<!--^[Add citation]--> Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework. Similarly to how rudimentary language use, social institutions, and tool use among animals would.
 
 ::: draftnote
 Should I have a discussion of flat ontology, or the arbritrariness of layered conceptions of digital technology. Technology is already constantly augmenting, which means we cannot really defend a clear tier system for it.
 :::
 
-
-
-<!-- Copied reference section start-->
-<!--As a second degree différance, Stiegler conceives of human*ity* as the inscription of life into a system of differing and deferral which survives the authoring organism. Through this externalization, the human gains the capacity to encounter itself in the form of otherness, and as such reflect upon itself [@tt1, p. 141-2]^[Seems quotable]. In this manner, the human can augment its own liveliness; and without escaping nature, determine itself; it can become free.
-
-Crucially, Stiegler's argument relies on a co-determination between the tool and its user. That is, it is neither the user who creates the tool, nor the tool which creates the user [@tt1, pp. 177-178]^[Also very quotable]. The human appears through the reflective relation that the who forms with the what.^[This needs to be integrated properly!]
-
-Importantly, singular technical objects -- like the flint-knapped spear -- do not constitute epiphyliogenetic memory on their own, but constitute such a memory as part of a _technical system_; a concept Stiegler imports from Simondon's theory of technical development [@tt1, p. 174]. Nature differs and defers from itself in the organs of the organism, and life differs and defers from itself through the components of the technical system. Simondon himself developed a sophisticated theory of these inorganic systems, describing both their inner dynamics and the mechanisms of their evolution over time. Crucially, Simondon offers an account of technical development which does not rely on human intentions as the guiding force in their development. Rather, he conceives of technical objects and systems as driven by their own inner dynamics and developmental tendencies. Thus, in relation to consciousness, these technological systems can be cast as a form of memory, but that does not mean that they are exhausted by their relation to consciousness. To understand their functioning as memory, we must also understand these inner dynamics. ^[Find some Simondon quotes for this section?]-->
-<!-- copied reference section end-->
-
-
 ::: draftnote
 _Quotes for this section (from TT1 Part I, pp. 134--179):_
-
-**Life as the differance of phusis:**
-- "culture as nature different and deferred, differing-deferring; all the others of _phusis_---_tekhne, nomos, thesis_, society, freedom, history, mind, etc.---as _phusis_ different and deferred, or as phusis differing and deferring. _Phusis in differance._" (p. 139, citing Derrida 1982, 17)
-- "there is time from the moment there is life [...] 'the trace is the differance that opens appearing and signification (articulating) the living onto the non-living in general, (which is) the origin of all repetition'" (p. 139, citing Derrida 1974, 65)
-
-**Genetic memory as past never lived:**
-- "What Heidegger calls the already there, constitutive of the temporality of Dasein, is this past that I never lived but that is nevertheless my past, without which I never would have had any past of my own." (p. 140)
-- "a past that was never present gives rise to a present linking onto no past present" (p. 138)
-
-**Genetic memory as writing (the _gramme_):**
-- "The _gramme_ structures all levels of the living and beyond, the pursuit of life by means other than life, 'since "genetic inscription"' . . . up to the passage beyond alphabetic writing to the orders of the _logos_ and of a certain _Homo sapiens._" (p. 137)
-- "It is an emergence that makes the _gramme_ appear _as such_ (that is to say according to a new structure of nonpresence) and undoubtedly makes possible _the emergence of the systems of writing in the narrow sense._" (p. 137, citing Derrida 1974, 84)
-
-**Genetic memory indifferent to individual experience:**
-- "the programme cannot receive lessons from experience" (p. 140, citing Jacob 1974, 11)
-- "In nonartificial life, nontechnical, nonarticulated by the differance of differance, all summation of epigenetic events is lost for specific memory with the loss of the individual who was their support." (p. 177)
-
-**Epigenetic memory dies with individual:**
-- "In nonartificial life [...] all summation of epigenetic events is lost for specific memory with the loss of the individual who was their support. In the case at hand, life conserves and accumulates these events." (p. 177)
-- "An individual memory is then constituted, registering past 'experience' (the adaptation of the individual), overdetermined by the nonspecific [unrelated to species] hereditary genetic capital" (p. 170)
-
-**Exteriorization and epiphylogenetic memory:**
-- "Flint is the first reflective memory, the first mirror." (p. 142)
-- "the vector of epiphylogenetics, at the dawn of hominization, is flint. The process of corticalization is achieved as a process of reflection upon this conservation of experience, upon this constitution of the past that the flint is _qua_ the registering of what has come to pass" (p. 175)
-- "what we shall name the _epiphylogenesis_ of man, meaning the conservation, accumulation, and sedimentation of successive epigeneses, mutually articulated." (p. 140)
-- "Epipylogenesis, a recapitulating, dynamic, and morphogenetic (_phylo-genetic_) accumulation of individual experience (_epi_), designates the appearance of a new relation between the organism and its environment, which is also a new state of matter." (p. 177)
-
-**The tool as iterable; repetition and difference:**
-- "_the memory of the stereotype kept, if not in the material trace of the stereotype in which the preexisting tool itself consists, repeated, duplicated by its 'maker' and guiding the latter much more than being guided by him or her?_" (p. 158)
-- "the tool is preserved to be used on later occasions. The same is true of the difference between signal and word, the permanence of a concept being comparable to that of a tool although its nature is not the same." (p. 166, citing Leroi-Gourhan 1993, 114)
-
-**Human as differance of differance:**
-- "if the central concept is in fact that of epiphylogenetic memory [...] it does not seem to us to have any equivalent in grammatological deconstructions. [...] Without such a concept, it seems to us impossible to specify the differance [...] or to say what the human is or is not." (p. 178)
-- "The rupture is the passage from a genetic differance to a nongenetic differance, a '_phusis_ differing and deferring.'" (p. 175)
-
-**Humanity as second-degree differance; self-reflection through exteriorization:**
-- "The paradox is to have to speak of an exteriorization without a preceding interior: the interior is constituted in exteriorization." (p. 141)
-- "Interior and exterior are the same thing, the inside is the outside, since man (the interior) is essentially defined by the tool (the exterior)." (p. 142)
-
-**Co-determination of who and what:**
-- "The relation binding the 'who' and the 'what' is invention." (p. 134)
-- "Differance is neither the _who_ nor the _what_, but their co-possibility, the movement of their mutual coming-to-be, of their coming into convention. The _who_ is nothing without the _what_, and conversely." (p. 141)
-- "It is in this sense that the _what_ invents the _who_ just as much as it is invented by it." (p. 177)
-- "differance---this double movement, this intersection of reflection, this reflecting whereby the _who_ and the _what_ are constituted as the _twin faces of the same phenomenon._" (p. 178)
-
 **Transition to technical system:**
 - "It is the _inorganic organization of memory_ that constitutes the essential element, the first coup, engendering all the others and being transformed in transforming all the others in its wake." (p. 174)
 :::
 
 
-### §2.2 The internet as a _philosophical_ problem
+### §2.2 The method of epiphyliogenetic analysis
+
+
+
+
 
 ::: draftnote
 _Quotes for this section (from TT1):_

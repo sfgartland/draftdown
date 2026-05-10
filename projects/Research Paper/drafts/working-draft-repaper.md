@@ -8,6 +8,23 @@ tags: ["#ReMA/research-paper/draft"]
 author: "Severin Gartland"
 ---
 
+::: draftnote
+**Revision note: toning down "flowery" writing.**
+The draft has an unevenly literary register -- the exegetical and technical sections are fine, but at structurally prominent moments the prose shifts into a more performative mode. Specific places to revise:
+
+1. **§0 opening scene** ("Sitting in a busy café..."): The defamiliarized coffee cup ("hard ceramic cups filled with hot liquids") reads as literary embellishment. Shorten and make the scene more purposeful.
+2. **§1.1 opening** ("One hand on the brick wall, my weight on my left foot..."): Opens closer to creative nonfiction than to a thesis. Trim to get to the philosophical point faster.
+3. **§1.2 closing one-liner** ("All made possible by the new physics of cyberspace."): Dramatic short sentence used for rhetorical effect rather than argument. Fold into a full sentence or cut.
+4. **§2.1 "The inventive animal breaks free from its world."**: Same issue -- punchy declarative that gestures rather than argues.
+5. **§2.1 "The internet is an articulation of _life_."**: Same.
+6. **§2.1 "phantasies of humanities release from the prison of embodiment"**: Melodramatic for the point being made (just: the internet isn't a separate reality). Rephrase plainly.
+7. **§1.1 "my solitude on the trail is augmented into a quasi-social event"**: Ornate phrasing for a simple observation.
+8. **§1.2 "rendering the cybernetic correlate of physical space traversable at the speed of light"**: Technically defensible but dramatic.
+9. **§2.1 closing** ("We find ourselves through the internet, but we cannot comprehend..."): The chiastic mirroring calls attention to itself as prose.
+
+General pattern: the philosophical vocabulary and sentence structure are appropriate. The issue is isolated to scene-setting openings, dramatic one-liners, and a few phrasings that reach for effect over precision.
+:::
+
 ## §0 Introduction
 
 Sitting in a busy café you overhear someone saying: "the internet opens up _a_ world of its own to us." A seemingly unremarkable statement. We have all, I assume, experienced how easily one can lose oneself in cyberspace, browsing this apparently endless digital _counterpart_ to our "real" world made of flesh, bones, and hard ceramic cups filled with hot liquids. It would be equally unremarkable if the speaker followed up by saying: "It has fundamentally changed how I live." These two realities -- one cybernetic, one physical -- appear as irreducibly separate, but nonetheless we are incapable of imagining one without the other. The cyberspace would mean nothing to us without the goals and desires of our embodied lives, but in the absence of the internet we would equally have to reconsider our embodied lives. The internet opens up a new space -- cyberspace -- where things can appear as meaningful to us. But this space is equally tied up with our access to the past and the projections of goals and desires into the future which makes it possible for meaning to appear in the first place. We could talk about a cybertime, a temporal manifold that similarly to cyberspace opens up through our internet-connected devices.
@@ -163,25 +180,55 @@ The inventive animal breaks free from its world. When early hominids invented th
 
 > "The vector of epiphylogenetics, at the dawn of hominization, is flint. The process of corticalization is achieved as a process of reflection upon this conservation of experience, upon this constitution of the past that the flint is _qua_ the registering of what has come to pass." [@tt1, p. 175]
 
-Experience is not only externalized into the technical object, but externalized in a manner where this experience can be repeated, and in its repetition produce difference. Namely, it is _iterable_.
+Experience is externalized into the technical object by _organizing inorganic matter_. As such, the technical object is not tied to the organic unity of the individual, and as such can be freely repeated in new context, and in its repetition produce difference. Namely, it is _iterable_. The technical object can be exchanges and prove its utility in new tasks at a different place and time. The spear maker shapes the tip and its handle to be well balanced in its hands. Although the spear might bear the ideosyncratic marks of its creator, it is primarily an augmentation of the life of the indvidiual as encoded in its genetic memory. That is, of the life of the individual as an instantiation of its species. If they so desired, the archeologists could put down their notebooks, fashion a stick, fasten the flint-tip, and go for a hunt. Thus, the technical object is a differing and deferal of the original différance of nature in genetic memory; it is the différance of différance [@tt1, p. 177-8]. It is the capacity for the individual to re-inscribe itself in the memory of its species, and in it re-articulate the meaningfulness of the species as genetically determined.
+
+The epiphyliogenesis of man is "the conservation, accumulation, and sedimentation of successive epigeneses, mutually articulated." [@tt1, p. 144] The internet has dominated this successive epigenetic sedimentation over the last 35 years. The internet as epihyliogenetic memory is not the substrate which will realize phantasies of humanities release from the prison of embodiment or the opening up of an alternative reality. The internet is an articulation of _life_. It is the deferal of embodied desires into new forms of realization and the differing of our embodiment into digital aparatuses. But it is also the articulation of such a life that has already always been articulated by technics. The internet articulates a life already articulated by the *tele*vision and *tele*phone. Similarly to how the flint tipped spear probably already articulated a life already articulated by the sharpened stick. We can never trace the history of epiphyliogenesis back to a point of _bare_ human _life_ because the human _who_ is constituted through its tool, its _what_: this double movement, this intersection of reflection, "this reflecting whereby the who and the what are constituted as the twin faces of the same phenomenon." [@tt1, p. 178] In short, the human does not preceed its tools, nor the tool its human; the human defers its meaning in time by spacing itself out in its tools, which in turn remains mere organized but inert inorganic matter in the absence of its human employer. We find ourselves through the internet, but we cannot comprehend the reflective properties of this technology without seeing how we reflect the internet back to itself.
+
+We have already seen how the TCP/IP protocol stack allows for the organized modulation of electromagnetic radiation in manner that constitutes a new form of cybernenetic spacing: cyberspace. The spacing through which the who finds itself has become the cybernetically articulated addressable space of the internet, where each point is accessible at the speed of light through the decentralized routing of content-agnostic packets. Like a funhouse mirror, the internet re-arranges the reflection of the who. However, cyberspace does not merely distort some true image of the subject and its spatiality. If we ask the question of "who?" we are again defered to the "what". The pre-cybernetical space was equally articulated through technology, through a specific organization of inorganic matter. The technical object is the condition of possibility for (human) experience. It is in this sense that Stiegler claims that "epiphylogenesis is a transcendental concept." [@tt1, p. 243] The empirical modulation of electromagnetic signals that make up the internet is _a_ transcendental condition of experience.
+
+The deferal between the who and the what is equally the deferal between the transcendental and the empirical. The technical object is the meeting point of the empirical and the transcendental of the epiphyliogenetic consciousness. But this meeting does not entail a collapse of the emprico-transcendental distinction. Rather, the technical object is itself what has allowed for the distinction to be made. As the reflective mirror of consciousness, the technical object enables consciousness to ask the question of how its "who" differs from the empirical "what". Thus the empirical defers its meaning to the transcendental, and the transcendental equally defers itself to the empirical. By making their meeting point one of deferal, Stiegler retains the possibility of a philosophical analysis of technology. However, it requires an analysis that takes a great deal of care in analyzing the technical consciousness. The structure of consciousness cannot be grasped without an account the organized inorganic matter through which it experiences the world. But equally, these structures cannot be reduced to this technical matter.
+
+
+::: draftnote
+
+**Drafting material:**
+
+ An anlysis of TCP/IP protocols gives us an account of the abstract structure through which the internet can retain experience, but it cannot itself explain how this system of organized matter retains the who and re-constitute it. As Stiegler argues:
+
+> "Epipylogenesis, a recapitulating, dynamic, and morphogenetic (phylo-genetic) accumulation of individual experience (epi), designates the appearance of a new relation between the organism and its environment, which is also _a new state of matter_." [@tt1, p. 177, my emphasis]
+
+Just as organic matter is a state of matter requiring its own science: biology, Stiegler follows Simondon in arguing that technical matter requires its own mode of explanation.
+
+
+A new mode of differing through which the 
+
+
+In the preceeding account of the TCP/IP protocol stack, we have seen how 
+
+
+However, we should be careful to not lean to heavily into the associations of a layering of genesis inherent in the metaphors of "sedimentation" and "successive"; epiphyliogenesis is also a genesis of a new way of our own history to appear to ourselves. 
+:::
+
+::: draftnote
+Where should I go from here? I want to continue with some methodological reflections, starting with the idea of complicating the notion of layering and history which I think can open to the problems of phenomenology and Derridian methodology. Also the more general idea of mutual reflection here can help me argue for the need for a phenomenolgoical approach agumented by an engagement with the materiality of the technology. However, I also need to consider if I have a strong enough conclusion here yet about the internet as epiphyliogenetic memory and co-constitution, or if I need to expand that somewhat. Then I also need to move the argument towards the Simondonian section, which I think the materiality part could do, e.g. if I end my methodological reflections on it.
+
+Another question is if this section deals extensively enough with the internet, or if I need to change the balance somewhat?
+:::
+
+
 
 
 
 [^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring.<!--^[Add citation]--> Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework. Similarly to how rudimentary language use, social institutions, and tool use among animals would.
 
-
+::: draftnote
+Should I have a discussion of flat ontology, or the arbritrariness of layered conceptions of digital technology. Technology is already constantly augmenting, which means we cannot really defend a clear tier system for it.
+:::
 
 
 
 <!-- Copied reference section start-->
-
-<!-- With the capacity to externalize its experience, the organism no longer remains trapped within its world. An early example of such externalization in the history of life is the knapping of flint into spear-tips. In knapping the flint, early hominid consciousness inscribed what it had learned through experience into an inorganic material substrate that could survive the hominid's own organic disintegration in death [@tt1, p. 178 (cf. 142??)].^[Emphasis the organic/inorganic split here?] Stiegler [-@tt1, p. 177] names this _technical_ form of memory epi-_phylio_-genetic memory: memories added upon (epi) the _species_ (phylio) genetic memory and which thus survives the individual who created it.^[Add footnote about relation to Hegel and the sublation of nature being spirit here?]^[I could also need a justification of why this type of memory captures that we mean by technology] ^[I like the "new state of matter" formulation on p. 177, it gives a motivation to the Simondonian line of inquiry]
-
-^[Split review]
-
-When the first tool using hominids went hunting with knapped flint-tipped spears, their experience of hunting was shaped by the specific features of its hunting implement; the shape, weight, and sharpness of the knapped flint-tip and the handle to which it was attached all affected the way in which one conformed one's body when approaching the prey. Importantly, the hunter need not himself have been the creator of the spear. However, in using the spear, the hunter is repeating previous experiences of hunting which have shaped the design of the spear; and perhaps uses the spear in new ways not thought of by its designer [@tt1, p. 158]. In this sense, the spear allows for repetition of the experience of hunting which allows for the creation of difference.^[Rephrasing needed] In other words, it is _iterable_ in the Derridean sense described above, and as such it allows for the establishment of a system of _differing_ and _deferral_. In its pursuit of organic ends by inorganic means, the hominid has set the initial différance of nature, life, into play in a secondary system of _différance_; and thereby become human. The human is the _différance of différance_ [@tt1, p. 175,178]^[Also, this definitely requires a quote].
-
-As a second degree différance, Stiegler conceives of human*ity* as the inscription of life into a system of differing and deferral which survives the authoring organism. Through this externalization, the human gains the capacity to encounter itself in the form of otherness, and as such reflect upon itself [@tt1, p. 141-2]^[Seems quotable]. In this manner, the human can augment its own liveliness; and without escaping nature, determine itself; it can become free.
+<!--As a second degree différance, Stiegler conceives of human*ity* as the inscription of life into a system of differing and deferral which survives the authoring organism. Through this externalization, the human gains the capacity to encounter itself in the form of otherness, and as such reflect upon itself [@tt1, p. 141-2]^[Seems quotable]. In this manner, the human can augment its own liveliness; and without escaping nature, determine itself; it can become free.
 
 Crucially, Stiegler's argument relies on a co-determination between the tool and its user. That is, it is neither the user who creates the tool, nor the tool which creates the user [@tt1, pp. 177-178]^[Also very quotable]. The human appears through the reflective relation that the who forms with the what.^[This needs to be integrated properly!]
 

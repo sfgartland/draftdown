@@ -40,6 +40,10 @@ _What I need to introduce:_
 3. **Most important:** the way the internet orients us and allows us to create a meaning (dual sense of "sens")
 :::
 
+::: keepnote
+I plan to rewrite this section with a more "internet" native example. As it stands I think the sensors andprocessig of the smartwatch is too foregrounded. However, I would still remain commited to opening up with a phenomenological description of the internet.
+:::
+
 One hand on the brick wall, I stretch, then press a button on the device on my wrist. A beep is heard, and I set off. I am going for a run. A multitude of phenomena help me orient myself in this activity: modern science has much to tell me about the health benefits of cardio-vascular exercise, from a social perspective it gives me a sense of community and an arena for competition, and from a phenomenal perspective it allows me to experience my body and the world in a particular modality. These perspectives congeal together into what running _means_ for me. Through this meaning I can _orient_ myself within the world of running.^[Add reflection about this being the dual meaning of _sens_ in French] Common to the phenomena that orient me is that little device on my wrist, whose beep signals that my run has _truly_ begun.
 
 Throughout my run, the device on my wrist continuously translates my exertion into data: heart rate, heart rate variability, step frequency, precise location, speed. This data is processed locally, giving me real-time feedback on my movement through the landscape and the ways my body is affected. However, this translation of bodily experience does not remain between me and my device. The aggregated data is transmitted through the internet to other computational nodes, where it is further processed and disseminated. Before long, my individual run shows up as a notification on my friend's phone, and my individual run takes on a social character.^[Paragraph 2 is now too compressed. You've cut it down to the point where the key move — data leaving the device and entering the network — happens too fast.]

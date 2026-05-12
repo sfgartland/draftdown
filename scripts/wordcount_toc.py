@@ -27,12 +27,13 @@ def count_words(text: str) -> Tuple[int, int]:
     # Unfiltered count: excludes code, math, HTML comments but includes draftnotes/footnotes
     unfiltered_count = len(re.findall(r'\w+', text))
 
-    # Strip ::: draftnote blocks
+    # Strip ::: draftnote and ::: keepnote blocks
     text = re.sub(r':::\s*draftnote[\s\S]*?:::', '', text)
+    text = re.sub(r':::\s*keepnote[\s\S]*?:::', '', text)
     # Strip pandoc inline footnotes: ^[something]
     text = re.sub(r'\^\[[\s\S]*?\]', '', text)
 
-    # Filtered count: excludes draftnotes/footnotes as well
+    # Filtered count: excludes draftnotes/keepnotes/footnotes as well
     filtered_count = len(re.findall(r'\w+', text))
 
     return filtered_count, unfiltered_count

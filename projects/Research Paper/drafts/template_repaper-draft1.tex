@@ -130,6 +130,21 @@
   top=4pt, bottom=4pt, left=8pt, right=8pt % Inner padding
 }
 
+\newtcolorbox{keepnote}{
+  enhanced,
+  colback=black!3,
+  colframe=black!3,
+  boxrule=0pt,
+  arc=2pt,
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{blue!35}, % Blue left bar — distinguishes from draftnote
+  enlarge left by=0.5cm,
+  width=\linewidth-0.5cm,
+  breakable,
+  fontupper=\small\color{black!75},
+  top=4pt, bottom=4pt, left=8pt, right=8pt
+}
+
 \usepackage{microtype} % Added for letter spacing
 
 \begin{document}

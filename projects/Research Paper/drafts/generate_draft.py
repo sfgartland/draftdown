@@ -89,7 +89,7 @@ def get_git_history(file_path):
             
             # Get total word count at that commit
             content = run_command(f'git show {commit_hash}:"{commit_path}"')
-            word_count = len(content.split()) if content is not None else 0
+            word_count = count_words(content) if content is not None else 0
             
             # Calculate diff stats
             added = 0
@@ -129,7 +129,7 @@ def get_git_history(file_path):
         try:
             with open(file_path, 'r', encoding='utf-8') as f:
                 content = f.read()
-                word_count = len(content.split())
+                word_count = count_words(content)
         except FileNotFoundError:
             word_count = 0
         
@@ -216,6 +216,14 @@ def get_created_date(file_path):
 def strip_draftnotes(content):
     """Remove ::: draftnote ... ::: blocks from markdown content."""
     return re.sub(r'::: *draftnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
+
+def strip_keepnotes(content):
+    """Remove ::: keepnote ... ::: blocks from markdown content."""
+    return re.sub(r'::: *keepnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
+
+def count_words(content):
+    """Count words, excluding keepnote blocks (which are annotations, not essay text)."""
+    return len(strip_keepnotes(content).split())
 
 def strip_inline_footnotes(content):
     """Remove ^[...] inline footnotes from markdown content, handling nested brackets."""

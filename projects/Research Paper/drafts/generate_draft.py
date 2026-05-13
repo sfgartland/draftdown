@@ -234,6 +234,7 @@ def strip_inline_footnotes(content):
             # Walk forward matching brackets
             depth = 0
             j = i + 1
+            matched = False
             while j < len(content):
                 if content[j] == '[':
                     depth += 1
@@ -241,9 +242,19 @@ def strip_inline_footnotes(content):
                     depth -= 1
                     if depth == 0:
                         j += 1
+                        matched = True
                         break
+                elif content[j:j+2] == '\n\n':
+                    # Inline footnotes in pandoc cannot contain multiple paragraphs.
+                    # If we see \n\n, this is likely an unclosed bracket eating the document.
+                    break
                 j += 1
-            i = j
+            
+            if matched:
+                i = j
+            else:
+                result.append(content[i])
+                i += 1
         else:
             result.append(content[i])
             i += 1

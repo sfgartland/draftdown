@@ -2,29 +2,29 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[index.md|Current readings]] (2026-05-04)
-- [[projects/Research Paper/drafts/repaper-working-draft.md|Severin's Soup]] (by Severin Gartland) (2026-05-04)
+- [[index.md|Current readings]] (2026-05-19)
+- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-13)
+- [[projects/Research Paper/drafts/stripped.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-12)
+- [[projects/Research Paper/drafts/repaper-draft-revision_2.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-05)
 - [[projects/Research Paper/Literature Notes/literature-review-stiegler-divergence.md|Literature Review: Stiegler's Divergence from the Quasi-Transcendental]] (2026-05-02)
-- [[projects/Research Paper/drafts/repaper-draft-revision_1.md|Severin's Soup]] (by Severin Gartland) (2026-04-20)
-- [[projects/Research Paper/drafts/feedback-on-drafts/reuse-guide-rev1-to-rev2-section2.md|Reuse Guide: Revision 1 material for §2 rewrite]] (2026-04-19)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Ihde-2018-how-technology-changes-us.md|How Technology Changes Us]] (by Don Ihde & Peter-Paul Verbeek) (2026-05-04)
 - [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-05-04)
 - [[sources/@Kierkegaard-2026-kierkegaard-reading.md|Kierkegaard Reading]] (by Søren Kierkegaard) (2026-05-03)
 - [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md|“We Are Living in a Gigantic Technological System”]] (by Yuk Hui) (2026-04-13)
 - [[sources/@Hui-2019-on-the-cosmotechnical-nature-of-writing.md|On the Cosmotechnical Nature of Writing]] (by Yuk Hui) (2026-04-13)
-- [[sources/@Heidegger-2007-being-and-time.md|Being and Time]] (by Martin Heidegger) (2026-04-12)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
-- [[sources/@Tegtmeyer-2026-materialism-feuerbach-marx.md|Materialism (Feuerbach, Marx)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-04-30)
-- [[sources/@Tegtmeyer-2026-german-idealism-ii-hegel-schelling.md|German Idealism II (Hegel, Schelling)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-04-19)
-- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-04-17)
-- [[sources/@Caminada-2026-levinas-hitlerism-and-the-body.md|Levinas, Hitlerism, and the Body]] (by Emanuele Caminada) [research-seminar-continental-philosophy] (2026-04-05)
-- [[sources/@Boer-2025-fichte-on-kant-s-categorical-unity-and-apperception.md|Fichte on Kant's Categorical Unity and Apperception]] (by Karin de Boer) [research-seminar-early-reception-of-kant] (2026-04-04)
+- [[sources/@Opsomer-2026-de-anima-iii-6-9.md|De Anima III.6-9]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-05-15)
+- [[sources/@Tegtmeyer-2026-phenomenology-and-hermeneutics-marion-kearney-caputo.md|Phenomenology and Hermeneutics (Marion, Kearney, Caputo)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-05-13)
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-05-12)
+- [[sources/@Opsomer-2026-de-anima-iii-4-5.md|De Anima III.4-5]] (by Jan Opsomer) [mentioned_thinkers:] (2026-05-08)
+- [[sources/@Caminada-2026-institutional-building-and-genocide.md|Institutional Building and Genocide]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-05-06)
 <!--_end-->
 
 
@@ -63,11 +63,12 @@
 **Handnotes to process:** 5
 
 
-#### Inbox notes (11)
+#### Inbox notes (13)
 - [[inbox/New idea.md]]
 - [[inbox/elaboration-kant-refutation-differance.md]]
 - [[inbox/followup-audit-2026-03-31.md]]
 - [[inbox/phil-of-god-presentation.md]]
+- [[inbox/reflection-being-and-time-reading-circle.md]]
 - [[inbox/schelling-reading-notes-week-6.md]]
 - [[inbox/sketch/sketch-20260406-184406.md]]
 - [[inbox/sketch/sketch-20260411-123602.md]]
@@ -75,6 +76,7 @@
 - [[inbox/sketch/sketch-20260416-185624.md]]
 - [[inbox/sketch/sketch-20260419-181820.md]]
 - [[inbox/sketch/sketch-20260427-124521.md]]
+- [[inbox/sketch/sketch-20260513-115323.md]]
 <!--_end-->
 
 
@@ -182,6 +184,9 @@
   > _Answer:_ #todo
 
   > _Answer:_ #todo
+
+
+- [[sources/@Caminada-2026-institutional-building-and-genocide.md]]
 
 
 - [[sources/@Vater-1978-introduction.md]]
@@ -359,6 +364,42 @@
   > Again ref. Hegel. #followup/2
 
 
+- [[sources/@Opsomer-2026-de-anima-iii-4-5.md]]
+
+  > Intellect cannot be destroyed by a too strong impression. Q: Does this mean that it is not a ratio? #followup/2
+
+  > Apparently in the theotitus, Plato makes an argument that there is a distinction between the body with the special senses, and the soul with the common sensibles. If animals doesn't have the kind of thinking which brings about the common sense ( a sort of synthesis?? ) they would not be able to percieve e.g. motion. Therefore Plato argues that animals also has a sort of soul which does have a common sense, but not intellect in the sense of humans. #followup/1 Make sure to expand and add rigour to this.
+
+
+- [[sources/@Opsomer-2026-de-anima-iii-6-9.md]]
+
+  > The unmoved mover moves the moved by an act of eros (love). Souls moves the matter like the unmoved mover because they desire to be like the perfect unmoved mover. (Does this presuppose that everything moving has a soul? That would be strange) #followup/3
+
+  > This stuff about the actuality and where it is is complicate dby the differenc ebetwwen our modern conception of subject and the greek ancient sense of subject hypokomenindon (or smth like that). #followup/1 and look at the Cassin article
+
+  > What was the relation between proportion and the notion of logos, is it the same, form is a proportion? #followup/1
+
+  > What aeisthesis needs to be able to do is to cateogrize or put it on the side of something else. Here Aristotle uses the notion of diakrinein which means to discriminate, which is slightly diffferent than judgming in that it has to do with sensation and not with anything intellectual. #followup/3 In what sense does he use this word, does it have to do with phantasia
+
+  > It should be impossible to percieve opposites at the same time, e.g. bitterness and sweetness, or bitterness and whiteness. Something something about divisibility #followup/2 The point being tht this is the wrong way of thinking about sensation. If we have a line AB, we can divide it at the middle, point C. But we can also divide it in a diferent way, we can say that we have line-segments AC and CB, what it means to be the limit of AC is not the same as CB. Q: Is this a discussion of the common sense? Smth about the point being extensionless, so C here, now being part of two different line segments, making up the orginal line segment, has not added anyting to the line, because the point is extensionless.
+
+  > The common neoplatonic interpretation of the passive intellect is to think that it is the rational imagination. #followup/2 (What is the reason for this?) Jan thinks this identification is mistaken.
+
+  > Q: What is the difference betwee nous and logos and morphe? #followup/1
+
+  > Percpetion of exclusive object sof perception are infallible. But also somehow it supposed to not  be fully infallibe, but I don't qute get how. #followup/2
+
+  > Q: What was the synonymy between hypolesis and doxa. Doxa means that which you take to be true. So in what function does hypolepsis mean here? #followup/3
+
+  > The truest form of knowledge for Aristotle is grasping the essence of something. This form of knowledge is infallible for Aristotle. How does this relate to the difference between understanding, knowledge and their greek words like noein. #followup/3
+
+  > So no beasts have conviction or beleif(doxa) even if some of them have phantasia? #followup/4
+
+  > Q: What is the rel of phantasia as a faculty to that of beleif, knowledge, and appearance? I am a bit confused on this point #followup/2
+
+  > There is already some proto-predicative structure in perception. There is a percpetion not of only color, by that there is something as color. Or I pereice this as being that. And this is what will be mirrored in the intellect. #followup/1
+
+
 - [[sources/@Caminada-2026-decoloniality-and-phenomenology.md]]
 
   > For Levinas there is a priority for the pragmatic and performative dimention of speech. It is about the act of expression which is not simply about the content being expressed. Thus, the act of expressing something seems to be primary. #followup/1
@@ -440,6 +481,11 @@
   > The last sentence does confuse me a bit however. Schelling appear to say that our capacity for intuition cannot recieve itself or any higher form. Is there then a hierarchy at play in nature? #followup
 
 
+- [[inbox/sketch/sketch-20260513-115323.md]]
+
+  > Could my final paper deal with the problem of a european political problem somehow, and engage it through the topic of different cultures and political histories can come together. In this way I could use last semesters Honneth discussion as a counter-point to argue against and try to engage with the question of translation, lateral universialism etc. where the problem does not itself seem so difficult (europe already has a shared political history). The topics of nationalism and euro-centrism could also be relevant here. #followup/1
+
+
 - [[sources/@Heidegger-1929-kant-und-das-problem-der-metaphysik.md]]
 
   > Seems that Heidegger is arguing that the third synthesis is necessitated by the other two in order for them to take in and bring into the present a being at all. Because it is what allows us to return to the same as the same in the first place. That is, for us to take in an ipsity, or return to an ipsity, we must have a synthesis of recognition. But this synthesis is also forwardslooking because it ... (I'm not sure!) (Also, why is it conceptual again?) #followup
@@ -510,6 +556,13 @@
   > **Question:** Which metaphysical systems throughout history have embraced this idea of a circle of circles? Leibniz, with the fish in a pond example, comes to mind, as does [[Deleuze]] in his book on [[Leibniz]], "The Fold" #followup/1
 
   > **Key synthesis of Derrida's argument that I need to understand better.** #followup/2 Very relevant for #research-paper
+
+
+- [[sources/@Tegtmeyer-2026-phenomenology-and-hermeneutics-marion-kearney-caputo.md]]
+
+  > Husserl's transcendental philosophy needs to be understood through his belief in Leibniz and his theory of monadology. And through phenomenolgoy Husserl thought that he would be able to show the monadology true. #followup/1
+
+  > I missed the point here #followup/4
 
 
 - [[sources/@Nevot-2026-presentation-at-raadzaal-hiw.md]]
@@ -590,6 +643,9 @@
 - [[sources/@James-2006-the-fragmentary-demand-an-introduction-to-the-philosophy-of-jean-luc-nancy.md]]
 
 
+- [[projects/Research Paper/drafts/repaper-draft-revision_2.md]]
+
+
 - [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md]]
 
   > Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup/llm
@@ -605,27 +661,26 @@
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
 
-**Wednesday, May 06**
-- **09:00**: Racism, Apartheid, and the Law cite key: @[caminada2026may06] (@ leslokaal N HIW1.01.0020)
-- **11:00**: Theistic Existentialism (Kierkegaard, Marcel) cite key: @[tegtmeyer2026theistic] (@ aula PI.00.0038)
+**Wednesday, May 20**
+- **09:00**: TBA cite key: @[caminada2026may20] (@ leslokaal N HIW1.01.0020)
+- **11:00**: Analytic Theology (Plantinga, Swinburne, Haldane) cite key: @[tegtmeyer2026analytic] (@ aula PI.00.0038)
 
-**Friday, May 08**
-- **12:00**: De Anima III.4-5 cite key: @[opsomer2026da9] (@ aula MSI1.00.0014)
-- **14:00**: De Anima III.4-5 cite key: @[opsomer2026da9] (@ aula C HIW1.00.0016)
-
-**Monday, May 11**
-- **11:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
+**Friday, May 22**
+- **12:00**: De Anima III.8-13 cite key: @[opsomer2026da11] (@ aula MSI1.00.0014)
+- **14:00**: De Anima III.8-13 cite key: @[opsomer2026da11] (@ aula C HIW1.00.0016)
 
 ### Previous Classes (Last 7 Days)
 
-**Monday, May 04**
+**Monday, May 18**
 - **11:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
 
-**Friday, May 01**
-- **14:00**: De Anima III.1-3 cite key: @[opsomer2026da8] (@ aula C HIW1.00.0016)
+**Friday, May 15**
+- **14:00**: De Anima III.6-9 [[@Opsomer-2026-de-anima-iii-6-9]] (@ aula C HIW1.00.0016)
+- **12:00**: De Anima III.6-9 [[@Opsomer-2026-de-anima-iii-6-9]] (@ aula MSI1.00.0014)
 
-**Wednesday, Apr 29**
-- **11:00**: Atheistic Existentialism (Nietzsche, Heidegger, Sartre) cite key: @[tegtmeyer2026atheistic] (@ aula PI.00.0038)
+**Wednesday, May 13**
+- **11:00**: Phenomenology and Hermeneutics (Marion, Kearney, Caputo) [[@Tegtmeyer-2026-phenomenology-and-hermeneutics-marion-kearney-caputo]] (@ aula PI.00.0038)
+- **09:00**: Israel/Palestine: Discussion cite key: @[caminada2026may13] (@ leslokaal N HIW1.01.0020)
 <!--_end-->
 
  

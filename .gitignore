@@ -38,3 +38,7 @@ build.log
 build-latex/
 latex-aux/
 pandoc-workdir/
+
+
+*.skill
+SKILL.md

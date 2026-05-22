@@ -17,6 +17,8 @@ description: "Entity file for Jan Opsomer. (gen. by Gemini)"
 <!--_start: lecturer_notes.py-->
 ### Advanced Course in Ancient Philosophy
 
+- [[sources/@Opsomer-2026-de-anima-iii-8-13.md|De Anima III.8-13]] (2026-05-22) | #status/attended
+  > Readings: DA III.8-13
 - [[sources/@Opsomer-2026-de-anima-iii-6-9.md|De Anima III.6-9]] (2026-05-15) | #status/attended
   > Readings: DA III.6-9
 - [[sources/@Opsomer-2026-de-anima-ii-5.md|De Anima II.5]] (2026-03-20) | #status/attended

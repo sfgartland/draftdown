@@ -12,11 +12,55 @@ status: outline
 
 # The Matter of Appearance: Intensive Magnitude and the Limits of Marion's Non-Metaphysical Phenomenology
 
-## Third attempt at an submission
+## Third attempt at a submission
 
 ### Abstract
 
-Marion uses Kant's critical philosophy to articulate his conception of the saturated phenomenon -- a central concept in his attempt at establishing a non-metaphysical phenomenology of God. His argument relies on a _subjective_ maximum of the intensive magnitude of the matter of sensibility. A maximum inherent in the finite subject, which marks the threshold of its power of knowing. Crucially, to argue for this excess of sensible intuition, Marion relies on the distinction between constitutive and regulative principles of experience. Sensible matters intensive magnitude is constitutive of experience, while its subsumtion to the categories remains merely regulative. It is this capacity to regulate which the saturated phenomena "blinds". I will argue that Marion's argument relies on a conflation of the subjective capacity for such regulation in the finite subject, and the need for such regulation for establishing objective experience. That is, Marion is correct in the phenomenological possibility of such a experience, but it merely blinds the subject on a psychological level and not a transcendental level. This carries both a positive and a negative conclusion in relation to Marion's wider argument. Firstly, it supports Marion's attempt at establishing the phenomenological possibility of the saturated phenomena. Secondly, it poses a problem for Marion's casting of this phenomenon as a reverse constitution: if the saturated phenomena does not threaten the principles governing the constitution of experience, but only the capacity of the finite subject to apply the specifically regulative principles.
+Marion uses Kant's critical philosophy to articulate his conception of the saturated phenomenon -- a central concept in his attempt at establishing a non-metaphysical phenomenology of God. His argument relies on a _subjective_ maximum of the intensive magnitude of the matter of sensibility -- a maximum inherent in the finite subject, which marks the threshold of its power of knowing. Crucially, to argue for this excess of sensible intuition, Marion relies on the distinction between constitutive and regulative principles of experience as articulated in Kant's System of Principles (B197--294). Sensible matter's intensive magnitude is constitutive of experience, while its subsumption under the categories remains merely regulative. It is this capacity to regulate that the saturated phenomenon "blinds". I will argue that Marion's argument relies on a conflation of the subjective capacity for such regulation in the finite subject, and the need for such regulation for establishing objective experience. That is, Marion is correct that such an experience is phenomenologically possible, but the saturated phenomenon merely blinds the subject on a psychological level, not a transcendental one. This carries both a positive and a negative conclusion in relation to Marion's wider argument. Firstly, it supports Marion's attempt at establishing the phenomenological possibility of the saturated phenomenon. Secondly, it poses a problem for Marion's casting of this phenomenon as a reverse constitution: if the saturated phenomenon does not threaten the principles governing the constitution of experience, but only the capacity of the finite subject to apply the specifically regulative principles, then the saturated phenomenon remains in principle constitutable, and Marion's account of reverse constitution loses its transcendental ground.
+
+### Outline
+
+1. **Introduction** (~400w) -- Marion's non-metaphysical phenomenology of God; thesis statement.
+2. **Marion on intensive magnitude and the categories** (~800w) -- Marion's use of the subjective maximum of intensive magnitude (pp. 35--37); the constitutive/regulative distinction as the hinge of his argument.
+3. **Kant on intensive magnitude** (~800w) -- The Anticipations of Perception (B207--218); intensive magnitude as constitutive (B221--222); its relation to categorial subsumption.
+4. **Subjective capacity vs. transcendental conditions** (~800w) -- The conflation in Marion's argument; psychological vs. transcendental blinding; consequence for reverse constitution.
+5. **Dual conclusion** (~400w) -- Positive: phenomenological possibility of saturation is consistent with Kant. Negative: reverse constitution loses its transcendental ground.
+
+### Expanded outline
+
+1. **Introduction** (~400w)
+   - Marion's project: a non-metaphysical phenomenology that can think the religious phenomenon (revelation) without subjecting it to conditions that would determine it in advance
+   - The saturated phenomenon as the key concept: a phenomenon where intuition exceeds the concept's capacity to govern it
+   - Marion reads Kant's conditions of experience as external limitations set by the finitude of the subject's power of knowing -- limitations the saturated phenomenon can in principle exceed
+   - Thesis: Marion's argument depends on a conflation of the subjective capacity for regulation and the transcendental need for such regulation. The saturated phenomenon blinds the subject psychologically, not transcendentally, which supports its phenomenological possibility but undermines reverse constitution.
+
+2. **Marion on intensive magnitude and the categories** (~800w)
+   - The ordinary ("poor") phenomenon: concept exceeds intuition, the understanding governs experience (Marion pp. 19--20, 28--29)
+   - The saturated phenomenon as strict inverse: intuition exceeds concept (pp. 32--33)
+   - Marion's Kantian precedent: the aesthetic idea as "inexposable representation of the imagination" (p. 33) -- Kant himself already gestures beyond the concept's governance
+   - Marion's argument from intensive magnitude (pp. 35--37): the matter of sensibility has a subjective maximum of degree, and this maximum marks the threshold of the subject's power of knowing
+   - The constitutive/regulative distinction: intensive magnitude is constitutive of experience (it belongs to the mathematical principles), while subsumption under the categories is regulative (it belongs to the dynamical principles). The saturated phenomenon overwhelms the latter while the former remains in force.
+   - Reverse constitution: the I is no longer the constituting agent but the constituted witness (_interloqué_) (pp. 43--44)
+
+3. **Kant on intensive magnitude** (~800w)
+   - The Anticipations of Perception (B207--218): every reality in appearance necessarily has intensive magnitude, i.e. degree
+   - What this means: the matter of sensation is already formally structured a priori -- for sensation to be sensation rather than nothing, it must have degree (B208, A168/B210)
+   - This is a _constitutive_ principle (B221--222): it determines what it means for something to appear as real, not a limitation imposed from outside
+   - The System of Principles: constitutive principles (Axioms of Intuition, Anticipations of Perception) vs. regulative principles (Analogies of Experience, Postulates of Empirical Thought)
+   - Why this matters for Marion: the constitutive principles structure what can appear _as_ appearance; they cannot be exceeded while retaining phenomenality. The regulative principles govern how appearances are related to one another in experience -- these _can_ fail to be applied by a finite subject without the appearance ceasing to be an appearance.
+   - Brief note on B75: Kant's dictum that intuitions without concepts are blind concerns the epistemic uselessness of unconceptualized intuition, not the subject being overwhelmed -- a distinction Marion's language of "blinding" obscures.
+
+4. **Subjective capacity vs. transcendental conditions** (~800w)
+   - Marion's conflation: he treats the subject's failure to regulate experience as though the conditions of experience themselves were exceeded
+   - But the subjective capacity of the finite knower to apply the regulative principles is not the same as the transcendental requirement that experience be so regulable
+   - The saturated phenomenon may overwhelm the subject's capacity to subsume intuition under the categories -- this is a psychological event, not a transcendental one
+   - The constitutive conditions (intensive magnitude, extensive magnitude) remain in force: if the phenomenon appears at all, it has degree and extension
+   - Consequence for reverse constitution: if the constitutive principles remain intact, the saturated phenomenon is in principle constitutable as an object of experience, even where the subject fails to carry out this constitution. The I is not reconstituted at the transcendental level -- it is merely overwhelmed at the level of its finite capacity.
+
+5. **Dual conclusion** (~400w)
+   - Positive: Marion's argument for the phenomenological _possibility_ of the saturated phenomenon is actually strengthened by this reading. It requires only that the subject's regulative capacity be overwhelmed, which is entirely consistent with Kant's framework. The saturated phenomenon is possible precisely because the regulative principles can fail to be applied.
+   - Negative: reverse constitution cannot operate at the transcendental level Marion requires. The constitutive conditions of experience remain in force, so the phenomenon is constitutable even where the subject cannot constitute it. Marion's claim that the saturated phenomenon reconstitutes the I as _interloqué_ describes a subjective transformation, not a transcendental reversal.
+   - Closing: "Marion thus secures the phenomenological possibility of the saturated phenomenon, but at the cost of its capacity to effect the transcendental reversal his project requires." What kind of relation to the conditions of experience must any phenomenology of the religious maintain?
 
 
 

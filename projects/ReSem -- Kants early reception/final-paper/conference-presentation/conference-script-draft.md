@@ -6,7 +6,55 @@ updated: 2026-05-25
 tags: ["#ReSem/coursework"]
 ---
 
-# New stuff
+# New Plan
+
+## §0 -- Introduction
+
+_The problem:_ the relation between philosophy of nature and transcendental philosophy conceived of from the perspective of nature
+
+_The opponent:_ Grant's regionality thesis
+
+_My thesis:_ Reversal, transcendental philosophy describes something necessary for determinate nature to exist. Not just the finite transcendental subject, but the genesis of it, from potential to actuality. Rooted in their shared concept of matter
+
+
+## §1 -- Speculative physics, defining the philosophy of nature
+
+1. Introduce the notion of speculative physics and what it seeks to explain
+2. Setup for what it seeks to explain
+
+## §2 -- The explanatory problem, infinite productivity
+
+1. Introduce the two forces and the resulting productivity--product duplicity.
+
+2. Give the example of whirlpools in water
+
+3. Define the explanatory issue, an infinity of apriori principles
+
+## §3 -- The solution, self-closure = organic
+
+1. Propose the solution, a self-closing production.
+
+2. We find this in the highest product of Schelling's philosophy of nature: the organism.
+
+3. Discuss the finite organism and the transition to transcendental philosophy.
+
+4. Problem, we cannot transpose the finite organism onto nature as a whole, because of the anorganic presupposition.
+
+5. Solution: a lower form of organic structure -- bare excitability
+
+6. This excitability is a general tendency of nature to close in on itself. Illustrate with the whirlpool example.
+
+## §4 -- The role of transcendental philosophy
+
+1. Address transition from philosophy of nature to transcendental philosophy in the sensibility of the finite organism.
+
+2. Conceived of as describing the activity of the finite rational organism, transcendental subjectivity is limited to the region of this being organic body within nature.
+
+3. If we conceive of transcendental philosophy also as a genetic philosophy, tracing the genesis of subjectivity, we get a very different picture. Then transcendental philosophy traces the same movement as the philosophy of nature, but it does so from a different perspective.
+
+
+# Script
+
 
 ## §0 -- Introduction (~2 min)
 
@@ -14,9 +62,9 @@ So I will speak about Schelling's methodology in his philosophy of nature and ho
 
 So Schelling's most well known statement of the relation of these two sciences is that they are paralell. However, Schelling also claims in some less known passages that the philosophy of nature, in some sense, is primary, and transcendental philosophy is derivative.
 
-Different contemporary commentators have taken up different interpretations of the relation between these two sciences.
+Different commentators have taken up different interpretations of the relation between these two sciences.
 
-I find especially one of these interpretations interesting. In his book _Philosophies of Nature after Schelling_ -- which ironically enough deals almost exclusively with Schelling's philosophy of nature -- Iain Hamilton Grant emphasizes the primacy of the philosopy of nature over transcendental philosophy. Grant sees a value in this primacy as a foundation for a kind of philosophy which escapes from what he takes to be the domination of subjectivity and post-Kantian philosophy.
+I find especially one of these interpretations interesting. In his book _Philosophies of Nature after Schelling_ Iain Hamilton Grant emphasizes the primacy of the philosopy of nature over transcendental philosophy. Grant sees a value in this primacy as a foundation for a kind of philosophy which escapes from what he takes to be the domination of subjectivity and post-Kantian philosophy.
 
 > "An exposition of Schellingianism therefore entails the systematic undoing of the critical revolution." (Grant, _Philosophies of Nature After Schelling_, p. 5)
 
@@ -55,14 +103,12 @@ It is the play of these two infinite forces which produce what Schelling calls p
 
 These products are not static products or endpoints of nature's productivity, but could be better compared to something like a whirlpool, they are constant patterns of interaction between the two infinite forces.
 
-
 But because they are not static end-products, but rather patterns of interaction of the two forces, each product also affects the other products. Just like how a set of whirlpools in a pond would affect each other, each product of nature determines the production of the other products.
 
 As Schelling puts it:
 > "... productivity passes over into product, and where it is again restored, product passes over into productivity." (FO p. 307)
 
 This duplicity of nature between the product and productivity allows some sort of structure to emerge. However, as described so far, nature appears to be an infinitely chaotic structure.
-
 
 This creates a problem of explanation. If the philosophy of nature is to explain the production of the surfaces of nature, we appear to face an insurmountable task in accounting for the infinite set of a priori conditions.
 
@@ -101,6 +147,5 @@ However, Schelling's transcendental philosophy is not merely dealing with mappin
 Whereas the philosophy of nature deals with the question of how to explain the seemingly indifferent material object of nature, transcendental philosophy asks how this matter _governs_ itself.
 
 Transcendental philosophy is therefore the science of ontological governance. Answering the question: How is it that natural matter can congeal into a body capable execising freedom?
-
 
 Now, Grant is correct in that the actual governance is limited to the region of the organic body of the rational subject, this is its domain. However, in ascribing an organic force to all of nature, all of nature is also potentially governable. The finite rational organism can, and must, reach out into the anorganic to persist. Both in its biological sustenance, but equally for its cognitive activity, or else its cognizing remains empty, without matter. Thus, the authoritiy of the transcendental subject extends in potential to all of nature. And it is this potential which allows any spatio-temporal region to appear at all.

@@ -367,7 +367,7 @@ The B→C inference (from "nothing is logically isolable" to "regional authority
 
 ### New elements
 
-- **Metabolism** as the mechanism for products-becoming-productivity (needs textual grounding — check whether Schelling uses Stoffwechsel structurally)
+- **Products become productivity** (_Potenzierung_) — now textually grounded (FO p. 304: "in it precisely that which was already product again becomes product"; FO p. 307: "product passes over into productivity"). NB: The word "metabolism" (Stoffwechsel) does NOT appear in the FO. Use Schelling's own language.
 - **Refutation of Idealism** connection (Kant: determination of inner sense requires outer sense → Schelling naturalizes this)
 - **"Possible experience" reversal** — Schelling makes the wider world possible experience, i.e., nature is constituted such that experience can arise (NOT that nature is reducible to experience)
 - **Force-structure / products distinction dissolves** — because products become productivity, the question of whether individual products or the underlying structure constitutes the conditions of experience is a false dilemma
@@ -387,20 +387,25 @@ The B→C inference (from "nothing is logically isolable" to "regional authority
 | Step (revised architecture) | Status | Work needed |
 |------|--------|---------------------|
 | 1. Grant's claim — disambiguate A/B/C | Textually verified (report §I) | Present accurately; show which sense Grant holds |
-| 2. Metabolism — refute B | Conceptually strong | **PRIORITY:** Ground "products become productivity" textually. Verify whether Schelling uses Stoffwechsel/metabolism structurally. Locate "no organic, no anorganic" passage in FO |
+| 2. Products become productivity — refute B | **Textually grounded** | FO p. 304 (Potenzierung), p. 307 (product↔productivity alternation), p. 69 ("no organic, no anorganic"). Use Schelling's language, not "metabolism" (Stoffwechsel is absent from FO). Nutrition passages (FO pp. 125-127) show the structural/transcendental character |
 | 3. Chiasmus — bridge B to C | Textually grounded (Theater + STI) | Make the bridge-premise role EXPLICIT: the chiasmus shows non-isolability involves the forms of experience specifically. The argument fails without this step |
 | 4. Reversal — C collapses | Follows from 2+3 | Formulate the "possible experience" conclusion carefully (nature constituted such that experience CAN arise, not nature reducible to experience). Address SW IV, 84 (ontological vs. philosophical priority) |
 | 5. Positioning | Partially developed | Write explicit distinctions from Cattin (symmetry), Garcia (constructive direction), simple continuity |
 
-### Key texts still needed
+### Key texts — status after grounding research (2026-05-25)
 
-- **Metabolism / products-becoming-productivity:** FO treatment of the organism; _World Soul_ on Stoffwechsel; check if the pattern "products become conditions for further productivity" is stated explicitly at the Stufenfolge's dynamical stages
-- **"No organic nature, no anorganic":** Exact location in FO (indexed under Sources 545 in philograph)
-- **SW IV, 84:** "the former [NP] is the original, the latter [TP] derivative" — must be addressed with the ontological vs. philosophical priority distinction
-- **Refutation of Idealism connection:** Kant's B275-79; verify the structural parallel with Schelling's chiasmus
-- Schelling's Preface or Introduction to the First Outline on the _definition_ of the philosophy of nature
-- The STI's Introduction on the relation between the two sciences
-- Possibly the 1797 _Ideas for a Philosophy of Nature_ Introduction
+| Text needed | Status | Location / Finding |
+|-------------|--------|-------------------|
+| Products-becoming-productivity | **FOUND** | FO p. 304 ("that which was already product again becomes product"), p. 307 ("product passes over into productivity") |
+| "No organic, no anorganic" | **FOUND** | FO p. 69, First Division, "Deduction of the Dynamic Series of Stages" |
+| Nutrition as structural principle | **FOUND** | FO pp. 125-127 (§8): "constant rekindling of the process of life"; "stimulating potency"; "this process flows back into itself" |
+| Organic as paradigm for all products | **FOUND** | FO (via philograph): organic product's self-construction is "sensuous image of how every product in nature is originally constructed" |
+| Refutation of Idealism connection | **CONFIRMED** | Philograph: Schelling "reformulated and extended" Kant's Refutation via NP. Garcia 2024 fn. 17: RoI cited as motivation for schematism of outer sense. Förster 2018 is the key secondary source. |
+| Garcia on Stufenfolge = dimensions | **CONFIRMED** | Garcia pp. 22-23; Schelling SW I/4, 73: magnetism=line, electricity=angle, galvanism=triangle |
+| Garcia's "double shift" | **CONFIRMED** | Garcia p. 5: (i) inner sense → outer sense, (ii) outer sense → materiality as such |
+| SW IV, 84 | Still needed | Must be addressed — ontological vs. philosophical priority response |
+| Schelling's definition of NP | Still needed | Check FO Preface/Introduction |
+| STI Introduction on two sciences | Still needed | The "necessary counterparts" formulation is in STI Foreword (SW III, 330-31) — already cited |
 
 ### Possible connections (future development)
 

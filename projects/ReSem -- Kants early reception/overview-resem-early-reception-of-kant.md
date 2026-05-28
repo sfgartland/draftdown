@@ -2,29 +2,42 @@
 id: 202603221207
 title: "Overview -- ReSem Early Reception of Kant"
 created: 2026-03-22
-updated:
+updated: 2026-05-25
 tags: ["#meta/overview"]
 ---
 
 # Overview -- ReSem Early Reception of Kant
 
-## Term Paper and Research Materials
+## Term Paper: Schelling's Philosophy of Nature as Critical Philosophy -- Against Grant
 
-- Reading plan for the Schelling paper
-  - [Reading Plan](<projects/ReSem -- Kants early reception/reading-plan-schelling-paper.md>)
+### Current work (final-paper/)
+- [Argument report](<final-paper/argument-report-against-grant.md>) -- full reconstructed argument
+- [Sketchpad](<final-paper/sketchpad.md>) -- working notes, chiasmus development, resolved puzzles
 
-- Notes from Discussion with Karin
-  - [Meeting Notes](<projects/ReSem -- Kants early reception/@Boer_and_Severin-2026-discussion-of-thesis-paper.md>)
+### Conference presentation (final-paper/conference-presentation/)
+- [Conference abstract](<final-paper/conference-presentation/conference-abstract.md>)
+- [Abstract evaluation](<final-paper/conference-presentation/abstract-evaluation.md>) -- philograph cross-corpus analysis (2026-05-25)
+- [Secondary literature map](<final-paper/conference-presentation/secondary-literature-map.md>) -- literature and quotes for chiasmus argument (2026-05-25)
 
-- Brainstorming ideas for my paper
-  - [Ideas for Paper](<projects/ReSem -- Kants early reception/ideas-for-paper.md>)
+### Earlier articulation (final-paper/initial-articulation/)
+- [Discussion with Karin](<final-paper/initial-articulation/@Boer_and_Severin-2026-discussion-of-thesis-paper.md>)
+- [Ideas for paper](<final-paper/initial-articulation/ideas-for-paper.md>)
+- [Thesis articulation](<final-paper/initial-articulation/thesis-articulation.md>)
+- [Feedback from KdB](<final-paper/initial-articulation/feedback-from-KdB-on-intro.md>)
+- [Reading plan](<final-paper/initial-articulation/overview-documents/reading-plan-schelling-paper.md>)
+- [Annotated bibliography (articles)](<final-paper/initial-articulation/overview-documents/annotated-bibliography-articles.md>)
+- [Annotated bibliography (books)](<final-paper/initial-articulation/overview-documents/annotated-bibliography-books.md>)
 
-- Overview of main works in German Idealism (covered in this course)
-  - [Bibliographies](<projects/ReSem -- Kants early reception/early-reception-of-kant-thinkers-bibliographies.md>)
-  - Interactive version: [Timeline](<projects/ReSem -- Kants early reception/early-reception-of-kant-timeline.html>)
+### WIP presentation on Schelling (final-paper/presentation-wip-schelling/)
+- [Script](<final-paper/presentation-wip-schelling/script-wip-conf.md>)
 
-- Presentation notes from block 1
-  - [Reinhold Presentation](<projects/ReSem -- Kants early reception/presentation - Reinhold.md>)
+### Reference materials
+- [Bibliographies of German Idealism thinkers](<final-paper/initial-articulation/overview-documents/early-reception-of-kant-thinkers-bibliographies.md>)
+- [Interactive timeline](<final-paper/initial-articulation/overview-documents/early-reception-of-kant-timeline.html>)
+- [Fichte reading notes (weeks 8-10)](<fichte-reading-notes-weeks-8-10.md>)
+
+### Presentations
+- [Reinhold presentation (block 1)](<presentation-reinhold/presentation-reinhold.md>)
 
 ---
 

@@ -127,11 +127,17 @@ In the current plan, this logical architecture is implicit. It must be made expl
 
 The interpretive work -- connecting these to the organic/anorganic via the dominance relations of the forces -- is an inference, but a well-supported one.
 
-**T2 -- Metabolism grounded: NEEDS WORK.** The Stufenfolge structure is documented (FO pp. 219-226). The claim that products become productivity at each stage is supported by the "antithesis -> indifference -> new antithesis" pattern. But the specific claim that this is _metabolism_ -- that it has the structure of the organism's self-reproduction through the inorganic -- needs verification. Does Schelling use this term or concept structurally, or only for literal organisms? If only for literal organisms, it can still be used, but must be flagged as an _extension_, not a direct citation. Check the FO's treatment of the organism and the _World Soul_ for relevant passages.
+**T2 -- Metabolism grounded: NOW RESOLVED.** Research (2026-05-25) located the key passages:
+
+- **Products becoming productivity (Potenzierung):** FO p. 304 (Introduction §6): "organic nature generally is only the higher power of the inorganic, and that it rises above the latter for the very reason that _in it precisely that which was already product again becomes product_." The organism is a "doubled product."
+- **Productivity ↔ product alternation:** FO p. 307: "Where this alternation ceases, productivity passes over into product, and where it is again restored, product passes over into productivity."
+- **The word "metabolism" (Stoffwechsel) does NOT appear** in the First Outline. Schelling uses "nutrition" (_Ernährung_) and "assimilation." However, he reconceives nutrition structurally as "the constant rekindling of the process of life" (FO p. 125) — the organism ingests inorganic material as a "stimulating potency" (FO p. 126), and "this process flows back into itself. One need not ask any further about its aim. It is itself the end, and sustains and reproduces itself" (FO p. 127).
+- **Implication for the argument:** The term "metabolism" must be flagged as an _extension_ — Schelling's own vocabulary is "nutrition as rekindling" and "product becoming productive." The structural concept is present; the word is not. The safer formulation is "products become productivity" (Schelling's own language) rather than "metabolism" (a later coinage). However, Schelling's account of nutrition is explicitly structural/transcendental, not merely biological — he says nutrition's aim is _not_ replacement of worn parts but "the constant rekindling of the process of life."
+- **Crucial supporting passage:** Schelling says the organic product's self-construction "serves as a quintessential, sensuous image of how _every_ product in nature is originally constructed" (philograph Sources 635). This directly supports the claim that the organic structure is universal, not confined to literal organisms.
 
 **T3 -- SW IV, 84: NOT IN THE NEW PLAN.** The argument report has a good response (ontological vs. philosophical priority -- nature exists before consciousness, but the _science_ of nature presupposes transcendental conditions). Must be incorporated into the paper.
 
-**T4 -- "No organic, no anorganic" location: STILL UNVERIFIED.** This is the most direct textual anchor for the reciprocal dependence claim and needs to be located in the First Outline.
+**T4 -- "No organic, no anorganic" location: NOW FOUND.** FO p. 69 (PDF p. 103-104), First Division, "Deduction of the Dynamic Series of Stages": "Therefore: no organic nature, no anorganic. No anorganic, no organic." Context: the individual exists only through "the pressure of an external nature"; inner and outer are differentiated in an act of opposition; organic and anorganic are mutually constitutive and "originally only one product."
 
 ### Philosophical
 
@@ -160,23 +166,82 @@ The interpretive work -- connecting these to the organic/anorganic via the domin
 | L4 Conclusion follows | Conditional on L2 | -- |
 | L5 No equivocation | At risk | "Critical" needs stable handling |
 | T1 Chiasmus grounded | Strong | -- |
-| T2 Metabolism grounded | Needs work | Structural vs. literal metabolism |
+| T2 Metabolism grounded | **Resolved** | Use "products become productivity" (Schelling's language), not "metabolism" |
 | T3 SW IV, 84 | Not in plan | Good response exists in report; must incorporate |
-| T4 "No organic, no anorganic" | Unverified | Location needed |
+| T4 "No organic, no anorganic" | **Found** | FO p. 69 (First Division) |
 | P1 Novelty | Strong | -- |
 | P2 Adjacent positions | Needs sharpening | Cattin, Garcia, simple continuity |
 | P3 "Critical" not trivial | Improved | -- |
 
 ---
 
-## V. Priority Actions
+## V. Priority Actions (updated after grounding research)
 
 1. **Fix L2.** Make the chiasmus's role as bridge premise explicit in the argument structure. The metabolism argument alone does not refute C (regional authority). The chiasmus shows that the non-isolability specifically involves the forms of experience. Without this, the central inference fails.
 
-2. **Ground T2.** Locate Schelling's use of metabolism or a cognate structural concept. Check FO's treatment of the organism and the _World Soul_. If metabolism is only literal, flag the extension.
+2. ~~**Ground T2.** Locate Schelling's use of metabolism or a cognate structural concept.~~ **DONE.** See §VI below. Key finding: use "products become productivity" (Schelling's language), not "metabolism."
 
-3. **Locate T4.** Find "no organic nature, no anorganic" in the First Outline.
+3. ~~**Locate T4.** Find "no organic nature, no anorganic" in the First Outline.~~ **DONE.** FO p. 69. See §VI below.
 
 4. **Incorporate T3.** Add the ontological vs. philosophical priority response to the argument plan.
 
-5. **Sharpen P2.** Write explicit distinction paragraphs for Cattin, Garcia, and simple continuity.
+5. **Sharpen P2.** Write explicit distinction paragraphs for Cattin, Garcia, and simple continuity. Garcia's "double shift" framework (inner sense → outer sense → materiality) now provides a precise point of differentiation.
+
+---
+
+## VI. Grounding Research Findings (2026-05-25)
+
+### A. Products becoming productivity (T2 — resolved)
+
+Schelling does NOT use the word "metabolism" (_Stoffwechsel_). The argument should use his own vocabulary.
+
+**Key passages in the First Outline:**
+
+| Quote | Location | Use |
+|-------|----------|-----|
+| "organic nature generally is only the higher power of the inorganic, and that it rises above the latter for the very reason that _in it precisely that which was already product again becomes product_" | FO p. 304 (Introduction §6) | The core Potenzierung formulation — products become productive |
+| "Where this alternation ceases, productivity passes over into product, and where it is again restored, product passes over into productivity" | FO p. 307 | The general structural principle — holds at every level |
+| "the aim of nutrition is the constant rekindling of the process of life" | FO p. 125 (§8) | Nutrition reconceived structurally, not biologically |
+| Ingested inorganic matter acts as "a stimulating potency... its stimulating force is at any rate determined by its chemical quality, but for this reason this force is not itself of a chemical kind" | FO p. 126 | Inorganic material transformed into condition for organic activity |
+| "This process thus flows back into itself. One need not ask any further about its aim. It is itself the end, and sustains and reproduces itself" | FO p. 127 | Self-reproducing circularity of the organic process |
+| The organic product's self-construction is "a quintessential, sensuous image of how _every_ product in nature is originally constructed" | FO (philograph Sources 635) | **Critical:** organic structure is universal paradigm, not confined to literal organisms |
+
+**Terminological recommendation:** Replace "metabolism" in the argument with "products become productivity" (_Potenzierung_). This is Schelling's own language and is textually grounded. The nutrition passages can be cited as showing the structural (not merely biological) character of the organic/anorganic relation. The passage about the organic as "sensuous image of how every product is originally constructed" is crucial — it directly supports the claim that the organic structure is universal.
+
+**Note on _Stoffwechsel_ and its relation to Schelling.** The term _Stoffwechsel_ (literally "material exchange") became a standard technical term in German physiology and chemistry in the 1830s-1840s. Justus von Liebig's _Die Thierchemie_ (1842) was instrumental in establishing it as a systematic concept in animal chemistry. The Naturphilosophie connection is direct: early 19th-century German physiology was shaped by Schelling's philosophy of nature — Lorenz Oken (a direct follower of Schelling), Carl Friedrich Kielmeyer (whose graduated scale of organic forces influenced Schelling's Stufenfolge), and Johannes Müller (whose early work was Naturphilosophie-influenced) all belong to this lineage. However, as _Stoffwechsel_ was formalized into a chemical-mechanistic term by Müller's students (Helmholtz, Du Bois-Reymond, Schwann), it became part of the mechanistic physiology that _replaced_ the Naturphilosophie tradition. There is an irony here: Schelling's structural account of nutrition (FO pp. 125-127) insisted that nutrition is not mere replacement of worn parts or chemical maintenance but "the constant rekindling of the process of life" — a _stimulating potency_. The mechanistic physiologists took the material exchange part and dropped the self-reproducing, self-organizing dimension. The word also echoes _Wechselwirkung_ (reciprocal interaction), Kant's third category of relation, central to both Kant's and Schelling's systems. Marx later picked up _Stoffwechsel_ in _Capital_ (1867) to describe the "metabolic" relation between humanity and nature through labor, restoring something of the constitutive dimension that Schelling's account had. For the paper: avoid "metabolism" as a term (Schelling doesn't use it; it carries mechanistic connotations he'd reject), but a footnote connecting Schelling's structural account of nutrition to the later _Stoffwechsel_ concept could reinforce the argument about the non-isolability of the organic — and the point that Schelling's version is _richer_ than the mechanistic reduction.
+
+### B. "No organic nature, no anorganic" (T4 — found)
+
+**Exact quote:** "Therefore: no organic nature, no anorganic. No anorganic, no organic."
+
+**Location:** FO p. 69 (PDF p. 103-104), First Division, "Deduction of the Dynamic Series of Stages"
+
+**Context:** The individual exists only through "the pressure of an external nature." Inner and outer are differentiated in an act of opposition — if the former is organic, the latter must be anorganic. The passage continues: "the reciprocal coming together of organic and anorganic nature can only be explained, therefore, from the common physical origin of both, that both are originally only one product."
+
+**Use:** This is the most direct textual anchor for the reciprocal dependence claim. It establishes that organic and anorganic are _mutually constitutive_, not that the organic is merely _built on_ the anorganic. The phrase "originally only one product" blocks the move of treating them as separate domains.
+
+### C. Refutation of Idealism (new grounding — resolved)
+
+**Three layers of evidence:**
+
+1. **Philograph entity for REFUTATION OF IDEALISM:** Schelling "reformulated and extended Kant's original argument under the banner of the Refutation of Idealism." He criticized Kant's Refutation as "half-hearted" and "inadequate" because it didn't overcome "the immanence of subjectivity." Schelling's NP aims to demonstrate that "subjectivity and objective nature share a structural identity." Sources: philograph Sources 839 (likely Sturma 2015).
+
+2. **Garcia 2024 (fn. 17, p. 12):** The Refutation of Idealism is cited as scholarly motivation for the shift from inner to outer sense. Garcia cites Franzwa 1978 and Mudroch 1989 on the "apparent shift — highlighted in Kant's refutation of idealism — towards a priority of space over time in the second edition of the Critique."
+
+3. **Garcia 2024 (pp. 12-14, central argument):** Following Förster 2018, Garcia argues that Kant realized "the schematism of inner sense must be completed by a schematism of outer sense" (Förster 2018, 78). Schelling built his NP as the systematic completion of this schematism. Garcia identifies a "double shift": (i) from inner sense (time) to outer sense (space); (ii) from outer sense to "an expanded form of intuition associated with materiality as such" (p. 5).
+
+**How this strengthens the argument:**
+
+The Refutation of Idealism connection is not just an analogy — it is a documented philosophical genealogy. Kant himself recognized that time-determination requires space-determination. Schelling _naturalizes_ this: the temporal/organic requires the spatial/anorganic and vice versa. This is the chiasmus read through its Kantian origin. The argument can now say: the chiasmus is Schelling's naturalization of a problem Kant had already identified — the mutual dependence of inner and outer sense. This makes the continuity thesis historically precise, not just structurally suggestive.
+
+### D. Garcia 2024 — key findings for the argument
+
+Garcia's article provides several things the argument needs:
+
+1. **Stufenfolge = spatial dimensions (pp. 22-23):** Schelling (SW I/4, 73): "The true sequence of stages of the dynamical natural processes is: 1) magnetism — its schema, the line; 2) electricity — its schema, the angle; 3) galvanism — its schema, the triangle." This confirms that spatial determination IS the Stufenfolge — not a separate layer.
+
+2. **The "double shift" framework (p. 5):** From inner sense to outer sense to materiality. This gives the argument a precise point of differentiation from Garcia: Garcia traces the constructive direction (Kant → Schelling). The argument starts from Schelling's structure and discovers the critical dimension within it.
+
+3. **The "self-schematization of nature" (fn. 33, p. 24):** Garcia notes that in the 1799-1800 texts, the schematism "acquires the form of a sort of self-schematization of nature." This is close to the argument's claim that nature is the system of conditions of possible experience.
+
+4. **Garcia does NOT develop the chiasmus or the reciprocal direction.** He traces how the inorganic grounds the organic (Stufenfolge stages produce spatial dimensions). He does not show that spatial dimensions _require_ temporal determination (the organic side) for their determinacy. This is the gap the argument fills.

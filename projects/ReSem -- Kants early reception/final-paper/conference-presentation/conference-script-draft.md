@@ -104,21 +104,3 @@ Transcendental philosophy is therefore the science of ontological governance. An
 
 
 Now, Grant is correct in that the actual governance is limited to the region of the organic body of the rational subject, this is its domain. However, in ascribing an organic force to all of nature, all of nature is also potentially governable. The finite rational organism can, and must, reach out into the anorganic to persist. Both in its biological sustenance, but equally for its cognitive activity, or else its cognizing remains empty, without matter. Thus, the authoritiy of the transcendental subject extends in potential to all of nature. And it is this potential which allows any spatio-temporal region to appear at all.
-
-
-
-# To be worked in
-
-
-**Conclusion:** Transcendental philosophy is the science of ontological governance. It is the science of how the two forces can be self-organizing. And this science can only be articulated through the finite organism, because this is the actuallity of such a governance.
-
-The stuff about the organic and anorganic both dealing with matter, but it needs to be engaged in a closed system in order for it to appear at all, and that this actually presupposes the infinite nature.
-
-
-The organic operate at two levels in Nature, it is the organizing principle in general nature, but it must also produce the finite organism which can oppose anorganic nature to itself, so the organism with its internality is required in order to explain any determinate nature
-
-Where was the quote about us creating nature?
-
-Vortex of matter, its exitability is its sensitivity to external forces in its own flow, so its ability to interact with other vortexes.
-
-I can argue for a limitation of the philosophy of nature to its specific products and productivity in Schelling's naturphilosophie by means of his aim of explaining the mind

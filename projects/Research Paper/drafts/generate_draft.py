@@ -365,8 +365,8 @@ def main():
         args.no_history = True
 
     target_file = 'working-draft-repaper.md'
-    template_file = 'template_repaper-draft1.tex'
-    reference_doc = 'reference_repaper.docx'
+    template_file = 'templates/template_repaper-draft1.tex'
+    reference_doc = 'templates/reference_repaper.docx'
 
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
@@ -425,9 +425,9 @@ def main():
 
         pandoc_cmd = (
             f'pandoc "{docx_input}" -o "{output_docx}" '
-            f'--lua-filter="div-to-env.lua" '
+            f'--lua-filter="templates/div-to-env.lua" '
             f'--citeproc --bibliography="repaper-bibliography.bib" '
-            f'--csl=apa.csl '
+            f'--csl=templates/apa.csl '
             f'--toc '
         )
         if os.path.exists(reference_doc):
@@ -471,7 +471,7 @@ def main():
         pandoc_cmd = (
             f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
             f'--biblatex '
-            f'--lua-filter="div-to-env.lua" '
+            f'--lua-filter="templates/div-to-env.lua" '
             f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
         )
         run_command(pandoc_cmd, capture_output=False)

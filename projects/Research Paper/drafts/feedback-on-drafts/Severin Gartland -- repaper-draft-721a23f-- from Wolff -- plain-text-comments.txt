@@ -1,0 +1,879 @@
+# Table of Contents {#table-of-contents .TOC-Heading}
+
+[§0 Introduction [1](#introduction-1)](#introduction-1)
+
+[§1 Cyber-experience and the architecture of cyberspace
+[1](#cyber-experience-and-the-architecture-of-cyberspace)](#cyber-experience-and-the-architecture-of-cyberspace)
+
+[§1.1 Cyber-Experience -- a phenomenological account
+[1](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)
+
+[§1.2 Cyber-architectonics: protocols and the singular network
+[1](#cyber-architectonics-protocols-and-the-singular-network)](#cyber-architectonics-protocols-and-the-singular-network)
+
+[§2 Technics as memory [1](#technics-as-memory)](#technics-as-memory)
+
+[§2.1 The deferral through three types of memory -- différance as
+iterability
+[1](#the-deferral-through-three-types-of-memory-différance-as-iterability)](#the-deferral-through-three-types-of-memory-différance-as-iterability)
+
+[§2.2 The method of epiphyliogenetic analysis
+[1](#the-method-of-epiphyliogenetic-analysis)](#the-method-of-epiphyliogenetic-analysis)
+
+[§2.3 Concretion and the technical system: Simondon on the internet
+[1](#concretion-and-the-technical-system-simondon-on-the-internet)](#concretion-and-the-technical-system-simondon-on-the-internet)
+
+[§3 Broadcast Mnemo-technologies
+[1](#broadcast-mnemo-technologies)](#broadcast-mnemo-technologies)
+
+[§3.1 Audio-visual mnemo-technics: temporal objects and the concept of
+tertiary memory
+[1](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)
+
+[§3.2 The paradigm of live audio-visual broadcasting: manufactured now
+[1](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)
+
+[§3.3 Synchronic tendencies: the one-to-many topology of broadcasting
+[1](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)
+
+[§4 Internet as temporal object: distributed recursivity
+[1](#internet-as-temporal-object-distributed-recursivity)](#internet-as-temporal-object-distributed-recursivity)
+
+[§4.1 Internet topology (mirror §3.3)
+[1](#internet-topology-mirror-3.3)](#internet-topology-mirror-3.3)
+
+[§4.2 Internet as hyper-textuality (mirror §3.2)
+[1](#internet-as-hyper-textuality-mirror-3.2)](#internet-as-hyper-textuality-mirror-3.2)
+
+[§4.3 Internet as temporal object (mirror §3.1)
+[1](#internet-as-temporal-object-mirror-3.1)](#internet-as-temporal-object-mirror-3.1)
+
+[§5 Hyper-textual iterability: the epi-phylio-genetic play of the
+internet
+[1](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)
+
+[§6. Conclusion [1](#conclusion)](#conclusion)
+
+[Bibliography [1](#bibliography)](#bibliography)
+
+## §0 Introduction {#introduction-1}
+
+[I have no problem with what you write here. Just keep in mind that you
+could imagine exactly the same conversation about printed
+books.]{.comment-start id="2" author="Ernst Wolff"
+date="2026-05-17T07:55:00Z"}Sitting in a busy café you overhear someone
+saying: "the internet opens up a world of its own to us." A seemingly
+unremarkable statement. We have all, I assume, experienced how easily
+one can lose oneself in cyberspace, browsing this apparently endless
+digital counterpart to our "real" world. It would be equally
+unremarkable if the speaker followed up by saying: "It has fundamentally
+changed how I live." []{.comment-end id="2"}These two realities -- one
+cybernetic, one physical -- appear as irreducibly separate, but
+nonetheless we are incapable of imagining one without the other.
+Cyberspace would mean nothing to us without the goals and desires of our
+embodied lives, but in the absence of the internet we would equally have
+to reconsider our embodied lives. The internet opens up a new space --
+cyberspace -- where things can appear as meaningful to us. But this
+space is equally tied up with our access to the past and the projections
+of goals and desires into the future which makes it possible for meaning
+to appear in the first place. We might then speak of a cybertime, a
+temporal manifold that similarly to cyberspace opens up through our
+internet-connected devices.
+
+The reality of the internet has been a much-discussed philosophical
+topic in the 35 odd years since its widespread adoption. Most of these
+accounts treat the internet as a separate reality, however. Perhaps as a
+reality entangled with our physical lives, but ontologically distinct
+nonetheless. The cybernetic spatio-temporal manifold is treated as
+distinct from the merely spatio-temporal manifold. My aim in this paper
+is to investigate [Perhaps is may be necessary for you argument to make
+a distinction between internet usage (ie how using the internet changes
+our lives) and internet mediation (ie what kind of quasi agency one may
+want to ascribe to it).\
+I am also going to keep my eyes open to see if you give account of the
+many different ways people use the internet.]{.comment-start id="3"
+author="Ernst Wolff" date="2026-05-17T07:59:00Z"}how the internet
+changes []{.comment-end id="3"}the conditions under which something can
+appear as meaningful to consciousness, not as mediated by a separate
+cybernetic reality, but in restructuring experience itself.
+
+Bernard Stiegler asks this same question of time starting from the
+broader notion of technology as such in the three-volume work *Technics
+and Time* (Stiegler, 1994/1998, 1996/2009, 2001/2011). Technology, for
+Stiegler, is inorganic matter organized by experience; functioning,
+therefore, as externalized memory. Stiegler touches upon the internet in
+the course of the three volumes, but much like the internet itself at
+his time of writing, Stiegler's account of the internet remains nascent.
+[OK, but you have to make a distinction between this technological
+system and the cyberspace with which people are in contact via tools
+that often resemble typewriters.]{.comment-start id="4"
+author="Ernst Wolff" date="2026-05-17T08:00:00Z"}The internet has
+developed into a complex technical system []{.comment-end id="4"}that
+communicates and evolves at volumes and speeds never before seen. As a
+global *computational* system, it has the capacity to act upon itself by
+re-processing and re-transmitting the data that passes through it -- a
+capacity I aim to capture with the notion of *distributed recursivity*.
+"Distributed" because this self-processing is not centrally governed but
+emerges from the operation of the network's nodes; "recursive" because
+the system's output continuously becomes its own input. Writing provides
+the relevant point of comparison to understand how this distributed
+recursivity shapes the internet as externalized memory. Like the written
+sign, the data that constitute the internet can generate new meaning by
+being re-composed. However, by constantly acting back upon itself,
+the[This may be my ignorance, but a good part of what is found on the
+internet is written by humans, right?]{.comment-start id="5"
+author="Ernst Wolff" date="2026-05-17T08:02:00Z"} "text" of the internet
+constantly rewrites itself.[]{.comment-end id="5"} This amounts to the
+central claim of this paper: the internet as external memory is
+*hyper*-textual; it introduces conditions of *iterability* that go
+beyond the paradigmatic case of writing, in which the inscription does
+not merely await repetition but recursively acts upon itself. When our
+capacity to return to the same becomes hyper-textual, the manifold of
+time itself is restructured.
+
+This claim sets out two requirements. First, it requires an adequate
+account of its object of interest: the internet. Throughout my argument,
+I will develop an account of the internet as its own digital space, the
+material infrastructure of data-centers and cables which sustain it, and
+the computer code and standards which govern the transmission of data
+through this material infrastructure. This will result in a conception
+of the internet as a concrete and singular globe-spanning network of
+networks sustaining itself through its constant transmission of data,
+and in this capacity temporalizes itself. Second comes the temporal
+structure enacted by this network of networks in its capacity as a
+system of[Only, if I follow you correctly, in as far as the cyberspace
+is a selfcreation by the internet, it isn't a memory at
+all.]{.comment-start id="6" author="Ernst Wolff"
+date="2026-05-17T08:03:00Z"} externalized memory[]{.comment-end id="6"}.
+Each of these cannot be carried out without the other, and their
+fulfillment will therefore be a continuous movement throughout this
+paper -- an endeavor proceeding in 5 sections.
+
+I begin with a two-pronged naïve account of the internet: a
+phenomenological description of how the internet reorients an ordinary
+activity and an abstract account of the technical structure of the
+internet. Section 2 develops this naïve account in a similar two-pronged
+movement: considering the internet as an externalized memory through
+Stiegler's notion of epi-phylio-genetic memory and understanding its
+inner dynamics through Simondon's theory of technical objects and their
+genesis. Between these two developments, the paper establishes its own
+situated methodology by addressing the methodological problems generated
+by this kind of empirico-philosophical project. The ensuing sections
+deal with the internet's temporality through a chiastic structure.
+Section 3 traces Stiegler's own treatment of radio and television
+broadcasting systems from the phenomenological concepts of tertiary
+retention and temporal objects to the topology of these technologies.
+Section 4 traces this development in reverse from the topology of the
+internet, ending up at the internet considered as a hyper-textual
+temporal quasi-object. Section 5 works out the way in which this
+hyper-textual memory opens up the world to consciousness.
+
+## §1 Cyber-experience and the architecture of cyberspace
+
+### [I plan to rewrite this section with a more "internet" native example. As it stands I think the sensors and processing of the smartwatch is too foregrounded. However, I would still remain committed to opening up with a phenomenological description of the internet.  ]{.comment-start id="11" author="Severin Gartland" date="2026-05-13T11:46:00Z"}§1.1 Cyber-Experience -- a phenomenological account[]{.comment-end id="11"}
+
+One hand on the brick wall, I stretch, then press a button on the device
+on my wrist. A beep is heard, and I set off. I am going for a run. A
+multitude of phenomena help me orient myself in this activity: modern
+science has much to tell me about the health benefits of cardio-vascular
+exercise, from a social perspective it gives me a sense of community and
+an arena for competition, and from a phenomenal perspective it allows me
+to experience my body and the world in a particular modality. [Sure, on
+condition that you don't focus that much on the new technologies aspect
+of what is happening that you forget the embodied part, or the wall, or
+your shoes, etc.]{.comment-start id="12" author="Ernst Wolff"
+date="2026-05-19T18:12:00Z"}These perspectives congeal together into
+what running *means* for me. Through this meaning I can *orient* myself
+within the world of running. Common to the phenomena that orient me is
+that little device on my wrist, whose beep signals that my run has
+*truly* begun.[]{.comment-end id="12"}
+
+Throughout my run, the device on my wrist continuously translates my
+exertion into data: [Yes, and up to this point, technology is a kind of
+text. Cf. Don Ihde on hermeneutic relations to
+technology]{.comment-start id="13" author="Ernst Wolff"
+date="2026-05-19T18:13:00Z"}heart rate, heart rate variability, step
+frequency, precise location, speed.[]{.comment-end id="13"} This data is
+processed locally, giving me real-time feedback on my movement through
+the landscape and the ways my body is affected. However, this
+translation of bodily experience does not remain between me and my
+device. The aggregated data is transmitted through the internet to other
+computational nodes, where it is further processed and disseminated.
+Before long, my individual run shows up as a notification on my friend's
+phone, and my individual run takes on a social character.
+
+[OK, great]{.comment-start id="14" author="Ernst Wolff"
+date="2026-05-19T18:14:00Z"}Health, social, and experiential contexts
+oriented people's sense of what running meant long before these devices.
+But the internet has transformed how this orienting takes place
+[]{.comment-end id="14"}-- to such an extent that one cannot run without
+taking a stance on it. They re-orient the meaning of running for health
+by giving detailed physiological information and forecasts -- I no
+longer merely feel my level of exertion, I feel the exertion of exercise
+in heart rate zone 2. They re-orient the social dimension by opening up
+a sphere of competition and sharing -- my solo run shows up on a
+friend's phone, and what was solitary becomes social. And they re-orient
+the phenomenal experience of running by letting me interpret what I feel
+through data generated not only by my own activity, but by other runners
+across the network. [All of this only "potentially", since I don't have
+to do this. It is part of life with internet: sometimes one can bypass
+it.]{.comment-start id="15" author="Ernst Wolff"
+date="2026-05-19T18:15:00Z"}Thus, the device on my wrist, and its
+integration into the global internet, *re-orients* me within what it
+means to "go for a run"[]{.comment-end id="15"}.
+
+Similar descriptions could be made for most domains of our contemporary
+world. Not only does our body become present to us through our
+internet-connected fitness trackers, [This is the point where you
+abandon precise description for wholesale essentialisation. The word
+"much" is bit of a redeaming feature here, but it cannot replace proper
+description.]{.comment-start id="16" author="Ernst Wolff"
+date="2026-05-19T18:17:00Z"}but the internet governs how much of our
+lifeworld becomes present to us.[]{.comment-end id="16"} The internet
+has become [Exaggeration]{.comment-start id="17" author="Ernst Wolff"
+date="2026-05-19T18:17:00Z"}ever-present[]{.comment-end id="17"} not
+only in its ease of accessibility, but in establishing
+the[Exaggeration]{.comment-start id="18" author="Ernst Wolff"
+date="2026-05-19T18:17:00Z"} conditions for how the world becomes
+present to [Beware of the word "us". It is the surest indication that an
+author does not really want to engage with the complexity of a social
+phenomenon.\
+Positively formulated: if you want to gain a more complex view on a
+social matter, explore more carefully all of the different
+"we's".]{.comment-start id="19" author="Ernst Wolff"
+date="2026-05-19T18:19:00Z"}us[]{.comment-end id="19"}.[]{.comment-end
+id="18"} The [So, unless you can introduce the idea of conditions in a
+more sophisticated way, you risk inscribing a problem in your thesis
+from the start.]{.comment-start id="20" author="Ernst Wolff"
+date="2026-05-19T18:20:00Z"}rest of this paper is tasked with laying out
+these conditions.[]{.comment-end id="20"} But a good place to start is
+the historical genesis of these [The word structure has not been used in
+this section of your paper. For this reason I'm not sure which
+structures you want to discuss now.]{.comment-start id="21"
+author="Ernst Wolff"
+date="2026-05-19T18:21:00Z"}structures[]{.comment-end id="21"}. The
+technology that has made the internet possible is *robust packet
+routing*.
+
+### §1.2 Cyber-architectonics: protocols and the singular network
+
+[I don't have the technical competence to check what you write here.
+Just to state it: I find it very convincing to do some such exposition.
+As a general tip, just be aware of not according too much place to this
+kind of background information]{.comment-start id="24"
+author="Ernst Wolff" date="2026-05-19T18:24:00Z"}The []{.comment-end
+id="24"}modern internet is made possible by the breakthroughs in
+*packet*-routing technology that took place in American defense industry
+laboratories in the 1960s and 70s. Previous tele-communication
+technologies such as telegraphs and telephone networks had relied on
+transmitting information through direct point-to-point connections. This
+meant that a single circuit had to be established between the sender and
+receiver. When Alexander Bell made the first trans-continental phone
+call in 1915, the signal was carried through a single 5500 km long
+copper wire. Packet routing, on the other hand, functioned by dividing
+the data to be transmitted into chunks and transmitting these packets
+through the network. Because these packets can be routed individually,
+they can all take different routes through the network, arrive at
+different times, and still be reassembled at the receiver node. Thanks
+to this decentralized nature and their capacity to carry *arbitrary
+data*, these packet routing networks proved superior to traditional
+point-to-point networks for reliably transmitting large quantities of
+data.
+
+Three features of such packet routing networks are central: their
+addressability, decentralized nature, and their content-agnostic packet
+design. These are the features that have allowed for the *inter*linking
+of existing telecommunication networks into one single globe-spanning
+*inter*-network -- what we today call the *inter*net. The genesis of the
+internet is canonically ascribed to 1983, when ARPANET (the precursor to
+the modern internet) switched from its old routing protocol to the
+TCP/IP protocol stack still in use today.
+
+Computer protocols are similar to protocols governing human activity.
+Like protocols governing legal or diplomatic activities, routing
+protocols standardize behaviour so as to facilitate some form of
+activity. In the case of the TCP/IP protocol stack, it is a layered set
+of protocols governing how the sending and receiving of electric
+impulses can be organized so as to transmit digital data from its sender
+to its designated receiver through a decentralized network. Simply
+recounting these protocols would not yield an adequate account of the
+internet -- no less than reading the laws of a society would give you an
+adequate account of the society. However, it does give us a preliminary
+view of the structure of the internet. Specifically, focusing on three
+key aspects of the TCP/IP protocol stack tells us about the
+*addressable* space it establishes, the matter which moves through it,
+and the mechanics of movement through the space. In short, they give us
+a mechanistic physics of cyber*space* and its matter.
+
+The *internet protocol* establishes a space of alphanumerical addresses
+and governs how these addresses are distributed to end users. These
+addresses are organized hierarchically in a way that they can be
+distributed to institutions, which in turn re-distribute their assigned
+address spaces to their own internal institutions, and so on. At the top
+level, these addresses are distributed to large international
+organizations covering each their own geographical area. For instance,
+all of North America or Europe. These organizations in turn stand
+relatively freely in how they distribute their addresses among
+institutions on the national level, educational institutions, commercial
+institutions, etc. This model of distributions yields a space of
+addressable points that correlate with geographic, social, political,
+and economic borders without being reducible to them. Crucially, through
+the dynamics of movement through this space, data is not bound to these
+institutional borders, and stands relatively free in traversing
+cyberspace.
+
+Multiple layers of the TCP/IP protocol stack are involved in moving the
+packets through this addressable cyberspace. Key to their interplay is
+the decentralized trust-based routing system they establish. Together,
+these protocols coordinate the sending and receiving of signals in a way
+that any node on the network can transmit packets of data to any other
+node on the network. These protocols set up a system capable of deciding
+the most efficient way of transmitting the packet to its designated
+receiver. At the most material level, this consists in the coordinated
+modulation of electromagnetic signals between devices in a way that each
+internet-connected device can reach any other connected device
+irrespective of its physical location. This can be a direct radio
+broadcast between me and my home wifi router. Or it can consist of a
+radio broadcast from my smartphone being picked up by a cellphone base
+tower, interpreted and re-transmitted through a copper cable to a
+datacenter, again interpreted and converted to light impulses
+transmitted through a cross-Atlantic fibre-optic cable, jumping through
+a few more of these steps and ending up as a message notification on my
+American friend's smartphone.
+
+Throughout the whole process, the packet has not passed through a
+centralized node which retains a master-map of the internet. Rather,
+each node is entrusted to route the packet in a way that it will make
+its way to its destination in an efficient manner. There is nothing
+stopping each intermediary node from reading the raw content of the
+packet nor from re-routing it of its own accord. The addressable space
+of the internet is made completely accessible through the large-scale
+cooperation of the devices at each address. It is through this
+trust-based system that the addressable space defies geographic and
+institutional borders, rendering cyberspace, the cybernetic correlate of
+physical space, traversable at the speed of light.
+
+The matter which travels through this cyberspace is data-packets, most
+commonly TCP packets. What has made the internet so successful is its
+agnostic packet-design. Contrary to e.g. telephone networks, which
+employ aggressive compression and frequency modulation techniques to
+optimize their signals for carrying human voices, the TCP/IP standard
+has been optimized for reliable transmission of *any* digital data.
+
+[OK, but I'm not sure this repetition is necessary.]{.comment-start
+id="25" author="Ernst Wolff" date="2026-05-19T18:28:00Z"}These three
+features of the TCP/IP protocol stack -- its directly addressable,
+decentralized, and content-agnostic nature -- have allowed it to not
+only establish *a* network, but *the* network of *inter*-connected
+networks: *the inter*net[]{.comment-end id="25"}. Research institutions
+in Norway could exchange data with their American counterparts through
+the network infrastructure of commercial institutions in continental
+Europe, and American commercial institutions could conduct
+high-frequency trading through network infrastructure originally built
+by American research institutions -- traversals made possible precisely
+because the addressable space, decentralized routing, and
+content-agnostic matter of the TCP/IP protocol stack establish a space
+indifferent to geographic and institutional differences.
+
+The physics of cyberspace accounts for the space through which data can
+move and the mechanics of its movement. But it does not yet account for
+what this movement retains -- how this singular network comes to
+function not merely as an infrastructure of transmission but as a system
+of exteriorized memory. To answer this question requires a theory of the
+relation between technics and memory.
+
+## §2 Technics as memory
+
+Our question has now become: how does this singular globe-spanning
+network of networks re-orient consciousness? Bernard Stiegler grapples
+with the question of orientation through the notion of technics in
+general. "The *who* and the *what* are constituted as the *twin faces of
+the same phenomenon.*" ([Since you will devote most of your time
+discussing insights from this one volume, perhaps you just want to
+explain this to your reader.]{.comment-start id="28"
+author="Ernst Wolff" date="2026-05-20T10:11:00Z"}Stiegler,
+1994/1998[]{.comment-end id="28"}, p. 178) Human subjectivity is
+constituted through its experience of itself in the technical object.
+"Flint is the first reflective memory, the first mirror." (Stiegler,
+1994/1998, p. 142) [I definitely buy into this idea (as you can see from
+*Between daily routine*, chapters 1 and 2). However there is one major
+difference between flint stones and the internet - the latter as
+pictographic representations and inscribed languages. Remember to keep
+this fully into account.\
+By the way (sorry for another reference to my own work), it may be
+interesting to consider meaning (and therefore memory) as typical of all
+the different kinds of "reference" involved in technical artifacts. I
+develop this in "Technology as critical theory...." pp. 351-352\
+[file:///C:/Users/u0116014/Downloads/Wolff%20-%20\'Technology\'%20as%20critical%20social%20theory%20of%20human%20technicity%20(JPR%20final%20published%20version)-1.pdf](numbering.xml)]{.comment-start
+id="29" author="Ernst Wolff" date="2026-05-20T09:35:00Z"}Similarly to
+how early hominids remembered themselves in their shaped rocks and
+sticks, the internet functions as a mirror into the experience of *the*
+contemporary hominid.[]{.comment-end id="29"} Through his theory of
+technology as *externalized memory*, Stiegler gives us a language to
+comprehend the constitution of our own subjectivities through the
+internet.
+
+Stiegler articulates his theory of technics as memory through two
+concepts: epiphyliogenetic memory *and* tertiary retention. Both name
+memory externalized into material technical objects, but from different
+perspectives. Stiegler develops epiphyliogenetic memory through
+Derrida's *différance*, foregrounding the materiality of technics and
+its role in the constitution of the human as such. Tertiary retention,
+by contrast, draws on Husserlian phenomenology to foreground how the
+external technical object conditions the temporal structures of
+consciousness. We begin with the former: §2.1 develops epiphyliogenetic
+memory through the concept of iterability. But the identification of the
+technical object as both empirical and transcendental complicates this
+development, and §2.2 addresses the methodological problem this poses
+before §2.3 takes up the inner dynamics of the technical object through
+Simondon's theory of concretization.
+
+Our analysis begins by establishing the framework through which the
+technical object can be understood. This is not because the
+epiphyliogenetic treatment is philosophically prior to the
+phenomenological, but because the internet is at once an object within
+the world and a condition of how the world appears. This double status
+complicates any straightforward investigation of either side of the
+relation in its specificity; only once the terms of this complication
+have been established can the concrete investigation of the internet as
+organized inorganic matter proceed.
+
+### §2.1 The deferral through three types of memory -- différance as iterability
+
+Epiphyliogenetic memory is the third form of how nature is inscribed
+into a system of differing and deferral -- what Derrida names
+*différance*. It is the addition upon (*epi*) *genetic* memory which
+persists with the species (*phylio*). This distinguishes it from the
+genetic memory which instantiates the individual as a member of its
+species, and the epi-genetic memory which preserves individual
+experiences in its lifetime.
+
+Genetic memory is the memory of bare life and marks the first systematic
+deferring and differing of nature (phusis): "phusis as life was already
+différance" (Stiegler, 1994/1998, p. 139). Life is nature which relates
+to itself both as present (space) and as non-present (time). The living
+organism is not fully present because it is constituted by its capacity
+to relate to its own past and future in its drive towards survival both
+of itself and its species (Stiegler, 1994/1998, p. 139). Through this
+system of differing and deferral, a meaningful structure of time and
+space appears about which the living organism can care. The thing over
+there and not here can become meaningful as food for the perseverance of
+the future organism. Genetic memory makes possible this spatio-temporal
+experience, but it cannot itself be inscribed into the genetic
+structure. (Stiegler, 1994/1998, p. 140) The genetic structure is passed
+down through the species, but cannot encode the individual's experience.
+
+Through the development of the central nervous system (or other systems
+of individual learning) the organism gains the capacity to inscribe its
+own experience into its body. Because it augments the life of the
+organism, it is added upon (epi) the genetic memory. It is epi-genetic
+memory. However, for all non-technical life "all summation of epigenetic
+events is lost for specific memory with the loss of the individual who
+was their support" (Stiegler, 1994/1998, p. 177). The animal capable of
+forming individual memories will have a richer world of experience than
+the simple amoeba; but because it is incapable of inscribing its
+experience in a system that outlasts it, it remains trapped within its
+own world.
+
+Epigenetic memory cannot survive its author -- it is tied to the organic
+unity of their body. Genetic memory, on the other hand, functions
+through its survival beyond the context of its inscription. Genetic
+memory repeats itself in each individual, and in this repetition it
+generates new differences. This capacity for productive repetition is
+what Derrida terms *iterability*: what allows something to function as a
+*sign* (cf. Derrida, 1982). [I think this is wrong.\
+It is like writing. I certainly don't mind the metaphor, but if it is
+writing, then you have to be able to point out the writer - and I can
+see neither Derrida nor Stiegler doing that]{.comment-start id="32"
+author="Ernst Wolff" date="2026-05-20T09:42:00Z"}Genetic memory is
+therefore a form of writing. []{.comment-end id="32"}(Derrida, 2016, p.
+9; Stiegler, 1994/1998, p. 140) Experience opens up from the
+arche-writing of nature, but in its purely organic form, the
+experiencing animal remains illiterate. A spatio-temporal world of
+possibilities opens up to it, but this world remains solipsistic.[^1]
+
+The inventive animal breaks free from its world. When early hominids
+invented their tools, they shaped [And organic]{.comment-start id="33"
+author="Ernst Wolff" date="2026-05-20T09:43:00Z"}inorganic
+[]{.comment-end id="33"}matter to aid in their endeavours. Remembering
+that their flint spear did not properly penetrate their prey, an early
+hominid might have knapped it to have a narrower point.
+
+> "The vector of epiphylogenetics, at the dawn of hominization, is
+> flint. The process of corticalization is achieved as a process of
+> reflection upon this conservation of experience, upon this
+> constitution of the past that the flint is *qua* the registering of
+> what has come to pass." (Stiegler, 1994/1998, p. 175)
+
+Experience is externalized into the technical object by *organizing*
+[This is just not exact. On the one hand you have to include wood,
+ivory, leaves and other organic matters. On the other, once you start
+thinking about the technologies of the body, you may have to include the
+living body of agents (although I agree that this is not an external
+object).]{.comment-start id="34" author="Ernst Wolff"
+date="2026-05-20T09:45:00Z"}*inorganic* []{.comment-end
+id="34"}*matter*. As such, the technical object is not tied to the
+organic unity of the individual, and can be freely repeated in a new
+context, and in its repetition produce difference. Namely, it is
+*iterable*. The technical object can be exchanged and prove its utility
+in new tasks at a different place and time. The spear maker shapes the
+tip and its handle to be well balanced in its hands. Although the spear
+might bear the idiosyncratic marks of its creator, it is primarily an
+augmentation of the life of the individual as encoded in its genetic
+memory. That is, of the life of the individual as an instantiation of
+its species. If they so desired, the archeologists could put down their
+notebooks, fashion a stick, fasten the flint-tip, and go for a hunt.
+Thus, the technical object is a differing and deferral of the original
+différance of nature in genetic memory; it is the différance of
+différance (Stiegler, 1994/1998, pp. 177--178). It is the capacity for
+the individual to re-inscribe itself in the memory of its species, and
+in it re-articulate the meaningfulness of the species as genetically
+determined.
+
+[Again, I find it legitimate to point out the continuity between flint
+stones and the internet. But when nothing is said about the linguistic
+or image content of what is placed on a screen, I find this an
+unconvincing shortcut]{.comment-start id="35" author="Ernst Wolff"
+date="2026-05-20T09:48:00Z"}The epiphyliogenesis of man is "the
+conservation, accumulation, and sedimentation of successive epigeneses,
+mutually articulated." (Stiegler, 1994/1998, p. 144) The internet has
+dominated this successive epigenetic sedimentation over the last 35
+years[]{.comment-end id="35"}. The internet as epiphyliogenetic memory
+is not the substrate which opens up an alternative reality. [As long as
+you haven't said anything about the linguistic/image nature of the
+confrontation with screens, this claim is
+incomprehensible.]{.comment-start id="36" author="Ernst Wolff"
+date="2026-05-20T09:49:00Z"}The internet is an articulation of *life*.
+It is the deferral of embodied desires into new forms of realization and
+the differing of our embodiment into digital apparatuses.[]{.comment-end
+id="36"} But it is also the articulation of such a life that has already
+always been articulated by technics. The internet articulates a life
+already articulated by the *tele*vision and *tele*phone. The
+flint-tipped spear, too, already articulated a life already articulated
+by the sharpened stick. We can never trace the history of
+epiphyliogenesis back to a point of *bare* human *life* because the
+human *who* is constituted through its tool, its *what*: this double
+movement, this intersection of reflection, "this reflecting whereby the
+who and the what are constituted as the twin faces of the same
+phenomenon." (Stiegler, 1994/1998, p. 178) In short, the human does not
+precede its tools, nor the tool its human; the human defers its meaning
+in time by spacing itself out in its tools, which in turn remain mere
+organized but inert inorganic matter in the absence of its human
+employer. We find ourselves through the internet, but we cannot
+comprehend the reflective properties of this technology without seeing
+how we reflect the internet back to itself.
+
+We have already seen how the TCP/IP protocol stack allows for the
+organized modulation of electromagnetic radiation in a manner that
+constitutes a new form of cybernetic spacing: cyberspace. The spacing
+through which the who finds itself has become the cybernetically
+articulated addressable space of the internet, where each point is
+accessible at the speed of light through the decentralized routing of
+content-agnostic packets. Like a funhouse mirror, the internet
+re-arranges the reflection of the who. However, cyberspace does not
+merely distort some true image of the subject and its spatiality. If we
+ask the question of [This is an insight that Stiegler draws from
+phenomenology. I follow him completely. However, Paul Ricoeur often
+summarizes the same principle in three questions (rather than merely
+two): what, how, who. In fact a lot of what makes your paper
+interesting, deals with the how.]{.comment-start id="37"
+author="Ernst Wolff" date="2026-05-20T09:52:00Z"}"who?" we are again
+deferred to the "what"[]{.comment-end id="37"}. The pre-cybernetic space
+was equally articulated through technology, through a specific
+organization of inorganic matter. The technical object is the condition
+of possibility for (human) experience. It is in this sense that Stiegler
+claims that "epiphylogenesis is a transcendental concept." (Stiegler,
+1994/1998, p. 243) The empirical modulation of electromagnetic signals
+that make up the internet is *a* transcendental condition of experience.
+
+The deferral between the who and the what is equally the deferral
+between the transcendental and the empirical. The technical object is
+the meeting point of the empirical and the transcendental of the
+epiphyliogenetic consciousness. But this meeting does not entail a
+collapse of the empirico-transcendental distinction. Rather, the
+technical object is itself what has allowed for the distinction to be
+made. As the reflective mirror of consciousness, the technical object
+enables consciousness to ask the question of how its "who" differs from
+the empirical "what". Thus the empirical defers its meaning to the
+transcendental, and the transcendental equally defers itself to the
+empirical. By making their meeting point one of deferral, Stiegler
+retains the possibility of a philosophical analysis of technology.
+However, it requires an analysis that takes a great deal of care in
+analyzing the technical consciousness. The structure of consciousness
+cannot be grasped without an account of the organized inorganic matter
+through which it experiences the world. But equally, these structures
+cannot be reduced to this technical matter.
+
+### §2.2 The method of epiphyliogenetic analysis
+
+The technical object's status as both an empirical and transcendental
+site complicates any analysis of this object. The internet becomes
+present to consciousness as an object within its world. However, the
+internet equally conditions how the world can become present to
+consciousness. As such, it structures the very play of anticipation and
+spacing which allows anything to appear as present to consciousness. Our
+problem is therefore to account for how we can analyze these
+transcendental conditions through the present technical object without
+reducing these conditions to the present object.
+
+This difficulty has its sharpest articulation in a disagreement between
+Stiegler and Derrida on the status of the technical object. In a
+conversation with Stiegler, originally intended to be televised, Derrida
+raised his worry that technics "does not belong, by definition, by
+virtue of its situation, to the field of what it makes possible"
+(Derrida & Stiegler, 2002, p. 108). If technics does not belong to the
+field of what it makes possible, then the technical system cannot be
+*identified* with the quasi-transcendental condition of experience. For
+Derrida, *différance*, the trace, and iterability are what Gasché terms
+*infrastructures*: structural complexities that are logically anterior
+to the distinctions they make possible. "An infrastructure is not an
+existent. It is not. \[...\] Being present in neither a sensible nor an
+intelligible manner, and thus belonging to no region whatsoever, the
+infrastructure belongs to a space 'logically' anterior and alien to that
+of the regulated contradictions of metaphysics" (Gasché, 1986, p. 149).
+Any particular technical system, however complex, *is* an existent -- it
+belongs to a determinate region. Thus for Derrida, writing, and by
+extension any technical system, can only be a *representative* of the
+trace, never the trace itself: "writing cannot be said to be the
+arche-trace, *différance*, or iterability *itself*. \[...\] 'writing is
+one of the representatives of the trace in general, it is not the trace
+itself'" (Gasché, 1986, p. 274, quoting Derrida). As Johnson argues, the
+relationship between arche-writing and any particular signifying system
+-- genetic, linguistic, technical -- is one of structural *isomorphism*,
+not identity (Johnson, 1993, p. 137).
+
+Similarly to how the system of writing that makes a text possible cannot
+itself be present in the book, the conditions making the world possible
+cannot, according to Derrida, themselves *be* within the world. The play
+of arche-writing is "the game of the world that must be thought first;
+before attempting to understand all the forms of play in the world."
+(Derrida, 2016, p. 54)
+
+By rendering the technical object the common locus of the empirical and
+the transcendental, Stiegler identifies *a certain* play in the world
+with the play of the world. The différance of différance of
+epiphyliogenesis is a play in the world which also opens it up. The
+question is whether this identification can be sustained without
+collapsing the infrastructure into the domain of beings-present --
+without, that is, rendering the conditions of the world present within
+it.
+
+Stiegler is well aware of this tension. His insistence on the
+historicity of the quasi-transcendental is not a naïve conflation of the
+empirical and the transcendental, but a deliberate wager: that the
+quasi-transcendental can only be grasped *through* its historical
+differentiations, not in abstraction from them. As Beardsworth
+reconstructs the argument, "the quasi-concept is nothing but its
+differentiations" (Beardsworth, 1998, p. 79); without tracking
+arche-writing through the specific technical systems in which it is
+realized, the quasi-transcendental risks becoming an empty formalism --
+an "excess of determination" allied with Levinasian alterity at the cost
+of losing purchase on historical actuality (Beardsworth, 1998, pp.
+78--79). Yet Beardsworth equally identifies the risk this
+differentiation carries: "in differentiating arche-writing Stiegler at
+the same time loses a general understanding of technics in terms of the
+arche-syntheses of originary technicity \[...\] such genealogizing risks
+losing the very opening that arche-writing constitutes by developing
+technicity exclusively in terms of technical objects" (Beardsworth,
+1998, pp. 81--82). The co-location of the empirical object and its
+conditions of possibility in technics therefore demands that we
+investigate both the who and the what as mutually alterior to each
+*other*, but simultaneously constituted through a shared history of
+epiphyliogenesis. The technical object is transcendental in being the
+oriented alterity of consciousness. [Perhaps, but then your whole
+argument compels you to relativize the categorical "alterity" of
+technical artifacts, vis-à-vis agents]{.comment-start id="40"
+author="Ernst Wolff" date="2026-05-20T09:59:00Z"}But the organized
+inorganic matter only remains technical in its orientation by its
+alterity: the who.[]{.comment-end id="40"}
+
+We can reconstruct Stiegler's treatment of this issue under three
+methodological concepts: *transductivity*, *après-coup*, and the
+*epoché*. Our analysis must be *trans*-*duct*ive in how both the who and
+the what *pull*-*beyond* their division to orient the other. "[This is
+what I ment: this very claim undermines the use of the term
+"alterity"]{.comment-start id="41" author="Ernst Wolff"
+date="2026-05-20T09:59:00Z"}The who is nothing without the
+what,[]{.comment-end id="41"} since they are in a transductive
+relation." (Stiegler, 1996/2009, p. 6) This is the mutual orientation of
+the two already discussed as their orientation through alterity and
+their common origin in epigenesis. However, we cannot simply ask about
+the technical object as oriented by its alterior, the who, because the
+presence of the object is itself already conditioned by the
+co-orientation of the two transductive poles. The analysis of technics
+asks a question which is equally the conditions of possibility of the
+question itself. The technical epoché and its après-coup are
+methodological tools to deal with this dual appearance of the technical
+object.
+
+To grasp the development of the technical object, we must first suspend
+this development and consider how the technical conditions in place
+allow the object to appear. This suspension is the *epoché*. That is, in
+asking the question of technics we must bracket technics as the object
+of our question and ask how it conditions the question. However, as the
+epoché itself has a history through the technical development, it does
+not remain a singular universal structure. Rather, we arrive at a
+succession of epochs. Every epoch is "characterized by the technical
+conditions of actual access to the already-there \[...\] that harbor its
+particular possibilities of 'differantiation' and individuation."
+(Stiegler, 1994/1998, p. 237) Thus, in its suspension, the technical
+system operates as a system which creates its own conditions of
+re-articulation in temporalizing itself. However, "Nothing can be said
+of temporalization that does not relate to the epiphylogenetic structure
+put in place each time, and each time in an original way" (Stiegler,
+1994/1998, p. 237). In other words, the epoché partakes in a successive
+self-temporalization, but where each epoch remains wholly singular: each
+epoché can only be grasped in its unique technical condition.
+
+The singularity of each epoch means that the analysis of its conditions
+can only proceed from within them. This is the après-coup: "Being only
+gives itself in the delay of an après-coup" (Stiegler, 1994/1998, p.
+239). The question of how the internet structures experience is posed by
+a consciousness already structured by the internet. As Stiegler argues,
+Dasein's "having-been" is "predicated on the *instrumental
+possibilities* of access to the past" -- the means through which the
+already-there is accessed are themselves technically constituted
+(Stiegler, 1994/1998, p. 241). The sedimented history of
+epiphyliogenesis -- flint, [Certainly these phenomena have a technical
+dimension, but you have still not demarcated their specific symbolic
+aspect from that of a flint stone]{.comment-start id="42"
+author="Ernst Wolff" date="2026-05-20T10:04:00Z"}writing, print,
+broadcast []{.comment-end id="42"}-- is accessible to us, but only as it
+appears through the conditions the internet has put in place; each prior
+epoch is retroactively reconfigured by the technical system through
+which we now access it. The analysis cannot step behind its own
+conditions to survey them from without. In this manner, epiphyliogenesis
+becomes a process of sedimentation that can never become fully present
+to itself. The analysis can, however, attend to both sides of the
+transductive relation in their relative autonomy: the technical object
+in its empirical dynamics and the structures of consciousness in their
+encounter with it -- provided neither is collapsed into the other.
+
+Together, these three methodological concepts allow us to render the
+singular movement of epiphyliogenesis intelligible without collapsing
+the empirico-transcendental divide, nor separating them into abstract
+static poles. The who and the what stand in a transductive relation:
+neither is constituted prior to the other, and neither can be
+investigated without the other coming into view. But this transductive
+deferral is not a static structure -- it re-articulates itself into
+singular epochal configurations which cannot be subsumed to a universal
+conceptual movement. Each epoch can only be grasped through the specific
+way the who differs and defers itself through its organized inorganic
+matter -- a singular entanglement of the empirical and the
+transcendental that would be lost both by identifying the two in general
+and by treating them as separable domains. Each epochal configuration
+can therefore only be grasped through its empirically existing technics
+-- an investigation that can only be carried out through the epoché
+itself, après-coup.
+
+[No. This is a lazy essentializing simplification. Think about\
+We, ourselves\
+Finding\
+What the core of an epoch is\
+What the demarcation between epochs is.\
+The role of other technologies, that are conditions for the internet, in
+understanding the present epoch\
+Etc.]{.comment-start id="43" author="Ernst Wolff"
+date="2026-05-20T10:08:00Z"}We now find ourselves within the epoch of
+the internet[]{.comment-end id="43"}. The internet is the organized
+inorganic matter through which the who orients itself, and it is only in
+this orientation that the what acquires its technical character -- the
+dual alterity of the transductive relation as it is realized in our
+epoch. Because each epochal configuration is singular in its conditions
+of access, concepts adequate to one configuration are not transferable
+to another. The temporality of broadcast, the spatiality of writing --
+these name prior configurations of the transductive relation, and while
+they can be traced as the sedimented history from which the internet's
+epoch emerges, their concepts cannot be imposed upon it. The singularity
+of the internet as organized inorganic matter demands its own concrete
+investigation. Yet this investigation is constrained by the après-coup:
+we analyze the internet's conditioning of experience from within that
+very conditioning, and the transductive deferral of the who and the what
+means that the object of our analysis is itself transformed through the
+very philosophizing that takes it up. The epochal redoubling -- the who
+deferring itself through the what and thereby altering what the what
+*is* -- ensures that no analysis of the internet can attain a universal
+or final determination of cybernetically-articulated experience. Our
+investigation must commit to a situated analysis, attending to the
+internet's concrete existence as a singular technical configuration in
+full awareness that this configuration is itself in continuous
+re-articulation through the consciousness it co-constitutes.
+
+Distributed recursivity and hyper-textuality name the two sides of this
+transductive relation as it is realized in the epoch of the internet.
+Distributed recursivity -- the internet's distributed acting back upon
+itself through the re-processing and re-transmission of its own data --
+captures the concrete dynamics of the internet as organized inorganic
+matter, how this technical system individuates and temporalizes itself
+as a material configuration. But organized inorganic matter only remains
+technical in its orientation by the who, and hyper-textuality names the
+manner in which consciousness spaces and temporalizes itself through
+this technical system: how the iterability proper to the internet
+restructures the conditions under which experience is oriented. These
+two concepts are not independent accounts but two faces of the
+internet's restructuring of cybertime, and the remainder of this paper
+develops them in their mutual dependence.
+
+### §2.3 Concretion and the technical system: Simondon on the internet
+
+## §3 Broadcast Mnemo-technologies
+
+### §3.1 Audio-visual mnemo-technics: temporal objects and the concept of tertiary memory
+
+### §3.2 The paradigm of live audio-visual broadcasting: manufactured now
+
+### §3.3 Synchronic tendencies: the one-to-many topology of broadcasting
+
+## §4 Internet as temporal object: distributed recursivity
+
+### §4.1 Internet topology (mirror §3.3)
+
+### §4.2 Internet as hyper-textuality (mirror §3.2)
+
+### §4.3 Internet as temporal object (mirror §3.1)
+
+## §5 Hyper-textual iterability: the epi-phylio-genetic play of the internet
+
+## §6. Conclusion
+
+# Bibliography
+
+Beardsworth, R. (1998). Thinking technicity. Cultural Values, 2(1),
+70--86. <https://doi.org/10.1080/14797589809359288>
+
+Derrida, J. (1982). Signature Event Context (A. Bass, Tran.). In
+*Margins of philosophy* (pp. 307--330). University of Chicago Press.
+
+Derrida, J. (2016). *Of Grammatology* (G. C. Spivak, Tran.;
+Fortieth-Anniversary Edition). Johns Hopkins University Press.
+
+Derrida, J., & Stiegler, B. (2002). *Echographies of television: Filmed
+interviews* (J. Bajorek, Tran.). Polity Press.
+
+Gasché, R. (1986). *The Tain of the Mirror: Derrida and the Philosophy
+of Reflection*. Harvard University Press.
+
+Johnson, C. (1993). *System and Writing in the Philosophy of Jacques
+Derrida*. Cambridge University Press.
+<https://doi.org/10.1017/CBO9780511553950>
+
+Stiegler, B. (1998). *Technics and Time, 1: The Fault of Epimetheus* (R.
+Beardsworth & G. Collins, Trans.). Stanford University Press. (Original
+work published 1994)
+
+Stiegler, B. (2009). *Technics and Time, 2: Disorientation* (S. Barker,
+Tran.). Stanford University Press. (Original work published 1996)
+
+Stiegler, B. (2011). *Technics and Time, 3: Cinematic Time and the
+Question of Malaise* (S. Barker, Tran.). Stanford University Press.
+(Original work published 2001)
+
+[^1]: Recent research into epi-genetics as the concept is used in modern
+    biology has nuanced our understanding of how epigenetics are passed
+    on to the offspring of an individual. For instance, high-stress
+    experiences have been shown to result in epigenetic modifications
+    that are passed on to offspring. Although it exceeds the focus of
+    this paper, it would still have interesting consequences for
+    Stiegler's framework, as would rudimentary language use, social
+    institutions, and tool use among animals. (TODO: find a citation for
+    this footnote)

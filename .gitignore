@@ -32,6 +32,7 @@ build.log
 
 
 .fuse*
+.gitversions
 
 
 #### Latex build artifacts ####
@@ -39,6 +40,4 @@ build-latex/
 latex-aux/
 pandoc-workdir/
 
-
-*.skill
-SKILL.md
+_site/

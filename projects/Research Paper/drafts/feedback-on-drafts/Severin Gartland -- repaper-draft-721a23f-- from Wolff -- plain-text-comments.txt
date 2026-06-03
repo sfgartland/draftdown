@@ -1,73 +1,89 @@
 # Table of Contents {#table-of-contents .TOC-Heading}
 
-[§0 Introduction [1](#introduction-1)](#introduction-1)
+[§0 Introduction
+[1](#i-could-argue-for-my-focus-on-itterability-by-pointing-out-how-it-is-a-technology-much-more-similar-to-writing-than-the-other-examples-discussed-by-stiegler-in-tt.-thus-it-is-a-sort-of-return-of-his-perspective-to-its-derridian-originsintroduction)](#i-could-argue-for-my-focus-on-itterability-by-pointing-out-how-it-is-a-technology-much-more-similar-to-writing-than-the-other-examples-discussed-by-stiegler-in-tt.-thus-it-is-a-sort-of-return-of-his-perspective-to-its-derridian-originsintroduction)
 
 [§1 Cyber-experience and the architecture of cyberspace
-[1](#cyber-experience-and-the-architecture-of-cyberspace)](#cyber-experience-and-the-architecture-of-cyberspace)
+[3](#cyber-experience-and-the-architecture-of-cyberspace)](#cyber-experience-and-the-architecture-of-cyberspace)
 
 [§1.1 Cyber-Experience -- a phenomenological account
-[1](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)
+[3](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)](#i-plan-to-rewrite-this-section-with-a-more-internet-native-example.-as-it-stands-i-think-the-sensors-and-processing-of-the-smartwatch-is-too-foregrounded.-however-i-would-still-remain-committed-to-opening-up-with-a-phenomenological-description-of-the-internet.-1.1-cyber-experience-a-phenomenological-account)
 
 [§1.2 Cyber-architectonics: protocols and the singular network
-[1](#cyber-architectonics-protocols-and-the-singular-network)](#cyber-architectonics-protocols-and-the-singular-network)
+[4](#cyber-architectonics-protocols-and-the-singular-network)](#cyber-architectonics-protocols-and-the-singular-network)
 
-[§2 Technics as memory [1](#technics-as-memory)](#technics-as-memory)
+[§2 Technics as memory [7](#technics-as-memory)](#technics-as-memory)
 
 [§2.1 The deferral through three types of memory -- différance as
 iterability
-[1](#the-deferral-through-three-types-of-memory-différance-as-iterability)](#the-deferral-through-three-types-of-memory-différance-as-iterability)
+[8](#the-deferral-through-three-types-of-memory-différance-as-iterability)](#the-deferral-through-three-types-of-memory-différance-as-iterability)
 
 [§2.2 The method of epiphyliogenetic analysis
-[1](#the-method-of-epiphyliogenetic-analysis)](#the-method-of-epiphyliogenetic-analysis)
+[11](#the-method-of-epiphyliogenetic-analysis)](#the-method-of-epiphyliogenetic-analysis)
 
 [§2.3 Concretion and the technical system: Simondon on the internet
-[1](#concretion-and-the-technical-system-simondon-on-the-internet)](#concretion-and-the-technical-system-simondon-on-the-internet)
+[16](#concretion-and-the-technical-system-simondon-on-the-internet)](#concretion-and-the-technical-system-simondon-on-the-internet)
 
 [§3 Broadcast Mnemo-technologies
-[1](#broadcast-mnemo-technologies)](#broadcast-mnemo-technologies)
+[17](#broadcast-mnemo-technologies)](#broadcast-mnemo-technologies)
 
 [§3.1 Audio-visual mnemo-technics: temporal objects and the concept of
 tertiary memory
-[1](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)
+[17](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)](#audio-visual-mnemo-technics-temporal-objects-and-the-concept-of-tertiary-memory)
 
 [§3.2 The paradigm of live audio-visual broadcasting: manufactured now
-[1](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)
+[17](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)](#the-paradigm-of-live-audio-visual-broadcasting-manufactured-now)
 
 [§3.3 Synchronic tendencies: the one-to-many topology of broadcasting
-[1](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)
+[17](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)](#synchronic-tendencies-the-one-to-many-topology-of-broadcasting)
 
 [§4 Internet as temporal object: distributed recursivity
-[1](#internet-as-temporal-object-distributed-recursivity)](#internet-as-temporal-object-distributed-recursivity)
+[17](#internet-as-temporal-object-distributed-recursivity)](#internet-as-temporal-object-distributed-recursivity)
 
 [§4.1 Internet topology (mirror §3.3)
-[1](#internet-topology-mirror-3.3)](#internet-topology-mirror-3.3)
+[17](#internet-topology-mirror-3.3)](#internet-topology-mirror-3.3)
 
 [§4.2 Internet as hyper-textuality (mirror §3.2)
-[1](#internet-as-hyper-textuality-mirror-3.2)](#internet-as-hyper-textuality-mirror-3.2)
+[17](#internet-as-hyper-textuality-mirror-3.2)](#internet-as-hyper-textuality-mirror-3.2)
 
 [§4.3 Internet as temporal object (mirror §3.1)
-[1](#internet-as-temporal-object-mirror-3.1)](#internet-as-temporal-object-mirror-3.1)
+[17](#internet-as-temporal-object-mirror-3.1)](#internet-as-temporal-object-mirror-3.1)
 
 [§5 Hyper-textual iterability: the epi-phylio-genetic play of the
 internet
-[1](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)
+[17](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)](#hyper-textual-iterability-the-epi-phylio-genetic-play-of-the-internet)
 
-[§6. Conclusion [1](#conclusion)](#conclusion)
+[§6. Conclusion [17](#conclusion)](#conclusion)
 
-[Bibliography [1](#bibliography)](#bibliography)
+[Bibliography [17](#bibliography)](#bibliography)
 
-## §0 Introduction {#introduction-1}
+## §0 [I could argue for my focus on itterability by pointing out how it is a technology much more similar to writing than the other examples discussed by Stiegler in TT. Thus it is a sort of return of his perspective to its Derridian origins]{.comment-start id="787686775" author="Severin Gartland" date="2026-06-01T16:26:24"}Introduction[]{.comment-end id="787686775"}
 
 [I have no problem with what you write here. Just keep in mind that you
 could imagine exactly the same conversation about printed
 books.]{.comment-start id="2" author="Ernst Wolff"
-date="2026-05-17T07:55:00Z"}Sitting in a busy café you overhear someone
-saying: "the internet opens up a world of its own to us." A seemingly
-unremarkable statement. We have all, I assume, experienced how easily
-one can lose oneself in cyberspace, browsing this apparently endless
-digital counterpart to our "real" world. It would be equally
-unremarkable if the speaker followed up by saying: "It has fundamentally
-changed how I live." []{.comment-end id="2"}These two realities -- one
+date="2026-05-17T07:55:00Z"}[I think I can use this as a new way of
+framing it, yes you can say the same thing about a book, or also a
+normal tool, and my aim is not to say that the internet is qualitatively
+different, but to argue that there is something distinct to be said
+about the internet]{.comment-start id="1347626815"
+author="Severin Gartland" date="2026-06-01T14:36:20"}[This would also
+ressonate with the idea of the world always being technologically
+mediated]{.comment-start id="2108386707" author="Severin Gartland"
+date="2026-06-01T14:45:06"}[Should I also use this to position myself in
+the general normative sentiment around philosophy about the
+internet/public sentiment, that is, that it can allow us to walk a line
+that s not overly dystopic or positive, but rather approaches the
+internet on its own terms]{.comment-start id="939391181"
+author="Severin Gartland" date="2026-06-01T14:46:24"}Sitting in a busy
+café you overhear someone saying: "the internet opens up a world of its
+own to us." A seemingly unremarkable statement. We have all, I assume,
+experienced how easily one can lose oneself in cyberspace, browsing this
+apparently endless digital counterpart to our "real" world. It would be
+equally unremarkable if the speaker followed up by saying: "It has
+fundamentally changed how I live." [[[[]{.comment-end
+id="939391181"}]{.comment-end id="2108386707"}]{.comment-end
+id="1347626815"}]{.comment-end id="2"}These two realities -- one
 cybernetic, one physical -- appear as irreducibly separate, but
 nonetheless we are incapable of imagining one without the other.
 Cyberspace would mean nothing to us without the goals and desires of our
@@ -92,10 +108,18 @@ our lives) and internet mediation (ie what kind of quasi agency one may
 want to ascribe to it).\
 I am also going to keep my eyes open to see if you give account of the
 many different ways people use the internet.]{.comment-start id="3"
-author="Ernst Wolff" date="2026-05-17T07:59:00Z"}how the internet
-changes []{.comment-end id="3"}the conditions under which something can
-appear as meaningful to consciousness, not as mediated by a separate
-cybernetic reality, but in restructuring experience itself.
+author="Ernst Wolff" date="2026-05-17T07:59:00Z"}[Too what extend do I
+need to do this, I guess that is my question? That is, do I already have
+it, and if not, to what extent do I need to play with this distinction,
+could it be a simple demarcation fo me wanting to deal with the question
+of mediation, but playing with it in a different register than mere
+mediation within experience, but also constitutive? (This needs to be
+fleshed out more carefully]{.comment-start id="501451170"
+author="Severin Gartland" date="2026-06-01T14:47:56"}how the internet
+changes [[]{.comment-end id="501451170"}]{.comment-end id="3"}the
+conditions under which something can appear as meaningful to
+consciousness, not as mediated by a separate cybernetic reality, but in
+restructuring experience itself.
 
 Bernard Stiegler asks this same question of time starting from the
 broader notion of technology as such in the three-volume work *Technics
@@ -107,29 +131,44 @@ his time of writing, Stiegler's account of the internet remains nascent.
 [OK, but you have to make a distinction between this technological
 system and the cyberspace with which people are in contact via tools
 that often resemble typewriters.]{.comment-start id="4"
-author="Ernst Wolff" date="2026-05-17T08:00:00Z"}The internet has
-developed into a complex technical system []{.comment-end id="4"}that
-communicates and evolves at volumes and speeds never before seen. As a
-global *computational* system, it has the capacity to act upon itself by
-re-processing and re-transmitting the data that passes through it -- a
-capacity I aim to capture with the notion of *distributed recursivity*.
-"Distributed" because this self-processing is not centrally governed but
-emerges from the operation of the network's nodes; "recursive" because
-the system's output continuously becomes its own input. Writing provides
-the relevant point of comparison to understand how this distributed
-recursivity shapes the internet as externalized memory. Like the written
-sign, the data that constitute the internet can generate new meaning by
-being re-composed. However, by constantly acting back upon itself,
-the[This may be my ignorance, but a good part of what is found on the
-internet is written by humans, right?]{.comment-start id="5"
-author="Ernst Wolff" date="2026-05-17T08:02:00Z"} "text" of the internet
-constantly rewrites itself.[]{.comment-end id="5"} This amounts to the
-central claim of this paper: the internet as external memory is
-*hyper*-textual; it introduces conditions of *iterability* that go
-beyond the paradigmatic case of writing, in which the inscription does
-not merely await repetition but recursively acts upon itself. When our
-capacity to return to the same becomes hyper-textual, the manifold of
-time itself is restructured.
+author="Ernst Wolff" date="2026-05-17T08:00:00Z"}[I agree, and perhaps a
+useful distinction could be the difference between the cyberspace of
+experience and the structure of this space as established by the complex
+technical system. I guess this is what I already do, but it could be
+useful to make it explicit. Namely, that although e.g. a text website
+appears rather similar to normal text, there is in fact a significant
+different between them, and this difference is
+hypertextuality.]{.comment-start id="1925431012"
+author="Severin Gartland" date="2026-05-31T15:38:28"}The internet has
+developed into a complex technical system [[]{.comment-end
+id="1925431012"}]{.comment-end id="4"}that communicates and evolves at
+volumes and speeds never before seen. As a global *computational*
+system, it has the capacity to act upon itself by re-processing and
+re-transmitting the data that passes through it -- a capacity I aim to
+capture with the notion of *distributed recursivity*. "Distributed"
+because this self-processing is not centrally governed but emerges from
+the operation of the network's nodes; "recursive" because the system's
+output continuously becomes its own input. Writing provides the relevant
+point of comparison to understand how this distributed recursivity
+shapes the internet as externalized memory. Like the written sign, the
+data that constitute the internet can generate new meaning by being
+re-composed. However, by constantly acting back upon itself, the[This
+may be my ignorance, but a good part of what is found on the internet is
+written by humans, right?]{.comment-start id="5" author="Ernst Wolff"
+date="2026-05-17T08:02:00Z"}[This should be a fairly simple to resolve.
+Namely make a distinction between the human generated content, and the
+new forms of meaning that does not override it but sort of complement
+it, in this sense, this new form of meaning is different from e.g. the
+difference between pictograms and alphabets]{.comment-start
+id="673543022" author="Severin Gartland" date="2026-06-01T14:56:37"}
+"text" of the internet constantly rewrites itself.[[]{.comment-end
+id="673543022"}]{.comment-end id="5"} This amounts to the central claim
+of this paper: the internet as external memory is *hyper*-textual; it
+introduces conditions of *iterability* that go beyond the paradigmatic
+case of writing, in which the inscription does not merely await
+repetition but recursively acts upon itself. When our capacity to return
+to the same becomes hyper-textual, the manifold of time itself is
+restructured.
 
 This claim sets out two requirements. First, it requires an adequate
 account of its object of interest: the internet. Throughout my argument,
@@ -144,10 +183,28 @@ structure enacted by this network of networks in its capacity as a
 system of[Only, if I follow you correctly, in as far as the cyberspace
 is a selfcreation by the internet, it isn't a memory at
 all.]{.comment-start id="6" author="Ernst Wolff"
-date="2026-05-17T08:03:00Z"} externalized memory[]{.comment-end id="6"}.
-Each of these cannot be carried out without the other, and their
-fulfillment will therefore be a continuous movement throughout this
-paper -- an endeavor proceeding in 5 sections.
+date="2026-05-17T08:03:00Z"}[I think this would be resolved by playing
+on the answer to the previous comment. Namely, by showing how the
+content itself is not necessarily overwritten.\
+But this is also a sort of more fundamental problem seen e.g. from the
+perspective of tertirary retention which is about how we can return to
+the same (no drift).\
+I think I will have to respond to this more indepth as it is what is
+paradoxical about the internet, how we can have a memory which also
+drifts, but somehow still functions as a memory. Could there be
+something to gain from engaging directly with Husserl here, or
+Stiegler\'s own discussion of tertirary retention? Or possible other
+phenomenology of memory accounts which could allow me to articulate a
+conception of memory which is more sophisticated than saying that it
+simply remains an identity?\
+For instnace, could a idea of memory as a self-producing identity (esp.
+in the case of the internet) here help me? Or some other play on
+temporal synthesis?]{.comment-start id="56826201"
+author="Severin Gartland" date="2026-06-01T15:05:46"} externalized
+memory[[]{.comment-end id="56826201"}]{.comment-end id="6"}. Each of
+these cannot be carried out without the other, and their fulfillment
+will therefore be a continuous movement throughout this paper -- an
+endeavor proceeding in 5 sections.
 
 I begin with a two-pronged naïve account of the internet: a
 phenomenological description of how the internet reorients an ordinary
@@ -192,15 +249,18 @@ Throughout my run, the device on my wrist continuously translates my
 exertion into data: [Yes, and up to this point, technology is a kind of
 text. Cf. Don Ihde on hermeneutic relations to
 technology]{.comment-start id="13" author="Ernst Wolff"
-date="2026-05-19T18:13:00Z"}heart rate, heart rate variability, step
-frequency, precise location, speed.[]{.comment-end id="13"} This data is
-processed locally, giving me real-time feedback on my movement through
-the landscape and the ways my body is affected. However, this
-translation of bodily experience does not remain between me and my
-device. The aggregated data is transmitted through the internet to other
-computational nodes, where it is further processed and disseminated.
-Before long, my individual run shows up as a notification on my friend's
-phone, and my individual run takes on a social character.
+date="2026-05-19T18:13:00Z"}[Could I play more significantly on this
+somehow?]{.comment-start id="704402102" author="Severin Gartland"
+date="2026-06-01T15:06:27"}heart rate, heart rate variability, step
+frequency, precise location, speed.[[]{.comment-end
+id="704402102"}]{.comment-end id="13"} This data is processed locally,
+giving me real-time feedback on my movement through the landscape and
+the ways my body is affected. However, this translation of bodily
+experience does not remain between me and my device. The aggregated data
+is transmitted through the internet to other computational nodes, where
+it is further processed and disseminated. Before long, my individual run
+shows up as a notification on my friend's phone, and my individual run
+takes on a social character.
 
 [OK, great]{.comment-start id="14" author="Ernst Wolff"
 date="2026-05-19T18:14:00Z"}Health, social, and experiential contexts
@@ -218,9 +278,22 @@ through data generated not only by my own activity, but by other runners
 across the network. [All of this only "potentially", since I don't have
 to do this. It is part of life with internet: sometimes one can bypass
 it.]{.comment-start id="15" author="Ernst Wolff"
-date="2026-05-19T18:15:00Z"}Thus, the device on my wrist, and its
+date="2026-05-19T18:15:00Z"}[Yes, this is a true possibility, or some
+aspects of life might very much be untouched by it, so Wolff is right
+that I need to account for this. But I guess I should also make a sort
+of argumnet that it is also unavoidable for us in some sense, to
+participate in society is to engage with the internet. Ref. example of
+trying to visit america without using a car. Even then it becomes
+defining in a negative sense]{.comment-start id="339782178"
+author="Severin Gartland" date="2026-06-01T15:11:13"}[But I guess this
+is also sort of besides the point of my argument itself, which is to ask
+what the internet is and how it affects us, while the scale of this
+interaction is more about the motivation for why my thesis is
+important]{.comment-start id="2044438824" author="Severin Gartland"
+date="2026-06-01T15:12:01"}Thus, the device on my wrist, and its
 integration into the global internet, *re-orients* me within what it
-means to "go for a run"[]{.comment-end id="15"}.
+means to "go for a run"[[[]{.comment-end id="2044438824"}]{.comment-end
+id="339782178"}]{.comment-end id="15"}.
 
 Similar descriptions could be made for most domains of our contemporary
 world. Not only does our body become present to us through our
@@ -228,32 +301,101 @@ internet-connected fitness trackers, [This is the point where you
 abandon precise description for wholesale essentialisation. The word
 "much" is bit of a redeaming feature here, but it cannot replace proper
 description.]{.comment-start id="16" author="Ernst Wolff"
-date="2026-05-19T18:17:00Z"}but the internet governs how much of our
-lifeworld becomes present to us.[]{.comment-end id="16"} The internet
-has become [Exaggeration]{.comment-start id="17" author="Ernst Wolff"
-date="2026-05-19T18:17:00Z"}ever-present[]{.comment-end id="17"} not
-only in its ease of accessibility, but in establishing
-the[Exaggeration]{.comment-start id="18" author="Ernst Wolff"
-date="2026-05-19T18:17:00Z"} conditions for how the world becomes
-present to [Beware of the word "us". It is the surest indication that an
-author does not really want to engage with the complexity of a social
+date="2026-05-19T18:17:00Z"}[Okay, so I am in a bit of a limbo here, in
+one sense I need to claim that all of experience is technologically
+mediated ref Stiegler, but I also cannot advance this argument about the
+internet simply. Or I could, but then I would need to rely on (1)
+Stiegler\'s argument of anthropogenesis, and then argue that (2) the
+internet is the all-present aspect of this technological system that
+generate experience.\
+But I think my planned pivot in the methodological section could help me
+here, namely I don\'t any more argue that the epoche is a real
+historical duration, but rather a sort of methodological grip, so I can
+focus on it without falling into this sort of essentialization.\
+Namely, I can argue for my question from a theoretical perspective, then
+perhaps I could gesture towards the more empirical question of of the
+domination of the internet as a organizing principle of our technical
+system. And this would still be philosophically relevant, but would be a
+question that necessarily needed a large empriical work to answer
+adequately, and also not be a crucial aspect of my question, but rather
+a sort of derivative question from it (namely, how this hyper-textuality
+of the internet goes beyond the internet and affects other
+technologies.]{.comment-start id="1720380684" author="Severin Gartland"
+date="2026-06-01T15:21:29"}but the internet governs how much of our
+lifeworld becomes present to us.[[]{.comment-end
+id="1720380684"}]{.comment-end id="16"} The internet has become
+[Exaggeration]{.comment-start id="17" author="Ernst Wolff"
+date="2026-05-19T18:17:00Z"}[I think given the above reflection this
+could be cut, and perhaps softened and moved to a footnote making the
+distinction from my original argument]{.comment-start id="1882873041"
+author="Severin Gartland"
+date="2026-06-01T15:22:49"}ever-present[[]{.comment-end
+id="1882873041"}]{.comment-end id="17"} not only in its ease of
+accessibility, but in establishing the[Exaggeration]{.comment-start
+id="18" author="Ernst Wolff" date="2026-05-19T18:17:00Z"}[Again, I could
+soften this. However, I think this one should stay in the main text and
+rather be softened to launch the specific question I am asking, namely
+what conditions of presence does the internet establish, rather than
+claiming that it does set out a very clear and dominating set of
+conditions]{.comment-start id="1179761921" author="Severin Gartland"
+date="2026-06-01T15:24:36"} conditions for how the world becomes present
+to [Beware of the word "us". It is the surest indication that an author
+does not really want to engage with the complexity of a social
 phenomenon.\
 Positively formulated: if you want to gain a more complex view on a
 social matter, explore more carefully all of the different
 "we's".]{.comment-start id="19" author="Ernst Wolff"
-date="2026-05-19T18:19:00Z"}us[]{.comment-end id="19"}.[]{.comment-end
-id="18"} The [So, unless you can introduce the idea of conditions in a
-more sophisticated way, you risk inscribing a problem in your thesis
-from the start.]{.comment-start id="20" author="Ernst Wolff"
-date="2026-05-19T18:20:00Z"}rest of this paper is tasked with laying out
-these conditions.[]{.comment-end id="20"} But a good place to start is
-the historical genesis of these [The word structure has not been used in
+date="2026-05-19T18:19:00Z"}[Okay, so here again I will need to delimit
+my project to be the shared infrastructure of the internet, which
+therefore lead to asking the question of how any intersubjective
+community is possible to begin with, and not necesarily the different
+we\'s. In this way I am operating at a different level than what Wolff
+is requesting here.]{.comment-start id="1614878506"
+author="Severin Gartland" date="2026-06-01T15:39:43"}us[[]{.comment-end
+id="1614878506"}]{.comment-end id="19"}.[[]{.comment-end
+id="1179761921"}]{.comment-end id="18"} The [So, unless you can
+introduce the idea of conditions in a more sophisticated way, you risk
+inscribing a problem in your thesis from the start.]{.comment-start
+id="20" author="Ernst Wolff" date="2026-05-19T18:20:00Z"}[I agree
+wholeheartedly! And I think my reflections above is helping me move in
+the right direction. However, something is still missing!\
+My main question is how to introduce this notion of condition in a more
+sophisitcated way this early before I have had time to expand upon
+Stiegler\'s framework (and the specifics of the internet-protocols). I
+guess one approach would be simply to carry out the more thourough
+introduction and delimitation of my project and thesis that I am
+planning on doing. That would be include casting the internet as memory
+which open up the world, but still not make any grand claims of the
+extent of this opening up, then also include that this opening up does
+not override human inscription, but that it still remains active, and
+active in a very specific way of its connectivity, and that this is a
+form of mnemo-technics, it inscribes a temporal synthesis and in this
+way differs from a mere tool, (but also highlight its similarity to the
+tool), and compare it to writing in this way, (perhaps by way of how
+tools are already writing but not writing in the sense of a
+mnemo-technic, and also how the internet opens up a new dimentionality
+to writing without effacing normal writing, and in this sense it goes
+beyond writing.\
+This is a lot, but I think it is a start at refractoring this section to
+a proper delimitation of my project.]{.comment-start id="1232493465"
+author="Severin Gartland" date="2026-06-01T15:38:38"}[I also think I
+could introduce more sophistication (and in a sense argue agains\'t
+Wolff\'s approach) by arguing for a need to explain the symbolic, and
+doing so through the material. How is it that the symbolic might arise,
+and what sort of symbolism does the internet allow for, so in this way
+to ask what sort of representations does it afford?]{.comment-start
+id="268811782" author="Severin Gartland" date="2026-06-01T16:20:43"}rest
+of this paper is tasked with laying out these
+conditions.[[[]{.comment-end id="268811782"}]{.comment-end
+id="1232493465"}]{.comment-end id="20"} But a good place to start is the
+historical genesis of these [The word structure has not been used in
 this section of your paper. For this reason I'm not sure which
 structures you want to discuss now.]{.comment-start id="21"
-author="Ernst Wolff"
-date="2026-05-19T18:21:00Z"}structures[]{.comment-end id="21"}. The
-technology that has made the internet possible is *robust packet
-routing*.
+author="Ernst Wolff" date="2026-05-19T18:21:00Z"}[Should be easy to
+resolv]{.comment-start id="1437766985" author="Severin Gartland"
+date="2026-06-01T15:40:00"}structures[[]{.comment-end
+id="1437766985"}]{.comment-end id="21"}. The technology that has made
+the internet possible is *robust packet routing*.
 
 ### §1.2 Cyber-architectonics: protocols and the singular network
 
@@ -361,19 +503,21 @@ optimize their signals for carrying human voices, the TCP/IP standard
 has been optimized for reliable transmission of *any* digital data.
 
 [OK, but I'm not sure this repetition is necessary.]{.comment-start
-id="25" author="Ernst Wolff" date="2026-05-19T18:28:00Z"}These three
-features of the TCP/IP protocol stack -- its directly addressable,
-decentralized, and content-agnostic nature -- have allowed it to not
-only establish *a* network, but *the* network of *inter*-connected
-networks: *the inter*net[]{.comment-end id="25"}. Research institutions
-in Norway could exchange data with their American counterparts through
-the network infrastructure of commercial institutions in continental
-Europe, and American commercial institutions could conduct
-high-frequency trading through network infrastructure originally built
-by American research institutions -- traversals made possible precisely
-because the addressable space, decentralized routing, and
-content-agnostic matter of the TCP/IP protocol stack establish a space
-indifferent to geographic and institutional differences.
+id="25" author="Ernst Wolff" date="2026-05-19T18:28:00Z"}[Would be easy
+to just cut?]{.comment-start id="1647411003" author="Severin Gartland"
+date="2026-06-01T17:36:34"}These three features of the TCP/IP protocol
+stack -- its directly addressable, decentralized, and content-agnostic
+nature -- have allowed it to not only establish *a* network, but *the*
+network of *inter*-connected networks: *the inter*net[[]{.comment-end
+id="1647411003"}]{.comment-end id="25"}. Research institutions in Norway
+could exchange data with their American counterparts through the network
+infrastructure of commercial institutions in continental Europe, and
+American commercial institutions could conduct high-frequency trading
+through network infrastructure originally built by American research
+institutions -- traversals made possible precisely because the
+addressable space, decentralized routing, and content-agnostic matter of
+the TCP/IP protocol stack establish a space indifferent to geographic
+and institutional differences.
 
 The physics of cyberspace accounts for the space through which data can
 move and the mechanics of its movement. But it does not yet account for
@@ -391,27 +535,32 @@ general. "The *who* and the *what* are constituted as the *twin faces of
 the same phenomenon.*" ([Since you will devote most of your time
 discussing insights from this one volume, perhaps you just want to
 explain this to your reader.]{.comment-start id="28"
-author="Ernst Wolff" date="2026-05-20T10:11:00Z"}Stiegler,
-1994/1998[]{.comment-end id="28"}, p. 178) Human subjectivity is
-constituted through its experience of itself in the technical object.
-"Flint is the first reflective memory, the first mirror." (Stiegler,
-1994/1998, p. 142) [I definitely buy into this idea (as you can see from
-*Between daily routine*, chapters 1 and 2). However there is one major
-difference between flint stones and the internet - the latter as
-pictographic representations and inscribed languages. Remember to keep
-this fully into account.\
+author="Ernst Wolff" date="2026-05-20T10:11:00Z"}[I agree, should be a
+short paragraph or a footnote]{.comment-start id="1441790477"
+author="Severin Gartland" date="2026-06-01T15:42:31"}Stiegler,
+1994/1998[[]{.comment-end id="1441790477"}]{.comment-end id="28"}, p.
+178) Human subjectivity is constituted through its experience of itself
+in the technical object. "Flint is the first reflective memory, the
+first mirror." (Stiegler, 1994/1998, p. 142) [I definitely buy into this
+idea (as you can see from *Between daily routine*, chapters 1 and 2).
+However there is one major difference between flint stones and the
+internet - the latter as pictographic representations and inscribed
+languages. Remember to keep this fully into account.\
 By the way (sorry for another reference to my own work), it may be
 interesting to consider meaning (and therefore memory) as typical of all
 the different kinds of "reference" involved in technical artifacts. I
 develop this in "Technology as critical theory...." pp. 351-352\
 [file:///C:/Users/u0116014/Downloads/Wolff%20-%20\'Technology\'%20as%20critical%20social%20theory%20of%20human%20technicity%20(JPR%20final%20published%20version)-1.pdf](numbering.xml)]{.comment-start
-id="29" author="Ernst Wolff" date="2026-05-20T09:35:00Z"}Similarly to
-how early hominids remembered themselves in their shaped rocks and
-sticks, the internet functions as a mirror into the experience of *the*
-contemporary hominid.[]{.comment-end id="29"} Through his theory of
-technology as *externalized memory*, Stiegler gives us a language to
-comprehend the constitution of our own subjectivities through the
-internet.
+id="29" author="Ernst Wolff" date="2026-05-20T09:35:00Z"}[I have worked
+on a response to this and saved it as a revision plan]{.comment-start
+id="317970583" author="Severin Gartland"
+date="2026-06-01T17:37:05"}Similarly to how early hominids remembered
+themselves in their shaped rocks and sticks, the internet functions as a
+mirror into the experience of *the* contemporary
+hominid.[[]{.comment-end id="317970583"}]{.comment-end id="29"} Through
+his theory of technology as *externalized memory*, Stiegler gives us a
+language to comprehend the constitution of our own subjectivities
+through the internet.
 
 Stiegler articulates his theory of technics as memory through two
 concepts: epiphyliogenetic memory *and* tertiary retention. Both name
@@ -485,19 +634,29 @@ what Derrida terms *iterability*: what allows something to function as a
 It is like writing. I certainly don't mind the metaphor, but if it is
 writing, then you have to be able to point out the writer - and I can
 see neither Derrida nor Stiegler doing that]{.comment-start id="32"
-author="Ernst Wolff" date="2026-05-20T09:42:00Z"}Genetic memory is
-therefore a form of writing. []{.comment-end id="32"}(Derrida, 2016, p.
-9; Stiegler, 1994/1998, p. 140) Experience opens up from the
-arche-writing of nature, but in its purely organic form, the
-experiencing animal remains illiterate. A spatio-temporal world of
-possibilities opens up to it, but this world remains solipsistic.[^1]
+author="Ernst Wolff" date="2026-05-20T09:42:00Z"}[I\'d be fine with
+changing this since it is the logic of writing which is important, I
+could also use the opportunity to e.g. refer to some secondary
+literature discussing this problem in a footnote]{.comment-start
+id="1527768263" author="Severin Gartland"
+date="2026-06-01T17:38:06"}Genetic memory is therefore a form of
+writing. [[]{.comment-end id="1527768263"}]{.comment-end
+id="32"}(Derrida, 2016, p. 9; Stiegler, 1994/1998, p. 140) Experience
+opens up from the arche-writing of nature, but in its purely organic
+form, the experiencing animal remains illiterate. A spatio-temporal
+world of possibilities opens up to it, but this world remains
+solipsistic.[^1]
 
 The inventive animal breaks free from its world. When early hominids
 invented their tools, they shaped [And organic]{.comment-start id="33"
-author="Ernst Wolff" date="2026-05-20T09:43:00Z"}inorganic
-[]{.comment-end id="33"}matter to aid in their endeavours. Remembering
-that their flint spear did not properly penetrate their prey, an early
-hominid might have knapped it to have a narrower point.
+author="Ernst Wolff" date="2026-05-20T09:43:00Z"}[Ref. later (or
+earlier) comment on this, when it is organic matter it is coincidentally
+so]{.comment-start id="1032349056" author="Severin Gartland"
+date="2026-06-01T17:38:40"}inorganic [[]{.comment-end
+id="1032349056"}]{.comment-end id="33"}matter to aid in their
+endeavours. Remembering that their flint spear did not properly
+penetrate their prey, an early hominid might have knapped it to have a
+narrower point.
 
 > "The vector of epiphylogenetics, at the dawn of hominization, is
 > flint. The process of corticalization is achieved as a process of
@@ -511,57 +670,111 @@ ivory, leaves and other organic matters. On the other, once you start
 thinking about the technologies of the body, you may have to include the
 living body of agents (although I agree that this is not an external
 object).]{.comment-start id="34" author="Ernst Wolff"
-date="2026-05-20T09:45:00Z"}*inorganic* []{.comment-end
-id="34"}*matter*. As such, the technical object is not tied to the
-organic unity of the individual, and can be freely repeated in a new
-context, and in its repetition produce difference. Namely, it is
-*iterable*. The technical object can be exchanged and prove its utility
-in new tasks at a different place and time. The spear maker shapes the
-tip and its handle to be well balanced in its hands. Although the spear
-might bear the idiosyncratic marks of its creator, it is primarily an
-augmentation of the life of the individual as encoded in its genetic
-memory. That is, of the life of the individual as an instantiation of
-its species. If they so desired, the archeologists could put down their
-notebooks, fashion a stick, fasten the flint-tip, and go for a hunt.
-Thus, the technical object is a differing and deferral of the original
-différance of nature in genetic memory; it is the différance of
-différance (Stiegler, 1994/1998, pp. 177--178). It is the capacity for
-the individual to re-inscribe itself in the memory of its species, and
-in it re-articulate the meaningfulness of the species as genetically
-determined.
+date="2026-05-20T09:45:00Z"}[I should be clear about what exactly this
+use of inorganic menas. In the example of wood or bone it is dead
+organic matter, which functions like inorganic matter (i.e. its organic
+structure is coincidental to its functioning as technical.\
+There is also a connection to the notion of the technical object as a
+commodity here, namely it needs to be transportable and fungible for it
+to be a technical object properly conceived.]{.comment-start
+id="2062496978" author="Severin Gartland"
+date="2026-05-31T15:41:29"}*inorganic* [[]{.comment-end
+id="2062496978"}]{.comment-end id="34"}*matter*. As such, the technical
+object is not tied to the organic unity of the individual, and can be
+freely repeated in a new context, and in its repetition produce
+difference. Namely, it is *iterable*. The technical object can be
+exchanged and prove its utility in new tasks at a different place and
+time. The spear maker shapes the tip and its handle to be well balanced
+in its hands. Although the spear might bear the idiosyncratic marks of
+its creator, it is primarily an augmentation of the life of the
+individual as encoded in its genetic memory. That is, of the life of the
+individual as an instantiation of its species. If they so desired, the
+archeologists could put down their notebooks, fashion a stick, fasten
+the flint-tip, and go for a hunt. Thus, the technical object is a
+differing and deferral of the original différance of nature in genetic
+memory; it is the différance of différance (Stiegler, 1994/1998, pp.
+177--178). It is the capacity for the individual to re-inscribe itself
+in the memory of its species, and in it re-articulate the meaningfulness
+of the species as genetically determined.
 
 [Again, I find it legitimate to point out the continuity between flint
 stones and the internet. But when nothing is said about the linguistic
 or image content of what is placed on a screen, I find this an
 unconvincing shortcut]{.comment-start id="35" author="Ernst Wolff"
-date="2026-05-20T09:48:00Z"}The epiphyliogenesis of man is "the
-conservation, accumulation, and sedimentation of successive epigeneses,
-mutually articulated." (Stiegler, 1994/1998, p. 144) The internet has
-dominated this successive epigenetic sedimentation over the last 35
-years[]{.comment-end id="35"}. The internet as epiphyliogenetic memory
-is not the substrate which opens up an alternative reality. [As long as
-you haven't said anything about the linguistic/image nature of the
-confrontation with screens, this claim is
-incomprehensible.]{.comment-start id="36" author="Ernst Wolff"
-date="2026-05-20T09:49:00Z"}The internet is an articulation of *life*.
-It is the deferral of embodied desires into new forms of realization and
-the differing of our embodiment into digital apparatuses.[]{.comment-end
-id="36"} But it is also the articulation of such a life that has already
-always been articulated by technics. The internet articulates a life
-already articulated by the *tele*vision and *tele*phone. The
-flint-tipped spear, too, already articulated a life already articulated
-by the sharpened stick. We can never trace the history of
-epiphyliogenesis back to a point of *bare* human *life* because the
-human *who* is constituted through its tool, its *what*: this double
-movement, this intersection of reflection, "this reflecting whereby the
-who and the what are constituted as the twin faces of the same
-phenomenon." (Stiegler, 1994/1998, p. 178) In short, the human does not
-precede its tools, nor the tool its human; the human defers its meaning
-in time by spacing itself out in its tools, which in turn remain mere
-organized but inert inorganic matter in the absence of its human
-employer. We find ourselves through the internet, but we cannot
-comprehend the reflective properties of this technology without seeing
-how we reflect the internet back to itself.
+date="2026-05-20T09:48:00Z"}[I think this is the best comment for
+understanding the requirement of dealing with the symbolic that Wolff
+requests. I am wondering how to best deal with this, both (1) locally
+here as my discussion of it most likely will come much later, and (2)
+How to deal with it on a larger scale. I.e. how should I make this
+distinction. Because I am not so sure that Stiegler himself really
+confronts this difference.\
+Could I perhaps find something in Derrida and his discussion of writing?
+Or is there something also in Stiegler on writing or more likely his
+discussion of mnemo-technics?\
+So a beginning of thought of how to deal with this problem: one approach
+would be to focus on the itterability difference here, that this is what
+allows symbolic meaning to arise, but then that would make all
+technology symbolical, which seems to be what Stiegler also argues in
+his engagement with Gourhan, namely, that the tool use is the symbolic
+opening, and that there is no sort of spiritual rupture.\
+It could be good to mention this in my argument or in a footnote
+perhaps. Then counter Wolff\'s worry by instead discussing the
+difference in symbolic capacity. And this is could be captured in the
+notion of mnemo-technology: technolgoies that function as memory exactly
+in the sense of representing experience. But what exactly does this
+representing mean and in what sense does it differ from the less
+determinate representation of e.g. the flint?\
+I think there could be something interesting to pull on in Heidegger
+here between tool use and language. Language is both deeply personal,
+but also not, it is also associated with the they. The question is then
+how does this relate to representation and the difference between smth
+like picto-graphic or writing and the tool.\
+In the end I think this problem is particularly important to me for the
+specific reason that I choose to base my exposition of Stiegler\'s
+theory through the concept of epi-phylio-genetic account of memory
+instead of e.g. directly at tertirary retention. So the question is
+partly, why did I make this choice? Well, I think it is partly because
+it allows me to articulate the internet as organized inorganic matter
+and technical object, and not only as a phenomenon, which in turn allows
+me to understand how the internet opens up these phenomena without being
+restricted to the phenomena.]{.comment-start id="81440140"
+author="Severin Gartland" date="2026-05-31T16:10:04"}The
+epiphyliogenesis of man is "the conservation, accumulation, and
+sedimentation of successive epigeneses, mutually articulated."
+(Stiegler, 1994/1998, p. 144) The internet has [This should be removed
+given my pivot away from a realist account of the epoche as historical
+period. Or if not at least softened up so that it properly respects the
+complexity of the development]{.comment-start id="1349228871"
+author="Severin Gartland" date="2026-05-31T15:46:57"}dominated
+[]{.comment-end id="1349228871"}this successive epigenetic sedimentation
+over the last 35 years[[]{.comment-end id="81440140"}]{.comment-end
+id="35"}. The internet as epiphyliogenetic memory is not the substrate
+which opens up an alternative reality. [As long as you haven't said
+anything about the linguistic/image nature of the confrontation with
+screens, this claim is incomprehensible.]{.comment-start id="36"
+author="Ernst Wolff" date="2026-05-20T09:49:00Z"}[Could I pull on
+Wolff\'s discussion of the dialectic of biological body and technics to
+make this more understandable?]{.comment-start id="1443959617"
+author="Severin Gartland" date="2026-06-01T17:10:24"}The internet is an
+articulation of *life*. It is the deferral of embodied desires into new
+forms of realization and the differing of our embodiment into digital
+apparatuses.[[]{.comment-end id="1443959617"}]{.comment-end id="36"} But
+it is also the articulation of such a life that has already always been
+articulated by technics. The internet articulates a life already
+articulated by the *tele*vision and *tele*phone. The flint-tipped spear,
+too, already articulated a life already articulated by the sharpened
+stick. We can never trace the history of epiphyliogenesis back to a
+point of *bare* human *life* because the human *who* is constituted
+through its tool, its *what*: this double movement, this intersection of
+reflection, "this reflecting whereby the who and the what are
+constituted as the twin faces of the same phenomenon." (Stiegler,
+1994/1998, p. 178) In short, the human does not precede its tools, nor
+the tool its human; the human defers its meaning in time by spacing
+itself out in its tools, which in turn remain mere organized but inert
+inorganic matter in the absence of its human employer. We find ourselves
+through the internet, but we cannot comprehend the reflective properties
+of this technology without seeing how we reflect the internet back to
+itself.
 
 We have already seen how the TCP/IP protocol stack allows for the
 organized modulation of electromagnetic radiation in a manner that
@@ -683,9 +896,17 @@ epiphyliogenesis. The technical object is transcendental in being the
 oriented alterity of consciousness. [Perhaps, but then your whole
 argument compels you to relativize the categorical "alterity" of
 technical artifacts, vis-à-vis agents]{.comment-start id="40"
-author="Ernst Wolff" date="2026-05-20T09:59:00Z"}But the organized
+author="Ernst Wolff" date="2026-05-20T09:59:00Z"}[What would be a good
+term to use instead of alterity to avoid the baggage the term carries in
+the French context? (Or would it be better to try to resolve this within
+the French tradition given that I am trying to play on the heritage from
+Levinas (running through Derrida), perhaps Derrida has some discussion
+of his use of alterity and its functioning in writing in constituting
+the subject which I can pull on?)]{.comment-start id="340805181"
+author="Severin Gartland" date="2026-06-01T17:40:31"}But the organized
 inorganic matter only remains technical in its orientation by its
-alterity: the who.[]{.comment-end id="40"}
+alterity: the who.[[]{.comment-end id="340805181"}]{.comment-end
+id="40"}
 
 We can reconstruct Stiegler's treatment of this issue under three
 methodological concepts: *transductivity*, *après-coup*, and the
@@ -693,18 +914,19 @@ methodological concepts: *transductivity*, *après-coup*, and the
 the what *pull*-*beyond* their division to orient the other. "[This is
 what I ment: this very claim undermines the use of the term
 "alterity"]{.comment-start id="41" author="Ernst Wolff"
-date="2026-05-20T09:59:00Z"}The who is nothing without the
-what,[]{.comment-end id="41"} since they are in a transductive
-relation." (Stiegler, 1996/2009, p. 6) This is the mutual orientation of
-the two already discussed as their orientation through alterity and
-their common origin in epigenesis. However, we cannot simply ask about
-the technical object as oriented by its alterior, the who, because the
-presence of the object is itself already conditioned by the
-co-orientation of the two transductive poles. The analysis of technics
-asks a question which is equally the conditions of possibility of the
-question itself. The technical epoché and its après-coup are
-methodological tools to deal with this dual appearance of the technical
-object.
+date="2026-05-20T09:59:00Z"}[See above]{.comment-start id="1443853221"
+author="Severin Gartland" date="2026-06-01T17:40:41"}The who is nothing
+without the what,[[]{.comment-end id="1443853221"}]{.comment-end
+id="41"} since they are in a transductive relation." (Stiegler,
+1996/2009, p. 6) This is the mutual orientation of the two already
+discussed as their orientation through alterity and their common origin
+in epigenesis. However, we cannot simply ask about the technical object
+as oriented by its alterior, the who, because the presence of the object
+is itself already conditioned by the co-orientation of the two
+transductive poles. The analysis of technics asks a question which is
+equally the conditions of possibility of the question itself. The
+technical epoché and its après-coup are methodological tools to deal
+with this dual appearance of the technical object.
 
 To grasp the development of the technical object, we must first suspend
 this development and consider how the technical conditions in place
@@ -737,11 +959,14 @@ already-there is accessed are themselves technically constituted
 epiphyliogenesis -- flint, [Certainly these phenomena have a technical
 dimension, but you have still not demarcated their specific symbolic
 aspect from that of a flint stone]{.comment-start id="42"
-author="Ernst Wolff" date="2026-05-20T10:04:00Z"}writing, print,
-broadcast []{.comment-end id="42"}-- is accessible to us, but only as it
-appears through the conditions the internet has put in place; each prior
-epoch is retroactively reconfigured by the technical system through
-which we now access it. The analysis cannot step behind its own
+author="Ernst Wolff" date="2026-05-20T10:04:00Z"}[Ref. discussion of
+symbolic dimention and mnemo-technics elsewhere]{.comment-start
+id="302899909" author="Severin Gartland"
+date="2026-06-01T17:41:39"}writing, print, broadcast [[]{.comment-end
+id="302899909"}]{.comment-end id="42"}-- is accessible to us, but only
+as it appears through the conditions the internet has put in place; each
+prior epoch is retroactively reconfigured by the technical system
+through which we now access it. The analysis cannot step behind its own
 conditions to survey them from without. In this manner, epiphyliogenesis
 becomes a process of sedimentation that can never become fully present
 to itself. The analysis can, however, attend to both sides of the
@@ -774,21 +999,25 @@ What the demarcation between epochs is.\
 The role of other technologies, that are conditions for the internet, in
 understanding the present epoch\
 Etc.]{.comment-start id="43" author="Ernst Wolff"
-date="2026-05-20T10:08:00Z"}We now find ourselves within the epoch of
-the internet[]{.comment-end id="43"}. The internet is the organized
-inorganic matter through which the who orients itself, and it is only in
-this orientation that the what acquires its technical character -- the
-dual alterity of the transductive relation as it is realized in our
-epoch. Because each epochal configuration is singular in its conditions
-of access, concepts adequate to one configuration are not transferable
-to another. The temporality of broadcast, the spatiality of writing --
-these name prior configurations of the transductive relation, and while
-they can be traced as the sedimented history from which the internet's
-epoch emerges, their concepts cannot be imposed upon it. The singularity
-of the internet as organized inorganic matter demands its own concrete
-investigation. Yet this investigation is constrained by the après-coup:
-we analyze the internet's conditioning of experience from within that
-very conditioning, and the transductive deferral of the who and the what
+date="2026-05-20T10:08:00Z"}[Again, ref. to my revision plan about the
+epoche as a methodological tool which downplays its realist
+side]{.comment-start id="707307573" author="Severin Gartland"
+date="2026-06-01T17:41:18"}We now find ourselves within the epoch of the
+internet[[]{.comment-end id="707307573"}]{.comment-end id="43"}. The
+internet is the organized inorganic matter through which the who orients
+itself, and it is only in this orientation that the what acquires its
+technical character -- the dual alterity of the transductive relation as
+it is realized in our epoch. Because each epochal configuration is
+singular in its conditions of access, concepts adequate to one
+configuration are not transferable to another. The temporality of
+broadcast, the spatiality of writing -- these name prior configurations
+of the transductive relation, and while they can be traced as the
+sedimented history from which the internet's epoch emerges, their
+concepts cannot be imposed upon it. The singularity of the internet as
+organized inorganic matter demands its own concrete investigation. Yet
+this investigation is constrained by the après-coup: we analyze the
+internet's conditioning of experience from within that very
+conditioning, and the transductive deferral of the who and the what
 means that the object of our analysis is itself transformed through the
 very philosophizing that takes it up. The epochal redoubling -- the who
 deferring itself through the what and thereby altering what the what

@@ -100,7 +100,27 @@ Format: verdict / what the book does / how the thesis should engage / candidate 
 
 ### 2.5 _Nanjing Lectures 2016–2019_ (2020) — TIER 1
 
-**Verdict.** Late synthetic-pedagogical lectures, the clearest late Stieglerian articulation of (i) the relation between Husserlian tertiary retention and Derridean différance, (ii) the methodological status of the "metempirical / exo-transcendent" sphere, and (iii) the description of digital writing as one that "writes and reads at near light speed." The 2019 lectures alone are nearly indispensable for any responsible engagement with late Stiegler on the empirico-transcendental question.
+**Verdict.** Late synthetic-pedagogical lectures, the clearest late Stieglerian articulation of (i) the relation between Husserlian tertiary retention and Derridean différance, (ii) the methodological status of the "metempirical / exo-transcendent" sphere, (iii) the description of digital writing as one that "writes and reads at near light speed," and — added on the 2026-06-03 philograph pass — **(iv) the formal articulation of _hyper-materialism_ as the framework within which (i)–(iii) sit.** The 2019 lectures alone are nearly indispensable for any responsible engagement with late Stiegler on the empirico-transcendental question.
+
+**Hyper-materialism finding (philograph, 2026-06-03).** The 2019 lectures ("Elements of a Hyper-Materialist Epistemology") reframe TT1's "organized inorganic matter" as **hyper-matter** — the third of four matter-types in an explicitly anti-hylomorphic, post-Sohn-Rethel epistemology positioned as a 21st-century historical materialism. The four types:
+
+1. Inert/inorganic matter
+2. Organic matter
+3. **Organized inorganic matter = hyper-matter** (technical objects, milieus, systems — exosomatized memory / tertiary retention)
+4. Disorganized and reorganized organic matter (the plastic brain reorganized by artificial organs; agriculture; biotech)
+
+This is the conceptual frame in which the p. 275 "metempirical" passage above is delivered — not a free-floating methodological reflection but the methodological self-statement of the hyper-materialist epistemology.
+
+**Two key consequences for the thesis:**
+
+- _Terminological._ Stiegler's "hyper-matter" _is_ the TT1 "organized inorganic matter" the thesis already runs on. The thesis is already, terminologically, working within hyper-materialism without naming it.
+- _Axial._ Stiegler approaches the materiality of the internet from the **plastic-brain side** (category 4; digital tertiary retention reorganizing cerebral matter) plus a political-epistemological frame; the thesis approaches it from the **structural-protocol side** of category 3 (TCP/IP, distributed recursivity, second-order iterability). The two are not rivals but two faces of the same hyper-material configuration, divided along the who/what transductive axis the thesis already deploys. Category 4 is a clean point at which to bracket a research horizon the thesis does not take up.
+
+**Anchor pages for hyper-materialism (2019 Lectures, philograph-verified, page numbers to be cross-checked against the PDF before citing):**
+
+- **p. 270** — the brain as disorganized/reorganized by artificial organs (category 4).
+- **p. 275** — "metempirical / exo-transcendent" (already in the dossier; now read as the methodological self-statement _of_ the hyper-materialist epistemology).
+- **pp. 279–281** — the formal four-form matter typology + Lotkan exosomatization.
 
 **Engagement strategy.** The 2019 First Lecture (pp. 269–276 area) is the methodologically critical passage. Use either as a corroborating citation in §2.2 alongside the _Neganthropocene_ schematism passage, or as a differentiation target showing that Stiegler's late move to "metempirical / exo-transcendent" differs from the empirico-transcendental method the thesis preserves from TT1.
 
@@ -160,6 +180,7 @@ Format: verdict / what the book does / how the thesis should engage / candidate 
 
 | Claim | Strongest SUPPORT | Strongest DIFFERENTIATE | Useful BRACKETING |
 |---|---|---|---|
+| **T0** Framework alignment: hyper-materialism _(added 2026-06-03)_ | **Nanjing pp. 279–281 (four-form matter typology; hyper-matter = organized inorganic matter)**; Nanjing p. 275 (methodological self-statement of hyper-materialist epistemology) | Nanjing p. 270 (category 4, plastic brain — out of thesis scope, bracketed as research horizon) | Nanjing 2019 lecture title "Elements of a Hyper-Materialist Epistemology"; lineage from _Économie de l'hypermatériel et psychopouvoir_ |
 | **T1** Second-order iterability ("hyper-textuality") | Nanjing p. 185 (iterability of tertiary retention) | SM1 pp. 70–71 (text-becoming-hypertext as control); Nanjing p. 218 (writes-and-reads at light speed) | Nanjing p. 226 (iterability/supplement/pharmacology); SM1 p. 71 (Leroi-Gourhan first to speak of hypertext) |
 | **T2** Distributed recursivity | SM1 p. 67 (network as technical individual); New Critique p. 128 (automated traceability) | **AS p. 103 (digital doubles "go faster than those they double")**; Neganthropocene p. 242 (recursive functions at 2/3 c); SM1 p. 68 (self-engendering models); AS p. 231 (algorithmic envelope) | Neganthropocene p. 253 (self-referentiality as entropic-closure) |
 | **T3** Associated milieu / Simondonian concretization | **AS p. 39 (internet-as-milieu, receivers as senders)**; **New Critique pp. 127–128 (Aigrain–Stiegler thesis)**; SM1 p. 67 (network as concretization); WMLWL p. 96 | — | AS p. 95 (concretization framed via labour) |
@@ -170,6 +191,7 @@ Format: verdict / what the book does / how the thesis should engage / candidate 
 
 **Cross-claim takeaways:**
 
+- **Framework alignment (T0).** The thesis's central material concept (organized inorganic matter) _is_ Stiegler's hyper-matter as formally articulated in the 2019 Nanjing lectures. The thesis can either adopt the late terminology (signalling alignment with hyper-materialism) or differentiate while preserving the structural-iterability axis. Recommended: adopt with explicit axial differentiation — see §4 below.
 - **Best-served claim: T3.** Four independent late-Stiegler passages support the Simondonian-concretization reading of the internet. The thesis is _not_ original on this point — it inherits a position Stiegler develops more explicitly in the post-2003 corpus than in TT1.
 - **Most-original claim: T2.** Late Stiegler describes recursivity-as-overtaking under multiple framings (digital doubles, self-engendering models, governmentality) but never names it as a positive structural condition. The thesis's "distributed recursivity" is genuinely original in treating these phenomena as second-order iterability.
 - **Most exposed claim: T6.** The TCP/IP triad analysis goes beyond what late Stiegler offers; only the protocol's existence is named (AS p. 39), never analysed as transcendental condition.
@@ -194,6 +216,7 @@ One footnote, ~150 words, of the form:
 - **§2.1 Epi-phylio-genetic memory.** Footnote at the iterability discussion citing Nanjing p. 226 (the rare late-Stiegler explicit "iterability"); optionally citing New Critique p. 9 to sharpen the tertiary-retention-precedes-individual claim.
 - **§2.2 Method.** Two footnotes: (i) at the empirico-transcendental discussion citing Neganthropocene pp. 176–177 and Nanjing p. 275 as late-Stieglerian corroboration (or differentiation, depending on reading); (ii) at the transductivity discussion citing New Critique p. 104 as the clearest late formulation.
 - **§2.3 Simondon's concretization.** Footnote citing AS p. 39 + NC pp. 127–128 + SM1 p. 67 as the three late confirmations of the internet-as-Simondonian-associated-milieu.
+- **§2.3 Hyper-materialism framing citation _(added 2026-06-03)_.** At the moment "organized inorganic matter" is named as the thesis's concept of the internet's materiality, a footnote or in-body acknowledgement citing Nanjing pp. 279–281: this is what late Stiegler calls hyper-matter within an anti-hylomorphic hyper-materialist epistemology. Carve the axis: the thesis develops the structural-iterability dimension of category 3; Stiegler develops the epistemological-pharmacological dimension and category 4 (plastic brain), which the thesis brackets. This footnote subsumes the existing "hylomorphism" hook implicit in the §1.2 mechanistic-physics-of-protocols move and gives it a late-Stiegler anchor.
 - **§3.1 (when written).** Citation of Nanjing p. 185 in the discussion of tertiary retention's role in primary/secondary retention.
 - **§4 Internet as temporal object: distributed recursivity.** The key differentiation footnote — cite AS p. 103, Neganthropocene p. 242, SM1 p. 68 as the late-Stiegler descriptions of recursivity-as-overtaking, then differentiate by marking that the thesis treats this as second-order iterability rather than as governmentality / entropic closure / loss of noetic différance.
 - **§5 Hyper-textual iterability.** The differentiation footnote on hypertext — cite SM1 pp. 70–71 (Stiegler's "text becoming hypertext" / "formalization of the reader") and SM1 p. 71 (Leroi-Gourhan as origin of the term). Mark the difference: Stiegler frames hypertext as control via formalization; the thesis frames it as second-order iterability.
@@ -207,7 +230,7 @@ _Acting Out_ (2008), _Symbolic Misery 2_ (2015), _The Age of Disruption_ (2019).
 
 ## 5. Open questions for the next pass
 
-1. **Is the Nanjing "metempirical / exo-transcendent" passage corroboration or differentiation?** If continuous: it strengthens §2.2. If differentiation: Stiegler has moved past the empirico-transcendental coupling into a position the thesis explicitly does not take. The reading affects the footnote function — possibly both, framed as a brief methodological note.
+1. **Is the Nanjing "metempirical / exo-transcendent" passage corroboration or differentiation?** _Reframed 2026-06-03 after philograph pass:_ p. 275 is the methodological self-statement _of_ Stiegler's hyper-materialist epistemology (Nanjing pp. 279–281). The corroboration/differentiation question is therefore not a free-standing methodological one but a question about whether the thesis adopts the hyper-materialist frame at all. Recommended position: adopt with axial differentiation (structural-iterability dimension of category 3 vs. Stiegler's epistemological-pharmacological dimension + category 4). On this reading, p. 275 is corroboration of the empirico-transcendental method as it operates within hyper-materialism, while category 4 (plastic brain) is the bracketed-out research horizon.
 2. **Should the §0 introductory framing cite Neganthropocene p. 242's open question** ("Is digital tertiary retention capable of constituting the différance of another epoch of logos?") **as the question the thesis answers?** It is a rhetorically strong move (Stiegler poses, the thesis answers) but commits the thesis to a particular framing of the relation to late Stiegler that the rest of the paper will need to sustain.
 3. **Should the differentiation against late Stiegler be performed in one consolidated paragraph or distributed across §4 and §5?** Consolidated reads cleaner; distributed lets each technical claim (distributed recursivity, hyper-textuality) carry its own differentiation. Distributed is recommended.
 4. **Does the thesis need to cite SM1 §36 (hypertext / formalization of reader) explicitly when introducing _hyper-textuality_ in §5?** Yes, almost certainly — without it, a careful reader can claim the thesis is reinventing Stiegler's own term without acknowledgement.

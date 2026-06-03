@@ -125,6 +125,7 @@ The post-phenomenology paragraph is the load-bearing new prose work in §2.2.
 
 **Footnotes**:
 - Late-Stiegler corroboration: Automatic Society p. 39 + For a New Critique pp. 127-128 + Symbolic Misery 1 p. 67 as the late confirmations of the IP-protocol-as-associated-milieu reading.
+- **Hyper-materialism framing _(added 2026-06-03)_**: at the introduction of "organized inorganic matter" as the thesis's concept of the internet's materiality, cite Nanjing pp. 279-281 to mark that this is what late Stiegler calls hyper-matter within his hyper-materialist epistemology. Adopt the framework with axial differentiation: thesis takes the structural-iterability dimension of category 3 (hyper-matter); Stiegler takes the epistemological-pharmacological dimension and category 4 (disorganized/reorganized organic matter — the plastic brain, p. 270), which the thesis brackets as a research horizon. See `post-2003-stiegler-engagement.md` §2.5 hyper-materialism finding.
 - Hui locator (per `other-traditions-positioning.md` §6 + `post-phenomenology-engagement.md` §7.2). Reconstructive; full Hui scout if time permits.
 
 ### §3.1 Distributed recursivity — material analysis
@@ -214,7 +215,7 @@ Mapping by comment:
 
 1. **§0 opening**: Neganthropocene p. 242 question as opening hook? Yes/no.
 2. **Alterity terminology** (Wolff #40-41): keep "oriented alterity" + "degrees of transductive entanglement," or different language? Decide once and propagate.
-3. **Late-Stiegler metempirical** (Nanjing p. 275): corroboration of empirico-transcendental method, or differentiation (Stiegler stepping outside it)? Affects §2.2 footnote function.
+3. **Late-Stiegler metempirical** (Nanjing p. 275): corroboration of empirico-transcendental method, or differentiation (Stiegler stepping outside it)? Affects §2.2 footnote function. _Reframed 2026-06-03:_ p. 275 sits inside Stiegler's hyper-materialist epistemology (Nanjing pp. 279–281, four-form matter typology). Recommended decision: adopt hyper-materialism as framing with axial differentiation; p. 275 reads as corroboration of the empirico-transcendental method as it operates within hyper-materialism. See `post-2003-stiegler-engagement.md` §2.5.
 4. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §3.2.
 
 The §1.1 internet-native example is deferred to a possible later round of revision after Wolff's next feedback; the smartwatch example stays for this draft.

@@ -147,6 +147,15 @@
 
 \usepackage{microtype} % Added for letter spacing
 
+% CriticMarkup rendering commands (used by div-to-env.lua Span handler)
+\definecolor{criticgreen}{rgb}{0, 0.5, 0}
+\definecolor{criticred}{rgb}{0.7, 0, 0}
+\definecolor{criticyellow}{rgb}{1, 0.95, 0.55}
+\newcommand{\criticIns}[1]{\textcolor{criticgreen}{\uline{#1}}}
+\newcommand{\criticDel}[1]{\textcolor{criticred}{\sout{#1}}}
+\newcommand{\criticHighlight}[1]{\colorbox{criticyellow}{#1}}
+\newcommand{\criticComment}[1]{\marginpar{\scriptsize\itshape\raggedright #1}}
+
 \begin{document}
 
 

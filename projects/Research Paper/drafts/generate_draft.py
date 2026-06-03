@@ -222,8 +222,42 @@ def strip_keepnotes(content):
     return re.sub(r'::: *keepnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
 
 def count_words(content):
-    """Count words, excluding keepnote blocks (which are annotations, not essay text)."""
-    return len(strip_keepnotes(content).split())
+    """Count words on the accepted-changes view: keepnotes and CriticMarkup markers stripped."""
+    return len(transform_criticmarkup(strip_keepnotes(content), mode='strip').split())
+
+
+def transform_criticmarkup(content, mode='render'):
+    """Convert CriticMarkup markers in a markdown string.
+
+    mode='render': produce pandoc bracketed-spans (handled by div-to-env.lua).
+    mode='strip':  accept all changes — deletions removed, insertions/substitutions kept,
+                   highlights kept (plain), comments removed.
+
+    Supported markers:
+      {++ ins ++}, {-- del --}, {~~ old ~> new ~~}, {== hl ==}, {>> comment <<}
+
+    Substitutions are decomposed into a deletion span followed by an insertion span so
+    that the lua filter can style them independently.
+    """
+    if mode == 'strip':
+        content = re.sub(r'\{~~(.*?)~>(.*?)~~\}', r'\2', content, flags=re.DOTALL)
+        content = re.sub(r'\{\+\+(.*?)\+\+\}', r'\1', content, flags=re.DOTALL)
+        content = re.sub(r'\{--(.*?)--\}', '', content, flags=re.DOTALL)
+        content = re.sub(r'\{==(.*?)==\}', r'\1', content, flags=re.DOTALL)
+        content = re.sub(r'\{>>(.*?)<<\}', '', content, flags=re.DOTALL)
+        return content
+
+    # render mode — substitution first so its inner ~> doesn't get partially matched
+    content = re.sub(
+        r'\{~~(.*?)~>(.*?)~~\}',
+        lambda m: f'[{m.group(1)}]{{.criticDel}}[{m.group(2)}]{{.criticIns}}',
+        content, flags=re.DOTALL,
+    )
+    content = re.sub(r'\{\+\+(.*?)\+\+\}', r'[\1]{.criticIns}', content, flags=re.DOTALL)
+    content = re.sub(r'\{--(.*?)--\}', r'[\1]{.criticDel}', content, flags=re.DOTALL)
+    content = re.sub(r'\{==(.*?)==\}', r'[\1]{.criticHighlight}', content, flags=re.DOTALL)
+    content = re.sub(r'\{>>(.*?)<<\}', r'[\1]{.criticComment}', content, flags=re.DOTALL)
+    return content
 
 def strip_inline_footnotes(content):
     """Remove ^[...] inline footnotes from markdown content, handling nested brackets."""
@@ -260,14 +294,14 @@ def strip_inline_footnotes(content):
             i += 1
     return ''.join(result)
 
-def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes):
+def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept_changes):
     """Read source, apply requested filters, return path to use for pandoc.
 
     Returns (path_to_use, temp_file_or_None).
-    """
-    if not remove_draftnotes and not remove_footnotes:
-        return source_path, None
 
+    CriticMarkup is always transformed: stripped if accept_changes is True, otherwise
+    rewritten to pandoc bracketed-spans (handled downstream by div-to-env.lua).
+    """
     with open(source_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
@@ -275,6 +309,9 @@ def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes):
         content = strip_draftnotes(content)
     if remove_footnotes:
         content = strip_inline_footnotes(content)
+    content = transform_criticmarkup(
+        content, mode='strip' if accept_changes else 'render'
+    )
 
     tmp = tempfile.NamedTemporaryFile(
         mode='w', suffix='.md', dir='.', delete=False, encoding='utf-8'
@@ -354,8 +391,12 @@ def main():
         help='Omit the revision history from the output'
     )
     parser.add_argument(
+        '--accept-changes', action='store_true',
+        help='Strip CriticMarkup, accepting all edits (deletions removed, insertions kept, comments removed)'
+    )
+    parser.add_argument(
         '--clean', action='store_true',
-        help='Clean output: activates --no-draftnotes, --no-inlinenotes, and --no-history'
+        help='Clean output: activates --no-draftnotes, --no-inlinenotes, --no-history, --accept-changes'
     )
     args = parser.parse_args()
 
@@ -363,6 +404,7 @@ def main():
         args.no_draftnotes = True
         args.no_inlinenotes = True
         args.no_history = True
+        args.accept_changes = True
 
     target_file = 'working-draft-repaper.md'
     template_file = 'templates/template_repaper-draft1.tex'
@@ -396,18 +438,31 @@ def main():
         suffix_parts.append('no-draftnotes')
     if args.no_inlinenotes:
         suffix_parts.append('no-inlinenotes')
+    if args.accept_changes:
+        suffix_parts.append('accepted')
     suffix = '-' + '-'.join(suffix_parts) if suffix_parts else ''
 
     created_date = get_created_date(target_file)
 
-    # Preprocess markdown if needed
+    # Preprocess markdown (always runs — handles CriticMarkup at minimum)
     pandoc_input, tmp_file = preprocess_markdown(
-        target_file, args.no_draftnotes, args.no_inlinenotes
+        target_file, args.no_draftnotes, args.no_inlinenotes, args.accept_changes
     )
 
     if args.format == 'docx':
         output_docx = f"repaper-{latest_hash}{suffix}.docx"
         print(f"Generating {output_docx}...")
+        if not args.accept_changes:
+            with open(target_file, 'r', encoding='utf-8') as _f:
+                if re.search(r'\{(\+\+|--|~~|==|>>)', _f.read()):
+                    print(
+                        "WARNING: CriticMarkup markers detected. The DOCX will tag them "
+                        "with custom-styles (CriticInsertion/CriticDeletion/CriticHighlight/"
+                        "CriticComment), but reference_repaper.docx does not yet define "
+                        "these styles, so the edits will render as plain text in Word. "
+                        "Use --accept-changes for a clean DOCX, or add the styles to the "
+                        "reference doc."
+                    )
 
         # For docx, append revision history to the markdown input
         docx_input = pandoc_input

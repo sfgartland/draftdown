@@ -53,10 +53,12 @@ The introduction also reframes the guiding question as the _how of the what_: ho
 
 ### §1.1 Cyber-experience — phenomenological delimiting
 
-**Rewrite**: replace smartwatch with an internet-native example. First-person narration throughout to answer Wolff comments #15-#19. Three moves:
+**Expand, don't rewrite the example.** The smartwatch example stays for this round — Wolff comment #14 was "OK, great" on the running description; his complaint about §1.1 lands on the essentialising claims that follow ("us," "our lifeworld," "ever-present"), which the delimiting paragraph addresses directly. If Wolff's next round of feedback still finds the example underdetermined, replace it then.
 
-1. The phenomenological description, first-person, kept local. No "we"-claims.
-2. The delimiting paragraph at the end: this paper analyses the conditions of mediation for the inscription system as a whole, not user-side experiential variation or specific symbolic content. The "different we's" question is addressed structurally in §4 (consequences for plurality).
+Three moves:
+
+1. Keep the smartwatch description as drafted; tighten any sliding "we"-claims to first-person (Wolff #15-#19).
+2. Add a delimiting paragraph at the end: this paper analyses the conditions of mediation for the inscription system as a whole, not user-side experiential variation or specific symbolic content. The "different we's" question is addressed structurally in §4 (consequences for plurality).
 3. Connect the delimiting move forward to the post-phenomenology engagement in §2.2.
 
 References: `derridean-response-to-wolff-symbolic-gap.md` §§7-9 for the social-critical motivation and bracketing-with-consequences signposting; `post-phenomenology-engagement.md` §2 for the multistability footnote.
@@ -213,8 +215,9 @@ Mapping by comment:
 1. **§0 opening**: Neganthropocene p. 242 question as opening hook? Yes/no.
 2. **Alterity terminology** (Wolff #40-41): keep "oriented alterity" + "degrees of transductive entanglement," or different language? Decide once and propagate.
 3. **Late-Stiegler metempirical** (Nanjing p. 275): corroboration of empirico-transcendental method, or differentiation (Stiegler stepping outside it)? Affects §2.2 footnote function.
-4. **§1.1 internet-native example**: which activity replaces the smartwatch run?
-5. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §3.2.
+4. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §3.2.
+
+The §1.1 internet-native example is deferred to a possible later round of revision after Wolff's next feedback; the smartwatch example stays for this draft.
 
 ---
 

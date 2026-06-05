@@ -15,25 +15,35 @@ Wolff's email accompanying the marginalia is encouraging: "very interesting mate
 
 ## 2. Structural decisions
 
-The chiasmus is cut. Tertiary retention is integrated into §2.1 alongside epi-phylio-genetic memory, addressing the symbolic-gap critique where Wolff repeatedly flagged it rather than deferring to a later section. §3 becomes the concrete analysis of the internet in two subsections (distributed recursivity, hyper-textuality). A consequences section follows. Full structure:
+The chiasmus is cut. Tertiary retention is integrated into §2.1 alongside epi-phylio-genetic memory, addressing the symbolic-gap critique where Wolff repeatedly flagged it rather than deferring to a later section.
+
+_Updated 2026-06-05: The original plan had §3 split into two subsections (§3.1 DR, §3.2 HT) with a separate §4 Consequences. The working draft has since promoted DR and HT to full sections — §3 = DR, §4 = HT — to reflect their treatment as the two faces (empirical / transcendental) of the same operation, each warranting its own development. The §5 Consequences section is preserved as a separate section so its three sub-developments (plurality, text-unit destabilisation, self-processing as memory) are not absorbed into §4's HT articulation. Full structure:_
 
 | Section | Title | Status | Word budget |
 |---|---|---|---|
-| §0 | Introduction | Drafted, reframe | 900 |
-| §1.1 | Cyber-experience (phenomenological delimiting) | Drafted, expansion | 1100 |
-| §1.2 | Cyber-architectonics (topological delimiting) | Drafted, reframe | 1000 |
+| §0 | Introduction | Reframed 2026-06-05 (DR/HT pre-announced; empirico-transcendental scaffolding moved up) | 900 |
+| §1.1 | Cyber-experience (phenomenological delimiting) | Drafted, expansion in progress per `section-1-1-revision-plan-2026-06-05.md` | 1100 |
+| §1.2 | Cyber-architectonics (topological delimiting) | Drafted, reframe — sharpen closer | 1000 |
 | §2.1 | Différance as iterability: epi-phylio-genetic memory _and_ tertiary retention | Drafted, substantial expansion | 2300 |
-| §2.2 | The method of epiphyliogenetic analysis | Drafted, targeted expansion | 1700 |
-| §2.3 | Concretion and the technical system: Simondon | Stub | 900 |
-| §3.1 | Distributed recursivity (material analysis) | Stub | 1100 |
-| §3.2 | Hyper-textuality (formal analysis) | Stub | 1400 |
-| §4 | Consequences | Stub | 1000 |
-| §5 | Conclusion | Stub | 400 |
-| **Total** | | | **11,800** |
+| §2.2 | The method of epiphyliogenetic analysis | Drafted, _overhaul_ now needed (see §3 below) | 1500 |
+| §2.3 | Concretion and the technical system: Simondon | Stub | 1000 |
+| §3 | Distributed recursivity (material analysis) | Stub | 1200 |
+| §4 | Hyper-textuality (transcendental analysis) | Stub | 1500 |
+| §5 | Consequences | Stub (re-added 2026-06-05) | 1000 |
+| §6 | Conclusion | Stub | 400 |
+| **Total** | | | **11,900** |
 
-Conservative trim under pressure: §1.2 to 900, §2.2 to 1,600, §2.3 to 800. Trims land ~11,000. The largest section is §2.1; it carries the most new conceptual work and the budget reflects that.
+§2.2 budget tightened from 1,700 to 1,500 to reflect the overhaul (compression of the empirico-transcendental restatement now pre-loaded in the intro). §2.3 raised to 1,000 to support §4's transcendental analysis with adequate Simondonian apparatus. §3 raised slightly to accommodate the methodological-positioning paragraph; §4 raised slightly given the modal-structural work it must do.
+
+Conservative trim under pressure: §1.2 to 900, §2.2 to 1,400, §2.3 to 900, §5 to 800. Trims land ~11,000. The largest section is §2.1; it carries the most new conceptual work and the budget reflects that.
 
 The §1.1 and §1.2 sections are now symmetric — both _delimiting setups_ in different registers. §1.1 delimits against post-phenomenological / hermeneutic approaches; §1.2 delimits against spatial-only conceptions of cyberspace. Flag this symmetry in the §2 transition.
+
+### 2.1 Intro / section-header consistency (open)
+
+The intro's L32 sentence ("§3 carries out the concrete analysis of the internet in two registers: distributed recursivity as its material operation, and hyper-textuality as the second-order iterability this operation conditions") currently puts both DR and HT inside §3, contradicting the section headers and the working structural decision above. Resolve when §0 is reframed: rewrite the paper-structure paragraph so §3 = DR (material), §4 = HT (transcendental), §5 = consequences, §6 = conclusion. Sentence draft:
+
+> §3 carries out the empirical analysis of the internet's distributed recursivity as its material operation; §4 develops the transcendental analysis of hyper-textuality as the second-order iterability this operation conditions; §5 draws out the consequences of this analysis for the structure of cybernetic experience; §6 concludes.
 
 ---
 
@@ -68,7 +78,7 @@ References: `derridean-response-to-wolff-symbolic-gap.md` §§7-9 for the social
 **Reframe** (not rewrite). Two signposts (~150 words total):
 
 - **Opening**: name the spatial-topological conception as the conventional reading and flag that the paper will argue it is partial. Cyberspace is not only a space through which data moves; it self-temporalises through recursive operations.
-- **Closing**: sharpen the current "does not yet account for what this movement retains" into "the conventional conception cannot account for the internet as memory; §§2–4 argue for the temporal dimension that constitutes it as memory."
+- **Closing**: sharpen the current "does not yet account for what this movement retains" (working-draft-repaper.md:114) into "the conventional conception cannot account for the internet as memory; §§2–5 argue for the temporal dimension that constitutes it as memory." _Added 2026-06-05: do not redeploy the intro's aporia device here — the aporia is load-bearing at the intro and competing with it dilutes both. Instead, the §1.2 closer can echo the temporal problem by noting that the spatial account leaves the network's continuous self-rewriting unaccounted for — which is precisely what §3 will take up. This sharpens the problem-setup without restating the aporia._
 
 This converts §1.2 from background (Wolff's reading) into the first move of an argument. Wolff comment #24 ("not according too much place to background information") dissolves: it stops being background.
 
@@ -98,10 +108,16 @@ References: `ricoeur-stiegler-derrida-textual-findings.md` §2 for TT3 textual m
 
 ### §2.2 The method of epiphyliogenetic analysis
 
-**Weave, don't expand**. Current §2.2 is philosophically tight and Wolff "follows completely." Add:
+**Overhaul, not weave** _(elevated 2026-06-05; was "weave, don't expand")_. The §0 reframing has absorbed work §2.2 previously did first: the empirico-transcendental scaffolding, the DR/HT pre-announcement, and the methodological-singularity claim ("the structure of différance has no existence apart from the empirical organization through which it is realized," intro L22) are now upstream. §2.2 must shift function: from _introducing_ the methodological problem to _installing the apparatus_ that §3 and §4 will draw on. The overhaul has four moves:
+
+- **Compress the empirico-transcendental setup**. The current opening (working-draft-repaper.md:236–242) re-does what the intro has done. Collapse to a single linking sentence that picks up the intro's framing and pivots immediately to the Derrida-Stiegler tension.
+
+- **Foreground the Derrida-Stiegler disagreement and the three methodological concepts**. Lines 238 (Derrida-Stiegler tension) and 246–252 (transductivity, après-coup, epoché) are the load-bearing material §2.2 now carries. Develop them more, not less.
+
+- **Pivot the epoché from realist to methodological** _(this is the central move §3 and §4 depend on)_. The slide flagged by Wolff #43 — the current closer at working-draft-repaper.md:254 ("We now find ourselves within the epoch of the internet…") — is the realist version: it treats epochality as a given inhabited fact. The methodological pivot reframes the bracketing of a singular technical configuration as a methodological _necessity_ for transcendental analysis of technics, not a historical-ontological discovery. We act _as if_ the bracketing were possible — supported by Stiegler's own après-coup, since the epochal structure is always retroactively constructed. Crucially the move is not deflationary: the dual empirical-transcendental status of the technical object _compels_ the bracketing; it is a transcendental necessity for the analysis. This also dissolves the demarcation sub-problem in Wolff #43 — why bracket at "the internet" rather than "digital computing" or "electricity"? — by making it a methodological decision rather than a historical claim. Without this pivot installed in §2.2, §3 has no methodological grounding for its empirical work, and §4 cannot defend its situated transcendental analysis against the Derridean objection from within-epoch conditioning.
 
 - **Post-phenomenology paragraph** (~300 words, in-body). Use the load-bearing formulation as central claim ("post-phenomenology can describe mediation but not infrastructure..."). Anchor in Wellner's "drastic multistability" + backend-invisibility as empirical case (per `post-phenomenology-engagement.md` §7.1). Scharff licensing the form of the systematic move on Heideggerian terms (per `post-phenomenology-engagement.md` §4.2). Single sentence on historical co-constitution / Simondon-absence (per `post-phenomenology-engagement.md` §4.0).
-- **Methodological pivot of the epoche** from historical-ontological to methodological grip. The slide flagged by Wolff #43 ("we now find ourselves within the epoch of the internet") is fixed here. The principle: the bracketing of a singular technical configuration is a methodological _necessity_ for transcendental analysis of technics, not a historical-ontological discovery. We act _as if_ the bracketing were possible — supported by Stiegler's own après-coup, since the epochal structure is always retroactively constructed. Crucially the move is not deflationary: the dual empirical-transcendental status of the technical object _compels_ the bracketing; it is a transcendental necessity for the analysis. This also dissolves the demarcation sub-problem in Wolff #43 — why bracket at "the internet" rather than "digital computing" or "electricity"? — by making it a methodological decision rather than a historical claim.
+
 - Apply CriticMarkup patch from `section-3-1-and-draft-revision-plan.md` §3.3 on the methodological pledge.
 
 **Footnotes** (priority order):
@@ -117,38 +133,47 @@ The post-phenomenology paragraph is the load-bearing new prose work in §2.2.
 
 ### §2.3 Concretion and the technical system — Simondon
 
-**Write fresh** (~900 words). Anchor in the quote material already collected in the current §2.3 draftnote (TT1 pp. 29-81). Three moves:
+**Write fresh** (~1000 words; raised from 900 to support §4). Anchor in the quote material already collected in the current §2.3 draftnote and in `quotes-for-2-3.md` (TT1 pp. 29-81). Three moves:
 
 1. Simondon's concretization and the genesis of the technical object.
 2. The associated milieu, the technical individual/ensemble distinction, and the object/system fluidity.
 3. The internet as a Simondonian technical individual / system (associated techno-geographical milieu); brief position against Hui's digital-object ontology.
+
+_Targeting concepts §3 and §4 will lean on (added 2026-06-05):_ §3 (DR) inherits Simondon's "the technical object calls into play laws of evolution immanent to it" (TT1 p. 71; `quotes-for-2-3.md`:66) and concretization-as-self-conditioning (TT1 p. 80; `quotes-for-2-3.md`:70) — DR is the specific shape these laws take in the internet. §4 (HT) leans on the _associated milieu_ (TT1 p. 59) and the _third milieu_ (TT1 p. 77, the dissolution of phusis / tekhne difference; `quotes-for-2-3.md`:94) — these supply §4's transcendental purchase, since HT names what consciousness encounters _within_ the techno-cybernetic milieu that the internet (as Simondonian technical individual) engenders. Make these concepts vivid in §2.3 rather than merely cited; §4 cannot do its modal-structural work without them already on the table.
 
 **Footnotes**:
 - Late-Stiegler corroboration: Automatic Society p. 39 + For a New Critique pp. 127-128 + Symbolic Misery 1 p. 67 as the late confirmations of the IP-protocol-as-associated-milieu reading.
 - **Hyper-materialism: terminological acknowledgement + principled differentiation _(added 2026-06-03; revised after read-source pass)_**: at the introduction of "organized inorganic matter," footnote citing Nanjing p. 269 (rename of TT1 OIM as hyper-matter) + pp. 274–275 (metempirical / exo-transcendent — Stiegler's late attempt at empirico-transcendental holding). Mark three principled differentiations: (i) Stiegler's motivation for the shift is ontic-empirical (quantum scale + nanometric capital), not transcendental — methodologically weaker than TT1's structural argument from epiphylogenesis; (ii) the four-form typology (pp. 279–281) requires a survey-position that violates the après-coup constraint and is refused as a methodological commitment; (iii) category 4 (brain as matter-type, p. 270) collapses TT1's who/what deferral by naming the noetic from outside, and is refused on transcendental-limit grounds, not bracketed as scope. The thesis preserves the transcendental limit through TT1's structural deferral and does not need the metempirical detour. See `post-2003-stiegler-engagement.md` §2.5 Position update.
 - Hui locator (per `other-traditions-positioning.md` §6 + `post-phenomenology-engagement.md` §7.2). Reconstructive; full Hui scout if time permits.
 
-### §3.1 Distributed recursivity — material analysis
+### §3 Distributed recursivity — material analysis
 
-**Write fresh** (~1100 words). Empirical-descriptive register. The aim: show how the internet in fact processes its own data through recursive operations.
+**Write fresh** (~1200 words; promoted from §3.1 to §3 per 2026-06-05 structural decision). Empirical-descriptive register. The aim: show how the internet in fact processes its own data through recursive operations.
 
-Key moves:
+**Opening methodological-positioning paragraph (added 2026-06-05)**: §3 must explicitly position itself within the apparatus installed in §2.2, or it reads as straight technical description detached from the philosophical work of §2. Concretely: open with a paragraph acknowledging that §3 conducts the empirical side of the transductive analysis, bracketing the internet as the configuration under analysis _as a methodological move_ (per the §2.2 pivot), with the understanding that this description is itself conducted après-coup from within the very epoch it analyzes. The single paragraph then licenses the empirical work that follows. Without this paragraph, the §2.2 methodological apparatus is set up but not used; with it, the apparatus does work.
+
+Key moves (body):
 - Make the structure-not-content distinction explicit (Wolff #5 response: human-generated content remains operative; what the internet adds is technical operations on the conditions of appearance — ranking, routing, recomposition).
 - Algorithmic recomposition (recommendation, ranking).
 - Backend operations invisible to users (BGP rerouting, CDN caching, ML retraining on aggregate behavioural data).
 - The split-organon argument from `derridean-response-to-wolff-symbolic-gap.md` §3 — first deployment here.
 - Wellner's "drastic multistability" as the user-side phenomenal correlate; differentiate from the recursive cause her framework cannot reach.
 
+_DR and HT are two faces of the same operation (per intro and per `section-1-1-revision-plan-2026-06-05.md`)._ §3's empirical description should gesture at the transcendental synthesis §4 will name, without doing §4's structural work. The §1.1 plan's discipline ("phenomenological description → the description has made one structural feature visible → name the concept") is the right template at §3's scale: every described phenomenon should be one through which HT will later be named, even though §3 itself remains in the empirical register.
+
 **Footnotes**:
 - Verbeek mediation theory locator (per `post-phenomenology-engagement.md` §3.4) — at the moment distributed recursivity is first introduced.
 - Late-Stiegler differentiation: Automatic Society p. 103 ("digital doubles go faster than those they double") + Neganthropocene p. 242 + Symbolic Misery 1 p. 68 as Stiegler's closest descriptions of recursive doubling; mark that the thesis treats this as positive structural condition rather than as governmentality / entropic closure (per `post-2003-stiegler-engagement.md` §§2.1, 2.2, 2.4).
 
-### §3.2 Hyper-textuality — formal analysis
+### §4 Hyper-textuality — transcendental analysis
 
-**Write fresh** (~1400 words). Formal-philosophical register. Take the empirical analysis from §3.1 and formalise what it means for iterability. _This is where second-order iterability is defined_ (18-extra; see §9).
+**Write fresh** (~1500 words; promoted from §3.2 to §4 per 2026-06-05 structural decision). Formal-philosophical register. Take the empirical analysis from §3 and formalise what it means for iterability. _This is where second-order iterability is defined_ (18-extra; see §9).
 
-Key moves:
-- Hyper-textuality as a _modality_ of iterability under conditions of recursive reprocessing. Frame as the modal register the paper has been promising (per `the-how-question-philosophical-strategy.md` §3).
+**The methodological-epoché does the load-bearing work here (added 2026-06-05).** The realist epoché ("we are within the epoch of the internet, so we describe its transcendental conditions") is vulnerable to the Derridean objection that no analysis from within can grasp the conditions of the analysis itself. The methodological epoché installed in §2.2 defuses this: §4 does not claim to grasp transcendental conditions in the Kantian sense, nor to step outside its own conditioning. It brackets a singular technical configuration _as if_ its analysis were possible, on the understanding that this bracketing is what allows the transductive analysis to proceed at all. §4 is therefore _situated_ transcendental analysis — structural, après-coup, and explicitly within-epoch. This is also what defuses Beardsworth's worry: the quasi-transcendental is not collapsed into the empirical because the bracketing is methodological, not ontological. We have not identified arche-writing with a particular technical system; we have analyzed how a particular technical system, methodologically bracketed, conditions iterability for consciousness situated within it. Make this position explicit at the section opener so the analysis is read in the right register.
+
+Key moves (body):
+- Hyper-textuality as a _modality_ of iterability under conditions of recursive reprocessing — _not a property of the internet-as-object_ (per `the-how-question-philosophical-strategy.md` §3). Keep §4 honest to the modal register: every claim about HT names a manner of mediation, not a feature.
+- Take up §2.3's Simondonian _associated milieu_ / _third milieu_: the internet as Simondonian technical system engenders a techno-cybernetic milieu, and HT is the structural name for what consciousness encounters _within_ that engendered milieu. This is the bridge §2.3 must have laid.
 - Genealogy: Leroi-Gourhan (the first to speak of hypertext) + Stiegler's hyper-industrial grammatization (Symbolic Misery 1 §§35-36). Mark the difference: Stiegler frames hypertext as control via formalization-of-the-reader; the thesis frames it as second-order iterability.
 - The mark's structural excess (_restance_, SEC p. 10) under conditions of distributed recursivity: every computational operation produces new marks that are themselves iterable and context-unsaturated. The system cannot close in on itself because the marks it produces are structurally open.
 - **Second-order iterability formalised** (18-extra): definition, textual location in Derrida (SEC p. 10 _restance_ + OG pp. 92-94 linearization), demarcation from Stiegler's hyper-industrial grammatization, demarcation from plain Derridean iterability.
@@ -158,9 +183,9 @@ Key moves:
 - Hui adjacent-project locator (per `other-traditions-positioning.md` §6).
 - Optional 18-extra: Wolff "Technology as Critical Theory" engagement (if not placed in §2.2).
 
-### §4 Consequences
+### §5 Consequences
 
-**Write fresh** (~1000 words). Where the formal claims from §3.2 do philosophical work. Three sub-developments (~300 words each):
+**Write fresh** (~1000 words; renumbered from §4 per 2026-06-05 structural decision; re-added to working draft 2026-06-05 after earlier collapse). Where the formal claims from §4 do philosophical work. Three sub-developments (~300 words each):
 
 1. **Plurality of we's** (Wolff #19 answer): structural; different infrastructures and milieus produce different collective individuations; iterability is the open structural condition under which differential constitution becomes possible. Subsumes the multistability response. Singular network, plural horizons (per `derridean-response-to-wolff-symbolic-gap.md` §8).
 2. **Bracketing-with-consequences as positive philosophy** (per `derridean-response-to-wolff-symbolic-gap.md` §9.2): texts pre-processed before hermeneutic engagement; phenomenological time pre-shaped; the unit of "the text" destabilised. The text-unit destabilisation is the consequence to develop most substantively — it is where the most original work lives.
@@ -169,9 +194,9 @@ Key moves:
 **Footnotes**:
 - Romele digital-hermeneutics locator (per `other-traditions-positioning.md` §5.2).
 
-### §5 Conclusion
+### §6 Conclusion
 
-**Write fresh** (~400 words). Brief. Recapitulate the structural claim (the internet introduces second-order iterability under distributed recursivity, restructuring the conditions under which experience is oriented). Name the framework's commitments honestly (Stiegler-Derrida side of the Michel fork; bracketing-with-consequences). Name the open philosophical horizons that exceed this paper's scope (Hui at depth, hermeneutic engagement with content, social-critical analysis of specific reception communities).
+**Write fresh** (~400 words; renumbered from §5 per 2026-06-05 structural decision). Brief. Recapitulate the structural claim (the internet introduces second-order iterability under distributed recursivity, restructuring the conditions under which experience is oriented). Name the framework's commitments honestly (Stiegler-Derrida side of the Michel fork; bracketing-with-consequences). Name the open philosophical horizons that exceed this paper's scope (Hui at depth, hermeneutic engagement with content, social-critical analysis of specific reception communities).
 
 ---
 
@@ -190,11 +215,11 @@ Mapping by comment:
 |---|---|---|
 | 2 | Could be said of printed books | §0 reframe |
 | 3 | Usage vs. mediation distinction | §1.1 delimiting paragraph |
-| 4 | Infrastructure vs. interface | §1.1/§1.2 symmetry + §3.1 backend |
-| 5 | Humans write content | §3.1 explicit structure-not-content move |
-| 6 | Self-processing isn't memory | §4 third consequence |
+| 4 | Infrastructure vs. interface | §1.1/§1.2 symmetry + §3 backend |
+| 5 | Humans write content | §3 explicit structure-not-content move |
+| 6 | Self-processing isn't memory | §5 third consequence |
 | 12-15 | Embodiment / "only potentially" | §1.1 first-person + delimiting |
-| 16-19 | Essentialising / "us" | §1.1 first-person + §1.2 reframe + §4 plurality |
+| 16-19 | Essentialising / "us" | §1.1 first-person + §1.2 reframe + §5 plurality |
 | 20 | Sophisticated condition | §0 reframe + §1.1 delimiting + §2.1 |
 | 21 | "Structure" not introduced | §1.2 easy fix |
 | 24 | Don't accord too much to background | §1.2 reframe converts to argument |
@@ -204,7 +229,7 @@ Mapping by comment:
 | 32 | Genetic memory not writing | §2.1 contested footnote |
 | 33-34 | "Inorganic" too narrow | §2.1 clarification |
 | 35-36 | Linguistic/image nature | §2.1 symbolic stake |
-| 37 | Ricoeur how/what/why | §2.1 + §3.2 modal register; ascription footnote; Michel-fork footnote |
+| 37 | Ricoeur how/what/why | §2.1 + §4 modal register; ascription footnote; Michel-fork footnote |
 | 40-41 | Alterity terminology | _Open — decision needed_ |
 | 42 | Specific symbolic aspect | §2.1 symbolic stake |
 | 43 | Epoch essentialising | §2.2 epoche-as-method pivot |
@@ -213,12 +238,16 @@ Mapping by comment:
 
 ## 5. Open questions to resolve before drafting
 
-1. **§0 opening**: Neganthropocene p. 242 question as opening hook? Yes/no.
-2. **Alterity terminology** (Wolff #40-41): keep "oriented alterity" + "degrees of transductive entanglement," or different language? Decide once and propagate.
-3. **Late-Stiegler metempirical** (Nanjing pp. 274–275): _Closed 2026-06-03 after read-source pass and philosophical pressure-test._ The passage sits inside Stiegler's hyper-materialist epistemology (Nanjing pp. 279–281). Decision: **partial corroboration, principled differentiation.** The thesis adopts the _spirit_ of pp. 274–275 (preserve constitutive function without Kantian a priori) but executes it via TT1's structural who/what deferral rather than via the metempirical detour, and refuses the four-form typology and category 4 on transcendental-limit grounds. The earlier "axial alignment" framing is withdrawn. See `post-2003-stiegler-engagement.md` §2.5 Position update and §5 Open Question 1.
-4. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §3.2.
+_Architecture-level questions surfaced 2026-06-05 are tracked in `pre-drafting-structural-questions-2026-06-05.md`. The list below is the running register of point-decisions; the cross-references show where each is elaborated._
 
-The §1.1 internet-native example is deferred to a possible later round of revision after Wolff's next feedback; the smartwatch example stays for this draft.
+1. **§0 opening**: Neganthropocene p. 242 question as opening hook? Yes/no. (= structural-questions doc Q10.)
+2. **Alterity terminology** (Wolff #40-41): keep "oriented alterity" + "degrees of transductive entanglement," or different language? Decide once and propagate. (= structural-questions doc Q7.)
+3. **Late-Stiegler metempirical** (Nanjing pp. 274–275): _Closed 2026-06-03 after read-source pass and philosophical pressure-test._ The passage sits inside Stiegler's hyper-materialist epistemology (Nanjing pp. 279–281). Decision: **partial corroboration, principled differentiation.** The thesis adopts the _spirit_ of pp. 274–275 (preserve constitutive function without Kantian a priori) but executes it via TT1's structural who/what deferral rather than via the metempirical detour, and refuses the four-form typology and category 4 on transcendental-limit grounds. The earlier "axial alignment" framing is withdrawn. See `post-2003-stiegler-engagement.md` §2.5 Position update and §5 Open Question 1.
+4. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §4. (= structural-questions doc Q11.)
+5. **§4-or-Consequences** _(closed 2026-06-05)_: separate sections. §3 = DR (material), §4 = HT (transcendental), §5 = Consequences, §6 = Conclusion. Resolved by re-adding §5 to the working draft.
+6. **Intro / section-header consistency** _(open, 2026-06-05)_: rewrite the paper-structure paragraph at L32 of working-draft-repaper.md when §0 is reframed, per Section 2.1 above.
+7. **Architecture cluster** _(open, 2026-06-05)_: six interlocking architecture questions surfaced and elaborated in `pre-drafting-structural-questions-2026-06-05.md` (Q1–Q6) — DR/HT split discipline, §2.1/§2.2 setup handoff, §2.3's role, aporia defusing point, 18-extra formalisation commit, §4 register. The §2.2 overhaul scope is part of this cluster (Q2). Settle Q1 and Q5 first; the rest follow.
+8. **§1.1 focal example conflict** _(open, 2026-06-05)_: `section-1-1-revision-plan-2026-06-05.md` recommends recovery/exhaustion; this plan currently says smartwatch zone-2 stays. Resolve before §1.1 redraft. (= structural-questions doc Q9; recommended resolution flagged there.)
 
 ---
 
@@ -233,11 +262,11 @@ In priority order. Total ~12-15, within the polemic-restraint budget (see `other
 5. §2.1 — Wolff #32 (genetic memory as writing): acknowledge as contested via secondary literature.
 6. §2.2 — Late-Stiegler bracketing (~150 words).
 7. §2.3 — Late-Stiegler four-source corroboration on IP-protocol-as-milieu.
-8. §3.1 — Verbeek mediation theory locator.
-9. §3.1 — Late-Stiegler differentiation on recursive doubling.
-10. §3.2 — SM1 §§35-36 differentiation on hypertext.
-11. §3.2 — Hui adjacent-project locator.
-12. §4 — Romele digital-hermeneutics locator.
+8. §3 — Verbeek mediation theory locator.
+9. §3 — Late-Stiegler differentiation on recursive doubling.
+10. §4 — SM1 §§35-36 differentiation on hypertext.
+11. §4 — Hui adjacent-project locator.
+12. §5 — Romele digital-hermeneutics locator.
 13. §2.2 — Borgmann device paradigm.
 14. §2.2 — Latour/ANT triangulation.
 15. §2.1 — Iterability bridge (Nanjing p. 226 + New Critique p. 9). Optional.
@@ -265,10 +294,27 @@ Per section:
 - **§0, §1.1, §1.2**: `derridean-response-to-wolff-symbolic-gap.md` §§7-9, `the-how-question-philosophical-strategy.md` §3.
 - **§2.1**: `ricoeur-stiegler-derrida-textual-findings.md` §2, `section-3-1-and-draft-revision-plan.md` §§3, 5, `the-how-question-philosophical-strategy.md` §§3-4, `post-2003-stiegler-engagement.md` §§2.3, 2.5.
 - **§2.2**: `post-phenomenology-engagement.md` §§4, 6.1, 7.1, `other-traditions-positioning.md` §§3, 4, 5, `the-how-question-philosophical-strategy.md` §§5-6, `post-2003-stiegler-engagement.md` §§2.4, 2.5, 4.1.
-- **§2.3**: `post-2003-stiegler-engagement.md` §§2.1, 2.3, 2.6, `other-traditions-positioning.md` §6.
-- **§3.1**: `derridean-response-to-wolff-symbolic-gap.md` §§3, 8, `post-phenomenology-engagement.md` §§3, 4.4, 7.1, `post-2003-stiegler-engagement.md` §2.1.
-- **§3.2**: `derridean-response-to-wolff-symbolic-gap.md` §§4, 6, 9, `post-2003-stiegler-engagement.md` §2.2.
-- **§4**: `derridean-response-to-wolff-symbolic-gap.md` §9.2, `post-phenomenology-engagement.md` §2.3, `other-traditions-positioning.md` §5.2.
+- **§2.3**: `post-2003-stiegler-engagement.md` §§2.1, 2.3, 2.6, `other-traditions-positioning.md` §6, `quotes-for-2-3.md` (quote bank).
+- **§3**: `derridean-response-to-wolff-symbolic-gap.md` §§3, 8, `post-phenomenology-engagement.md` §§3, 4.4, 7.1, `post-2003-stiegler-engagement.md` §2.1.
+- **§4**: `derridean-response-to-wolff-symbolic-gap.md` §§4, 6, 9, `post-2003-stiegler-engagement.md` §2.2.
+- **§5**: `derridean-response-to-wolff-symbolic-gap.md` §9.2, `post-phenomenology-engagement.md` §2.3, `other-traditions-positioning.md` §5.2.
+
+---
+
+## 9. Order of operations _(added 2026-06-05)_
+
+Given the interlock between §2.2 (methodological apparatus), §2.3 (Simondonian preparation), §3 (DR with methodological positioning), and §4 (HT under methodological epoché), drafting order matters. The methodological pivot in §2.2 unblocks the positioning §3 and §4 require; §2.3's Simondonian apparatus unblocks §4's transcendental traction. Suggested sequence:
+
+1. **Resolve §0 / section-header consistency** (per §2.1 above). Rewrite the paper-structure paragraph at intro L32 to reflect §3 = DR, §4 = HT, §5 = Consequences, §6 = Conclusion.
+2. **Overhaul §2.2** with the methodological-epoché pivot installed (per §2.2 above). This is the unlock for everything downstream.
+3. **Sharpen §1.2 closer** to point forward to §3 without redeploying the intro's aporia (per §1.2 above).
+4. **Draft §2.3** with explicit attention to which Simondon concepts §3 (laws of evolution immanent to the technical object) and §4 (associated milieu, third milieu) will lean on.
+5. **Draft §3** opening with the methodological-positioning paragraph, then the empirical analysis.
+6. **Draft §4** using the now-installed methodological epoché to do situated transcendental analysis; sustain the modal-not-objectual register throughout.
+7. **Draft §5** Consequences after §4 has firmly defined HT — the three sub-developments are consequences of HT, not parallel claims.
+8. **Draft §6** Conclusion last.
+
+The good news: most of the conceptual moves needed already exist in the strategy docs. The work at this stage is editorial-architectural more than philosophical.
 
 ---
 

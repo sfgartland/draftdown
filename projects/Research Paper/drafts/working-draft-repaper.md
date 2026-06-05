@@ -10,11 +10,6 @@ author: "Severin Gartland"
 
 ## §0 Introduction
 
-::: draftnote
-**Formulation of the type of historico-genetical account that distinguishes me (Simondonian-Stiegleran) from e.g. post-phenomenology and hermeneutics:** the material genesis of the technical object matters not in the sense that its historical development determines the artefact (an example of this would be to say that the concrete developments of the steam engine determines what kind of technical object the internet is today, that would be an idealist claim) but rather that there is a genetical process of concretion which does determine the technical object, and this dynamic of matter is what matters. Thus it is not a genesis in a sort of concept realist sense that would render it idealist or some sort of Hegelian movement, but rather a materialist genesis.
-:::
-
-
 Sitting in a busy café you overhear someone saying: "the internet opens up _a_ world of its own to us." A seemingly unremarkable statement. We have all, I assume, experienced how easily one can lose oneself in cyberspace, browsing this apparently endless digital _counterpart_ to our "real" world. These two realities -- one cybernetic, one physical -- appear as irreducibly separate, but nonetheless, in our daily life they often appear inseparable. Paradoxically, the indefinite article appears as an overstatement: the internet opens up _the_ world in new ways. Cyberspace can be viewed as a separate world, but this abstracts away from its deep integration into our daily lives. The map app on our smartphones renders the unfamiliar city transparent to us, and updates us live on traffic patterns and roadworks, making space present to us in new ways. The internet doesn't sit alongside the world, it inflects how the world is given.
 
 This world-conditioning character is not unique to the internet. It is a feature of technology as such -- and indeed of technique conceived as skillful activity in a broader sense.[^technicity-of-action] The hammer reorganizes the workshop around the tasks it makes available; the car renders distant landscapes traversable and, in doing so, alters what counts as near and far. Our access to the world is, at every turn, technologically inflected. This general technological mediation does not dissolve the philosophical problem inherent to our café guest's statement, however. Their claim implies that there is something distinctive about internet technology. And this is my wager: the material network of cables, routers, base stations, and so forth, which constitute what we know as the internet, organizes experience in a way that requires its own conceptual apparatus -- one capable of articulating the material conditions of the internet allowing it to carry meaning. This wager is not that the internet constitutes a separate reality, nor that it is a layer of mediation between consciousness and an unchanged world, nor that it is a new domain of symbolic content to be interpreted.^[These need to be sharpened] It is the bet that the material operation itself conditions the very possibility that something can appear as meaningful. ^[footnote: Chalmers, Hui, Floridi.] Such a bet requires a framework in which technology's materiality is not an outside to questions of meaning but constitutive of them.
@@ -197,38 +192,16 @@ We have already seen how the TCP/IP protocol stack allows for the organized modu
 The deferral between the who and the what is equally the deferral between the transcendental and the empirical. The technical object is the meeting point of the empirical and the transcendental of the epiphyliogenetic consciousness. But this meeting does not entail a collapse of the empirico-transcendental distinction. Rather, the technical object is itself what has allowed for the distinction to be made. As the reflective mirror of consciousness, the technical object enables consciousness to ask the question of how its "who" differs from the empirical "what". Thus the empirical defers its meaning to the transcendental, and the transcendental equally defers itself to the empirical. By making their meeting point one of deferral, Stiegler retains the possibility of a philosophical analysis of technology. However, it requires an analysis that takes a great deal of care in analyzing the technical consciousness. The structure of consciousness cannot be grasped without an account of the organized inorganic matter through which it experiences the world. But equally, these structures cannot be reduced to this technical matter.
 
 
-
-
-
 [^contemporary-epigenetics]: Recent research into epi-genetics as the concept is used in modern biology has nuanced our understanding of how epigenetics are passed on to the offspring of an individual. For instance, high-stress experiences have been shown to result in epigenetic modifications that are passed on to offspring.<!--^[Add citation]--> Although it exceeds the focus of this paper, it would still have interesting consequences for Stiegler's framework, as would rudimentary language use, social institutions, and tool use among animals. (TODO: find a citation for this footnote)
 
 
-
-::: draftnote
-
-**Drafting material:**
-
-> "Epipylogenesis, a recapitulating, dynamic, and morphogenetic (phylo-genetic) accumulation of individual experience (epi), designates the appearance of a new relation between the organism and its environment, which is also _a new state of matter_." [@tt1, p. 177, my emphasis]
-
-Just as organic matter is a state of matter requiring its own science: biology, Stiegler follows Simondon in arguing that technical matter requires its own mode of explanation.
-
-
-However, we should be careful to not lean too heavily into the associations of a layering of genesis inherent in the metaphors of "sedimentation" and "successive"; epiphyliogenesis is also a genesis of a new way of our own history to appear to ourselves. 
-:::
-
-
-::: draftnote
-Should I have a discussion of flat ontology, or the arbitrariness of layered conceptions of digital technology. Technology is already constantly augmenting, which means we cannot really defend a clear tier system for it.
-:::
-
-::: draftnote
-_Quotes for this section (from TT1 Part I, pp. 134--179):_
-**Transition to technical system:**
-- "It is the _inorganic organization of memory_ that constitutes the essential element, the first coup, engendering all the others and being transformed in transforming all the others in its wake." (p. 174)
-:::
-
-
 ### §2.2 The method of epiphyliogenetic analysis
+
+::: draftnote
+#followup/1
+
+I think this section could require some updates given that I have made method a first class discussion point already in the introduction now. This I think would require, at the last, a overhaul of how the methodological problem is introduces here, and perhaps also a change in how it is discussed.
+:::
 
 The technical object's status as both an empirical and transcendental site complicates any analysis of this object. The internet becomes present to consciousness as an object within its world. However, the internet equally conditions how the world can become present to consciousness. As such, it structures the very play of anticipation and spacing which allows anything to appear as present to consciousness. Our problem is therefore to account for how we can analyze these transcendental conditions through the present technical object without reducing these conditions to the present object.
 
@@ -246,7 +219,6 @@ To grasp the development of the technical object, we must first suspend this dev
 
 The singularity of each epoch means that the analysis of its conditions can only proceed from within them. This is the après-coup: "Being only gives itself in the delay of an après-coup" [@tt1, p. 239]. The question of how the internet structures experience is posed by a consciousness already structured by the internet. As Stiegler argues, Dasein's "having-been" is "predicated on the _instrumental possibilities_ of access to the past" [@tt1, p. 241] -- the means through which the already-there is accessed are themselves technically constituted.^[Am I relying too much on the already-there and Dasein in this section on Stiegler's response? I haven't used this way of talking earlier...] The sedimented history of epiphyliogenesis -- flint, writing, print, broadcast -- is accessible to us, but only as it appears through the conditions the internet has put in place; each prior epoch is retroactively reconfigured by the technical system through which we now access it. The analysis cannot step behind its own conditions to survey them from without. In this manner, epiphyliogenesis becomes a process of sedimentation that can never become fully present to itself. The analysis can, however, attend to both sides of the transductive relation in their relative autonomy: the technical object in its empirical dynamics and the structures of consciousness in their encounter with it -- provided neither is collapsed into the other.
 
-
 Together, these three methodological concepts allow us to render the singular movement of epiphyliogenesis intelligible without collapsing the empirico-transcendental divide, nor separating them into abstract static poles. The who and the what stand in a transductive relation: neither is constituted prior to the other, and neither can be investigated without the other coming into view. But this transductive deferral is not a static structure -- it re-articulates itself into singular epochal configurations which cannot be subsumed to a universal conceptual movement. Each epoch can only be grasped through the specific way the who differs and defers itself through its organized inorganic matter -- a singular entanglement of the empirical and the transcendental that would be lost both by identifying the two in general and by treating them as separable domains. Each epochal configuration can therefore only be grasped through its empirically existing technics -- an investigation that can only be carried out through the epoché itself, après-coup.
 
 We now find ourselves within the epoch of the internet. The internet is the organized inorganic matter through which the who orients itself, and it is only in this orientation that the what acquires its technical character -- the dual alterity of the transductive relation as it is realized in our epoch. Because each epochal configuration is singular in its conditions of access, concepts adequate to one configuration are not transferable to another. The temporality of broadcast, the spatiality of writing -- these name prior configurations of the transductive relation, and while they can be traced as the sedimented history from which the internet's epoch emerges, their concepts cannot be imposed upon it. The singularity of the internet as organized inorganic matter demands its own concrete investigation. Yet this investigation is constrained by the après-coup: we analyze the internet's conditioning of experience from within that very conditioning, and the transductive deferral of the who and the what means that the object of our analysis is itself transformed through the very philosophizing that takes it up. The epochal redoubling -- the who deferring itself through the what and thereby altering what the what _is_ -- ensures that no analysis of the internet can attain a universal or final determination of cybernetically-articulated experience. Our investigation must commit to a situated analysis, attending to the internet's concrete existence as a singular technical configuration in full awareness that this configuration is itself in continuous re-articulation through the consciousness it co-constitutes.
@@ -254,123 +226,51 @@ We now find ourselves within the epoch of the internet. The internet is the orga
 Distributed recursivity and hyper-textuality name the two sides of this transductive relation as it is realized in the epoch of the internet. Distributed recursivity -- the internet's distributed acting back upon itself through the re-processing and re-transmission of its own data -- captures the concrete dynamics of the internet as organized inorganic matter, how this technical system individuates and temporalizes itself as a material configuration. But organized inorganic matter only remains technical in its orientation by the who, and hyper-textuality names the manner in which consciousness spaces and temporalizes itself through this technical system: how the iterability proper to the internet restructures the conditions under which experience is oriented. These two concepts are not independent accounts but two faces of the internet's restructuring of cybertime, and the remainder of this paper develops them in their mutual dependence.
 
 
+
+::: draftnote
+**Formulation of the type of historico-genetical account that distinguishes me (Simondonian-Stiegleran) from e.g. post-phenomenology and hermeneutics:** the material genesis of the technical object matters not in the sense that its historical development determines the artefact (an example of this would be to say that the concrete developments of the steam engine determines what kind of technical object the internet is today, that would be an idealist claim) but rather that there is a genetical process of concretion which does determine the technical object, and this dynamic of matter is what matters. Thus it is not a genesis in a sort of concept realist sense that would render it idealist or some sort of Hegelian movement, but rather a materialist genesis.
+e::
+
+
+
 ### §2.3 Concretion and the technical system: Simondon on the internet
+
+
+
+## §3 Distributed Recursivity: self-temporalizing system
+
 ::: draftnote
-_Quotes for this section (from TT1):_
+#followup/1
+I need to reason whether or not this should come after 2.3, 2.3 is what describes the material dynamics of the internet, and in this sense I guess it does make sense for this to come here, because it is where I develop the internet as a distributed recursive and therefore self-temporalizing system. I guess it is also where I land the conclusion of it as a concrete network that only maintains itself in its continious activity.
 
-This section makes the methodological argument: because experience is constituted through its technical system, investigating the specific structure of that system is philosophical work. Positions against Husserl (structural), Derrida (quasi-transcendental), Hui (digital objects rather than material conditions).
+And a point on this last activity needed for it to exist point, is that I need to launch this problem properly in section 1.2, I don't know if I need it to be stated in an aporia (I already have an aporia as the opener in my introduction, so perhaps that would be a bit too much use of that device) but I think the problem at hand should be somehow left more clearly stated at the end of section 1, and then section 2 comes in to give me theoretical legs to stand on, and then section §3 and §4 (or §3 with two subsections) come in to resolve it.
 
-**The technical system as condition of experience (reused from §2.1 in new role):**
-- "Interior and exterior are the same thing, the inside is the outside, since man (the interior) is essentially defined by the tool (the exterior)." (p. 142)
-- "The paradox is to have to speak of an exteriorization without a preceding interior: the interior is constituted in exteriorization." (p. 141)
+What is missing here to is some explicit discussion of how I am dealing with my methodological discussion just above. I am doing the sort of empirical analysis here, but that requires me to position myself within the methodology described above.
+:::
 
-**Organized inorganic matter as its own domain:**
-- "It is organized inorganic matter that transforms itself in time as living matter transforms itself in its interaction with the milieu." (p. 49)
-- "The dynamic of organized inorganic matter, bearing tools, calls into play a force that is no longer of zoological (animal or human) origin, nor ecological (water and wind), but _industrial, that is, available independently of all territorial considerations._" (p. 70)
-- "Epipylogenesis [...] designates the appearance of a new relation between the organism and its environment, which is also a new state of matter." (p. 177)
+## §4 Hyper-Textuality: distributed temporal synthesis
+::: draftnote
+#followup/1
+So in the new framework, this should deal with the transcendental analysis of §3. Now, I think I will need some more meat on the bone in section §2.3 in order to have an established method for how to do this here.
 
-**The methodological stance -- investigating technology as its own domain (mechanology):**
-- "at stake is _doing technology as one does sociology or psychology._ There is in technical objects a dynamic that stems neither from the soul nor human societies, but that, like these, plays a determinant role in the movement of human becoming and must be studied for its own sake. The _dynamic of objects, qua industrial technology,_ is a _science of machines,_ and as such, it will be named _mechanology._" (p. 67)
-- "Technical evolution stems completely from its own technical object. The human is no longer the _intentional actor_ in this dynamic. It is its _operator._" (p. 66)
-
-**The technical system as temporal unity:**
-- "A technical system constitutes a _temporal unity. It is a stabilization of technical evolution around a point of equilibrium concretized by a particular technology_" (p. 31)
-
-**The contemporary technical system incorporating the human milieu:**
-- "the dilution of the interior milieu into the exterior milieu has become essentially technical, firstly as an environment totally mediated by telecommunications, by modes of transportation as well as by television and radio, computer networks, and so on, whereby distances and delays are annulled" (p. 62)
-- "it is then essentially the human milieu, that is, human geography, and not physical geography, that is found to be incorporated into a process of concretization" (p. 80)
-
-**Epiphylogenetic memory as what makes the human unable to escape technics:**
-- "if the central concept is in fact that of epiphylogenetic memory [...] Without such a concept, it seems to us impossible to specify the differance [...] or to say what the human is or is not." (p. 178)
-
-_NB: Missing quotes -- the departure from Husserl and the quasi-transcendental in Derrida may need additional sources beyond TT1 Part I. Hui positioning needs citations from On the Existence of Digital Objects._
+Currently I have the discussion of the epoche. But I am a bit unsure how to actually apply that here. I think my new reframeing of it in terms of a methodological rather than purely realist notion could help me in carrying this out.
 :::
 
 
+## §5 Consequences
 
 ::: draftnote
-_Quotes for this section (from TT1 Part I ch. 1, pp. 29--81):_
+Re-added 2026-06-05 (was removed in earlier collapse to §3 DR / §4 HT / §5 Conclusion). Per `wolff-feedback-revision-plan.md` §3, this section develops three consequences of the HT account from §4 for the structure of cybernetic experience (~1000 words, three sub-developments at ~300 each):
 
-**Concretion and individuation:**
-- "The individuality and the specificity of the technical object can be defined in terms of genetic criteria: the individual technical object is not this or that thing given _hic et nunc_, but that for which there is a genesis. The unity of the technical object, its individuality, [and] its specificity are the characters of consistency and convergence of its genesis." (p. 71, citing Simondon 1958, 19--20)
-- "In a current-day engine, each important component is so linked to the others by reciprocal exchanges of energy that it cannot be other than it is" (p. 72, citing Simondon 1958, 21)
-- "in an internal combustion engine, the cooling could be arranged by an entirely autonomous subgroup; if this subgroup stops functioning, the engine may deteriorate; if, on the contrary, cooling is assured by an effect in solidarity with the functioning of the whole, the functioning implies cooling." (p. 73, citing Simondon 1958, 25)
+1. **Plurality of we's** (Wolff #19 answer): structural rather than user-side; different infrastructures and milieus produce different collective individuations; iterability is the open structural condition under which differential constitution becomes possible. Singular network, plural horizons (per `derridean-response-to-wolff-symbolic-gap.md` §8).
 
-**Non-intentional nature of concretion:**
-- "The industrial technical object is not inert. It harbors a _genetic_ logic that belongs to itself alone, and that is its 'mode of existence.' It is not the result of human activity, nor is it a human disposition, only registering its lessons and executing them." (p. 68)
-- "what engenders the industrial technical object in the tendency to concretization is the organized matter that the technical object itself is, the system of constraints that it forms and that, as a play of limits, of a combination of forces, frees ever-new possibilities---in this sense invents them." (p. 75)
-- "Each component in the concrete object is no longer one whose essence is to correspond to the accomplishment of a function intended by the constructor, but a part of a system in which a multitude of forces operates and produces effects independently of the fabricating intention." (p. 75, citing Simondon 1958, 35)
-- Example (electronic tube): "This phenomenon is analyzed in the case of the electronic tube, in which one can see how the tetrode is invented by the internal necessities of the triode, then the pentode by the necessities of the tetrode." (p. 74)
+2. **Bracketing-with-consequences as positive philosophy** (per `derridean-response-to-wolff-symbolic-gap.md` §9.2): texts pre-processed before hermeneutic engagement; phenomenological time pre-shaped; the unit of "the text" destabilised. The text-unit destabilisation is the consequence to develop most substantively — where the most original work lives.
 
-**Tendency vs. self-maintenance of unity:**
-- "whereas the living being _maintains_ its unity, the technical object _tends_ toward unity---just as does the ethnic group caught up in a unifying becoming operating from within a history crystallized into a 'body of traditions.'" (p. 71)
-- "_The technical being evolves by convergence and adaptation to itself; it becomes unified interiorly according to a principle of internal resonance_" (p. 71, citing Simondon 1958, 20)
-- "Concretization is effected in series of objects, of which the last term, never reached, is the perfectly concrete technical object." (p. 77)
+3. **Self-processing as memory** (Wolff #6 answer): the internet's memory is recompositional, retaining-by-transforming. Connect to the conditioning-not-replacing relation established in §2.1.
 
-**Co-evolution: the technical object calls into play its own laws:**
-- "Just as the living being has a collective history [...] the technical object calls into play laws of evolution that are immanent to it, even if, as in the case of the living being, they are effected only under the conditions of an environment" (p. 71)
-
-**Associated milieu:**
-- "This implies a new concept of milieu: the associated milieu." (p. 59)
-- "_Adaptation-concretization is a process conditioning the birth of a milieu_ rather than _being conditioned by an already given milieu_. [...] _the condition of possibility_ of the turbo-generator couple is its realization." (p. 80, citing Simondon 1958, 55)
-- "The technical object is the point of encounter of two milieus, the technical and the geographical, and must be incorporated into them." (p. 79)
-- "Between humanity and nature a technogeographical milieu is created which only becomes possible with the help of human intelligence: the self-conditioning of a scheme by the result of its functioning demands the use of an inventive function of anticipation found neither in nature nor in already constituted technical objects." (p. 81, citing Simondon 1958, 57)
-
-**Technical ensemble; elements, individuals, ensembles:**
-- "There are technical elements, individuals, and ensembles. The elements are the tools, the separated organs; the individuals implement the elements; the ensembles coordinate the individuals." (p. 68)
-
-**Guimbal turbine example (associated milieu in action):**
-- "'This turbine is immersed in a pressure pipeline and coupled directly to a quite small generator contained in a crankcase filled with pressurized oil' (Simondon 1958, 54)." (p. 79)
-- "the 'natural' milieu itself is found to be incorporated and functionally overdetermined: the concretization is effected outside the object itself [...] the associated milieu is more that the sum of the two." (p. 80)
-
-**The place of the human; functional indetermination:**
-- "The place of the human is among these technical ensembles, in the organization of the coordinated functioning of objects [...] its task, in industrial technics, is to determine this functioning within technical ensembles, in order to harmonize the undetermined technical objects." (pp. 66--67)
-- "The characterization of the machine by automatism misunderstands its virtue, its perfection as an industrial technical object, which is also its actual autonomy, that is, its indetermination." (p. 66)
-
-**Fluidity between object and system; the scale problem:**
-- "a process of concretization that should no longer be thought on the scale of the object, but also not on the scale of the system." (p. 80)
-- "Does not this object with its electrical network constitute an object? In other words, could not the contemporary technical system itself be apprehended as an object, tending toward concretization? If this were the case [...] what is the third milieu engendered by contemporary technics?" (pp. 82--83)
-
-**Telecommunication effacing distance:**
-- "the dilution of the interior milieu into the exterior milieu has become essentially technical, firstly as an environment totally mediated by telecommunications [...] whereby distances and delays are annulled" (p. 62)
-- "The evolution of technical systems moves toward the complexity and progressive solidarity of the combined elements. [...] This globalization [_mondialisation_] of such dependencies---their universalization and, in this sense, the deterritorialization of technics---leads to what Heidegger calls _Gestell_: planetary industrial technics" (p. 31)
-
-**The third milieu:**
-- "The difference between _phusis_ and _tekhne_ thus fades, as if the industrial technical object had engendered a _third milieu_ in which it 'becomes more and more like a natural object.'" (p. 77)
-
-**Organized inorganic matter (for positioning against Hui):**
-- "It is organized inorganic matter that transforms itself in time as living matter transforms itself in its interaction with the milieu." (p. 49)
-- "The dynamic of organized inorganic matter, bearing tools, calls into play a force that is no longer of zoological (animal or human) origin, nor ecological (water and wind), but _industrial, that is, available independently of all territorial considerations._" (p. 70)
-
-_NB: Some quotes here also appear in §2.2 (telecommunication, organized inorganic matter) -- they serve different roles: here they raise the Simondonian problem of object/system at the scale of telecommunications; in §2.2 they support the methodological claim. Hui positioning needs citations from On the Existence of Digital Objects._
+Footnote: Romele digital-hermeneutics locator (per `other-traditions-positioning.md` §5.2).
 :::
 
 
-## §3 Broadcast Mnemo-technologies
+## §6 Conclusion
 
-
-### §3.1 Audio-visual mnemo-technics: temporal objects and the concept of tertiary memory
-
-
-### §3.2 The paradigm of live audio-visual broadcasting: manufactured now
-
-
-### §3.3 Synchronic tendencies: the one-to-many topology of broadcasting
-
-
-## §4 Internet as temporal object: distributed recursivity
-
-
-### §4.1 Internet topology (mirror §3.3)
-
-
-### §4.2 Internet as hyper-textuality (mirror §3.2)
-
-
-### §4.3 Internet as temporal object (mirror §3.1)
-
-
-## §5 Hyper-textual iterability: the epi-phylio-genetic play of the internet
-
-
-## §6. Conclusion

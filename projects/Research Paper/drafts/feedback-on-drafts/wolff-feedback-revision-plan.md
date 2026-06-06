@@ -21,9 +21,9 @@ _Updated 2026-06-05: The original plan had §3 split into two subsections (§3.1
 
 | Section | Title | Status | Word budget |
 |---|---|---|---|
-| §0 | Introduction | Reframed 2026-06-05 (DR/HT pre-announced; empirico-transcendental scaffolding moved up) | 900 |
-| §1.1 | Cyber-experience (phenomenological delimiting) | Drafted, expansion in progress per `section-1-1-revision-plan-2026-06-05.md` | 1100 |
-| §1.2 | Cyber-architectonics (topological delimiting) | Drafted, reframe — sharpen closer | 1000 |
+| §0 | Introduction | **Rewritten 2026-06-06** (DR/HT pre-announced; aporia deployed; empirico-transcendental scaffolding installed). _Pending: section-header consistency at intro L27 still uses §3 = DR+HT / §4 = Consequences / §5 = Conclusion (Q6 below)._ | 900 |
+| §1.1 | Cyber-experience (phenomenological delimiting) | **Rewritten 2026-06-06** (focal example shifted to readiness-prediction; per `section-1-1-revision-plan-2026-06-05.md`). Closer retains the abstractness caveat into §1.2 (`TCP/IP… good startingpoint`). | 1100 |
+| §1.2 | Cyber-architectonics (topological delimiting) | **Rewritten 2026-06-06** (executed via _mid-section_ spatial-vs-temporal flag inside the "Computer protocols" paragraph rather than the opening signpost; closing rewritten around retention / static-inscription / self-rewriting; **§§2–4 forward pointer dropped — pending transition decision with §2 opening**). | 1000 |
 | §2.1 | Différance as iterability: epi-phylio-genetic memory _and_ tertiary retention | Drafted, substantial expansion | 2300 |
 | §2.2 | The method of epiphyliogenetic analysis | Drafted, _overhaul_ now needed (see §3 below) | 1500 |
 | §2.3 | Concretion and the technical system: Simondon | Stub | 1000 |
@@ -51,6 +51,8 @@ The intro's L32 sentence ("§3 carries out the concrete analysis of the internet
 
 ### §0 Introduction
 
+_Status (2026-06-06): rewritten. Café opening retained; "this is my wager" wager-frame installed (L15); Stiegler / organized inorganic matter / différance / empirico-transcendental scaffolding installed (L17); DR introduced (L19); aporia deployed and "defused by pursuing the second" (L21); HT introduced (L23). Reframe goals met. Outstanding inline `^[]` polish notes remain in body, plus the section-header paragraph at L27 needs updating per Q6 / §2.1 above._
+
 **Reframe** (not rewrite). The opening café conversation stays, but its philosophical function shifts. Wolff comment #2's observation that "the same conversation could apply to printed books" is converted from objection to opening move: technologies re-orient experience, but different technologies do so differently, and _how_ a technology restructures the conditions of meaning depends on its specific material-technical configuration. The paper makes the case that we require different analyses for different technologies, and carries out such an analysis for the internet.
 
 This also provides the natural point to introduce "condition" in its pre-philosophical sense — different technologies change the circumstances under which we orient ourselves — without yet committing to the quasi-transcendental Stieglerian sense, which is the paper's task to develop. (Addresses Wolff #20.)
@@ -62,6 +64,8 @@ The introduction also reframes the guiding question as the _how of the what_: ho
 **Optional 18-move**: cite Neganthropocene p. 242 ("Is digital tertiary retention capable of constituting the différance of another epoch of logos?") as the question this paper answers. Strong rhetorically but commits the framing — decide before drafting.
 
 ### §1.1 Cyber-experience — phenomenological delimiting
+
+_Status (2026-06-06): rewritten. Focal example shifted to readiness-prediction (per `section-1-1-revision-plan-2026-06-05.md` resolution of Q8 below). DR named at L65; HT named at L67; closer at L70 ends on "robust packet routing" with the abstractness caveat to TCP/IP retained. **Remaining work**: tighten "we" claims (Wolff #15-19), polish the still-ungrounded inline notes (china/north-korea footnote question, "rather, my account..." sentence). The §1.1 ↔ §1.2 TCP/IP duplication (Wolff #25) is unresolved — see §1.2 status._
 
 **Expand, don't rewrite the example.** The smartwatch example stays for this round — Wolff comment #14 was "OK, great" on the running description; his complaint about §1.1 lands on the essentialising claims that follow ("us," "our lifeworld," "ever-present"), which the delimiting paragraph addresses directly. If Wolff's next round of feedback still finds the example underdetermined, replace it then.
 
@@ -75,16 +79,31 @@ References: `derridean-response-to-wolff-symbolic-gap.md` §§7-9 for the social
 
 ### §1.2 Cyber-architectonics — topological delimiting
 
-**Reframe** (not rewrite). Two signposts (~150 words total):
+_Status (2026-06-06): rewritten via a **different execution** than the original two-signposts plan. After trying an opening signpost and rejecting it (felt like meta-commentary onto a section that wanted to begin cold with packet-routing history), the spatial-vs-temporal delimitation was **folded into the "Computer protocols" paragraph** at L108 — the limit-flag is now an analytical moment ("limited to describing the static (distributed) structure… failing to account for the network's (recursive) self-temporalization") rather than a section-front signpost. The closer at L124 was then rewritten around _retention_ / _static inscription_ / _self-rewriting_, ending on "the internet retains through continuous self-rewriting…". **The §§2–4 forward pointer was dropped** in the final rewrite — the §1.2 → §2 transition is open and being worked alongside the §2 opening's "re-orient consciousness" question (which inherited orientation from §1.1 but doesn't pick up §1.2's memory exit). See `pre-drafting-structural-questions-2026-06-05.md` if a new Q for this transition is desired._
+
+**Done in execution**:
+- L102 cold open on packet-routing history retained.
+- L106: "canonically ascribed" → "conventionally dated" (still flagged for further rewrite).
+- L106 footnote on TCP/IP cited Automatic Society p. 39 as planned; What Makes Life Worth Living p. 96 noted as TODO (not yet in bib); user added note about non-originality to Stiegler.
+- L108: mid-section spatial-vs-temporal flag installed; mechanistic-physics framing committed; human-analogy retained; "In the case of TCP/IP" → "In the present case" (partial Wolff #25 fix).
+- L108 footnote on Lessig layered architectures installed (Neganthropocene p. 254); user note about possibly adding Galloway.
+- L110 addresses-resolve-to-subnetworks sentence added; flagged for accuracy verification.
+- L120 voice-packet-trials inline note: footnote drafted, then cut by user; text parked in a draftnote at L128.
+- L124 closer rewritten around retention/static-inscription/self-rewriting; §§2–4 forward pointer dropped (decision pending).
+- L128 WWW-as-illustration block flagged to relocate to §4.
+
+**Open**:
+- §1.1 → §1.2 TCP/IP duplication (Wolff #25). §1.1 closer still names TCP/IP + abstractness caveat; §1.2 L104 re-introduces it. Trade-off was made to keep §1.1's abstractness caveat as reader-expectations setup; cost is the duplication remains. Worth deciding before final submission.
+- §1.2 → §2 transition (forward pointer, dropped from closer; see §2 opening's "re-orient consciousness" question, which now does not match §1.2's exit on _memory / retention_).
+- Verify subordinate-network claim at L110.
+- WMLWL p. 96 citation TODO.
+
+**Original plan (for reference)** — _two signposts_:
 
 - **Opening**: name the spatial-topological conception as the conventional reading and flag that the paper will argue it is partial. Cyberspace is not only a space through which data moves; it self-temporalises through recursive operations.
-- **Closing**: sharpen the current "does not yet account for what this movement retains" (working-draft-repaper.md:114) into "the conventional conception cannot account for the internet as memory; §§2–5 argue for the temporal dimension that constitutes it as memory." _Added 2026-06-05: do not redeploy the intro's aporia device here — the aporia is load-bearing at the intro and competing with it dilutes both. Instead, the §1.2 closer can echo the temporal problem by noting that the spatial account leaves the network's continuous self-rewriting unaccounted for — which is precisely what §3 will take up. This sharpens the problem-setup without restating the aporia._
+- **Closing**: sharpen the current "does not yet account for what this movement retains" (working-draft-repaper.md:114) into "the conventional conception cannot account for the internet as memory; §§2–5 argue for the temporal dimension that constitutes it as memory." _Added 2026-06-05: do not redeploy the intro's aporia device here — the aporia is load-bearing at the intro and competing with it dilutes both._
 
 This converts §1.2 from background (Wolff's reading) into the first move of an argument. Wolff comment #24 ("not according too much place to background information") dissolves: it stops being background.
-
-**Footnotes**:
-- Easy fixes for Wolff #21 (structure not introduced) and #25 (TCP/IP repetition — cut).
-- Footnote citing Automatic Society p. 39 + What Makes Life Worth Living p. 96 as late-Stiegler corroboration of the IP-protocol-as-milieu reading (per `post-2003-stiegler-engagement.md` §§2.1, 2.6).
 
 ### §2.1 Différance as iterability — co-developed
 
@@ -245,9 +264,10 @@ _Architecture-level questions surfaced 2026-06-05 are tracked in `pre-drafting-s
 3. **Late-Stiegler metempirical** (Nanjing pp. 274–275): _Closed 2026-06-03 after read-source pass and philosophical pressure-test._ The passage sits inside Stiegler's hyper-materialist epistemology (Nanjing pp. 279–281). Decision: **partial corroboration, principled differentiation.** The thesis adopts the _spirit_ of pp. 274–275 (preserve constitutive function without Kantian a priori) but executes it via TT1's structural who/what deferral rather than via the metempirical detour, and refuses the four-form typology and category 4 on transcendental-limit grounds. The earlier "axial alignment" framing is withdrawn. See `post-2003-stiegler-engagement.md` §2.5 Position update and §5 Open Question 1.
 4. **Wolff article engagement** (after reading "Technology as Critical Theory" pp. 351-352): convergence or precise disagreement? Determines whether the move goes in §2.2 or §4. (= structural-questions doc Q11.)
 5. **§4-or-Consequences** _(closed 2026-06-05)_: separate sections. §3 = DR (material), §4 = HT (transcendental), §5 = Consequences, §6 = Conclusion. Resolved by re-adding §5 to the working draft.
-6. **Intro / section-header consistency** _(open, 2026-06-05)_: rewrite the paper-structure paragraph at L32 of working-draft-repaper.md when §0 is reframed, per Section 2.1 above.
+6. **Intro / section-header consistency** _(open, 2026-06-06)_: still pending. After §0 rewrite, the section-structure paragraph at intro L27 still reads "§3 carries out the concrete analysis of the internet in two registers: distributed recursivity… and hyper-textuality" — which contradicts the actual section headings now in the working draft (§3 = DR alone; §4 = HT). Rewrite this paragraph per Section 2.1 above.
 7. **Architecture cluster** _(open, 2026-06-05)_: six interlocking architecture questions surfaced and elaborated in `pre-drafting-structural-questions-2026-06-05.md` (Q1–Q6) — DR/HT split discipline, §2.1/§2.2 setup handoff, §2.3's role, aporia defusing point, 18-extra formalisation commit, §4 register. The §2.2 overhaul scope is part of this cluster (Q2). Settle Q1 and Q5 first; the rest follow.
-8. **§1.1 focal example conflict** _(open, 2026-06-05)_: `section-1-1-revision-plan-2026-06-05.md` recommends recovery/exhaustion; this plan currently says smartwatch zone-2 stays. Resolve before §1.1 redraft. (= structural-questions doc Q9; recommended resolution flagged there.)
+8. **§1.1 focal example conflict** _(closed 2026-06-06)_: resolved with readiness-prediction (Option B-modified per the §1.1 plan). Smartwatch context retained; readiness-prediction is the focal articulation of DR and HT.
+9. **§1.2 → §2 transition _(open, 2026-06-06)_**: §1.2 closer now ends on retention / self-rewriting, with the §§2–4 forward pointer dropped. §2 currently opens with "how does this … network re-orient consciousness?" — a question that inherits "orientation" from §1.1 but does not pick up §1.2's exit on _memory_. Two things to decide together: (i) restore a forward pointer to the §1.2 closer or migrate it into §2's opening, and (ii) re-anchor §2's opening question on _memory / retention_ while preserving orientation as a broader stake.
 
 ---
 
@@ -301,18 +321,20 @@ Per section:
 
 ---
 
-## 9. Order of operations _(added 2026-06-05)_
+## 9. Order of operations _(added 2026-06-05; status updated 2026-06-06)_
 
 Given the interlock between §2.2 (methodological apparatus), §2.3 (Simondonian preparation), §3 (DR with methodological positioning), and §4 (HT under methodological epoché), drafting order matters. The methodological pivot in §2.2 unblocks the positioning §3 and §4 require; §2.3's Simondonian apparatus unblocks §4's transcendental traction. Suggested sequence:
 
-1. **Resolve §0 / section-header consistency** (per §2.1 above). Rewrite the paper-structure paragraph at intro L32 to reflect §3 = DR, §4 = HT, §5 = Consequences, §6 = Conclusion.
+1. ~~**Resolve §0 / section-header consistency**~~ **Partial.** §0 rewritten 2026-06-06; intro L27 section-structure paragraph still pending (Q6).
 2. **Overhaul §2.2** with the methodological-epoché pivot installed (per §2.2 above). This is the unlock for everything downstream.
-3. **Sharpen §1.2 closer** to point forward to §3 without redeploying the intro's aporia (per §1.2 above).
+3. ~~**Sharpen §1.2 closer**~~ **Done 2026-06-06** via a different route than originally specified — see §1.2 status above for what was actually executed. §1.2 → §2 transition is open (Q9).
 4. **Draft §2.3** with explicit attention to which Simondon concepts §3 (laws of evolution immanent to the technical object) and §4 (associated milieu, third milieu) will lean on.
 5. **Draft §3** opening with the methodological-positioning paragraph, then the empirical analysis.
 6. **Draft §4** using the now-installed methodological epoché to do situated transcendental analysis; sustain the modal-not-objectual register throughout.
 7. **Draft §5** Consequences after §4 has firmly defined HT — the three sub-developments are consequences of HT, not parallel claims.
 8. **Draft §6** Conclusion last.
+
+_Immediate next two moves (2026-06-06):_ (a) close Q6 (intro L27 section-structure paragraph); (b) close Q9 (§1.2 → §2 transition, including the §2 opening question rephrase). Both are short editorial moves before the §2.2 overhaul opens the next chapter of work._
 
 The good news: most of the conceptual moves needed already exist in the strategy docs. The work at this stage is editorial-architectural more than philosophical.
 

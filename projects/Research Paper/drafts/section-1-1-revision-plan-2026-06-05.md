@@ -1,5 +1,10 @@
 # §1.1 Revision Plan — 2026-06-05
 
+> **Status (2026-06-06): substantially executed.** §1.1 rewritten in `working-draft-repaper.md` with the readiness-prediction focal example (Option B-modified per §"Open questions" below). DR named at the end of ¶3 (~L65); HT named at ¶4 (~L67); the closer at ¶5 (~L70) bridges to §1.2 via "robust packet routing." See `feedback-on-drafts/wolff-feedback-revision-plan.md` §1.1 status block for outstanding small items (we-tightening per Wolff #15-19; inline-note polish; TCP/IP duplication with §1.2 still unresolved).
+>
+> **Closed open questions**: Q1 (closed 2026-06-05); Q3 (closed 2026-06-05); Q4 (resolved during rewrite — closer references the readiness example).
+> **Still partly open**: Q2 ("ecosystem of other users" phrasing — handled in draft, may want a polish pass); Q5 (Option C secondary illustration — chose not to fold in).
+
 Carrying-forward notes from the session on intro and §1.1 restructuring. Pick up from "Open questions for next session" below.
 
 ## Where we are

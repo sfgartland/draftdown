@@ -44,16 +44,6 @@ Make sure to remember to cite Husserl directly in this footnote, also clean it u
 Should I change this to be about orientation running, to have a subtly funny comparison to the philosophical concept of orientation?
 :::
 
-
-::: draftnote
-_What I need to cover:_ Give one concrete example of what I am getting at.
-
-_What I need to introduce:_
-1. The need for computational nodes and the routing between them (concrete network)
-2. A sense of the flow of data through the network (which hopefully can be reused)
-3. **Most important:** the way the internet orients us and allows us to create a meaning (dual sense of "sens")
-:::
-
 ::: keepnote
 I plan to rewrite this section with a more "internet" native example. As it stands I think the sensors and processing of the smartwatch is too foregrounded. However, I would still remain committed to opening up with a phenomenological description of the internet.
 :::
@@ -84,16 +74,6 @@ _Three loose points in this subsection:_
 
 ### §1.2 Cyber-architectonics: protocols and the singular network
 
-::: draftnote
-_What I need to cover:_ the very basic technological developments making the internet possible and how it establishes the internet as a global network of networks.
-
-_What I need to introduce:_
-1. Basics of TCP/IP protocol stack
- - Addressability
- - Arbitrary data
-2. internet as designating the concrete global network of networks
-:::
-
 
 ::: draftnote
 Here I should stress from the beginning the abstractness of this account as a way to grasp the basic principles of the internet; through this I can also explain what is a protocol (=standard) and justify this initial focus by saying that a more concrete example will come in my discussion of Simondon.
@@ -115,19 +95,19 @@ Multiple layers of the TCP/IP protocol stack are involved in moving the packets 
 
 Throughout the whole process, the packet has not passed through a centralized node which retains a master-map of the internet. Rather, each node is entrusted to route the packet in a way that it will make its way to its destination in an efficient manner [@tanenbaum2021networks, pp. 378--380].^[Verify citation against source manually.] There is nothing stopping each intermediary node from reading the raw content of the packet nor from rerouting it of its own accord. The addressable space of the internet is made completely accessible through the large-scale cooperation of the devices at each address. It is through this trust-based system that the addressable space defies geographic and institutional borders, rendering cyberspace, the cybernetic correlate of physical space, traversable at the speed of light.
 
-The matter^[Add note about the packet also having its own form? But I worry I slip into some hylomorphism here which is incompatible with the Stieglerian-Simondonian framework I work within] which travels through this cyberspace is data-packets, most commonly TCP packets. What has made the internet so successful is its agnostic packet design. Contrary to e.g. telephone networks, which employ aggressive compression and frequency modulation techniques to optimize their signals for carrying human voices, the TCP/IP standard has been optimized for reliable transmission of _any_ digital data. As Janet Abbate documents, Cerf articulated the design principle: the Internet Protocol "has been designed around the premise that few assumptions can be made about the type of service available from any given network" [quoted in @abbate1999inventing, 130].^[Verify citation against source manually.][^voice-packet-trials]
+The matter^[Add note about the packet also having its own form? But I worry I slip into some hylomorphism here which is incompatible with the Stieglerian-Simondonian framework I work within] which travels through this cyberspace is data-packets, most commonly TCP packets. What has made the internet so successful is its agnostic packet design. Contrary to e.g. telephone networks, which employ aggressive compression and frequency modulation techniques to optimize their signals for carrying human voices, the TCP/IP standard has been optimized for reliable transmission of _any_ digital data. As Janet Abbate documents, Cerf articulated the design principle: the Internet Protocol "has been designed around the premise that few assumptions can be made about the type of service available from any given network" [quoted in @abbate1999inventing, 130].^[Verify citation against source manually.]
+
+Cerf summed up the achievement: "the problems of dealing with dissimilar tactical and strategic networks and with evolving computer communication network technology can be solved in a single stroke" [quoted in @abbate1999inventing, 130].^[Verify citation against source manually.] These three features of the TCP/IP protocol stack -- its directly addressable, decentralized, and content-agnostic nature -- have allowed it to not only establish _a_ network, but _the_ network of _inter_-connected networks: *the inter*net. Research institutions in Norway could exchange data with their American counterparts through the network infrastructure of commercial institutions in continental Europe, and American commercial institutions could conduct high-frequency trading through network infrastructure originally built by American research institutions -- traversals made possible precisely because the addressable space, decentralized routing, and content-agnostic matter of the TCP/IP protocol stack establish a space indifferent to geographic and institutional differences.^[possibly cut this paragraph per Wolff feedback?]
+
+Cyberspace is therefore not only a space through which data moves. The same architecture that addresses, routes, and re-routes data is the architecture through which the network operates on the data it moves -- retaining the past run, recomposing it with aggregate data, returning it as a readiness score. This is the architectural face of _distributed recursivity_: cyberspace is an inscription system that continuously rewrites itself. Our question has now become: how does this continuous self-rewriting -- carried through an addressable, decentralized, content-agnostic space -- nonetheless allow consciousness to encounter itself in a determinate form?
+
+
+
 
 ::: draftnote
 **Footnote that has been removed for now:**
 [^voice-packet-trials]: Early experiments with packet-routing for voice traffic on the ARPANET produced characteristic latency and degradation artefacts precisely because the underlying monolithic protocol refused to optimize for any specific signal type. The eventual success of voice-over-IP came from the 1978 decision to separate the protocol into a reliable layer (TCP) and a best-effort layer (IP), layering compression and timing-correction _on top of_ the agnostic packet design rather than modifying that design itself [@abbate1999inventing, 130].
 :::
-
-Cerf summed up the achievement: "the problems of dealing with dissimilar tactical and strategic networks and with evolving computer communication network technology can be solved in a single stroke" [quoted in @abbate1999inventing, 130].^[Verify citation against source manually.] These three features of the TCP/IP protocol stack -- its directly addressable, decentralized, and content-agnostic nature -- have allowed it to not only establish _a_ network, but _the_ network of _inter_-connected networks: *the inter*net. Research institutions in Norway could exchange data with their American counterparts through the network infrastructure of commercial institutions in continental Europe, and American commercial institutions could conduct high-frequency trading through network infrastructure originally built by American research institutions -- traversals made possible precisely because the addressable space, decentralized routing, and content-agnostic matter of the TCP/IP protocol stack establish a space indifferent to geographic and institutional differences.^[possibly cut this paragraph per Wolff feedback?]
-
-Cyberspace is therefore not only a space through which data moves. The same architecture that addresses, routes, and re-routes data is the architecture through which the network operates on the data it moves -- retaining the past run, recomposing it with aggregate data, returning it as a readiness score. This is the architectural face of _distributed recursivity_: cyberspace is an inscription system that continuously rewrites itself. Our question has become: how does this continuous self-rewriting -- carried through an addressable, decentralized, content-agnostic space -- nonetheless allow consciousness to encounter itself in a determinate form?
-
-
-
 
 
 ::: draftnote
@@ -158,30 +138,8 @@ _Deployed in the body:_ Tanenbaum postal-system analogy (now at line 102); Cerf 
 ^[This title needs to be more specific]
 
 ::: draftnote
-
 **Possible Schellingian framing that could help reframe what is happening?:**
-
 This dynamic cannot be captured in a purely technical description no more than it can by overlooking technical dynamics in favor of analyzing consciousness. A technical account cannot explain the systems activity as memory, while a focus on consciousness misses the unconscious activity of the matter. To analyze the internet as memory requires that we explain the origin of consciousness in unconsciousness and the possibility of this unconsciousness in consciousness.
-
-
-:::
-
-<!-- #### Introducing section-->
-
-::: draftnote
-_What I need to cover:_
-1. Again why Stiegler and the Simondonian framework is relevant
-2. The two forms of memory in Stiegler and their difference
-3. Motivate my use of both kinds and pull in the notion of iterability
-4. Deal shortly with the relation between simondonian framework and the broader problem of memory
-5. Building on 4 I can also get a shot at pre-empting the methodological problems?
-
-_What I need to introduce:_
-1. who what deferral
-2. Types of memory
-3. autonomy of invention
-4. iterability?
-5. 
 :::
 
 Our question has now become: how does this singular globe-spanning network of networks reorient consciousness? Bernard Stiegler grapples with the question of orientation through the notion of technics in general. "The _who_ and the _what_ are constituted as the _twin faces of the same phenomenon._" [@tt1, p. 178] Human subjectivity is constituted through its experience of itself in the technical object. "Flint is the first reflective memory, the first mirror." [@tt1, p. 142] Similarly to how early hominids remembered themselves in their shaped rocks and sticks, the internet functions as a mirror into the experience of _the_ contemporary hominid. Through his theory of technology as _externalized memory_, Stiegler gives us a language to comprehend the constitution of our own subjectivities through the internet.
@@ -190,34 +148,8 @@ Stiegler articulates his theory of technics as memory through two concepts: epip
 
 Our analysis begins by establishing the framework through which the technical object can be understood. This is not because the epiphylogenetic treatment is philosophically prior to the phenomenological, but because the internet is at once an object within the world and a condition of how the world appears. This double status complicates any straightforward investigation of either side of the relation in its specificity; only once the terms of this complication have been established can the concrete investigation of the internet as organized inorganic matter proceed.
 
-::: draftnote
-**Cut from §2 introduction (broadcast passage, for possible reuse in §3):**
-
-> Stiegler develops epiphylogenetic memory through an anthropogenetic account grounded in Derrida's _différance_ which foregrounds the materiality of technics. The second volume of _Technics and Time_ moved from the question of anthropogenesis to the disorientation of consciousness in its encounter with industrialized technics. A move which brings with it a shift to Husserlian phenomenology and extending its retentional apparatus from primary and secondary retention, to include _tertiary retention_: the external technical object. Stiegler's theoretical shift is initially motivated by a desire to comprehend technical objects that have become so complex that they can directly reproduce experience. Audio-visual recording technologies allow the temporal flux of consciousness to be inscribed into material objects and thus mechanically reproduced. Live radio or television broadcasts "mass-produce temporal objects heard or seen simultaneously by tens, hundreds, even thousands of millions of 'consciousnesses'; this massive temporal co-incidence orders the event's new structure." [@tt2, p. 241, verify!] Unlike the written object, the spatial inscription of the television broadcast by means of electromagnetic broadcasting effaces all spatial differing. The written work is characterized by the absence of the author. The live news broadcast is produced, inscribed and consumed everywhere and therefore no-place. The internet is similarly everywhere, but it is everywhere in producing its own space: cyberspace -- a spatiality that produced new space in its effacing of space. The internet therefore requires both the notion of tertiary retention to explain the effacement of space and the coinciding of consciousness with its technical object, but also epiphylogenetic memory to explain the new temporalizing and spacing of the internet.
-
-**Cut from §2 introduction (cyberspace/cybertime paragraph, for possible reuse):**
-
-> The internet opens up the world to us in new ways. We have already seen how the internet opens the world through a spatial manifold: cyberspace. But to grasp the true character of the internet as a concrete technical system, we must also account for how it opens up the world as a temporal manifold. How it establishes cyber*time*. It is through this system of differing and deferral that the internet functions as epiphylogenetic memory. Together, cyberspace and cybertime describe the structures of differing and deferral which allow something to appear as meaningful for cybernetically constituted consciousness. That is, they describe the conditions of possibility of conducting any phenomenology of this consciousness.
-:::
-
 
 ### §2.1 The deferral through three types of memory -- différance as iterability
-
-::: draftnote
-**Overall goal:** Introduce the concepts of epiphylogenetic memory understood through iterability, and to establish the Simondonian way of understanding the inner dynamics of these technical systems functioning as memory.
-:::
-
-::: draftnote
-_What I need to cover:_ The history of differance as life->technology as anthropogenesis and epiphylogenetic memory as exteriorized memory all understood the concept of iterability
-
-_What I need to introduce:_
-1. Concept of orientation?
-2. différance
-3. genetic, epigenetic, and epiphylogenetic memory
-4. Iterability
-5. the internet as 
-:::
-
 
 Epiphylogenetic memory is the third form of how nature is inscribed into a system of differing and deferral -- what Derrida names _différance_. It is the addition upon (_epi_) _genetic_ memory which persists with the species (_phylo_). This distinguishes it from the genetic memory which instantiates the individual as a member of its species, and the epi-genetic memory which preserves individual experiences in its lifetime.
 
@@ -324,43 +256,14 @@ Footnote: Romele digital-hermeneutics locator (per `other-traditions-positioning
 
 
 
-n
 
+::: draftnote
+**Cut from §2 introduction (broadcast passage, for possible reuse in §3):**
 
+> Stiegler develops epiphylogenetic memory through an anthropogenetic account grounded in Derrida's _différance_ which foregrounds the materiality of technics. The second volume of _Technics and Time_ moved from the question of anthropogenesis to the disorientation of consciousness in its encounter with industrialized technics. A move which brings with it a shift to Husserlian phenomenology and extending its retentional apparatus from primary and secondary retention, to include _tertiary retention_: the external technical object. Stiegler's theoretical shift is initially motivated by a desire to comprehend technical objects that have become so complex that they can directly reproduce experience. Audio-visual recording technologies allow the temporal flux of consciousness to be inscribed into material objects and thus mechanically reproduced. Live radio or television broadcasts "mass-produce temporal objects heard or seen simultaneously by tens, hundreds, even thousands of millions of 'consciousnesses'; this massive temporal co-incidence orders the event's new structure." [@tt2, p. 241, verify!] Unlike the written object, the spatial inscription of the television broadcast by means of electromagnetic broadcasting effaces all spatial differing. The written work is characterized by the absence of the author. The live news broadcast is produced, inscribed and consumed everywhere and therefore no-place. The internet is similarly everywhere, but it is everywhere in producing its own space: cyberspace -- a spatiality that produced new space in its effacing of space. The internet therefore requires both the notion of tertiary retention to explain the effacement of space and the coinciding of consciousness with its technical object, but also epiphylogenetic memory to explain the new temporalizing and spacing of the internet.
 
+**Cut from §2 introduction (cyberspace/cybertime paragraph, for possible reuse):**
 
-n
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+> The internet opens up the world to us in new ways. We have already seen how the internet opens the world through a spatial manifold: cyberspace. But to grasp the true character of the internet as a concrete technical system, we must also account for how it opens up the world as a temporal manifold. How it establishes cyber*time*. It is through this system of differing and deferral that the internet functions as epiphylogenetic memory. Together, cyberspace and cybertime describe the structures of differing and deferral which allow something to appear as meaningful for cybernetically constituted consciousness. That is, they describe the conditions of possibility of conducting any phenomenology of this consciousness.
+:::
 

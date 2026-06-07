@@ -383,7 +383,7 @@ def main():
         help='Remove ^[...] inline footnotes from the output'
     )
     parser.add_argument(
-        '--format', choices=['pdf', 'docx'], default='pdf',
+        '--format', choices=['pdf', 'docx', 'md'], default='pdf',
         help='Output format (default: pdf)'
     )
     parser.add_argument(
@@ -409,6 +409,7 @@ def main():
     target_file = 'working-draft-repaper.md'
     template_file = 'templates/template_repaper-draft1.tex'
     reference_doc = 'templates/reference_repaper.docx'
+    csl_file = 'templates/chicago-author-date.csl'
 
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
@@ -449,7 +450,40 @@ def main():
         target_file, args.no_draftnotes, args.no_inlinenotes, args.accept_changes
     )
 
-    if args.format == 'docx':
+    if args.format == 'md':
+        output_md = f"repaper-{latest_hash}{suffix}.md"
+        print(f"Generating {output_md}...")
+
+        # For md, append revision history to the markdown input BEFORE citeproc
+        md_input = pandoc_input
+        md_tmp = None
+        if history and not args.no_history:
+            history_md = generate_docx_history(history)
+            with open(pandoc_input, 'r', encoding='utf-8') as f:
+                content = f.read()
+            md_tmp = tempfile.NamedTemporaryFile(
+                mode='w', suffix='.md', dir='.', delete=False, encoding='utf-8'
+            )
+            md_tmp.write(content + '\n' + history_md)
+            md_tmp.close()
+            md_input = md_tmp.name
+
+        pandoc_cmd = (
+            f'pandoc "{md_input}" -o "{output_md}" '
+            f'--lua-filter="templates/div-to-env.lua" '
+            f'--citeproc --bibliography="repaper-bibliography.bib" '
+            f'--csl="{csl_file}" '
+            f'-t markdown'
+        )
+
+        run_command(pandoc_cmd)
+
+        # Cleanup
+        if tmp_file and os.path.exists(tmp_file):
+            os.remove(tmp_file)
+        if md_tmp and os.path.exists(md_tmp.name):
+            os.remove(md_tmp.name)
+    elif args.format == 'docx':
         output_docx = f"repaper-{latest_hash}{suffix}.docx"
         print(f"Generating {output_docx}...")
         if not args.accept_changes:
@@ -482,7 +516,7 @@ def main():
             f'pandoc "{docx_input}" -o "{output_docx}" '
             f'--lua-filter="templates/div-to-env.lua" '
             f'--citeproc --bibliography="repaper-bibliography.bib" '
-            f'--csl=templates/apa.csl '
+            f'--csl="{csl_file}" '
             f'--toc '
         )
         if os.path.exists(reference_doc):

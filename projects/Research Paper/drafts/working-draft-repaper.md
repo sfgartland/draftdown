@@ -220,6 +220,12 @@ Both registers refuse the analysis any outside from which to mount itself. Sedim
 I think this section could require some updates given that I have made method a first class discussion point already in the introduction now. This I think would require, at the last, a overhaul of how the methodological problem is introduces here, and perhaps also a change in how it is discussed.
 :::
 
+::: draftnote
+#followup/1
+
+Ricoeur lead (2026-06-10): his hermeneutic apparatus -- the trace, narrative configuration, the relation between explanation and understanding -- could enter here as a phenomenological-hermeneutic neighbor to the Stiegler-Derrida-Husserl conversation. The methodological discussion has space for him in a way §2.1's biology paragraph did not. Natural site for Wolff's #37 (the what/how/who heuristic) at a register where the fit is actually close.
+:::
+
 The technical object's status as both an empirical and transcendental site complicates any analysis of this object. The internet becomes present to consciousness as an object within its world. However, the internet equally conditions how the world can become present to consciousness. As such, it structures the very play of anticipation and spacing which allows anything to appear as present to consciousness. Our problem is therefore to account for how we can analyze these transcendental conditions through the present technical object without reducing these conditions to the present object.
 
 This difficulty has its sharpest articulation in a disagreement between Stiegler and Derrida on the status of the technical object. In a conversation with Stiegler, originally intended to be televised, Derrida raised his worry that technics "does not belong, by definition, by virtue of its situation, to the field of what it makes possible" [@derrida2002echographies, p. 108]. If technics does not belong to the field of what it makes possible, then the technical system cannot be _identified_ with the quasi-transcendental condition of experience. For Derrida, _différance_, the trace, and iterability are what Gasché terms _infrastructures_: structural complexities that are logically anterior to the distinctions they make possible. "An infrastructure is not an existent. It is not. [...] Being present in neither a sensible nor an intelligible manner, and thus belonging to no region whatsoever, the infrastructure belongs to a space 'logically' anterior and alien to that of the regulated contradictions of metaphysics" [@gasche1986tain, p. 149]. Any particular technical system, however complex, _is_ an existent -- it belongs to a determinate region. Thus for Derrida, writing, and by extension any technical system, can only be a _representative_ of the trace, never the trace itself: "writing cannot be said to be the arche-trace, _différance_, or iterability _itself_. [...] 'writing is one of the representatives of the trace in general, it is not the trace itself'" [@gasche1986tain, p. 274, quoting Derrida]. ^[Fix this Russian doll quote] As Johnson argues, the relationship between arche-writing and any particular signifying system -- genetic, linguistic, technical -- is one of structural _isomorphism_, not identity [@johnson1993system, p. 137].
@@ -271,6 +277,12 @@ What is missing here to is some explicit discussion of how I am dealing with my 
 So in the new framework, this should deal with the transcendental analysis of §3. Now, I think I will need some more meat on the bone in section §2.3 in order to have an established method for how to do this here.
 
 Currently I have the discussion of the epoche. But I am a bit unsure how to actually apply that here. I think my new reframeing of it in terms of a methodological rather than purely realist notion could help me in carrying this out.
+:::
+
+::: draftnote
+#followup/1
+
+Ricoeur lead (2026-06-10): narrative identity (_Oneself as Another_) and the configuration of time through emplotment (_Time and Narrative_) are natural neighbors for analyzing how consciousness organizes itself through the internet's symbolic content. The HT account is where Ricoeur's claims about memory-via-narrative do actual philosophical work -- better register fit than the §2.1 biology paragraphs where the Ricoeur footnote was originally considered and then cut.
 :::
 
 

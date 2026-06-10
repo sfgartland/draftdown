@@ -172,7 +172,7 @@ A natural instinct would be to avoid such a "third term" in order to manage our 
 
 
 
-### §2.1 The deferral through three types of memory -- différance as iterability
+### §2.1 Inscription beyond the bearer: epiphylogenesis and tertiary retention
 
 Memory is what allows consciousness to return to the same: the just-passed is retained, yesterday's event is remembered. Consciousness is dependent upon its capacity to return to its past experience in a manner that can be generative of new experience. Any genetic account of consciousness must address this capacity.
 

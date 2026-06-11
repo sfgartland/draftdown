@@ -2,29 +2,29 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[index.md|Current readings]] (2026-05-19)
-- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-13)
-- [[projects/Research Paper/drafts/stripped.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-12)
-- [[projects/Research Paper/drafts/repaper-draft-revision_2.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-05-05)
-- [[projects/Research Paper/Literature Notes/literature-review-stiegler-divergence.md|Literature Review: Stiegler's Divergence from the Quasi-Transcendental]] (2026-05-02)
+- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-11)
+- [[index.md|Current readings]] (2026-06-11)
+- [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-05-28)
+- [[projects/ReSem -- Kants early reception/final-paper/argument-evaluation.md|Argument Evaluation -- Requirements and Assessment]] (2026-05-28)
+- [[projects/ReSem -- Kants early reception/final-paper/conference-presentation/secondary-literature-map.md|Secondary Literature Map -- Chiasmus Argument]] (2026-05-25)
 <!--_end-->
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Zendeh-2021-nature-in-gi.md|Nature in GI: Levin Zendeh - The Emergence of Sentience]] (by Levin Zendeh) (2026-06-10)
 - [[sources/@Ihde-2018-how-technology-changes-us.md|How Technology Changes Us]] (by Don Ihde & Peter-Paul Verbeek) (2026-05-04)
 - [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-05-04)
 - [[sources/@Kierkegaard-2026-kierkegaard-reading.md|Kierkegaard Reading]] (by Søren Kierkegaard) (2026-05-03)
 - [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md|“We Are Living in a Gigantic Technological System”]] (by Yuk Hui) (2026-04-13)
-- [[sources/@Hui-2019-on-the-cosmotechnical-nature-of-writing.md|On the Cosmotechnical Nature of Writing]] (by Yuk Hui) (2026-04-13)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
 <!--_start: recent.py -n 5 --subtype lecture -->
+- [[sources/@Opsomer-2026-de-anima-iii-8-13.md|De Anima III.8-13]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-06-10)
+- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-06-06)
 - [[sources/@Opsomer-2026-de-anima-iii-6-9.md|De Anima III.6-9]] (by Jan Opsomer) [Advanced Course in Ancient Philosophy] (2026-05-15)
 - [[sources/@Tegtmeyer-2026-phenomenology-and-hermeneutics-marion-kearney-caputo.md|Phenomenology and Hermeneutics (Marion, Kearney, Caputo)]] (by Henning Tegtmeyer) [Advanced Course Philosophy of God] (2026-05-13)
-- [[sources/@Caminada-2026-merleau-ponty-and-diagne.md|Merleau-Ponty and Diagne]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-05-12)
 - [[sources/@Opsomer-2026-de-anima-iii-4-5.md|De Anima III.4-5]] (by Jan Opsomer) [mentioned_thinkers:] (2026-05-08)
-- [[sources/@Caminada-2026-institutional-building-and-genocide.md|Institutional Building and Genocide]] (by Emanuele Caminada) [mentioned_thinkers:] (2026-05-06)
 <!--_end-->
 
 
@@ -244,6 +244,11 @@
   > Broad structural/thematic question: Now I focus heavily on the notion of the internet as partly spatial. Originally I planned to focus on the increase in internal complexity in temporal objects. Perhaps these can be combined? I.e. one can understand the internal complexity as a spatialization of time. #todo
 
 
+- [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md]]
+
+  > The argument that consciousness is the condition of regionality — the condition of being-at-a-place — resonates with Heidegger's discussions of _Gegend_ (region/locale) and the question of place in relation to Being. Heidegger's 1936 lectures on Schelling (_Schelling's Treatise on the Essence of Human Freedom_) engage Schelling's concept of ground and the distinction between ground and existence. The connection between Schelling's construction of spatiality (via the dynamical stages) and Heidegger's phenomenology of place could strengthen the paper's philosophical stakes — but it risks expanding scope beyond a seminar paper. Flag as a possible footnote or future development. #todo investigate whether Heidegger's reading of Schelling or his account of _Gegend_ (e.g., in "The Nature of Language," 1957) directly bears on the regionality argument.
+
+
 - [[inbox/schelling-reading-notes-week-6.md]]
 
   > _Answer:_ #todo
@@ -398,6 +403,17 @@
   > Q: What is the rel of phantasia as a faculty to that of beleif, knowledge, and appearance? I am a bit confused on this point #followup/2
 
   > There is already some proto-predicative structure in perception. There is a percpetion not of only color, by that there is something as color. Or I pereice this as being that. And this is what will be mirrored in the intellect. #followup/1
+
+
+- [[sources/@Opsomer-2026-de-anima-iii-8-13.md]]
+
+  > Q: What is the talk about the need for material instantiation for essences, except for smth like Aristotelain God's? Is the unmoved mover the only such perfect being which does not require material realization, and why does other beings require a material instantiation? #followup/2
+
+  > The bent line and the straight line is the same. We can read this allegory in two ways, we can say that the sensation and intellect are the same, or a second option, I did not quite get that. #followup/2 needs to be expanded.
+
+  > That the active nous is absolute activity cannot be some social mind, Geist, or body of knowledge, because these are never fully actual, they remain in potential. #followup/2 expand on this, and also what does it mean to be in potential actually?
+
+  > If you take up the interpretative line that Aristotle pulls on the notion of a divine intellect, then you end up having a structure similar to e.g. in the physics, where everything starts within nature, but then you move outside of nature in the last step. #followup/1 Why does he end up with this structure and how does it relate to e.g. German Idealist notions of the world?
 
 
 - [[sources/@Caminada-2026-decoloniality-and-phenomenology.md]]
@@ -643,7 +659,15 @@
 - [[sources/@James-2006-the-fragmentary-demand-an-introduction-to-the-philosophy-of-jean-luc-nancy.md]]
 
 
-- [[projects/Research Paper/drafts/repaper-draft-revision_2.md]]
+- [[projects/Research Paper/drafts/working-draft-repaper.md]]
+
+  > #followup/1
+
+  > #followup/1
+
+  > #followup/1
+
+  > #followup/1
 
 
 - [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md]]
@@ -660,27 +684,10 @@
 # Schedule
 <!--_start: schedule.py-->
 ### Upcoming Classes (Next 7 Days)
-
-**Wednesday, May 20**
-- **09:00**: TBA cite key: @[caminada2026may20] (@ leslokaal N HIW1.01.0020)
-- **11:00**: Analytic Theology (Plantinga, Swinburne, Haldane) cite key: @[tegtmeyer2026analytic] (@ aula PI.00.0038)
-
-**Friday, May 22**
-- **12:00**: De Anima III.8-13 cite key: @[opsomer2026da11] (@ aula MSI1.00.0014)
-- **14:00**: De Anima III.8-13 cite key: @[opsomer2026da11] (@ aula C HIW1.00.0016)
+- No upcoming classes in the next 7 days.
 
 ### Previous Classes (Last 7 Days)
-
-**Monday, May 18**
-- **11:00**: Phenomenology / Contemporary Continental Philosophy: Advanced Course (@ Aula Emma Vorlat AGOR.00.0E20)
-
-**Friday, May 15**
-- **14:00**: De Anima III.6-9 [[@Opsomer-2026-de-anima-iii-6-9]] (@ aula C HIW1.00.0016)
-- **12:00**: De Anima III.6-9 [[@Opsomer-2026-de-anima-iii-6-9]] (@ aula MSI1.00.0014)
-
-**Wednesday, May 13**
-- **11:00**: Phenomenology and Hermeneutics (Marion, Kearney, Caputo) [[@Tegtmeyer-2026-phenomenology-and-hermeneutics-marion-kearney-caputo]] (@ aula PI.00.0038)
-- **09:00**: Israel/Palestine: Discussion cite key: @[caminada2026may13] (@ leslokaal N HIW1.01.0020)
+- No previous classes in the last 7 days.
 <!--_end-->
 
  

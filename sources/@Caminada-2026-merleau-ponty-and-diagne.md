@@ -29,6 +29,9 @@ description: "Lecture notes on Merleau-Ponty's support for Lévi-Strauss, explor
 literature:
 ---
 
+
+#todo look over this one
+
 # Merleau-Ponty and Diagne by Emanuele Caminada
 
 #todo read Lévi-Strauss's account of Merleau-Ponty to get a view of the structuralist attitude to phenomenology

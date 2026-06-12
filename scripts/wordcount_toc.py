@@ -4,9 +4,8 @@ import re
 import os
 from typing import Tuple
 
-def count_words(text: str) -> Tuple[int, int]:
-    """Word counter that ignores code blocks, HTML comments, and formatting markers.
-    Returns (filtered_count, unfiltered_count)."""
+def _strip_noncounting(text: str) -> str:
+    """Strip elements that never count as words (code, comments, math, image/link syntax)."""
     # 1. Strip fenced code blocks
     text = re.sub(r'```[\s\S]*?```', '', text)
     # 2. Strip inline code
@@ -16,16 +15,24 @@ def count_words(text: str) -> Tuple[int, int]:
     # 4. Strip LaTeX math
     text = re.sub(r'\$\$[\s\S]*?\$\$', '', text)
     text = re.sub(r'\$[^$]*?\$', '', text)
-    
     # 5. Handle markdown images: ![alt](url) -> "" (images count as 0 words)
     text = re.sub(r'!\[[^\]]*\]\([^\)]+\)', '', text)
     # 6. Handle markdown links: [text](url) -> text
     text = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text)
     # 7. Handle wikilinks: [[url|text]] -> text, [[text]] -> text
     text = re.sub(r'\[\[(?:[^\]|]+\|)?([^\]]+)\]\]', r'\1', text)
-    
+    return text
+
+def _wc(text: str) -> int:
+    return len(re.findall(r'\w+', text))
+
+def count_words(text: str) -> Tuple[int, int]:
+    """Word counter that ignores code blocks, HTML comments, and formatting markers.
+    Returns (filtered_count, unfiltered_count)."""
+    text = _strip_noncounting(text)
+
     # Unfiltered count: excludes code, math, HTML comments but includes draftnotes/footnotes
-    unfiltered_count = len(re.findall(r'\w+', text))
+    unfiltered_count = _wc(text)
 
     # Strip ::: draftnote and ::: keepnote blocks
     text = re.sub(r':::\s*draftnote[\s\S]*?:::', '', text)
@@ -34,9 +41,70 @@ def count_words(text: str) -> Tuple[int, int]:
     text = re.sub(r'\^\[[\s\S]*?\]', '', text)
 
     # Filtered count: excludes draftnotes/keepnotes/footnotes as well
-    filtered_count = len(re.findall(r'\w+', text))
+    filtered_count = _wc(text)
 
     return filtered_count, unfiltered_count
+
+def compute_breakdown(text: str) -> dict:
+    """Break the document down into disjoint word-count buckets:
+    proper (reference-style) footnotes, inline (^[...]) footnotes, draftnotes,
+    keepnotes, and remaining body text.
+
+    Extraction order is disjoint: draftnotes/keepnotes are removed first, then
+    proper footnote definitions (with any inline footnotes nested inside them
+    counted toward the inline bucket), then any remaining inline footnotes.
+    """
+    text = _strip_noncounting(text)
+
+    # 1. Draftnote and keepnote blocks (remove so their contents count once).
+    draft_count = 0
+    def _take_draft(m):
+        nonlocal draft_count
+        draft_count += _wc(m.group(1))
+        return ''
+    text = re.sub(r':::\s*draftnote([\s\S]*?):::', _take_draft, text)
+
+    keep_count = 0
+    def _take_keep(m):
+        nonlocal keep_count
+        keep_count += _wc(m.group(1))
+        return ''
+    text = re.sub(r':::\s*keepnote([\s\S]*?):::', _take_keep, text)
+
+    inline_count = 0
+    def _take_inline(m):
+        nonlocal inline_count
+        inline_count += _wc(m.group(1))
+        return ''
+
+    # 2. Proper footnote definitions: a line starting with [^id]: ...
+    #    Pull nested inline footnotes out first (they count as inline), then
+    #    count the remaining definition text as proper footnote words.
+    proper_count = 0
+    def _take_footnote(m):
+        nonlocal proper_count
+        body = re.sub(r'\^\[([\s\S]*?)\]', _take_inline, m.group(1))
+        proper_count += _wc(body)
+        return ''
+    text = re.sub(r'(?m)^\[\^[^\]]+\]:(.*)$', _take_footnote, text)
+
+    # 3. Remaining inline footnotes in body text.
+    text = re.sub(r'\^\[([\s\S]*?)\]', _take_inline, text)
+
+    # 4. Drop in-text footnote reference markers ([^id]) so their identifier
+    #    tokens don't inflate the body prose count.
+    text = re.sub(r'\[\^[^\]]+\]', '', text)
+
+    # 5. Whatever is left is body prose.
+    body_count = _wc(text)
+
+    return {
+        'body': body_count,
+        'proper_footnotes': proper_count,
+        'inline_footnotes': inline_count,
+        'draftnotes': draft_count,
+        'keepnotes': keep_count,
+    }
 
 def strip_frontmatter(text):
     if text.startswith("---"):
@@ -139,8 +207,18 @@ def main():
         return
 
     root = parse_markdown(content)
-    
+
     print(f"Total Word Count: {root.total_word_count} ({root.total_unfiltered_word_count})")
+    print("-" * 30)
+
+    breakdown = compute_breakdown(strip_frontmatter(content))
+    print("Breakdown (words):")
+    print(f"  Body prose:        {breakdown['body']}")
+    print(f"  Proper footnotes:  {breakdown['proper_footnotes']}")
+    print(f"  Inline footnotes:  {breakdown['inline_footnotes']}")
+    print(f"  Draftnotes:        {breakdown['draftnotes']}")
+    if breakdown['keepnotes']:
+        print(f"  Keepnotes:         {breakdown['keepnotes']}")
     print("-" * 30)
     print("Hierarchical TOC (own/total words):")
     print_toc(root)

@@ -2,8 +2,8 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-11)
-- [[index.md|Current readings]] (2026-06-11)
+- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-12)
+- [[index.md|Current readings]] (2026-06-12)
 - [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-05-28)
 - [[projects/ReSem -- Kants early reception/final-paper/argument-evaluation.md|Argument Evaluation -- Requirements and Assessment]] (2026-05-28)
 - [[projects/ReSem -- Kants early reception/final-paper/conference-presentation/secondary-literature-map.md|Secondary Literature Map -- Chiasmus Argument]] (2026-05-25)
@@ -11,7 +11,7 @@
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
-- [[sources/@Zendeh-2021-nature-in-gi.md|Nature in GI: Levin Zendeh - The Emergence of Sentience]] (by Levin Zendeh) (2026-06-10)
+- [[sources/@Zendeh-2021-nature-in-gi.md|Nature in GI: Levin Zendeh - The Emergence of Sentience]] (by Levin Zendeh) (2026-06-12)
 - [[sources/@Ihde-2018-how-technology-changes-us.md|How Technology Changes Us]] (by Don Ihde & Peter-Paul Verbeek) (2026-05-04)
 - [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-05-04)
 - [[sources/@Kierkegaard-2026-kierkegaard-reading.md|Kierkegaard Reading]] (by Søren Kierkegaard) (2026-05-03)

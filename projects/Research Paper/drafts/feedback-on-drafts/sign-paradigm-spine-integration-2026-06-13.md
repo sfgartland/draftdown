@@ -2,7 +2,7 @@
 id: 20260613-sign-paradigm-spine
 type: integration-plan
 created: 2026-06-13
-status: drafts — NOT yet applied (held per user; §2.1 clause is the one obligatory change)
+status: APPLIED 2026-06-13 (passages a–e, g, h.1, h.2 + §2.1; f applied light, corollary dropped) — commits aafe116, d4f1d7c, 1cbbe5b, 80869d8; §0/§5/title still deferred
 upstream: "[[feedback-on-drafts/hui-positioning-research-2026-06-13.md]]"
 tags: ["#research-paper", "#Simondon", "#Derrida", "#Yuk-Hui", "#positioning"]
 ---
@@ -108,7 +108,7 @@ Leads given the sharpened thesis: **"Matter That Remembers by Acting"** (adverti
 ## 5. Open / verification items
 
 - **Hui 2016 pp. 53, 57** (scale-inversion) and **chapter numbers** (Ch. 5 "Logic and Object" / Ch. 6 "Logic and Time") — NOT verified page-by-page; verify against printed TOC before final. The **p. 56 concession quote IS extraction-verified**.
-- **MEOT p. 66** element definition — verified (in `simondon-meot-verification-2026-06-11.md`).
-- The bolder **"protention is the element/who-facing view of retention"** corollary (h.2 / f) — check it doesn't overclaim before committing.
-- Decide placement of (e) and (g) (§3.2 close vs §3→§4 hinge vs §4 ¶5).
-- §0 and §5 framing changes — deliberately deferred (decide slowly).
+- **MEOT p. 66** element definition — verified (in `simondon-meot-verification-2026-06-11.md`). Used in (h.2), applied.
+- ~~The bolder **"protention is the element/who-facing view of retention"** corollary (h.2 / f)~~ — RESOLVED 2026-06-13: the corollary was **dropped** for (f). The Hui brief (`hui-positioning-research-2026-06-13.md`, esp. lines 73–89, 126–130) showed it (i) restates Hui's own recursivity and (ii) blurs the protention/retention contrast that carries the real edge. (f) applied **light**: the readiness-score anticipation is computed from inscribed past (predictive surface stays within the memory account), protention/retention kept distinct, Hui divergence left to §4 ¶6's restance-vs-pre-emption (verified: Hui 2019 p. 211 "always preemptive"). The h.2 element/sign claim was unaffected and applied in full.
+- ~~Decide placement of (e) and (g)~~ — RESOLVED: (e) as footnote on (d) at the §3.2 close; (g) woven into §4 ¶6 at the grammè-genealogy sentence.
+- §0 and §5 framing changes, and the **title** — deliberately deferred (decide slowly). NOTE: §5 is still only a draftnote outline, not prose; the spine's §5 "dividend" is ripple guidance for when §5 is drafted, a separate writing task.

@@ -214,12 +214,14 @@ def get_created_date(file_path):
     return "Unknown"
 
 def strip_draftnotes(content):
-    """Remove ::: draftnote ... ::: blocks from markdown content."""
-    return re.sub(r'::: *draftnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
+    """Remove ```draftnote ... ``` fenced blocks from markdown content."""
+    return re.sub(r'^```draftnote[ \t]*\r?\n.*?\n```[ \t]*$', '', content,
+                  flags=re.DOTALL | re.MULTILINE)
 
 def strip_keepnotes(content):
-    """Remove ::: keepnote ... ::: blocks from markdown content."""
-    return re.sub(r'::: *keepnote\s*\n.*?\n:::', '', content, flags=re.DOTALL)
+    """Remove ```keepnote ... ``` fenced blocks from markdown content."""
+    return re.sub(r'^```keepnote[ \t]*\r?\n.*?\n```[ \t]*$', '', content,
+                  flags=re.DOTALL | re.MULTILINE)
 
 def count_words(content):
     """Count words on the accepted-changes view: keepnotes and CriticMarkup markers stripped."""
@@ -376,7 +378,7 @@ def main():
     )
     parser.add_argument(
         '--no-draftnotes', action='store_true',
-        help='Remove ::: draftnote blocks from the output'
+        help='Remove ```draftnote blocks from the output'
     )
     parser.add_argument(
         '--no-inlinenotes', action='store_true',

@@ -12,7 +12,7 @@ author: "Severin Gartland"
 test
 ```
 
-```keepnotea
+```keepnote
 test
 ```
 

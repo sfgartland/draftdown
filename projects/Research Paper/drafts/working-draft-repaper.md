@@ -36,9 +36,9 @@ The paper's aim is therefore to investigate, structurally rather than diagnostic
 
 
 [^husserl-memory]: The capacity to return to the same is a defining feature of phenomenological accounts of memory and the source of Derrida's notion of iterability -- developed most explicitly in Husserl's analysis of the inscription of sedimented sense in _The Origin of Geometry_ [@derridaEdmundHusserlsOrigin1989, appendix].
-::: draftnote
+```draftnote
 Make sure to remember to cite Husserl directly in this footnote, also clean it up for finesse.
-:::
+```
 
 [^technicity-of-action]: I take "technology" here in the broad sense developed by Ernst Wolff, in which _technicity_ -- the feature of human action that "technology" as a critical discourse takes as its object -- encompasses the acquired bodily skills (walking, keeping one's balance, paying attention) through which we engage the world [cf. @wolffTechnologyCriticalSocial2016, esp. pp. 345--349 on _primary technicity_; framework developed at book length in @wolffDailyRoutineViolent2021, esp. Introduction and ch. 3]. The argument that follows is compatible with this extension but does not depend on it: the case of the internet asks specifically about how a globe-spanning _material_ configuration conditions experience, and the analysis can proceed without resolving the boundary between technical objects and embodied techniques. ^[Rewrite for finesse]
 
@@ -48,13 +48,13 @@ Make sure to remember to cite Husserl directly in this footnote, also clean it u
 
 ### §1.1 Cyber-Experience -- a phenomenological account
 
-::: draftnote
+```draftnote
 Should I change this to be about orientation running, to have a subtly funny comparison to the philosophical concept of orientation?
-:::
+```
 
-::: keepnote
+```keepnote
 I plan to rewrite this section with a more "internet" native example. As it stands I think the sensors and processing of the smartwatch is too foregrounded. However, I would still remain committed to opening up with a phenomenological description of the internet.
-:::
+```
 
 One hand on the brick wall, I stretch, then press a button on the device on my wrist. A beep is heard, and I set off. I am going for a run. A multitude of phenomena help me orient myself in this activity: modern science has much to tell me about the health benefits of cardio-vascular exercise, from a social perspective it gives me a sense of community and an arena for competition, and from a phenomenal perspective it allows me to experience my body and the world in a particular modality. These perspectives congeal together into what running _means_ for me. Through this meaning I can _orient_ myself within the world of running.^[Add reflection about this being the dual meaning of _sens_ in French] Common to the phenomena that orient me is that little device on my wrist, whose beep signals that my run has _truly_ begun.
 
@@ -70,19 +70,19 @@ The _distributed recursivity_ through which the internet operates and the _hyper
 [^OSI-model-imagination]: The primacy of concrete implementation over formal description is illustrated by the fate of the OSI model: the _de jure_ international standard, government-endorsed and fully specified [@russell2006rough, pp. 48, 52], lost to the _de facto_ TCP/IP stack, whose "status as standards depended on broad consensus and widespread implementation" [@russell2006rough, p. 51]. Today the OSI model survives only as a pedagogical heuristic; the internet's packet routing has remained implemented, and governed, at the concrete code and hardware level -- in the IETF's credo: "We reject: kings, presidents and voting. We believe in: rough consensus and running code" [@clark1992crystal; cf. @russell2006rough, pp. 55--56].
 
 
-::: draftnote
+```draftnote
 _Three loose points in this subsection:_
 ~1. A brief generalization beyond running (2-3 sentences showing this pattern isn't unique to fitness tracking)~
 2. An explicit definition of orientation as a concept (the dual sens point currently lives in a footnote placeholder)
 ~3. A forward-pointing transition to §1.2~
-:::
+```
 
 ### §1.2 Cyber-architectonics: protocols and the singular network
 
 
-::: draftnote
+```draftnote
 Here I should stress from the beginning the abstractness of this account as a way to grasp the basic principles of the internet; through this I can also explain what is a protocol (=standard) and justify this initial focus by saying that a more concrete example will come in my discussion of Simondon.
-:::
+```
 
 The modern internet is made possible by the breakthroughs in _packet_-routing technology that took place in American defense industry laboratories in the 1960s and 70s. Previous telecommunication technologies such as telegraphs and telephone networks had relied on transmitting information through direct point-to-point connections: when transcontinental telephone service was inaugurated in 1915, the signal ran through a single circuit of roughly 5500 km between New York and San Francisco [@johnNetworkNationInventing2010, 281].^[Verify citation against source manually.] Packet routing, on the other hand, functioned by dividing the data to be transmitted into chunks and transmitting these packets through the network. The technique is, as Tanenbaum describes it, "analogous to sending a series of letters using the postal system: each one travels independently of the others" [@tanenbaum2021networks, pp. 151--152].^[Verify citation against source manually.] Because these packets can be routed individually, they can all take different routes through the network, arrive at different times, and still be reassembled at the receiver node. Thanks to this decentralized nature and their capacity to carry _arbitrary data_, these packet routing networks proved superior to traditional point-to-point networks for reliably transmitting large quantities of data.
 
@@ -110,15 +110,15 @@ These three features of the TCP/IP protocol stack -- its directly addressable, d
 
 
 
-::: draftnote
+```draftnote
 **Footnote that has been removed for now:**
 [^voice-packet-trials]: Early experiments with packet-routing for voice traffic on the ARPANET produced characteristic latency and degradation artefacts precisely because the underlying monolithic protocol refused to optimize for any specific signal type. The eventual success of voice-over-IP came from the 1978 decision to separate the protocol into a reliable layer (TCP) and a best-effort layer (IP), layering compression and timing-correction _on top of_ the agnostic packet design rather than modifying that design itself [@abbate1999inventing, 130].
-:::
+```
 
 
 
 
-::: draftnote
+```draftnote
 **Quotes surfaced during the §1.2 citation review -- remaining options not yet deployed:**
 
 1. _Tanenbaum 6th ed., p. 152 (§2.5)_ -- verbatim support for the existing claim about different routes / arrival times / reassembly. Could promote the current sentence to a direct quote:
@@ -130,16 +130,16 @@ These three features of the TCP/IP protocol stack -- its directly addressable, d
    > "More generally, the internet is indeed a technical milieu in which..." [@stiegler2017automatic, 39]
 
 _Deployed in the body:_ Tanenbaum postal-system analogy. _Cut 2026-06-12 (word-limit pass, per Wolff feedback):_ the singular-network synthesis paragraph, incl. the Cerf "single stroke" quote ("the problems of dealing with dissimilar tactical and strategic networks and with evolving computer communication network technology can be solved in a single stroke" [quoted in @abbate1999inventing, 130]) -- available for redeployment; the three-features sentence was folded into the following paragraph.
-:::
+```
 
 
 ## §2 Technics as memory
 ^[This title needs to be more specific]
 
-::: draftnote
+```draftnote
 **Possible Schellingian framing that could help reframe what is happening?:**
 This dynamic cannot be captured in a purely technical description no more than it can by overlooking technical dynamics in favor of analyzing consciousness. A technical account cannot explain the systems activity as memory, while a focus on consciousness misses the unconscious activity of the matter. To analyze the internet as memory requires that we explain the origin of consciousness in unconsciousness and the possibility of this unconsciousness in consciousness.
-:::
+```
 
 Our question demands that we carry out a transcendental analysis of our technical object which does not merely reduce the object to structures of consciousness^[should I change this to experience?]. Rather, we must locate these very structures in the persisting object, in its materiality. But in avoiding such a transcendental collapse of the object, we must equally avoid the collapse of consciousness into this materiality. That is, we must equally avoid the temptation to explain away the material existence of technics through experience and the reverse, to explain away consciousness through matter. This dual risk is the empirico-transcendental conundrum at the heart of any philosophy of technics.[^foucault-doublet] The runner's smartwatch from §1.1 already pressed this conundrum on us: any adequate analysis must hold its stubborn material presence on her wrist together with its inflection of her running, refusing both the dissolution of the device into her self-experience and the reduction of that experience to its data stream.
 
@@ -151,19 +151,19 @@ We can therefore reconstruct Stiegler's framework through three faces of genesis
 
 The internet is a relatively recent inflection of this three-fold genesis. To analyze it as memory, we must show how the internet as _concretized_ matter operates as tertiary retention for a consciousness already constituted by the historical process of epiphylogenesis -- and how, through this operation, cyberspace allows consciousness to space itself out and project a determinate horizon of anticipation. Before we can analyze the consequences of the internet's material dynamics, we must therefore first develop the two parallel conceptions of memory -- epiphylogenetic memory and tertiary retention -- and address the methodological conditions of empirical analysis they together establish. §2.1 develops the two memories in their differing registers -- epiphylogenetic memory at the species-historical scale, tertiary retention at the synchronic-individual scale. §2.2 takes up the methodological problem this dual articulation poses. §3 opens by grounding the internet's internal coherence through Simondon's theory of concretion before developing distributed recursivity as its material operation.
 
-::: draftnote
+```draftnote
 **Cut from ¶3a but potentially reusable (e.g., in a footnote on the post-phenomenology relation):**
 
 "To claim that consciousness is technically constituted means that we can never account for an encounter between pure consciousness and pure technics, consciousness is already always technical." (Original carried a post-phenomenology footnote query.)
-:::
+```
 
 
 
 
-::: draftnote
+```draftnote
 **Snippet expanding on an implict critique of post-phenomenology:**
 A natural instinct would be to avoid such a "third term" in order to manage our explanatory risk, bringing us back from a three-fold to a easier to manage two-fold risk. Limiting ourselves to a genetic account of consciousness and technics as such would merely require us to keep the two separate. However, such an analytical framing would abstract away from the very history of their co-constitution. Developing an genetic account of consciousness on one hand and a genetic account of material technics on the other, we would abstract away from how these two histories of becoming co-constitute each other. If we are to argue that consciousness today is conditioned by technics, it would be incoherent to rely on a genetic account of consciousness which ignores past effects of technics upon consciousness.
-:::
+```
 
 
 
@@ -214,17 +214,17 @@ Both registers refuse the analysis any outside from which to mount itself. Sedim
 
 ### §2.2 The method of epiphylogenetic analysis
 
-::: draftnote
+```draftnote
 #followup/1
 
 Overhaul applied 2026-06-10 per `feedback-on-drafts/section-2-2-method-overhaul-plan-2026-06-10.md`. Still deferred: the post-phenomenology paragraph (~300 words; its seat is after the methodological pivot, before the close), the Ricoeur decision (note below), and the footnote inventory. The close is drafted both ways: the hand-off to §2.3 is live; the DR/HT-announcement variant is preserved in the draftnote at the section's end. If the §2.3 hand-off stands, the corrected two-registers DR/HT announcement needs a seat at the §2.3→§3 seam.
-:::
+```
 
-::: draftnote
+```draftnote
 #followup/1
 
 Ricoeur lead (2026-06-10): his hermeneutic apparatus -- the trace, narrative configuration, the relation between explanation and understanding -- could enter here as a phenomenological-hermeneutic neighbor to the Stiegler-Derrida-Husserl conversation. The methodological discussion has space for him in a way §2.1's biology paragraph did not. Natural site for Wolff's #37 (the what/how/who heuristic) at a register where the fit is actually close.
-:::
+```
 
 Après-coup and transductivity come at a price. Sedimentation and reactivation, from which the two constraints were just derived, are for Husserl the immanent life of consciousness: lived sense sinks into forgetfulness, and association awakens it again. To find the pair at work in flint and phonograph is to invert that account -- the exterior material inscription now conditions that immanent life.^[I could need a short illustrative sentence following this] The inversion places within the world what Husserl's reduction kept off-stage: constituting consciousness never appears in the world it constitutes, yet the conditions of experience are now to be found among the existents they condition. Although the inversion renders the technical conditions of experience visible, it does not render them legible. This, then, is the price the two constraints exact: constituted transductively, the conditions appear only après-coup, and can never simply be read off the existents that house them. If we are to read technical objects as conditions of experience, a method must be generated from the two constraints -- and generated through the objection this inversion invites.
 
@@ -247,11 +247,11 @@ This is the methodological standing of everything that follows. When the remaind
 
 The apparatus is now in place: a bilateral analysis (transductivity), mounted from within its own conditioning (après-coup), of a methodologically bracketed configuration (epoché).^[Really good summary] One presupposition remains undeveloped: to bracket the internet as a singular configuration presupposes that there is a configuration there to bracket -- that the internet possesses a material consistency of its own rather than a unity our analysis projects onto it. This consistency question is distinct from the delimitation question the epoché has answered. The epoché's move is necessitated by the structure of the object itself. Différance -- the logic of deferral without a center -- forecloses not merely an analysis of the totality but the totality itself: the jointless system of differentiations never closes into a whole that could be analyzed as a unity.^[REVIEW (2026-06-11, post-Batch-B discussion): strengthened from "forecloses any analysis of the totality as a unity," which grammatically presupposed a totality that merely resists analysis. The stronger claim -- there is no totality; the system never totalizes -- is what the deflationary reading of "nothing but its differentiations" rests on: the system is _single_ (jointless) without being a _unity_ (totalizable). Candidate Derridean anchor: "Structure, Sign and Play" on totalization being impossible in a centerless field of substitutions -- verify before citing.] The delimiting move responds to this structural foreclosure. But delimiting a region does not establish its internal coherence. Consistency without a self-announcing edge is precisely what a concretized configuration embedded in a jointless system of differentiations would exhibit. The two forms of memory of §2.1 grasped organized inorganic matter as memory; what must now be shown is how this matter concretizes -- how the technical object achieves its own internal coherence. §3 therefore opens with Simondon's theory of concretion, which grasps the technical object not as memory but in its own material becoming.^[I guess this also needs to be updated if the above sentence is changed.]
 
-::: draftnote
+```draftnote
 **Alternative close (plan §5b): DR/HT announced here instead of at the §2.3→§3 seam.** If chosen, replace the closing paragraph above with the following (and drop the seam announcement from the §2.3 plan):
 
 Distributed recursivity and hyper-textuality name the two registers at which this apparatus is enacted in the bracketed configuration. They are not the two poles of the transductive relation -- distributed recursivity is not simply the what, nor hyper-textuality the who -- but two faces of a single operation: the empirical dynamics through which the internet processes itself, and the transcendental synthesis these dynamics condition. Transductivity is what forbids assigning either face to a single pole: the internet's material self-processing remains oriented by the consciousness it conditions, and the synthesis of experience remains anchored in the material dynamics that condition it. Après-coup situates both analyses within the configuration they analyze; the epoché brackets, for both, the internet specifically. The remainder of this paper develops the two registers in their mutual dependence.
-:::
+```
 
 [^trace-isomorphism]: As Johnson argues, the relationship between arche-writing and any particular signifying system -- genetic, linguistic, technical -- is therefore one of structural _isomorphism_, not identity [@johnson1993system, p. 137]; cf. Gasché's parallel formulation [@gasche1986tain, p. 274].
 
@@ -263,16 +263,16 @@ Distributed recursivity and hyper-textuality name the two registers at which thi
 
 
 
-::: draftnote
+```draftnote
 **Formulation of the type of historico-genetical account that distinguishes me (Simondonian-Stieglerian) from e.g. post-phenomenology and hermeneutics:** the material genesis of the technical object matters not in the sense that its historical development determines the artefact (an example of this would be to say that the concrete developments of the steam engine determines what kind of technical object the internet is today, that would be an idealist claim) but rather that there is a genetical process of concretion which does determine the technical object, and this dynamic of matter is what matters. Thus it is not a genesis in a sort of concept realist sense that would render it idealist or some sort of Hegelian movement, but rather a materialist genesis.
-:::
+```
 
 
 ## §3 Distributed recursivity: from concretion to the self-temporalizing system
 
-::: draftnote
+```draftnote
 **NEEDS REVIEW.** (Full batch history in `feedback-on-drafts/draftnote-changelog-2026-06-12.md`.) Title amended 2026-06-13 to flag that concretion opens the section (§3 comment-resolution pass, Part A).
-:::
+```
 
 §1.2 left the analysis with a question: how can the internet's continuous self-rewriting -- carried through an addressable, decentralized, content-agnostic space -- still allow consciousness to encounter itself in a determinate form? It is the §0 aporia at the scale of the configuration: an inscription that rewrites itself seems to foreclose the return to the same that memory requires. Answering it discharges two debts left by §2. The first is the consistency presupposition of §2.2's close: to bracket the internet as a singular configuration presupposes that there is a configuration there to bracket. The §2.2 bracket can hold only something that holds itself together, and concretion -- the third genesis of §2's triad -- supplies it (§3.1). The second debt is methodological: the bilateral analysis must now conduct its empirical-material side (§3.2). Distributed recursivity and hyper-textuality are the two faces of this single operation: the empirical dynamics through which the internet processes itself, developed here, and the transcendental synthesis they condition, developed in §4. Transductivity forbids assigning either face to a single pole.^[REVIEW 2026-06-13 (Part A; tightened in word pass): intro resumes §1.2's closing question (the §0 aporia at configuration scale), names §2's two debts (consistency → concretion → §3.1; method → §3.2), and announces DR/HT as two faces. Full log: `feedback-on-drafts/section-3-comment-resolution-edit-log-2026-06-13.md`.]
 
@@ -313,9 +313,9 @@ One objection remains, and answering it completes the section. Surely, much of t
 
 ## §4 Hyper-Textuality: distributed temporal synthesis
 
-::: draftnote
+```draftnote
 **NEEDS REVIEW.** (Full batch history in `feedback-on-drafts/draftnote-changelog-2026-06-12.md`.) Remaining verification debts: Foucault [@foucaultOrderThings1970, pp. 318--322] (locator not yet verified); Wellner print locator for `wellner2015cellphones`.
-:::
+```
 
 The material operation has been described; its transcendental face remains. But "transcendental" must here be taken with the precision §2.2 paid for. This section does not step outside the epoch to survey the conditions of experience in general; no such standpoint is available to an analysis conducted après-coup, by a consciousness that §1.1 showed to be already oriented through the configuration under analysis. What it offers is a situated transcendental analysis: structural, conducted within the epoch, and of the bracketed configuration specifically. The methodological epoché carries the weight here. Against the Derridean objection that no analysis from within can grasp the conditions of the analysis itself, the bracketing claims less: not to grasp the conditions of analysis as such, but to articulate how one configuration, methodologically delimited, conditions the iterability available to the consciousness at its edges. And against Beardsworth's worry that the genealogical wager loses the opening of arche-writing by developing technicity exclusively through technical objects [@beardsworthThinkingTechnicity1998, pp. 81--82], the same restraint answers: arche-writing has not been identified with the internet; one differentiation of the system has been analyzed in its conditioning function -- a participant, §2.2 concluded, not a proprietor.^[REVIEW -- §4 draft, 2026-06-11: opening positioning per the Wolff plan ("the methodological epoché does the load-bearing work here"); explicit-methodology budget spent here and at the close, per the deployment plan.]
 
@@ -335,23 +335,23 @@ A final acknowledgment is owed, and it is the method's deepest enactment. This a
 
 [^www-hypertext]: Hyper-textuality must be distinguished from _hypertext_, the document format. The format is in fact a fine illustration of cyberspace's spatial structure, with the three protocol features legible at the document level: hypertext documents embed the addresses of other documents (addressability), can embed any data structure (content-agnosticism), and coexist in a flat space without a coordinating central document (decentralization). But the format remains first-degree: a hypertext document is as inert between readings as a page. Hyper-textuality names not a document format but the iterability-structure of the system that serves, ranks, and recomposes such documents. [REVIEW -- §4 draft, 2026-06-11: deploys, trimmed, the WWW-as-illustration block held in the §1.2 draftnote; that draftnote can be retired if this is accepted.]
 
-::: draftnote
+```draftnote
 #followup/1
 So in the new framework, this should deal with the transcendental analysis of §3. Now, I think I will need some more meat on the bone in section §2.3 in order to have an established method for how to do this here.
 
 Currently I have the discussion of the epoche. But I am a bit unsure how to actually apply that here. I think my new reframeing of it in terms of a methodological rather than purely realist notion could help me in carrying this out.
-:::
+```
 
-::: draftnote
+```draftnote
 #followup/1
 
 Ricoeur lead (2026-06-10): narrative identity (_Oneself as Another_) and the configuration of time through emplotment (_Time and Narrative_) are natural neighbors for analyzing how consciousness organizes itself through the internet's symbolic content. The HT account is where Ricoeur's claims about memory-via-narrative do actual philosophical work -- better register fit than the §2.1 biology paragraphs where the Ricoeur footnote was originally considered and then cut.
-:::
+```
 
 
 ## §5 Consequences and conclusion
 
-::: draftnote
+```draftnote
 Re-added 2026-06-05 (was removed in earlier collapse to §3 DR / §4 HT / §5 Conclusion). **Merged with the conclusion 2026-06-12 (user decision: one final section, no separate §6).** Per `wolff-feedback-revision-plan.md` §3, this section develops three consequences of the HT account from §4 for the structure of cybernetic experience (~1000 words, three sub-developments at ~300 each):
 
 1. **Plurality of we's** (Wolff #19 answer): structural rather than user-side; different infrastructures and milieus produce different collective individuations; iterability is the open structural condition under which differential constitution becomes possible. Singular network, plural horizons (per `derridean-response-to-wolff-symbolic-gap.md` §8).
@@ -363,10 +363,10 @@ Re-added 2026-06-05 (was removed in earlier collapse to §3 DR / §4 HT / §5 Co
 Footnote: Romele digital-hermeneutics locator (per `other-traditions-positioning.md` §5.2).
 
 **Closing movement (from the old §6 plan, ~300--400 words, now this section's final paragraphs):** recapitulate the structural claim (the internet introduces second-degree iterability under distributed recursivity, restructuring the conditions under which experience is oriented); name the framework's commitments honestly (the Stiegler--Derrida side of the fork; bracketing-with-consequences); name the open horizons that exceed the paper's scope (Hui at depth, hermeneutic engagement with content, social-critical analysis of specific reception communities).
-:::
+```
 
 
-::: draftnote
+```draftnote
 **Cut from §2 introduction (broadcast passage, for possible reuse in §3):**
 
 > Stiegler develops epiphylogenetic memory through an anthropogenetic account grounded in Derrida's _différance_ which foregrounds the materiality of technics. The second volume of _Technics and Time_ moved from the question of anthropogenesis to the disorientation of consciousness in its encounter with industrialized technics. A move which brings with it a shift to Husserlian phenomenology and extending its retentional apparatus from primary and secondary retention, to include _tertiary retention_: the external technical object. Stiegler's theoretical shift is initially motivated by a desire to comprehend technical objects that have become so complex that they can directly reproduce experience. Audio-visual recording technologies allow the temporal flux of consciousness to be inscribed into material objects and thus mechanically reproduced. Live radio or television broadcasts "mass-produce temporal objects heard or seen simultaneously by tens, hundreds, even thousands of millions of 'consciousnesses'; this massive temporal co-incidence orders the event's new structure." [@tt2, p. 241, verify!] Unlike the written object, the spatial inscription of the television broadcast by means of electromagnetic broadcasting effaces all spatial differing. The written work is characterized by the absence of the author. The live news broadcast is produced, inscribed and consumed everywhere and therefore no-place. The internet is similarly everywhere, but it is everywhere in producing its own space: cyberspace -- a spatiality that produced new space in its effacing of space. The internet therefore requires both the notion of tertiary retention to explain the effacement of space and the coinciding of consciousness with its technical object, but also epiphylogenetic memory to explain the new temporalizing and spacing of the internet.
@@ -378,5 +378,5 @@ Footnote: Romele digital-hermeneutics locator (per `other-traditions-positioning
 **Cut from §2.1 (funhouse-mirror sentence, for possible reuse in §3 or §4):**
 
 > Like a funhouse mirror, the internet re-arranges the reflection of the who.
-:::
+```
 

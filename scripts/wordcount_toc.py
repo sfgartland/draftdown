@@ -6,12 +6,24 @@ from typing import Tuple
 
 def _strip_noncounting(text: str) -> str:
     """Strip elements that never count as words (code, math, image/link syntax),
-    EXCEPT inline draftnotes which we handle separately."""
-    # 1. Strip fenced code blocks
-    text = re.sub(r'```[\s\S]*?```', '', text)
+    EXCEPT draftnotes/keepnotes which we handle separately."""
+    
+    # 1. Strip fenced code blocks that are NOT draftnote/keepnote
+    def repl_fenced(m):
+        lang = m.group(1).strip()
+        if lang in ('draftnote', 'keepnote'):
+            return m.group(0)
+        return ''
+    text = re.sub(r'(?m)^```(.*)$\n([\s\S]*?)^```\s*$', repl_fenced, text)
+    
     # 2. Strip inline code that is NOT an inline draftnote
-    # We negative-lookahead for draftnote or ? to preserve them.
-    text = re.sub(r'`(?!(?:draftnote|\?)\s)[^`]*?`', '', text)
+    def repl_inline(m):
+        content = m.group(1)
+        if content.startswith('draftnote ') or content.startswith('? '):
+            return m.group(0)
+        return ''
+    text = re.sub(r'`([^`]*?)`', repl_inline, text)
+    
     # 3. Strip HTML comments
     text = re.sub(r'<!--[\s\S]*?-->', '', text)
     # 4. Strip LaTeX math
@@ -36,9 +48,12 @@ def count_words(text: str) -> Tuple[int, int]:
     # Unfiltered count: excludes code, math, HTML comments but includes draftnotes/footnotes
     unfiltered_count = _wc(text)
 
-    # Strip ::: draftnote and ::: keepnote blocks
+    # Strip ::: draftnote and ::: keepnote blocks (legacy)
     text = re.sub(r':::\s*draftnote[\s\S]*?:::', '', text)
     text = re.sub(r':::\s*keepnote[\s\S]*?:::', '', text)
+    # Strip fenced draftnotes/keepnotes
+    text = re.sub(r'```\s*draftnote[\s\S]*?```', '', text)
+    text = re.sub(r'```\s*keepnote[\s\S]*?```', '', text)
     # Strip inline draftnotes
     text = re.sub(r'`(?:draftnote|\?)\s+[^`]*?`', '', text)
     # Strip pandoc inline footnotes: ^[something]
@@ -67,6 +82,7 @@ def compute_breakdown(text: str) -> dict:
         draft_count += _wc(m.group(1))
         return ''
     text = re.sub(r':::\s*draftnote([\s\S]*?):::', _take_draft, text)
+    text = re.sub(r'```\s*draftnote([\s\S]*?)```', _take_draft, text)
     # 1b. Inline draftnotes
     text = re.sub(r'`(?:draftnote|\?)\s+([^`]*?)`', _take_draft, text)
 
@@ -76,6 +92,7 @@ def compute_breakdown(text: str) -> dict:
         keep_count += _wc(m.group(1))
         return ''
     text = re.sub(r':::\s*keepnote([\s\S]*?):::', _take_keep, text)
+    text = re.sub(r'```\s*keepnote([\s\S]*?)```', _take_keep, text)
 
     inline_count = 0
     def _take_inline(m):

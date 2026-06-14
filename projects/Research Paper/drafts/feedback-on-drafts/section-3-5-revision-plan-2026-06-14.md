@@ -32,8 +32,8 @@ Deploy these as the through-line; they are textually grounded and settle the gat
 8. **Convergence = mutual transformation (#1).** Don't assert "convergence" flatly — name what the meeting does to each axis: iterability becomes _self-operative_, concretion becomes _mnemonic_; the internet is where each term becomes what it was not. (See the §3-intro draftnote, 2026-06-14.) Raises the stakes → must be cashed as après-coup (decision 11), not ex-nihilo invention nor mere instance.
 9. **Concretion = flagged REINTERPRETATION, not application (#2).** Concede: the internet does not concretize by intra-object functional overdetermination (content-agnostic/modular TCP/IP is "abstract" in that mechanism). But Simondon's individual-criterion is the associated milieu _sine qua non_ (p. 63), not functional overdetermination; the internet meets it by a different route (milieu-individuation split from functional convergence), and its engendered milieu is one of _inscription_, not the turbine's physical milieu. Productive turn: **content-agnosticism is the condition of _mnemonic_ concretion** (not integrated around a content-function, the network's recurrent causality integrates around recomposition itself). State both reinterpretations explicitly. → §3.1.
 10. **"Self" = inscriptional re-entry; self-iteration WIDENS openness (#3).** "Self" ≠ for-itself: the system operates on its own inscriptional outputs (marks produced re-enter as marks processed), distinguished from turbine/grid by inscription-vs-energy (the relocated power-grid contrast licenses the word). The closure worry is backwards — self-iteration adds a layer of always-impure iteration, enlarging _différance_ (OG p. 90): more openness, not less; the system is a producer, not a context-saturator. Gloss "self" once; thin over-used "self-" instances. → §3.2.
-11. **Own the après-coup / quasi-transcendental explicitly (#4, #8, #9 = one commitment).** (a) §3.2/§4 = two readings under one _avowed_ bracket, not a neutral aspect-toggle (decision 7). (b) Novelty is après-coup: a real reconfiguration that _retroactively_ constitutes the structural possibility as always-already — neither ex-nihilo invention nor mere manifestation. Deploy the après-coup explicitly where stakes are stated (§3 intro, §5) or the "case study not thesis" worry returns. (c) §4→§5 seam = LEVEL-SHIFT (grammè-condition → tertiary-retention material-form), not Hegelian _Aufhebung_: the grammè does not act/become; a determinate material individual operationalizes the self-relating structure the grammè permits; the condition stays in reserve. Mark the register-shift; rephrase the bridge sentence so the grammè doesn't "act."
-12. **HT conditions the MODE of givenness, not the given (#7).** Not _which_ contents appear but _that_ whatever appears is given _as always-already-iterated_. Reframe readiness-score/feed examples to show the mode (given-as-already-composed), not content-curation (which collapses HT into Stiegler's diagnostic register). Also the line that distinguishes HT from the diagnostic reading. → §4.
+11. **Own the après-coup / quasi-transcendental — ROOT once in §2.2, corollaries referenced (#4, #8, #9; round-3 R3).** State the **root** in §2.2: the analysis is quasi-transcendental and après-coup, so condition and conditioned never collapse. Then the three applications deploy at their sites _as corollaries with back-references_, NOT restated in full (avoids the scatter the critic flagged and keeps §2.2 from becoming a table of contents): (a) §3.2/§4 = two readings under the avowed bracket, not a neutral aspect-toggle (decision 7) → §4 opening; (b) the internet's novelty is après-coup — a real reconfiguration that _retroactively_ constitutes the structural possibility as always-already, neither ex-nihilo invention nor mere manifestation → §3 intro; (c) §4→§5 seam = LEVEL-SHIFT (grammè-condition → tertiary-retention material-form), not Hegelian _Aufhebung_: the grammè does not act/become; a determinate material individual operationalizes the self-relating structure the grammè permits; the condition stays in reserve. **Pin the meaning of "operationalize"** at the §2.2 root = the après-coup-modest reading already fixed by the spine memory note (the internet _can_ function as memory; what is revised is Stiegler's substrate-assumption, not the concept of memory) — so the §3-intro one-clause deployment cannot equivocate (round-3 R2).
+12. **HT conditions the MODE of givenness, not the given (#7) — needs a CONTRAST, not a relabel (round-3 R1).** Not _which_ contents appear but _that_ whatever appears is given _as always-already-iterated_. Modal claims can't be asserted over content examples — they must be _demonstrated by contrast_: the **§0 diary** (first-degree — inert between readings, returned to as-left) vs. the **§1.1 readiness score** (manifold arrives _already recomposed_ before inner sense consults it). Same isolate-by-contrast method as decision 10. Budget ~40–60 words in §4 (not free). This contrast is also what distinguishes HT from Stiegler's diagnostic reading. → §4.
 13. **Two local clarifications.** (#6) Restore "iterability of iterability" and gloss "second-degree" as the _recursion_ (the who iterates already-iterated material), not a quantitative grade — answers "difference of degree not kind"; ties to "distributed _recursivity_." (#5) Add one sentence distinguishing _material exteriority_ (Stiegler — the flint is detachable inorganic matter, survives its bearer) from _technical individuation_ (Simondon — the human coordinates the tool); orthogonal axes, so the flint is exterior on the first while an element on the second. → §2.1 or §3.1.
 
 ---
@@ -139,3 +139,45 @@ _Per-section cash-out of the 10-point critique rounds + the Block-9 expansion. C
 - The §4-opening "no standpoint outside the field" sentence — may be cut too (user undecided).
 - Detailed overclaiming review at the concrete §4 pass.
 - §5 text/hermeneutics: whether Ricoeur is cited or only Romele.
+
+---
+
+## 10. Round-3 coordination & triage (2026-06-15)
+
+_Cross-plan consistency, seam composition, and a triaged parked list (supersedes the flat §8 list). Spans both this plan and `section-0-2-revision-plan-2026-06-15.md`._
+
+### Cross-plan content ownership (pin before executing either plan)
+
+| Content | Single owner / register | Referenced from |
+|---|---|---|
+| Après-coup / quasi-transcendental **root** | §2.2 (principle) | §3 intro (b), §4 opening (a), §4→§5 seam (c) — corollaries, back-ref only |
+| "operationalize" meaning | §2.2 root (après-coup-modest, per spine) | every "internet makes X operative" clause |
+| Three protocol features | **two registers, no descriptive overlap:** §1.2 = spatial (cyber_space_), §3.2 = mnemonic (memory) | — |
+| grammè / tertiary-retention level-distinction | §2.1 — planted as a **forward-pointing seed** (one phrase, marked) | redeemed §4→§5 seam |
+| Productivity-of-the-bracket (grid contrast) | **§3.1** close (ties to §2.2 `[^productive-epoche]`) | — |
+| Operative sign-vs-energy contrast | §3.2 (archive/process-stability close) | — |
+
+### Powergrid: split, don't relocate wholesale (corrects §3.1 ¶5 / §3.2 step 8)
+
+The grid did **three** jobs. (a) consistency-without-edge → trim/footnote (as planned). (b) operative sign-vs-energy → **→ §3.2** (as planned). (c) **productivity-of-the-bracket** ("only the internet forces the memory category to cross"; bracketing the grid is unproductive) → **STAYS in §3.1** as the close that earns the bracket, tied to §2.2's productive-epoché criterion. Do NOT cut (c). Revises the §3.1 ¶5 net cut from ~−110 to ~−60–70.
+
+### Seam composition (composition, not just cuts — round-3 C)
+
+Cutting 2,440 words risks density and abrupt turns. These seams carry a _conceptual turn_ and need **enacted** transition (NOT announced signposting — that re-imports the scaffolding problem): §2.2→§3 (consistency→Simondon), §3.1→§3.2 (concretion→memory), §3→§4 (the transcendental turn), §4→§5 (bridge, already planned). Protect breathing room at key argumentative beats in the dense sections (§2.1, §2.2).
+
+### Triaged parked list (replaces §8)
+
+**Must unpark / do during drafting (NOT parkable):**
+- Signposting: convert announced → enacted _as each section is rewritten_ (not a separate pass).
+- Overclaiming: apply mechanism-not-rank _as §4 is drafted_ (not a separate review).
+- Citation-fix sweep + §1.2 verify-backlog: execution step 6 (before submission).
+
+**Decide at a specific section:**
+- Hui engagement depth (is the promoted scale-inversion + footnote enough?) → at §3.2.
+- §4-opening "no standpoint outside the field" sentence (keep/cut) → at §4.
+- §5 text-consequence: Romele only, or +Ricoeur → at §5.
+- Promote the §2.2 L276 anti-Hegelian draftnote to body prose? → at §4→§5 seam.
+
+**Conscious sacrifice (unless time/words allow):**
+- §1.1 internet-native rewrite (user `keepnote`).
+- `[^positioning]` / interlocutor-map depth.

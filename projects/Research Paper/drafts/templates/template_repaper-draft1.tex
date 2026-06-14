@@ -145,6 +145,18 @@
   top=4pt, bottom=4pt, left=8pt, right=8pt
 }
 
+% Custom draft footnote with its own counter
+\newcounter{draftnotecounter}
+\newcommand{\draftfootnote}[1]{%
+  \stepcounter{draftnotecounter}%
+  \textsuperscript{\textbf{\color{mediumgray}D\arabic{draftnotecounter}}}%
+  \footnotetext[\value{footnote}]{%
+    \colorbox{black!3}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \textbf{D\arabic{draftnotecounter}:} \color{black!75}#1%
+    }}%
+  }%
+}
+
 \usepackage{microtype} % Added for letter spacing
 
 % CriticMarkup rendering commands (used by div-to-env.lua Span handler)

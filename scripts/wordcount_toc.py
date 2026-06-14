@@ -5,11 +5,13 @@ import os
 from typing import Tuple
 
 def _strip_noncounting(text: str) -> str:
-    """Strip elements that never count as words (code, comments, math, image/link syntax)."""
+    """Strip elements that never count as words (code, math, image/link syntax),
+    EXCEPT inline draftnotes which we handle separately."""
     # 1. Strip fenced code blocks
     text = re.sub(r'```[\s\S]*?```', '', text)
-    # 2. Strip inline code
-    text = re.sub(r'`[^`]*?`', '', text)
+    # 2. Strip inline code that is NOT an inline draftnote
+    # We negative-lookahead for draftnote or ? to preserve them.
+    text = re.sub(r'`(?!(?:draftnote|\?)\s)[^`]*?`', '', text)
     # 3. Strip HTML comments
     text = re.sub(r'<!--[\s\S]*?-->', '', text)
     # 4. Strip LaTeX math
@@ -37,6 +39,8 @@ def count_words(text: str) -> Tuple[int, int]:
     # Strip ::: draftnote and ::: keepnote blocks
     text = re.sub(r':::\s*draftnote[\s\S]*?:::', '', text)
     text = re.sub(r':::\s*keepnote[\s\S]*?:::', '', text)
+    # Strip inline draftnotes
+    text = re.sub(r'`(?:draftnote|\?)\s+[^`]*?`', '', text)
     # Strip pandoc inline footnotes: ^[something]
     text = re.sub(r'\^\[[\s\S]*?\]', '', text)
 
@@ -56,13 +60,15 @@ def compute_breakdown(text: str) -> dict:
     """
     text = _strip_noncounting(text)
 
-    # 1. Draftnote and keepnote blocks (remove so their contents count once).
     draft_count = 0
+    # 1. Draftnote blocks (remove so their contents count once).
     def _take_draft(m):
         nonlocal draft_count
         draft_count += _wc(m.group(1))
         return ''
     text = re.sub(r':::\s*draftnote([\s\S]*?):::', _take_draft, text)
+    # 1b. Inline draftnotes
+    text = re.sub(r'`(?:draftnote|\?)\s+([^`]*?)`', _take_draft, text)
 
     keep_count = 0
     def _take_keep(m):

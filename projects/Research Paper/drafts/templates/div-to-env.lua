@@ -24,6 +24,24 @@ function CodeBlock(el)
   end
 end
 
+function Code(el)
+  local note_text = el.text:match('^draftnote%s+(.*)') or el.text:match('^%?%s+(.*)')
+  if note_text then
+    local inlines = pandoc.read(note_text, 'markdown').blocks[1].content
+    if FORMAT:match('latex') then
+      table.insert(inlines, 1, pandoc.RawInline('latex', '\\draftfootnote{'))
+      table.insert(inlines, pandoc.RawInline('latex', '}'))
+      return inlines
+    elseif FORMAT:match('docx') then
+      local span = pandoc.Span(inlines)
+      span.attributes['custom-style'] = 'DraftnoteFootnote'
+      return pandoc.Note({pandoc.Plain({span})})
+    else
+      return pandoc.Note({pandoc.Plain(inlines)})
+    end
+  end
+end
+
 -- Backward compatibility: still honour the legacy ::: draftnote / ::: keepnote divs.
 function Div(el)
   if el.classes:includes('draftnote') then

@@ -296,6 +296,12 @@ def strip_inline_footnotes(content):
             i += 1
     return ''.join(result)
 
+def strip_inline_draftnotes(content):
+    """Remove inline draftnotes (`draftnote ...` or `? ...`) from markdown content."""
+    content = re.sub(r'`draftnote\s+[^`]*`', '', content)
+    content = re.sub(r'`\?\s+[^`]*`', '', content)
+    return content
+
 def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept_changes):
     """Read source, apply requested filters, return path to use for pandoc.
 
@@ -309,6 +315,7 @@ def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept
 
     if remove_draftnotes:
         content = strip_draftnotes(content)
+        content = strip_inline_draftnotes(content)
     if remove_footnotes:
         content = strip_inline_footnotes(content)
     content = transform_criticmarkup(

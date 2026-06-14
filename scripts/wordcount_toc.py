@@ -17,12 +17,14 @@ def _strip_noncounting(text: str) -> str:
     text = re.sub(r'(?m)^```(.*)$\n([\s\S]*?)^```\s*$', repl_fenced, text)
     
     # 2. Strip inline code that is NOT an inline draftnote
+    # We negative-lookahead for draftnote or ? to preserve them.
+    # We also prevent matching across paragraphs (\n\n) to avoid runaway matches on unbalanced backticks.
     def repl_inline(m):
         content = m.group(1)
         if content.startswith('draftnote ') or content.startswith('? '):
             return m.group(0)
         return ''
-    text = re.sub(r'`([^`]*?)`', repl_inline, text)
+    text = re.sub(r'(?<!`)`((?:(?!\n\n)[^`])+)`(?!`)', repl_inline, text)
     
     # 3. Strip HTML comments
     text = re.sub(r'<!--[\s\S]*?-->', '', text)
@@ -59,7 +61,7 @@ def count_words(text: str) -> Tuple[int, int]:
     # Strip pandoc inline footnotes: ^[something]
     text = re.sub(r'\^\[[\s\S]*?\]', '', text)
 
-    # Filtered count: excludes draftnotes/keepnotes/footnotes as well
+    # Filtered count: excludes draftnotes/keepnotes/inline footnotes
     filtered_count = _wc(text)
 
     return filtered_count, unfiltered_count

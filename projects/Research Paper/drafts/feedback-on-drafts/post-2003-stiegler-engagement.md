@@ -1,5 +1,7 @@
 # Post-2003 Stiegler: Engagement Plan
 
+> **_Updated 2026-06-12 (section-number map):_** _The "Landing points in the draft" references below predate the §2.3→§3 merger. Map them to the current structure: this doc's **§2.3 (Simondon section) → §3.1**; **§3 / §4 (distributed recursivity) → §3.2**; **§5 (hyper-textual iterability) → §4**; **§4.3 / §5 (temporal restructuring, Consequences) → §5** (now one "Consequences and conclusion" section). The body is left unedited; apply this map when reading. NB the late-Stiegler differentiation footnote (AS p. 103, Neganthropocene p. 242, SM1 p. 68) is already deployed in the committed §3.2 (draft L298)._
+
 _Compiled 2026-06-02. Records how the thesis should relate to Stiegler's post-2003 corpus given §0–§2.3 of the working draft. Per-book dossiers + cross-cutting thesis-claim map + strategic placement plan. Companion to `other-traditions-positioning.md`, `post-phenomenology-engagement.md`, `the-how-question-philosophical-strategy.md`, `derridean-response-to-wolff-symbolic-gap.md`._
 
 _All page references verified against pdftotext extractions of the English editions cited in the BibTeX block (`stiegler2008acting`, `stiegler2010political`, `stiegler2013worthliving`, `stiegler2014symbolic1`, `stiegler2015symbolic2`, `stiegler2017automatic`, `stiegler2018neganthropocene`, `stiegler2019disruption`, `stiegler2020nanjing`)._

@@ -1,3 +1,11 @@
+-- Top-down traversal so a Note is seen *before* its children: this lets us know
+-- whether an inline draftnote sits inside a footnote and render it differently.
+-- (Global, not local — pandoc reads the global `traverse` to set filter order.)
+traverse = 'topdown'
+
+-- Depth of footnote nesting we are currently inside (0 = body text).
+local note_depth = 0
+
 -- Editorial notes are authored as fenced code blocks: ```draftnote / ```keepnote.
 -- Their body is markdown prose meant to render inside a styled box (tcolorbox in
 -- LaTeX, a custom-style Div in docx), so we re-parse the fenced text as markdown.
@@ -16,30 +24,77 @@ local function render_note(el, latex_env, docx_style)
   return nil
 end
 
+-- A draft/keep note that sits inside a footnote cannot be a box (tcolorbox breaks
+-- in footnotes), so it is flattened to an inline-styled run that stays in the note.
+local function render_note_inline(el, latex_cmd, docx_style)
+  local inlines = pandoc.utils.blocks_to_inlines(pandoc.read(el.text, 'markdown').blocks)
+  if FORMAT:match('latex') then
+    table.insert(inlines, 1, pandoc.RawInline('latex', latex_cmd .. '{'))
+    table.insert(inlines, pandoc.RawInline('latex', '}'))
+    return pandoc.Plain(inlines)
+  elseif FORMAT:match('docx') then
+    local span = pandoc.Span(inlines)
+    span.attributes['custom-style'] = docx_style
+    return pandoc.Plain({span})
+  end
+  return pandoc.Plain(inlines)
+end
+
 function CodeBlock(el)
+  local kind
   if el.classes:includes('draftnote') then
-    return render_note(el, 'draftnote', 'Draftnote')
+    kind = { 'draftnote', 'Draftnote' }
   elseif el.classes:includes('keepnote') then
-    return render_note(el, 'keepnote', 'Keepnote')
+    kind = { 'keepnote', 'Keepnote' }
+  else
+    return nil
+  end
+  if note_depth > 0 then
+    return render_note_inline(el, '\\draftinline', 'DraftnoteFootnote')
+  end
+  return render_note(el, kind[1], kind[2])
+end
+
+-- Inline draftnotes: `draftnote ...` or `? ...`.
+--   * In body text they become a numbered draft footnote (own D-counter).
+--   * Inside a footnote a nested footnote is impossible, so we instead render
+--     them inline with the draftnote background colour, staying in the parent note.
+function Code(el)
+  local note_text = el.text:match('^draftnote%s+(.*)') or el.text:match('^%?%s+(.*)')
+  if not note_text then return nil end
+
+  local inlines = pandoc.read(note_text, 'markdown').blocks[1].content
+  local inside_footnote = note_depth > 0
+
+  if FORMAT:match('latex') then
+    local cmd = inside_footnote and '\\draftinline{' or '\\draftfootnote{'
+    table.insert(inlines, 1, pandoc.RawInline('latex', cmd))
+    table.insert(inlines, pandoc.RawInline('latex', '}'))
+    return inlines
+  elseif FORMAT:match('docx') then
+    local span = pandoc.Span(inlines)
+    span.attributes['custom-style'] = 'DraftnoteFootnote'
+    if inside_footnote then
+      -- Stay inline inside the parent footnote, styled with the draft shading.
+      return span
+    end
+    return pandoc.Note({pandoc.Plain({span})})
+  else
+    if inside_footnote then
+      return inlines
+    end
+    return pandoc.Note({pandoc.Plain(inlines)})
   end
 end
 
-function Code(el)
-  local note_text = el.text:match('^draftnote%s+(.*)') or el.text:match('^%?%s+(.*)')
-  if note_text then
-    local inlines = pandoc.read(note_text, 'markdown').blocks[1].content
-    if FORMAT:match('latex') then
-      table.insert(inlines, 1, pandoc.RawInline('latex', '\\draftfootnote{'))
-      table.insert(inlines, pandoc.RawInline('latex', '}'))
-      return inlines
-    elseif FORMAT:match('docx') then
-      local span = pandoc.Span(inlines)
-      span.attributes['custom-style'] = 'DraftnoteFootnote'
-      return pandoc.Note({pandoc.Plain({span})})
-    else
-      return pandoc.Note({pandoc.Plain(inlines)})
-    end
-  end
+-- Track footnote context. We walk the children ourselves (so the depth flag is
+-- live while Code/Span fire on them) and return `false` to stop the top-down
+-- traversal from descending again and double-processing.
+function Note(el)
+  note_depth = note_depth + 1
+  local walked = el:walk({ Code = Code, CodeBlock = CodeBlock, Span = Span, Note = Note })
+  note_depth = note_depth - 1
+  return walked, false
 end
 
 -- Backward compatibility: still honour the legacy ::: draftnote / ::: keepnote divs.

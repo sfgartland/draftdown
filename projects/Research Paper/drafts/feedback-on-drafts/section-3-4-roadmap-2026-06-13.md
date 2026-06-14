@@ -140,3 +140,19 @@ Answers that handed-forward question on the transcendental face. The self-rewrit
 ## How the parts hold together (one line)
 
 Concept (¶1) → machinery (¶2 criterion) → the internet meets it (¶3a) → difference preserved + scope (¶3b) → consistency-not-boundary banked (¶4) ‖ collapse-as-memory (seam) → DR defined + precisioned (DR ¶) → **dead interval becomes live** (hinge) → it was memory all along (mapping) → method survives the who-less interval (objection) → *how* it iterates (split organon) → *what it is not* (late Stiegler) → aporia closed, handed to §4 (persistence-by-activity).
+
+---
+
+## Level 2 (§4) — paragraph map
+
+- **¶1 (methodological license)** — "transcendental" taken with §2.2's precision: a *situated* transcendental analysis (within the epoch, of the bracketed configuration); the epoché does the load-bearing work; answers the Derridean objection (an analysis from within claims *less* — not the conditions of analysis as such) and Beardsworth's worry (arche-writing not identified with the internet; a participant, not a proprietor). *Sets the epistemic license for the section.*
+- **¶2 (the concept)** — writing's iterability *waits*; the internet does not; define **second-degree iterability** (the capacity-to-be-repeated now continuously *exercised* by the system, so what offers itself is already a repetition); *hyper* = beyond textuality; held in the **modal register** (a *how*, not a *what*). *Defines HT.*
+- **¶3 (where encountered)** — Simondon's second-half question (the third milieu); §3.1's pattern (the concretized object engenders its milieu); the internet engenders **cyberspace**, a techno-cybernetic milieu (TT1 p. 77); HT is the structural name for what consciousness encounters there. *Cashes the §3.1→§4 milieu bridge.*
+- **¶4 (the synthesis sense)** — earn "distributed *synthesis*": §2.1's division of labour (object conditions the field, not the act); the network composes without a synthesizer; what is distributed is the **field**, not the noetic act (still mine). *Pins down "distributed temporal synthesis."*
+- **¶5 (genealogical depth + anti-determinism)** — second degree specified against the whole history of inscription (writing through readers; the phonograph; the internet's further turn: already-iterable now already-*iterated*); makes HT a *thesis*, not a description; anti-determinist hinge (conditioned, not replaced). *Historical depth; blocks determinism.*
+- **¶6 (non-closure)** — does pre-iteration close meaning? The Derridean answer runs the other way: **restance**, context-breaking; the interval's recompositions are themselves new, unsaturated marks; the system can't close; Derrida's grammè genealogy → the paper's lineage made explicit (Derrida → Stiegler → the grammè processing itself). *Defends HT against the closure objection.*
+- **¶7 (demarcation from Stiegler's hypertext)** — *Symbolic Misery* reads hypertext diagnostically (formalization of the reader); the demarcation *repeats §3's*: control is one realization of HT, not its concept. *Positions against diagnostic Stiegler on HT's turf.*
+- **¶8 (self-application / hand-off)** — the analysis was itself conducted hyper-textually; not a vicious circle but the **après-coup honoured to the end**; what is earned (self-rewriting operation §3 → second-degree iterability §4, for the consciousness at the edges) → §5. *Closes the method-thread.*
+- _Footnote_ [^www-hypertext]: HT (iterability-structure) vs. *hypertext* (the document format, first-degree).
+
+**§4 skeleton:** license (¶1) → define HT (¶2) → where it lives (¶3) → the synthesis sense (¶4) → genealogical depth + anti-determinism (¶5) → can't close meaning (¶6) → not Stiegler's diagnostic hypertext (¶7) → the method on itself, hand to §5 (¶8).

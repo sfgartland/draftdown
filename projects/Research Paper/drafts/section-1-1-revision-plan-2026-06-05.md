@@ -1,5 +1,7 @@
 # §1.1 Revision Plan — 2026-06-05
 
+> **_Update 2026-06-12:_** _Still partly live. The 2026-06-06 rework (readiness-prediction focal example, DR/HT split across ¶3a/¶3b) is in the committed draft, and the readiness-score paragraph was further compressed in the 2026-06-12 word-limit pass (see `feedback-on-drafts/remaining-cut-candidates-2026-06-12.md`). However, a keepnote at the head of §1.1 in the working draft announces a further rewrite toward a "more internet-native example" (the smartwatch sensors are judged over-foregrounded), so the example-selection material below may yet be revisited. Keep until that rewrite lands._
+
 > **Status (2026-06-06): substantially executed.** §1.1 rewritten in `working-draft-repaper.md` with the readiness-prediction focal example (Option B-modified per §"Open questions" below). DR named at the end of ¶3 (~L65); HT named at ¶4 (~L67); the closer at ¶5 (~L70) bridges to §1.2 via "robust packet routing." See `feedback-on-drafts/wolff-feedback-revision-plan.md` §1.1 status block for outstanding small items (we-tightening per Wolff #15-19; inline-note polish; TCP/IP duplication with §1.2 still unresolved).
 >
 > **Closed open questions**: Q1 (closed 2026-06-05); Q3 (closed 2026-06-05); Q4 (resolved during rewrite — closer references the readiness example).

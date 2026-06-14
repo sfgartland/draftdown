@@ -1,5 +1,7 @@
 # Derridean Response to Wolff's Symbolic Gap Critique
 
+> **_Updated 2026-06-12 (deployment status + section-number map):_** _Still operative as the philosophical-strategy reference. The split-organon argument (§3 here) is deployed in the committed §3.2 (draft L296); the restance argument + grammè genealogy (§§4, 6 here) are deployed in §4 (draft L322); the singular-network/plural-horizons and bracketing-with-consequences material (§§8, 9 here) is the plan for the unwritten §5. Section-number map: where this doc says "where distributed recursivity is given its full articulation (§3/§4)", read §3.2; the three consequences map to §5 (now one "Consequences and conclusion")._
+
 _Developed 2026-05-31; refined 2026-06-02 with the structural-remainder articulation in §10 below. Supplements `wolff-feedback-revision-plan.md` with a philosophical strategy for addressing Wolff's central objection (the symbolic/linguistic gap) and his social-differentiation concern. The refinement in §10 is load-bearing: the earlier sections describe the Derridean conditions-of-iterability response; §10 addresses what survives that response — the symbolic gap that remains within the Stieglerian framework itself, and the bracketing-with-consequences strategy for handling it._
 
 ---

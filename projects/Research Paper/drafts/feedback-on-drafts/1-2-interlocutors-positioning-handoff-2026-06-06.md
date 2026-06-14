@@ -1,5 +1,7 @@
 # §1.2 Cyberspace Interlocutors — Positioning Handoff
 
+> **_Updated 2026-06-12 (executed):_** _Applied. The positioning is deployed in the committed §1.2 `[^not-lessig-layers]` footnote, which cites Bratton (`@bratton2015stack`), Galloway (`@galloway2004protocol`), and Floridi (`@floridi2014fourth`) as the structural-register interlocutors — the triangulation recommended in the companion `section-1-2-interlocutors-citable-material-2026-06-06.md` §4. Executed compactly (in the existing layers footnote rather than as a standalone paragraph + dedicated footnote); Hui is positioned in §0/§3/§4 rather than named in this footnote. Kept as the source brief for the deployed material._
+
 _2026-06-06. Self-contained brief for an agent picking up the literature-review and execution work to position §1.2's architectural account against contemporary philosophical analyses of cyberspace._
 
 ---

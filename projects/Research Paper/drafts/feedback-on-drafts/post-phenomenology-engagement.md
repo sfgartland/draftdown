@@ -1,5 +1,7 @@
 # Post-Phenomenology: Engagement Strategy
 
+> **_Updated 2026-06-12 (deployment status + section-number map):_** _Live companion to the operative `section-3-comment-resolution-plan-2026-06-12.md`. The Verbeek/Wellner positioning is deployed as the single post-phenomenology footnote in the committed §3.2 (draft L288); §§3.4, 7.1 here still note §0/§1.2 as an alternative first-introduction seat. The in-body §2.2 post-phenomenology paragraph this doc supplies (§4 here) is deferred and may be dropped in favour of the §3.2 footnote (see the §2.2-head draftnote). Section-number map: §3/§5 landing-points → §3.2; §2.3 (Simondon-absence) → §3.1._
+
 _Compiled June 2026; revised 2026-06-02 with three textual verifications integrated (Scharff in Selinger 2006; Wellner 2015 on backend operations and "drastic multistability"; Ihde 2009 and Verbeek 2005 on artefact identity and the absence of Simondonian concretization). Records the strategy for engaging post-phenomenology (Ihde, Verbeek, Wellner) as the primary contemporary opponent in philosophy of technology. Companion to `the-how-question-philosophical-strategy.md`, `ricoeur-stiegler-derrida-textual-findings.md`, `section-3-1-and-draft-revision-plan.md`, and `derridean-response-to-wolff-symbolic-gap.md`._
 
 ---

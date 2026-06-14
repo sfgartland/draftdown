@@ -212,26 +212,69 @@ def print_toc(section):
     for child in section.children:
         print_toc(child)
 
+import argparse
+import json
+
+# ... (keep existing helper functions: _strip_noncounting, _wc, count_words, compute_breakdown, strip_frontmatter, Section, parse_markdown, print_toc)
+
 def main():
-    if len(sys.argv) > 1:
-        file_path = sys.argv[1]
-        if not os.path.exists(file_path):
-            print(f"Error: File {file_path} not found.")
+    parser = argparse.ArgumentParser(description="Zettelkasten Word Counter & Breakdown Utility")
+    parser.add_argument("file", nargs="?", help="Markdown file to analyze (reads from stdin if omitted)")
+    parser.add_argument("--json", action="store_true", help="Output breakdown as JSON")
+    parser.add_argument("--range", help="Analyze specific line range (e.g., '10-50')")
+    parser.add_argument("--toc", action="store_true", help="Only show the hierarchical TOC")
+    args = parser.parse_args()
+
+    if args.file:
+        if not os.path.exists(args.file):
+            print(f"Error: File {args.file} not found.")
             sys.exit(1)
-        with open(file_path, 'r', encoding='utf-8') as f:
+        with open(args.file, "r", encoding="utf-8") as f:
             content = f.read()
     else:
-        # Check if stdin is empty
         if sys.stdin.isatty():
-            print("Usage: python3 wordcount_toc.py <filename> OR pipe content to stdin")
+            parser.print_help()
             sys.exit(0)
         content = sys.stdin.read()
 
     if not content:
-        print("No content provided.")
+        return
+
+    # Handle line ranges (1-indexed)
+    if args.range:
+        try:
+            start, end = map(int, args.range.split("-"))
+            lines = content.splitlines()
+            content = "\n".join(lines[start-1:end])
+        except ValueError:
+            print("Error: Invalid range format. Use 'start-end' (e.g. 10-50)")
+            sys.exit(1)
+
+    if args.json:
+        root = parse_markdown(content)
+        breakdown = compute_breakdown(strip_frontmatter(content))
+        output = {
+            "total": root.total_word_count,
+            "unfiltered": root.total_unfiltered_word_count,
+            "breakdown": breakdown,
+            "hierarchy": []
+        }
+        def section_to_dict(s):
+            return {
+                "title": s.title,
+                "own_words": s.own_word_count,
+                "total_words": s.total_word_count,
+                "children": [section_to_dict(c) for c in s.children]
+            }
+        output["hierarchy"] = [section_to_dict(c) for c in root.children]
+        print(json.dumps(output, indent=2))
         return
 
     root = parse_markdown(content)
+
+    if args.toc:
+        print_toc(root)
+        return
 
     print(f"Total Word Count: {root.total_word_count} ({root.total_unfiltered_word_count})")
     print("-" * 30)

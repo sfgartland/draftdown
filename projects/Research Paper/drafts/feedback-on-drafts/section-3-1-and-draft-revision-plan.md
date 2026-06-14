@@ -1,5 +1,7 @@
 # §3.1 and Draft Revision Plan
 
+> **_Updated 2026-06-12 (largely superseded — kept for its textual recommendations):_** _The "§3.1" in this title belongs to the OLD "revision 2" structure (§3 = broadcast, §4 = internet, §5 = hyper-textual iterability), NOT the current one. Its central recommendation — write a §3.1 introducing tertiary retention as a phenomenological concept — was executed differently: tertiary retention was integrated into **§2.1** (the "alternative order" this doc floats in its §6), per `section-2-1-tertiary-retention-integration-plan.md`, and §2.1 is now committed ("Inscription beyond the bearer: epiphylogenesis and tertiary retention"). The three CriticMarkup patches (§3) and the conditioning-not-replacing fixes were absorbed into the §2.1/§2.2 rewrites. KEPT (not deleted) because it is still cited by `wolff-feedback-revision-plan.md`, `post-phenomenology-engagement.md`, `the-how-question-philosophical-strategy.md`, and `section-3-4-conceptual-deployment-...md` for its TT3 textual anchors. Treat the section-ordering and "write §3.1" recommendations as historical; the TT3 locators (§5) remain useful._
+
 _Compiled June 2026. Concrete revision recommendations from a targeted audit of the draft. Companion to `the-how-question-philosophical-strategy.md` (philosophical reasoning) and `ricoeur-stiegler-derrida-textual-findings.md` (textual backing)._
 
 ---

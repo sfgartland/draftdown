@@ -87,7 +87,10 @@
 \addbibresource{repaper-bibliography.bib}
 
 \usepackage{fancyvrb}
-\VerbatimFootnotes % allow verbatim text in footnotes
+% \VerbatimFootnotes is intentionally NOT enabled: it rewrites footnote catcode
+% handling and breaks any footnote whose body contains \colorbox/\parbox (i.e.
+% every draft note). Pandoc renders inline `code` as \texttt{}, so verbatim
+% footnotes are not needed here.
 
 % Make links footnotes instead of hotlinks:
 % \DeclareRobustCommand{\href}[2]{#2\footnote{\url{#1}}}
@@ -145,19 +148,49 @@
   top=4pt, bottom=4pt, left=8pt, right=8pt
 }
 
-% Custom draft footnote with its own counter
+% Light background shared by all draft notes (= the black!3 box tint)
+\definecolor{draftbg}{gray}{0.97}
+
+% Draft notes carry their own D-counter, independent of the main footnote series.
 \newcounter{draftnotecounter}
+
+% Standalone inline draft note -> a real footnote marked "D#". We renew \thefootnote
+% locally so the mark and the footnote text agree, then roll the main footnote
+% counter back so ordinary footnotes keep their sequential numbering.
 \newcommand{\draftfootnote}[1]{%
   \stepcounter{draftnotecounter}%
-  \textsuperscript{\textbf{\color{mediumgray}D\arabic{draftnotecounter}}}%
-  \footnotetext[\value{footnote}]{%
-    \colorbox{black!3}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \textbf{D\arabic{draftnotecounter}:} \color{black!75}#1%
+  \begingroup
+  \renewcommand{\thefootnote}{\textbf{\color{mediumgray}D\arabic{draftnotecounter}}}%
+  \footnote{%
+    \colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{black!75}#1%
     }}%
   }%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% Draft note that already sits inside a footnote: a nested footnote is impossible,
+% so render it as a small shaded block kept inside the parent note. Uses the same
+% \colorbox+\parbox construction as \draftfootnote, which (unlike soul's \hl)
+% survives citations and other markup in #1. It renders as a wrapping shaded box
+% rather than flowing inline.
+\newcommand{\draftinline}[1]{%
+  \stepcounter{draftnotecounter}%
+  \par\addvspace{3pt}%
+  \noindent\colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\color{mediumgray}D\arabic{draftnotecounter}:}~\color{black!75}#1}}%
+  \par\addvspace{3pt}%
 }
 
 \usepackage{microtype} % Added for letter spacing
+
+% Pandoc emits \begin{Shaded}/\begin{Highlighting} for fenced code blocks. Without
+% these macros an undefined-environment error aborts the LaTeX run (which silently
+% drops the bibliography, since latexmk stops before biber finishes).
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
 
 % CriticMarkup rendering commands (used by div-to-env.lua Span handler)
 \definecolor{criticgreen}{rgb}{0, 0.5, 0}

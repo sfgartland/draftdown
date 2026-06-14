@@ -1,5 +1,7 @@
 # §1.2 Interlocutors — Citable Material
 
+> **_Updated 2026-06-12 (deployed):_** _The Galloway/Floridi/Bratton triangulation recommended in §4 is deployed in the committed §1.2 `[^not-lessig-layers]` footnote. This doc remains useful as the underlying quote bank and as the source of the §3/§4 "terminus notes" (where each interlocutor stops short of the inscriptive/mnemonic register) for any future substantive-disagreement passages._
+
 _2026-06-06. Companion to `1-2-interlocutors-positioning-handoff-2026-06-06.md`. Quotes and concepts extracted from Galloway, Floridi (×2), and Bratton — the three thinkers chosen as representatives of accounts that terminate at the abstract cyberspace/protocol level._
 
 All four PDFs are in the Zotero library; bib keys confirmed against `~/ku_leuven_library.bib`. None have vault source notes yet.

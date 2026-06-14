@@ -2,11 +2,11 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-12)
-- [[index.md|Current readings]] (2026-06-12)
+- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-14)
+- [[index.md|Current readings]] (2026-06-14)
+- [[projects/Research Paper/drafts/feedback-on-drafts/sign-paradigm-spine-integration-2026-06-13.md|Sign-Paradigm Spine — Integration Plan (2026-06-13)]] (2026-06-13)
+- [[projects/Research Paper/drafts/feedback-on-drafts/hui-positioning-research-2026-06-13.md|Research Brief: Positioning "The Matter of Cyber-time" Against Yuk Hui]] (2026-06-13)
 - [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-05-28)
-- [[projects/ReSem -- Kants early reception/final-paper/argument-evaluation.md|Argument Evaluation -- Requirements and Assessment]] (2026-05-28)
-- [[projects/ReSem -- Kants early reception/final-paper/conference-presentation/secondary-literature-map.md|Secondary Literature Map -- Chiasmus Argument]] (2026-05-25)
 <!--_end-->
 
 ## Recently Edited Book Sources
@@ -657,17 +657,6 @@
 
 
 - [[sources/@James-2006-the-fragmentary-demand-an-introduction-to-the-philosophy-of-jean-luc-nancy.md]]
-
-
-- [[projects/Research Paper/drafts/working-draft-repaper.md]]
-
-  > #followup/1
-
-  > #followup/1
-
-  > #followup/1
-
-  > #followup/1
 
 
 - [[sources/@Leibniz-1890-xxi-on-the-cartesian-demonstration-of-the-existence-of-god.md]]

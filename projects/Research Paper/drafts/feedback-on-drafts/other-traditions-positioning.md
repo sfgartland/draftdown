@@ -1,5 +1,7 @@
 # Other Traditions in Philosophy of Technology: Positioning Strategy
 
+> **_Updated 2026-06-12 (section-number map):_** _Footnote landing-points below predate the §2.3→§3 merger. Read: §2.3 (Simondon) → §3.1; §4/§5 (distributed recursivity, Hui) → §3.2/§4; §5 (Consequences, Romele) → §5 (now one "Consequences and conclusion"). The §1.2 cyberspace-interlocutor footnote and the §3.2 Verbeek/Wellner positioning footnote are already deployed in the committed draft._
+
 _Compiled 2026-06-02. Records strategy for positioning the thesis against other contemporary traditions in philosophy of technology beyond post-phenomenology (which is treated separately in `post-phenomenology-engagement.md`). The principle from that document — polemic restraint, minimal-and-sufficient engagement — applies here too. Everything below is footnote-level unless explicitly stated. Companion to `post-phenomenology-engagement.md`, `derridean-response-to-wolff-symbolic-gap.md`, and `the-how-question-philosophical-strategy.md`._
 
 ---

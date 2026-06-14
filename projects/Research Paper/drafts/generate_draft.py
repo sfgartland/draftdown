@@ -159,6 +159,26 @@ def get_git_history(file_path):
 
     return history
 
+_TEX_ESCAPE = {
+    '\\': r'\textbackslash{}',
+    '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
+    '_': r'\_', '{': r'\{', '}': r'\}',
+    '~': r'\textasciitilde{}', '^': r'\textasciicircum{}',
+}
+_TEX_ESCAPE_RE = re.compile(
+    '|'.join(re.escape(k) for k in sorted(_TEX_ESCAPE, key=len, reverse=True))
+)
+
+
+def tex_escape(s):
+    """Escape LaTeX specials in a plain string (single pass, no double-escaping).
+
+    Covers ^ ~ \\ in addition to & % $ # _ { } — a commit message containing,
+    e.g., `^[]` would otherwise trigger 'Missing $ inserted' in the history table.
+    """
+    return _TEX_ESCAPE_RE.sub(lambda m: _TEX_ESCAPE[m.group()], s)
+
+
 def generate_tex_history(history):
     tex_content = r"""
 \newpage
@@ -188,7 +208,7 @@ def generate_tex_history(history):
 """
     for entry in history:
         # Escape LaTeX special characters in message
-        message = entry['message'].replace('&', '\\&').replace('%', '\\%').replace('$', '\\$').replace('#', '\\#').replace('_', '\\_').replace('{', '\\{').replace('}', '\\}')
+        message = tex_escape(entry['message'])
         tex_content += f"\\commititem{{{entry['date']}}}{{{entry['time']}}}{{{message}}}{{{entry['word_count']}}}{{{entry['added']}}}{{{entry['removed']}}}{{{entry['hash']}}}\n"
     
     tex_content += r"\endgroup"
@@ -350,7 +370,7 @@ def fix_docx_toc(docx_path):
 
     # Repack the docx
     with zipfile.ZipFile(docx_path, 'w', zipfile.ZIP_DEFLATED) as z:
-        for root, _dirs, files in os.walk(tmp_dir):
+        for root, _, files in os.walk(tmp_dir):
             for file in files:
                 file_path = os.path.join(root, file)
                 arcname = os.path.relpath(file_path, tmp_dir)
@@ -407,6 +427,10 @@ def main():
         '--clean', action='store_true',
         help='Clean output: activates --no-draftnotes, --no-inlinenotes, --no-history, --accept-changes'
     )
+    parser.add_argument(
+        '--no-lint', action='store_true',
+        help='Skip the pre-build syntax check (lint_draft.py)'
+    )
     args = parser.parse_args()
 
     if args.clean:
@@ -423,6 +447,20 @@ def main():
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
         return
+
+    # Pre-build syntax check. Errors block the build (they otherwise produce a
+    # broken PDF — e.g. a dropped bibliography); warnings are advisory.
+    if not args.no_lint:
+        import lint_draft
+        diags = lint_draft.lint_file(target_file)
+        lint_draft.report(diags, target_file)
+        errors = [d for d in diags if d.severity == lint_draft.Severity.ERROR]
+        if errors:
+            print(
+                f"\nAborting: {len(errors)} syntax error(s) in {target_file}. "
+                f"Fix them, or rerun with --no-lint to build anyway."
+            )
+            return
 
     print("Gathering git history...")
     history = get_git_history(target_file)

@@ -1,5 +1,7 @@
 # §2.1 Revision Plan: Integrating Tertiary Retention
 
+> **_Updated 2026-06-12 (executed):_** _This plan is applied. §2.1 was rewritten and committed with tertiary retention integrated alongside epiphylogenesis (git log: 9be0d31 opener rewrite, 656636a genetic/epigenetic merge, 805d397 retitle "Inscription beyond the bearer: epiphylogenesis and tertiary retention", through the §2.1 stages d030c54–4a2a10d). The planned cuts (internet-application detour, twin-faces redeployment, empirico-transcendental restatement) and the tertiary-retention/symbolic-gap block are in the current draft. KEPT (not archived) because it is cited by `section-3-4-conceptual-deployment-...md` and `section-2-2-method-overhaul-plan-2026-06-10.md` as the §2.1 setup those plans build on. Read as a record of completed work plus the conceptual spine (identity framing, iterability-as-master-register) §2.2/§3/§4 inherit._
+
 *Created: 2026-06-06*
 
 ## Objective

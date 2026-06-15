@@ -4,7 +4,7 @@ import re
 import sys
 import json
 from typing import List, Tuple, Optional, Dict
-from pygls.server import LanguageServer
+from pygls.lsp.server import LanguageServer
 from lsprotocol.types import (
     SemanticTokensLegend,
     SemanticTokensParams,
@@ -182,9 +182,9 @@ def validate_citations(text: str) -> List[Diagnostic]:
     diags = []
     lines = text.splitlines()
     for i, line in enumerate(lines):
-        # Match @citation_key
-        for m in re.finditer(r'@([a-zA-Z0-9_:.-]+)', line):
-            key = m.group(1)
+        # Match @citation_key (avoiding trailing punctuation like . or ,)
+        for m in re.finditer(r'@([a-zA-Z0-9_:.-]+[a-zA-Z0-9_:-])|@([a-zA-Z0-9_:-]+)', line):
+            key = m.group(1) or m.group(2)
             # Skip common false positives if any, but usually @ starts citations
             if key not in valid_keys:
                 diags.append(Diagnostic(

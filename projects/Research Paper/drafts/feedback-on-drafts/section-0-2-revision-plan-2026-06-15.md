@@ -82,7 +82,7 @@ The section is rich but long. The flint example is **kept** (user decision); sav
 - **¶¶ (flint/spear example, L194–198): KEEP IN FULL (user decision, 2026-06-15).** It is §2.1's one vivid, concrete passage; cutting it would leave the section as pure Stiegler exegesis. No cut here. **(~0)** The §2.1 savings come from the other paragraphs and footnotes instead.
 - **¶ (Husserl primary/secondary retention, L206):** keep (needed for tertiary retention) but tighten. **(~−60)**
 - **Footnotes (L213–221):** several are long; consider merging `[^husserl-sedimentation-reactivation]` and `[^stiegler-tr-condition-possibility]`, and trimming. **(~−80)**
-- **Alignment:** add the grammè/tertiary-retention level phrase at L208 (free).
+- **Alignment:** add the grammè/tertiary-retention level phrase at L208 (free). **Also (A1 seed, 2026-06-15):** during the tertiary-retention exposition, name in one clause the **mark** (the inert inscribed trace, return-by-rest) and the **idle span between readings** — the raw material that §3.2's opening will operationalize as "mark vs. live interval" (so §3.2 _names_ rather than introduces it cold). Nearly free; the ideas are already present ("return to the same," "rest of an inert mark"). Coordinated with `section-3-5-revision-plan-2026-06-14.md` §3.2 step 1.
 
 ---
 
@@ -93,7 +93,7 @@ Already compressed once (the L247 "~900w → ~330w" pass). Remaining cuts are in
 - **¶ (the price/inversion, L244):** overlaps the constraint statement at L249–251. Compress. **(~−70)**
 - **¶¶ (two constraints + impasse, L249–251):** the impasse (L251) re-states the two constraints just derived; collapse the restatement. **(~−90)**
 - **¶¶ (epoché resolution, L253–257):** L255 (doubly epokhal redoubling) and L257 (methodological standing) both re-state the as-if; keep the institution once, compress the re-statements. **(~−90)**
-- **¶ (consistency presupposition + §3 hand-off, L259):** overlaps the §3 intro (which the §3–5 plan also trims); tighten to the consistency-question → Simondon hand-off. **(~−50)**
+- **¶ (consistency presupposition + §3 hand-off, L259):** overlaps the §3 intro (which the §3–5 plan also trims); tighten to the consistency-question → Simondon hand-off. **(~−50)** **[Seam locked 2026-06-15 (user draft):** §2.2 close now (a) recalls the **mnemonic genesis** in its two registers (epiphylogenesis / tertiary retention — §2.1's "one operation at two registers"), (b) states its **limit** (consciousness too embedded to delimit a region of memory), (c) hands to the **material genesis** (concretion). The §3 intro answers by the convergence (mnemonic + material geneses → iterability self-operative, concretion mnemonic). **Reconcile the "third genesis" wording to the dyad** ("a genesis of another order") so §2.1 / §2.2 / §3 don't wobble. Also clear the three local `?`-flags in the user's §2.2 draft ("structure of the object itself" / "delimiting move" / "totality" compression). **]**
 - Keep the L276 anti-Hegelian draftnote available for the §4→§5 seam (decision 11c).
 - **ADD the unified root (round-3 R3, ~+30–40 words, offsets part of the cut):** §2.2 is the single site for the après-coup/quasi-transcendental **root** (the analysis is quasi-transcendental and après-coup, so condition and conditioned never collapse), pinning the meaning of "operationalize" (après-coup-modest, per spine). §3 intro / §4 / §4→§5 reference it as corollaries — they do NOT restate it. This is the one place §2.2 _grows_; net §2.2 still ~−260 after the offset.
 

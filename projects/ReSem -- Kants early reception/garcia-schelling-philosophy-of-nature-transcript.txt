@@ -1,0 +1,2381 @@
+Kind: captions
+Language: en
+okay
+so welcome everyone to the living
+seminar and classical german philosophy
+we're very happy today to have luis
+felipe gracia
+we'll be talking about shelling and in a
+slight change to the schedule
+philippe schwab will be giving his
+responses
+after luis's talk
+after philip's response we'll have we'll
+give luis a chance to respond
+to the comments and after that we'll
+move to the
+question and answer um we'll open up
+the floor to questions from the audience
+so if you have a question
+please use the raise hand function
+and if i could ask everybody who is able
+to turn on their cameras
+just so that we all see each other
+if at all possible okay
+so
+kicking off will be luis felipe garcia
+who is
+post doctoral research fellow at the
+alexander von humboldt foundation at the
+ludwig maximilians
+his area of specializations include
+classical german philosophy
+metaphilosophy philosophy of culture
+and philosophy of nature his
+publications include the book
+the 2018 book la philosophy convention
+or the 2018 article knowing creating and
+teaching
+victor's conception of philosophy as
+vincent schaffler
+and his talk today is entitled a
+dynamical concept of matter the kantian
+source of shelling's philosophy of
+nature
+okay luis the floor is yours
+thank you pavel for the kind
+introduction
+thank you karin for the invitation
+it's really an honor and a joy to
+to be here today and to have this
+opportunity of sharing my research
+with you and thank you very much
+philip for stepping in i am really happy
+that you're here
+and so i will share my screen
+and because i prepared
+there you go so
+just to change the position of the
+pictures i will
+talk today about the dynamical concept
+of matter
+and the kantian source of
+shelling's philosophy of nature
+and this is just a small overview of my
+talk i will do a short
+introduction and try to position myself
+in relation to the literature
+on the topic then i will introduce the
+idea of a kantian source
+of shelling's project mostly as regards
+the status of a philosophy of nature
+and what i take to be
+one of the main sources if not the main
+source for
+the motivation of the project and
+then i will engage with the specific
+content
+of the concept of matter and i'll try to
+highlight the similarities and
+differences
+in their approaches to matter and
+from this engagement with the content i
+will extract
+some methodological uh implications
+as regards shelling's method that
+on my account is often too
+quickly identified with the notion of
+intellectual
+intuition um
+so the introduction
+uh is there then a kantian motivation
+uh for the development of shelling's
+philosophy of nature
+i i will argue that yes and that
+there is an essential country motivation
+for the development of the project
+this of course uh does not
+uh agree uh with the usual readings of
+shannon's project
+challenge project is very often and
+traditionally read
+as a sort of philosophical and
+scientific failure
+because his philosophy would be a sort
+of
+romantic revival of dogmatic metaphysics
+or
+what taylor and pippin call
+metaphysics of the world so and
+many commentators of classical german
+philosophy reconstruct
+the whole history of the period without
+majorly engaging
+with shannon's philosophy of nature as
+though it was
+negligible in uh in the period we can
+see that
+in jitter english a
+well-known book from khan to here
+and as we got science uh schalling's
+project is
+also very often uh so
+uh interpret as completely alien
+to the empirical practices of science
+you can see it in hana loud but
+also in other commentators and
+there is of course another reading
+mostly developed in the 80s i would say
+when there was a sort of
+very quick development in the interest
+for the history of science
+and at that time there were some uh
+projects being developed on the
+importance the historical importance of
+shelling's philosophy of nature
+you can see that uh in a in a book from
+1985 nature and subjectivity where you
+have
+many articles on on
+the historical importance of china's
+philosophy of nature very
+interesting book which is the
+proceedings of
+of a congress uh i think held in
+switzerland at the time
+and uh and you have the the book of uh
+hausa kessler that
+is also became also well known in the in
+the field
+where she tried to show that uh sheila's
+philosophy of nature had not
+only historical importance but also
+potentially a contemporary relevance
+to theories of organization of
+self-organization of matter
+but there is also there are also
+philosophical differences of shelling's
+project not only
+uh as regards its uh importance
+for science but as regards its
+importance for philosophy itself
+uh you can see it in the now well-known
+book of uh hamilton grant
+philosophies of nature after shelling
+and uh
+on schwein schweinsteiger book also
+a very nice book on the foundations of
+shelling philosophy
+of shelling's philosophy of nature there
+is
+a third reading because
+if you if you take a look at at the
+first two approaches
+you see that the first group takes uh
+phil charlie's philosophy of nature to
+be a sort of misconception of
+transcendental philosophy
+and the second group will take it to be
+an overcoming of transcendental
+philosophy so both
+books both groups uh tend
+to treat shelling in opposition to
+kant's philosophy
+be it in a positive or in a negative
+sense
+and the third the third group uh try to
+understand uh the development of
+shelling's project
+as addressing legitimate problems
+uh in a canteen context so not a
+misconception or an overcoming but
+really the development of problems that
+were there uh
+in this cantian uh context
+uh you can see it both in relation to
+science
+as uh in johns amitos uh now also a
+well-known book
+and some articles of friedman on
+electromagnetism and
+but also the addressing of legitimate
+problems in the context of philosophy
+not only on the history of science
+you can see it in giovanni a very nice
+article on the development of shelling's
+first text on the philosophy of nature
+in
+in in dialogue with uh khan's
+metaphysical foundations
+but also frederick visa and eka foster
+they defend also a similar approach
+according to which schalling was
+addressing
+legitimate legitimate problems that were
+uh being developed in this
+canteen context so my claim
+is that i will sort of follow this third
+group because
+i see shannon's philosophy of nature as
+really addressing problems
+in a country and context but the novelty
+of my approach what i take to be the
+novelty of my approach
+is that i would like to focus on the
+methodological
+implications of shelling's approach to
+the concept of matter
+more precisely i take and
+i take an essential aspect of shelling's
+method to be
+a consequence of his engagement with
+kant's conception of matter in the
+metaphysical foundations
+and the way in which he will try to
+bring the metaphysical foundations
+close to the critique of pure reason in
+order to address
+the problems that he sees there
+so i i would like to also to highlight
+uh uh as a difference in my approach
+in what i usually see uh in the
+literature
+uh i see in the literature that
+schalling's project
+is usually reconstruct
+retrospectively from the perspective of
+the system of transcendental idealism
+and of the presentation of my system so
+the system of identity
+and then we engage with what shelling
+was
+doing before that so this is what i take
+to be
+the more traditional approaches because
+here is precisely the moment where
+shelling is engaging with fixture in
+this great debate
+uh on the concept of nature and then
+when we recall
+we tried to reconstruct what shelling's
+approach
+was from the perspective of this debate
+and what i proposed to do and i
+hope to show that we can extract major
+gangs from doing it
+is to engage directly with the first
+texts uh shelling wrote in 1797
+8 and 9. so his first three great texts
+on the philosophy of nature
+and then uh try to understand what
+happened
+ah what happens afterwards on the basis
+of this first texts
+so uh now the kantian source
+um this is a quote of
+shelling's uh a series of
+lectures given by shelling in 1831
+called introduction to philosophy that
+was
+published first in the 80s i think
+and there shelling reflects on his own
+project on the philosophy of nature
+and he associates
+it with kant's philosophy in a very
+interesting way
+he says what we have learned
+from kant's critique is simply that
+philosophy
+must intervene deeper into the factual
+if this is the result of the kantian
+critique
+then the transition to natural
+philosophy
+which seeks the true pre-use in nature
+is in fact a very natural and
+understandable consequence
+so this this quote is very surprising if
+we take the traditional approach to
+challenge philosophy of nature because
+not only he presents
+his project as a consequence of khan's
+critique
+he also presents it as a consequence
+of the empirical aspect of khan's
+critique
+so uh we usually take this project to be
+deeply anti-canteen and anti-empirical
+and he presents it uh
+many years later as a consequence
+of kant's critique and of the empirical
+strength
+of this uh critique
+so and what
+what is this empirical strand
+of khans critique and um
+shelling wrote uh
+the obitory and obituary to khan in 1804
+and there he developed he develops a
+little bit further
+his conception or his uh
+interpretation of khan's philosophy and
+i think here we can
+understand a little bit better uh what
+he takes
+this empirical strength of kant's
+philosophy to be
+he says in the obituary
+to his theoretical critique as the
+formal side of philosophy
+he kant added later
+his metaphysical foundations of natural
+science
+as the real side so we have the critique
+as the formal side
+and he added the metaphysical
+foundations as the real side
+but he couldn't after this separation
+bring the principles of both parts
+to a true unity so that his natural
+science could turn into a natural
+philosophy
+so if he brought both together he could
+achieve the he could be brought to the
+standpoint of
+philosophy of nature in 1801
+in the few hours of free thought he was
+still working on a project transition
+from metaphysics to physics
+which had age allowed him to complete it
+would undoubtedly have been of the
+greatest
+interest so i would like to highlight
+to highlight three points here first of
+course this
+very special status of the uh of the
+metaphysical foundations
+so the critique
+is as we have seen what brought
+philosophy closer to the factual
+and if the metaphysical foundations
+present then the real side of this
+philosophy
+it should from this perspective play an
+essential role
+in the accomplishment of its task right
+because it's the real side of it
+second point is that according to
+shelling there is a possible
+development of kant's philosophy in the
+direction
+of a philosophy of nature and this
+development
+would be the synthesis of the principles
+of the formal side
+and of the real side so of the critique
+and the metaphysical foundations and the
+third point is
+shelling's awareness of the opus postum
+uh it is unclear the extent to which
+shelling knew the details uh of of this
+project
+but uh in this in the context of this
+quotation
+it seems to suggest that he had
+some hope that the project
+would go in this direction in the
+direction of the development of a
+philosophy of nature
+or at least in the direction of bringing
+closer
+the critique and the metaphysical
+foundations which
+is from he from his perspective would be
+precisely the development of
+a philosophy of nature
+so uh i would like to focus of course on
+these
+uh two first points uh so
+on the importance of the metaphysical
+foundations and
+on the relation between the metaphysical
+foundations and the critique
+uh from charlene's perspective of course
+so why is the metaphysical foundation so
+important
+from sharing's perspective
+so here i extract this
+schema uh also mostly from uh from
+cutting
+cutting the burst uh book on uh on
+cancer reform of metaphysics
+and uh i i think it is very helpful to
+understand
+what shelling is trying to do
+so uh metaphysics of course was
+subjected to
+khan's critique and uh
+and can't takes this distinction from
+general metaphysics and special
+metaphysics from
+the volvian context of the development
+of his project
+and in the critique he
+treats three aspects of special
+metaphysics in the dialectics
+so uh rational theology uh the idea of
+god
+rational cosmology the idea of the world
+and rational psychology
+of the soul issue precisely that these
+three
+disciplines would have only a regulative
+role in
+uh according to the critique and
+according to his transformation of
+metaphysics what is interesting is
+the role played by rational physics
+because it is not treated
+in the critique it is not there as the
+other disciplines of
+special metaphysics but at the same time
+it is according to the most
+significant one because it is the only
+one that
+could offer us knowledge
+that has a constitutive value that
+is related to objects of possible
+experience
+so rational physics has a very special
+status
+in comparison to the other three
+disciplines
+but even though it has this special
+status it is not treated
+in the critique of be reason
+so um we will see
+that this field is
+explored in the metaphysical foundations
+uh but for now i would like just
+to highlight the point that
+if philosophy is really trying to
+intervene
+deeper into the factual as shelling
+takes
+can't philosophy to be so
+rational physics should play
+an essential role in it because
+it would be this intermediary step
+to bring philosophy closer to
+what is being done in the empirical
+sciences
+so let's
+let's explore a little bit this third
+realm
+uh this is a very long quotation but it
+is only here
+to show that
+did not identify
+these metaphysical foundations
+with rational physics or at least
+it is unclear to what extent
+he took the metaphysical foundations to
+be
+a rational physics in this quote he says
+that
+the book is not the promised
+metaphysics of nature but just an
+application of it
+because it presupposes the empirical
+concept of meta
+it is unclear what can't hear
+means by metaphysics of nature
+is it the whole systematization of his
+theoretical philosophy
+or is it rational physics itself
+it is not completely clear but
+what is clear is that
+from this quotation he takes the
+metaphysical foundations to be
+a concrete application of general
+philosophy
+because he says i wanted to have
+something at hand too which i could
+refer as concrete examples
+so it is really a sort of concrete
+application
+uh be it a concrete application of
+general philosophy of transcendental
+philosophy or an application of rational
+physics depending on how we read
+the notion of metaphysics of nature
+but it also intends to play a grounding
+role
+in relation to science so it is really
+in this middle field between
+transcendental philosophy and science
+it is applying philosophy and at the
+same time
+it has this ambition of grounding
+science or at least grounding as he was
+saying the metaphysical foundations the
+application of mathematics to science
+and so on
+so it is in this middle ground
+and this is this
+special domain is the domain that i
+would like to isolate because i think
+it is the same domain in which shelling
+will develop his own project
+so in the ideas for a philosophy of
+nature
+shelling will present his project
+precisely in those terms
+he will first say that his ideas
+is an application of philosophy so he
+will say that
+applied theoretical philosophy is
+what he calls philosophy of nature
+so um of course we could always
+ask ourselves is this pure theoretical
+philosophy
+identical to done to transcendental
+philosophy and i would claim that
+yes because he defines it as an
+investigation of the reality of our
+knowledge in general which is pretty
+close to what
+uh fishtail was doing at the time but
+also to what can't
+very often does in his definition
+definitions of this world even though
+the word is very
+rich and in relation to
+science shelling presents his project uh
+the both quotations here are extracted
+from the preface
+uh as uh an interpretation
+of nature it is very interesting the
+whole quotation i read it because
+it could help us better understand what
+he's doing
+he says it is true that chemistry
+teaches
+us to read the elements physics
+teaches us to read the syllabus
+and mathematics to read nature but one
+must not forget
+that philosophy is entitled to interpret
+what is read so
+we have something that we can read
+thanks to science
+thanks to chemistry physics and so on
+and in mathematics
+and once we read it then
+we can interpret it so we have
+first we have to begin by reading it
+and then we can try to extract an
+interpretation
+and this is precisely shannon's
+procedure in the book
+because in his ideas his ideas for
+philosophy of nature is divided into two
+books
+and the first book is an engagement with
+the science of the time
+mostly with chemistry electricity and
+magnetism
+and the second book is the one where he
+tries to give his interpretation
+of what he has read through the first
+book
+of what science was reading at the time
+according to
+him so of course we can always ask
+if this notion of interpreting
+the science of the time is similar to
+what kant was trying to do
+as grounding a certain aspect
+of science but i take it to be very
+similar because it is what shelling will
+do in the second book
+really try to ground uh or at least
+legitimate some procedures
+and try to show that his approach would
+better explain
+uh a lot of uh these uh problems
+so uh this was just to show
+a sort of um structural similarity
+and now i want to focus on more
+specifically on the content on the
+concept of meta
+as as we all know can't present his
+metaphysical foundations the aim of the
+book as
+to grasp the principles of construction
+of the concepts that
+belong to the possibility of matter and
+his method is a sort of analysis
+a dissection of the concept of matter in
+general
+and this is precisely what we see in the
+book that is divided
+in four chapters according to his table
+of
+categories shelling as well
+he is not as clear as
+in relation to the
+the aim of the book but
+he presents the notion of matter as the
+most fundamental one
+to understanding uh the building of
+nature or what he calls the building of
+nature
+he says the raw matter which is meta
+insofar as it is only considered as the
+feeling of space
+is the only solid ground is the is only
+the solid ground and soil
+from which the building of nature is
+first erected
+and uh and we
+will see in his book that the
+results of the engagement with the
+science of the time
+is the elaboration of a dynamical theory
+of matter
+in the second book so mata plays a
+central role
+in the whole structure of the book
+because
+he tries to understand the challenges
+and answer
+he tries to answer to those challenges
+by developing a certain conception of
+matter
+so if we take the structure of both
+books you will see that there
+are some differences shelling will
+start from the engagement with the
+sciences then he will develop
+his theory of matter and then he will
+apply
+this new theory about his theory of
+matter
+to a special domain of science
+and here in the ideas is chemistry so if
+you take the structure of the book
+you see that the three last chapters are
+the development
+of a philosophy of chemistry so he
+starts from the science develops a
+theory
+and then try to apply the theory to the
+science
+uh if we if we take the structure of
+khan's book it is
+of course very different because uh
+is
+mostly uh concerned with the possibility
+of applying
+uh mathematics uh to the doctrine of
+bodies
+so uh it is a more straightforward uh
+argument i try to show that there are
+some
+concepts that enable us to
+do this application that is essential to
+understand
+what science is and to ground science as
+such
+so
+just a as an overview of what we saw so
+there are structural similarities as
+regards the
+systematic position as regards also
+in the whole system of philosophy as
+regards also the role they were
+they are supposed to play because they
+are an application
+and grounding an application of
+philosophy and grounding or interpreting
+of science
+and there is also of course the
+similarity as regards the central
+concept so the central concept of the
+investigation is the concept of matter
+and now we go to the central point
+the concept of matter both
+uh philosophers will present uh
+matter as something to be dynamically
+explained and what does it mean matter
+is taken to be the product
+of the falsies of attraction and
+repulsion
+but there is a a subtle difference
+that perhaps is uh that will be very
+significant
+afterwards kant
+develops a dynamical approach to matter
+because of course matter is given
+or assumed as an empirical concept
+and he proposes that his dynamical
+approach
+would be better suited to explain the
+different determinations
+of matter and particularly the
+determination by which it fills
+space shelling will present
+uh his approach as a dynamical concept
+of meta so as
+the better suited approach to explain
+what matter is
+not the determinations of matter but the
+very nature of matter
+and where matter here
+is understood as precisely this
+feeling of space so feeling of space is
+not
+a further determination of matter but it
+is
+what matter is uh according to
+uh sharing so what are
+then uh the the similarities so
+uh the most uh evident similarity
+is of course the fact that both of them
+uh
+take uh this dynamical approach
+to be the better suited
+or best better than the mechanical
+approach
+in order to respond to some challenges
+so both of them will take the dynamical
+in opposition to the mechanical
+uh we already saw that the dynamico is
+this approach that takes matter as a
+sort of product of forces of attraction
+and repulsion
+whereas the mechanical one is the one
+that would will take matter as the
+product of
+atoms and empty spaces
+so from khan's perspective
+according to khan's approach the problem
+of mechanics
+is its incapacity of explaining the
+uh of explaining density of matter
+without postulating the notion of
+absolute void
+so this is according to kant the great
+problem of
+mechanics they cannot explain the
+difference in dens the differences
+in density of matter because they assume
+matter to be composed from particles
+that are completely full
+and uh in order to explain how these
+particles that are
+entirely full can generate
+bodies that have uh the have differences
+of density you have to show that these
+bodies are composed from empty spaces
+and can't we say that of
+that this notion of absolute void is not
+something that we can
+ever experience
+through experiments so we we can never
+really
+uh empirically prove it
+and so he takes it to be uh a sort of
+qualities of culture we persuade
+that in order to explain something that
+we cannot
+and then he offers his explanation which
+he takes to be better because it does
+not
+have to postulate this notion and this
+is precisely the dynamical explanation
+so we'll have the differences of density
+because of the differences of intensity
+of the force
+of repulsion
+so and when he presents the dynamics is
+really interesting because immediately
+afterwards
+he says that all natural philosophy
+should be
+a reduction of the apparently different
+forces to the most basic ones
+and this this quotation is very
+interesting because this is precisely
+what
+shelling does in the first book of his
+ideas he
+engages with multiple forces in multiple
+fields
+and tries to show that all those forces
+are reducible to the most basic ones
+the forces of attraction and repulsion
+and then when he brings
+all those multiple phenomena back to
+these original forces then he elaborates
+his
+theory of matter which is a further step
+that
+kant probably will not uh subscribe to
+but from charlie's perspective the
+problem of mechanics is not
+the notion of an absolute it it is also
+the notion of absolute void
+but it is interesting that when he
+develops
+his argument he will mostly focus
+on the notion of absolute fool on the
+notion of
+impenetrable atoms and
+he does this in his discussion of the
+mechanical physics of lussage
+and he will
+base his argument on the problem of the
+divisibility of space
+and he will say we cannot assume
+that a particle is indivisible because
+the notion of
+divisibility or indivisibility is
+a possibility or impossibility related
+to
+physical experience but not a logical
+impossibility it is always possible that
+we could eventually divide it
+so the superiority of the dynamics is
+explained
+because because we can explain
+density without using this postulate
+and he focused on the postulate of the
+absolute full
+more than on the possibility of the
+absolute void
+so a further point and uh here is
+uh is quick but is also important to
+what happened after what happens
+afterwards
+both philosophers will also present
+dynamics as better suited to explain the
+transmission of movement
+uh can't we will really
+quickly mention this argument at the
+beginning of the mechanics
+of the chapter on the mechanics he will
+say that the mechanical transmission of
+movement through shock uh presupposes
+uh the forces of attraction and
+reversion it presupposes the dynamics so
+we cannot
+explain it without the dynamics
+but shelling will focus
+on the notion of force in general in
+order to explain why they cannot
+uh the mechanical approach cannot
+explain the transmission of movement
+and he will say that the mechanical
+model since it reduces
+everything to impenetrable atoms and
+void
+it can only explain force
+and movement through a hypostatization
+of it as a material entity
+and he will take lussage as a
+paradigmatic example of it
+because lessage will postulate the
+notion of gravitational
+corpuscles you say this is precisely
+what
+the mechanical approach cannot explain
+they cannot explain
+forces because the whole structure of
+nature
+is those point those absolute full
+those particles and void so if they have
+to explain
+explain force they have to reduce it to
+some sort of material entity
+so this uh was
+really just the similarities and now i
+want to bring
+us to the differences uh we we have
+already seen in the similarities that
+there are
+some nuances there and these nuances
+will become
+a lot more clear now when we see the
+differences between them
+so we saw that shelling's argument uh
+arguments are focused on the problem of
+he posted hypostatizing material
+entities
+uh as sub substrates uh explain the
+feeling of space
+such as atoms or as sub substrates of
+forces
+such as gravity now
+what about the relation between matter
+and force in general
+not only matter and gravity but matter
+and force
+is matter a substrate of force
+and there is a certain tension in
+or at least
+i take shelling to see their attention
+because matter is presupposed of course
+as an empirical concept at the beginning
+but then the explanation of the feeling
+of space is given by the analysis
+of the concept now
+are these forces an empirical
+determination of
+matter or are they essential ones
+or maybe even the essential one
+does it make sense to say that matter
+is the substrate of that
+by of that which will fill space
+or is matter precisely the
+feeling of space
+should these forces be an expression of
+what
+matter is or should they be a
+determination of matter
+and here we are coming to uh to
+attention
+or to a difference between both
+approaches
+shelling's response to what i
+take here to be attention at least from
+his perspective
+is to use uh the paralogisms and this is
+a very
+uh interesting uh argument he will say
+just as the eye is not the substrate of
+spontaneity because spontaneity is the i
+the same should hold for matter matter
+should not be taken to be the substrate
+of these forces but these forces
+are matter from this perspective
+so there is no thing that is the
+substrate
+of say spontaneity or
+of the fundamental forces but
+this is spontaneity and the fundamental
+forces
+are precisely what this is namely the
+eye
+or metal so he uses the paralogisms to
+make his point
+uh of course we can we can dispute
+the validity of the argument but what i
+really want to
+understand here is what he does with it
+uh so the direction that he will develop
+it
+so uh schelling then develops a sort of
+philosophical sketch based on this uh on
+this argument
+he will say that uh
+the forces of attraction and repulsion
+should
+be grounded on the very structure of
+intuition
+and he will develop he will develop a
+theory of intuition
+that i take to be extracted
+uh mostly from fistu
+as a synthesis between
+uh expansion and contraction a synthesis
+between activity and passivity
+and it is only a sketch but he tries to
+show that this is structure would be the
+source
+of the structure of matter as attraction
+and repulsion
+and then he will try to reduce
+this last source that he calls
+x just as kant has done in the critique
+two forces and he will say we can even
+uh as so we can even see
+that these objects are nothing but
+products of forces
+so that the fantasy of thinking of
+things in themselves
+as alleged causes of our representations
+disappear so he tries really to dissolve
+the materiality of things
+into forces and in a certain sense he is
+really trying to
+de-substantialize the material world
+and um of course from an accounting
+perspective
+we we probably will not accept
+all the steps of the argument but it
+points out
+on my account to an aspect of kant's
+philosophy
+that is deeply important to
+the development of classical german
+philosophy afterwards
+which is a new conception of object
+a new conception of objectivity which
+object is really taken to be the result
+of constructing forces of the operation
+of constructing forces
+be these constructing forces the forces
+of the understanding
+or be these constructing forces the
+forces
+that uh of mata or the forces uh
+expressing matter as uh shelling takes
+them to be
+so uh the second uh difference comes
+precisely from this point
+of the relation between uh forces and
+their
+objective uh expression which is
+uh if you uh we see that kant stacks the
+metaphysical foundations
+he associates the notion of matter with
+motion
+and it is a very uh also newtonian
+approach and he tries to come
+up with a conception of matter better
+suited
+to explain the different the different
+interactions of
+motion shelling is
+also engaging with us with
+a kind of change which is
+not motion but is what i will call here
+becoming
+and he will associate
+uh i i don't have the quotation here but
+he i
+uh we can talk about it afterwards but
+he will define chemistry
+as the science that observes matter in
+its becoming
+and this is also the reason why
+chemistry is so important to him because
+he's trying to
+understand to elaborate a conception of
+matter
+that could explain the processes of
+dissolution
+and emergence and these processes
+according to him
+are the processes being studied by
+chemistry
+so an overview the dynamical approach
+we can see that there are some
+similarities because both of them
+take this approach to be superior to the
+mechanical one
+and to better explain the density of
+matter and even the transmission of
+movement
+but there are some differences as
+regards the conception of matter itself
+can takes it to be a determination and
+shelling
+takes his theory to be addressing meta
+as such
+and of course the uh
+they in they are exploring a field
+that according to kant would be the
+field of a concept empirically given
+while for shelling he is bringing this
+field
+always closer to the critique always
+closer to
+the structure of objectivity in general
+and of course as i mentioned before so
+one is trying to explain motion and the
+other trying to explain the
+uh becoming and now the
+methodological uh implications um
+so i i i hope
+to show uh to have sean
+and and perhaps to show
+by doing further research that uh
+shelling's method is a lot more than
+intellectual intuition
+so um in the general deduction of the
+categories of physics in 1800
+shelling says the dynamics in physics
+is exactly the same as the
+transcendental in philosophy
+and explaining something dynamically
+in physics means precisely
+the same as explaining something
+transcendentally in philosophy of course
+the quotation is very elliptic
+but what i take it to mean
+is that transcendental philosophy
+in front shelling's perspective
+de-substantializes objective reality
+and what he takes his
+dynamics to be doing is precisely the
+same
+to de-substantialize the material world
+in order to show that this world is
+fundamentally
+a structure of constructing forces
+so i see this process of
+desubstantialization
+to be always further
+investigated in shelling's first
+three works on the philosophy of nature
+so you can see it in the ideas
+where he will take precisely objective
+reality to be the expression of these
+forces
+in the world so he will associate these
+two forces to the notion of polarity and
+try to show
+that polarity is the very structure
+of the whole world and uh he will
+famously
+associate the notion of polarity even to
+the uh to do also
+and in 1799 he will try
+to investigate the different
+levels of the tension between these
+forces
+and organize it in a sequence of stages
+to which the table of categories will
+offer a a map or
+a guide and in the general deduction
+afterwards it will be very clear how
+he tries to use the table of categories
+to organize
+these stages even though the text is
+mostly focused on the qualities of
+on the categories of quality and
+quantity
+so in these three works there is no
+mention to intellectual intuition
+at all um
+[Music]
+and now we go to this is really uh
+just uh to conclude a very sketchy
+proposal of a possible reading
+of what shelling will then afterwards
+develop as
+the notion of intellectual intuition so
+intellectual
+intuition is a really commonly uh
+associated and correctly associated
+to this notion of the immediately
+positing of the object
+and the uh the best uh example
+is the way in which uh fister will use
+the notion of intellectual intuition to
+say
+so uh when i have
+this consciousness of myself being
+this consciousness posits the object
+by its very activity of being conscious
+so it is the spontaneity the very
+activity
+positives the concept the object uh
+but of course it is a very different
+conception of object here
+uh but the point is that the
+i m is a notion of being very different
+from the it is uh so the
+m and is are very different uh and this
+is uh also what uh echo foster in his
+book on the uh 25 years of philosophy
+takes
+uh fishtails uh great intuition to be to
+use also a very
+famous expression um so
+but we will also present
+another aspect of intellectual intuition
+that i think to be highly
+interesting and maybe also relevant
+in this context in his uh zoning
+laboratory
+will i think 1801 the text
+he will associate the notion of
+intellectual intuition to the capacity
+we have
+to apprehend an activity
+and more precisely to apprehend
+an activity of construction and there uh
+he
+works of course uh with mathematics and
+he says the way by which i can
+grasp my own activity of tracing a line
+or this movement by which i trace the
+line i can only grasp it
+through intellectual intuition and he
+tries to show that there is a connection
+between intellectual intuition and the
+grasping
+of any spontaneous activity so not only
+depositing of the
+of the object but also the idea that i'm
+grasping an activity
+and i take shelling to be
+going in a probably similar direction
+when he uses the notion of intellectual
+intuition
+afterwards in the context of his
+philosophy of nature
+so not only depositing of the object but
+really this idea that i am
+grasping a force i am grasping a
+constructing
+activity so um
+it in the literature you uh sometimes
+it is sad that shelling misunderstood
+is this distinction between this i am
+and
+it is but i
+take shelling to be exploring not the
+notion of
+being as is but the notion of being as
+becoming
+and when we understand being as becoming
+uh from this perspective we would need a
+different
+kind of epistemic
+activity or epistemic notion to explain
+the way in which we grasp it
+uh but it is really just sketchy uh but
+i think it connects to what we were
+doing before
+and also to the idea that schalling will
+not use the notion of intellectual
+intuition until then but then afterwards
+he will
+but of course it is also connected to
+the system of identity and so on but we
+can discuss it
+afterwards and just to conclude
+what i did not claim here is that
+challenge project is essentially canton
+and if i gave this impression
+uh i would like to
+uh highly uh
+highlight the fact that it is not the
+case
+what i did claim however is that
+kant is a central source for the genesis
+of shelling's project
+and i will even say that it is such an
+essential
+source that we cannot properly
+understand what shelling is doing
+if we do not engage with this
+source uh second
+i also hope to have shown
+that shelling himself saw his project
+as a further development of some of
+these features of khan's philosophy of
+course
+not only as a further development but
+as also a further development uh
+being situated of course in this
+specific context
+and finally and now we can return to
+some of the quotations i used before
+precisely this quotation on
+uh on the possible synthesis of the
+principles of the metaphysical
+foundations and the critique
+because challenge says if kant had done
+it
+then maybe he would have uh
+achieved or he would have come to this
+uh
+standpoint of natural philosophy so what
+what is this synthesis from the shelling
+perspective
+and here is oh also only a proposal
+i take it to be the synthesis between
+the dynamical approach to matter
+and the desubstantialization of
+objective reality
+which is on my account
+what he takes from the critique of pure
+reason
+in the context of his philosophy of
+nature
+so thank you very much
+okay many thanks for that luis so now
+we'll hear from
+are you seeing my screen uh
+the share screen is off now oh okay good
+thanks so we'll now hear from philip
+schwab so
+philip is assistant professor in
+philosophy after albert ludwig's
+university
+freiburg he's interested in classical
+german philosophy
+from kant to hegel as well as european
+philosophy from the 19th and 20th
+centuries um his among his many
+publications inc i'll just mention a
+couple the article from
+2015 non-ground and the metaphysics of
+evil from heidegger's first shelling
+seminar
+to their idola's last reading of
+shelling and
+the book the 2012 book de ruchtos de
+okay philip the floor is yours yes thank
+you very much
+for the kind introduction and uh thank
+you very much luis for this
+rich and illuminating paper so there's a
+lot to discuss about this
+and i will just touch on some some brief
+issues so
+um let me say right away that i
+basically fully agree with a lot of what
+you're saying and i really like it and i
+think it's really also important work to
+do
+so i think also it's very unfortunate
+that shelling has long been labeled as a
+romantic philosopher of life and so
+forth
+and i think you're very you're doing
+very important work in highlighting what
+the background is of what shannon's
+really doing
+so first i agree with that spending
+follows up on kanji and that he locates
+his first
+ideas of a philosophy of nature within a
+conscient framework
+and also very much like your focus on
+dynamics as the the link
+between what sharing is doing and how it
+relates back to content so forth
+and i also think it's important that you
+highlight that shelling has this
+bottom-up approach
+that he actually starts also from his
+studies in leipzig
+with studying um the sciences and that's
+where he gets his
+start from so it's a bottom-up approach
+starting with empirical issues and
+debates in the science
+and i agree with a lot of other things
+um maybe one
+thing also in the overall picture is
+that chetting's philosophy of nature is
+a decisive step
+in the development from kant to hegel
+and something that we can't miss if we
+missed that we miss hegel for instance
+also it shall include the philosophy
+anyway and also i think it's important
+to read shelling's philosophy of nature
+as you suggest
+in starting from the early texts and not
+later on so forth
+so i agree with all of this and still
+there's things to discuss
+of course and um as i said i will limit
+myself
+and i will limit myself to sort of the
+basic shelling question involved in your
+project
+and that is the puzzling uh and somewhat
+disturbing question what shelling's
+philosophy of nature actually
+is in relation to hunt so i totally get
+your point that you're saying it's a
+is an important source for shelling
+but the schilling project is not
+entirely tantamount
+and my question or comments just
+referred to
+the question um to which extent
+do we already in this first draft of
+shellings
+see aspects that point beyond the
+kantian project
+and you pointed to some differences but
+my question refers or my comments would
+refer more to
+the the big picture the overall
+systematic framework that chatting
+starts with
+and i'll just um share my screen for a
+second
+with the quotation you had in the draft
+you sent me but which um
+i think you you didn't have that on the
+slide so maybe it's helpful to put that
+up where is it
+this one right here
+so this is the german and i'll put the
+english
+in the chat if i may just for a second
+because i think here we can we have a
+starting point to discuss on um
+how close shelling is to and how
+close he's not
+i'm not happening to open so here it is
+so this is the english version i'll just
+read the english version and the german
+is on the screen
+so nature should be visible spirit and
+that's the end of the introduction to
+the idea the final two
+or three paragraphs nature should be
+visible spirit and spirit invisible
+nature
+here is then the absolute identity of
+spirit in
+us and nature outside us the final goal
+of our further research is already the
+very first draft
+therefore this idea of nature that is to
+say the idea of nature
+according to which it is uh identical
+with spirit
+but this essay shillington writes does
+not begin from above with the
+establishment of principles
+but from below with experimental
+findings and the testing of previous
+systems
+only when i have reached the goal which
+i have set myself
+that is understand the principles will
+it be permissible for me to retrace in
+reverse order the course which has been
+run so i'm not leaving out some some of
+the passages here
+so the idea is um and i'll
+stop this screen sharing here um
+shelling does have the idea of reverse
+order and a top-down
+approach already in the very first
+drafts so he's trying to
+in a way find the principles and then he
+will
+try to deduce from these principles um
+what is empirical
+and i'm i don't know if this reference
+to the first principles
+and the identity of spirit and nature
+and so forth if this isn't already
+from the outset going beyond the kantian
+project in a certain way or pointing
+beyond the kantian project
+so that we could say that shening is in
+a very ambivalent stance
+starting from khand and following up on
+kant but then
+immediately and from the start going
+beyond the content project in a certain
+sense
+so i'll try to summarize this in two or
+maybe three brief questions
+so the first is um what you being
+perfectly right
+i think said about the starting point um
+is this also true for shelling's
+following texts or is it only in a way a
+starting point that he starts from a
+kantian
+um project but then moves elsewhere and
+the more systematic question would be is
+shelling's idea of a higher unity that
+he has right from the start compatible
+with the approach that he presents in
+the first pages
+with this content framework as you
+beautifully showed and i think this
+sort of big picture question of what
+shenning's philosophy of nature is
+is in a way also present in what you did
+in more detail about matter and
+intellectual intuition and so forth
+because what channing is trying to find
+as opposed to kant is
+the very basic principles and he tries
+to do that in following up on attraction
+and repulsion and then he finds
+expansion and contraction and these are
+principles i would say
+more along the early schellingen
+transcendental philosophy and fiction
+line
+than along the kantian line the way that
+chelling introduces them
+so these are just some questions just to
+check back on your
+super interesting project i think
+everything you say sound but the
+question is
+how far does it does it carry us with
+shelling so i'd just be interested to
+hear what you think about that
+so thank you thank you phillip for these
+very kind comments and
+uh and great questions um
+so first of all i
+think that
+shelling is will
+achieve a point that will go beyond kant
+and uh and i agree with you so he
+is trying to develop this
+approach button up and
+he will come to a point where the
+identity will come into question
+and on my account this point is
+precisely this discussion
+on the structure of matter being
+grounded on the structure of intuition
+and i also agree with you that when
+he discusses the structure of intuition
+he is drawing mostly on fishta
+this notion of intuition as uh
+expansion and contraction as a synthesis
+of activity and passivity and so on
+but he is
+coming to this point through
+a material path and
+uh and my attempt was
+really to try to understand
+how this question of identity
+can be taken to be
+a consequence of what he's doing
+and so that we can also understand
+why the question is even from a kantian
+standpoint
+could be a legitimate question unless
+we do not accept some of these
+steps that he's making but then we can
+of course discuss
+uh these specific steps
+but uh so i agree with you he
+is already
+opening a field that will go beyond kant
+but he is opening this field through
+a continent path and
+uh and then and then it comes to to
+the difficult question uh
+whether he the later texts
+will also do something
+similar or at least if they will be
+compatible with
+this first text
+i think that mostly
+the first outline and an introduction to
+the first outline
+will really introduce uh
+this notion of nature as subject
+which is very new uh mostly the
+introduction to the first outline where
+it is very explicit and but
+my project in the long run
+is to try to understand in which way
+this notion of nature is subject is the
+response
+to a problem and not only something that
+he postulated
+like that so my point is really to
+understand what is this path that will
+bring
+shelling to formulate a notion that will
+try to respond to a challenge and i'm
+trying to understand the challenge
+uh because when we understand the
+challenge
+on my account we will also understand a
+lot better the answer
+because if we take nature a subject just
+as a formula
+from the starch it sounds
+very mystical it sounds very
+counterintuitive from our perspective
+nowadays
+but if we understand what
+kind of problems he was dealing with and
+what what kind of answer is that in
+relation to these problems
+maybe we will also better understand his
+project and better understand the answer
+um so
+yeah i don't know if i if i answer to
+all of your questions
+if not please please tell me no
+perfectly um i
+fully agree with that and that's why i
+stress so much that i think it's
+important to
+show that route leading from kant to
+where shelling is going
+still i mean one perspective one could
+um include and this is also something
+that people say in the literature is
+that
+shetting sees these problems in
+contemporary natural sciences
+and then the way he presents the
+solution is well we in transcendental
+philosophy have these ideas of original
+forces and productivity and with these
+ideas of original forces and
+productivity we can solve contemporary
+problems so i would be a bit hesitant to
+overdo this to put it shortly to say
+from the problem that shelling sees he
+all of a sudden develops origin the idea
+of original forces in nature of
+subjectivity
+of course that relates to um to the
+discussions um in in this period between
+finished and shelling and so forth
+i didn't take you to be doing that just
+to say which
+where i'd say that would be a bit too
+much but i don't think you're
+any direction at all so yeah thank you
+yeah i totally agree with you yeah yeah
+okay i think it's a good time to open up
+the floor to question so if you have any
+questions on
+anything that's just go up in this
+exchange or anything else in the talk
+please use the raise hand function and
+i'll call on you in the order that the
+raised hand appears on my list
+so we have first question from megan
+sudot meghan sudan
+hi uh thank you uh great paper great
+questions
+uh and actually my questions have been
+covered by
+philip schwab's uh presentation but
+i just wanted a historical note that i
+want to re-emphasize
+was that you know the notion of
+transcendental philosophy itself is
+so uh amorphous that it can come from
+many different sources and i was just
+actually reminded of
+manfred bound's sort of location of
+the early shelling coming from a lot of
+his plato reading
+and how he you know how that informs his
+uh
+take on transcendental philosophy so it
+feels like
+it's very hard to sort of underlining
+philip schwab's questions too it's very
+hard to sort of
+find a source while it is obvious that
+he's
+working through the metaphysical
+foundation natural science
+um my other quest so that was just a
+kind of a worry that i want to
+underline my question other question of
+confusion was about
+the claims that you're making about um
+how shelling gets
+right he's not sort of just doing the
+echo faster kind of intellectual
+intuition reading
+but uh how is he using the notion of
+intuition
+especially that he said uh that is
+taking it from victims the synthesis of
+activity and passivity and
+um you know and grounding the
+theory of matter on the structure of
+intuition and that i found a little
+confusing to follow that what is he
+doing what is the notion
+that he is taking and how is he not
+taking the other part of the notion you
+know so
+that's really my question
+very good uh thank you thank you for
+your question
+um so as regards the metaphysical
+foundations i think that
+it is shelling directly engages with the
+text
+of the metaphysical foundations in the
+ideas for a philosophy of nature
+if you take the structure of the book
+you see that these two books the first
+book is the engagement of the science
+the second book of philosophy
+uh on the philosophical responses to
+that
+and on the second book you see that uh
+the
+heart of the book uh chapters two
+uh passaging chapter three chapter four
+five uh are a direct engagement with
+kant's theory of meta
+and and he comments on it and he tries
+to
+show to what extent his approach agrees
+with kant and to what extent
+it does not agree and
+[Music]
+plato in this work on the ideas
+is a philosopher that is
+not being mentioned so often
+so if you take the text you see that in
+the introduction he will mention
+uh leibniz live in newton and
+then he will mention
+khan of course and on the second book
+kant
+is overall really overall in the second
+book
+and you don't see a lot of plato in
+there
+it does not mean that he is not
+eventually using some
+of his platonic inspirations from his
+youth studies
+but it doesn't come to the surface of
+the text
+in the same way as his engagement with
+kant
+his engagement with is very clear
+throughout the text so that that would
+be the
+the first question and what i tried to
+do was to
+show to make sense of it really to to
+try to understand why is he engaging
+with khan so much
+and why specifically with the
+metaphysical foundations
+and the second point as regards
+intuition i agree with you
+that is obscure what he's doing there
+it is sketchy he is trying to
+understand uh how can i
+conceive this relation between matter
+and mind when i conceive
+matter as any priory concept because
+uh the whole discussion with kant in the
+end
+will be the status of matter because
+kant takes it to be
+an empirical concept and shelling will
+try to
+show that the forces of attraction and
+repulsion
+must be a priori conceived and
+if these forces are the explanation of
+what matter
+is then matter should be brought closer
+to the domain of the a priori and
+if meta is there then from a
+transcendental standpoint
+i have to show how they are related
+to spontaneity and what shelling is
+trying to do
+there is really try to understand this
+relation between activity and passivity
+as a possible ground to the forces of
+attraction and repulsion
+so i'm not saying that uh his responses
+are clear but i'm saying that we can
+understand
+why it is a problem for him because
+when we take mata to be something closer
+to the a priori
+then we have to relate it to spontaneity
+in somehow and
+and that that that that's what he's
+trying to develop there
+and i agree with you that further
+developments of
+this direction will eventually bring us
+to the notion of
+intellectual intuition but intellectual
+intuition is
+not what is fundamental in this method
+not until 1799. it is mostly the
+conflict
+of forces and the organization of this
+conflict
+in different stages of unfoldment of
+development so
+okay next up is stephen howard
+hey louis hi steve thanks very much for
+this very interesting talk
+um i yeah i found it extremely
+interesting i
+i would i found myself differing from
+you a little bit um in certain
+of your interpretations of metaphysical
+foundations but where i was
+um my reading of kant would have been
+closer to what you were saying about
+shelling
+so this this could be interesting and um
+i think one major point is that you
+presented shelling is
+de-substantializing the material world
+and kind of reducing it to
+the fundamental forces and i would
+ask you whether cans couldn't be seen to
+be doing the same thing
+because um i mean he talks about
+materials substance
+in the dynamics chapter but i would
+interpret this along the lines of the
+this passage in the amphibole where kan
+says we can know nothing of material
+substance
+other than the force of attraction and
+repulsion through which we know it in
+space
+um so yes if
+if uh if subs if um
+yes if i as i would read it
+the dynamics chapter the main text the
+dynamics chapter setting aside the
+general remark
+um would be showing that
+matter filled space and and therefore
+there are determinate bodies according
+due to
+the fundamental forces of direction
+proportion um it sounds to me that
+kant is already closer to the position
+that you're saying shelling takes
+and so i think one question was whether
+you would possibly agree with that
+and the other um you've covered a little
+bit in your last reply but
+it seems to me that the major difference
+between canton shelling
+is this idea that attraction repulsion
+are grounded on the structure of
+intuition
+and you just said in your reply to
+megan's that this is something that
+shelling only kind of briefly sketches
+but i'd like to hear more about that
+and whether this is fleshed out more
+fully by shelling
+later on because this does seem to be an
+important difference
+yeah yeah thank you steve
+i i agree with you to a certain extent
+i think that the this substantialization
+of
+objectivity is something that kant does
+and uh and i see shelling
+uh taking to be doing that
+um but what
+a difference uh what we where i see a
+difference
+is that on his commentary on khan
+uh on of theory of of matter in the
+ideas
+shelling will say that kant takes the
+concept of matter as something given
+and then he analyzes the concept and
+shelling says
+from my perspective given that matter is
+essentially the feeling of space
+what i have to do here is to
+construct the concept of matter
+by doing a synthesis and he will say
+that explicitly he would say
+kant's procedure is analytical and what
+i have to do here is the synthesis
+i have to synthetically construct the
+concept of matter
+and so the question would be is this
+synthetical construction of a concept of
+matter
+something that is compatible with kant's
+philosophy
+that would be a very difficult question
+to answer
+but if you say yes then
+shelling is doing something compatible
+compatible with kant if you say
+no then no uh because it is it is really
+what he is trying to do to construct the
+concept
+uh and so to the second point
+uh as uh regards intuition
+uh and here i think we we have uh
+a prolongation extension of
+of the previous point because if
+meta is to be synthetic synthetically
+constructed
+then from a transcendental standpoint i
+have to trace it back
+to the spirit or to the human mind
+uh to a certain extent so
+how do i do that how do i show that
+matter is the result of a synthesis a
+priori
+and so what shelling is developing there
+as a theory of intuition is an attempt
+to
+address this problem so
+if i say that mata is the synthesis a
+priori so now i have to show it
+and how do i do that and then he tries
+to develop
+his theory i see that there
+is a or perhaps not not so subtle
+uh difference afterwards when
+he will just say okay i don't have to
+trace it completely back
+to spontaneity or at least not to human
+spontaneity
+but i can only trace back to spontaneity
+as such
+and this is spontaneity is nature or is
+in nature
+and this this will be of course the
+tension so
+it is not the spontaneous spontaneity of
+the eye but it is
+a certain spontaneity that nature itself
+is uh so yeah
+so that's why he will talk about
+self-construction he will not talk about
+the construction of mata in the
+deduction he will say it's not a
+construction of matter but
+the way in which meta constructs itself
+so now he's going in in a direction that
+will not be compatible with kant anymore
+but
+well in fact i had more or less the same
+question as
+steve um but i i will perhaps
+elaborate a little bit on it and ask
+another question
+[Music]
+the connection between subjectivity and
+objectivity of matter
+perhaps could also be found in the
+metaphysical foundations
+if if we pay attention to the
+fundamental determination
+of matter as the movable and the
+explanation that kant gives for this is
+that
+the fundamental determination has to be
+movement because
+only in this way can it affect our
+senses
+and um it's so in
+in at the highest point so to say of
+um what one could call
+the analysis of the concept of matter
+you have a starting point where
+objectivity
+of matter and subjectivity of the the
+sensing subject
+are connected um and
+that's perhaps the first point and then
+a second point is
+a little bit going back to steve's
+question
+um when you reply to steve you said well
+if
+metaphysical foundations is an
+analytic enterprise then it's not
+compatible
+but i don't see how it could be analytic
+well i mean this this would mean that
+the determinations of matter or
+part of the concept of matter
+in in a way that um is self-evident for
+everybody
+whereas if i think if if we develop the
+concept of matter
+by using the categories we add
+so to say synthetically determinations
+so thanks a lot for i also found your
+talk very
+interesting thank you honey
+uh that's uh that's also a great
+question so uh
+my point is that
+not that if the metaphysical foundation
+is is analytical then it is incompatible
+but uh my point is
+if from a kantian perspective
+a synthesis a priori grounding the
+notion of
+matter is something that we cannot
+do then what shelling is doing
+is not something that from a country in
+perspective we
+would accept but if we say yes
+that we can do a synthesis a primary
+grounding and explaining matter
+then yes uh so it it regards the
+synthesis
+my point uh if we do an analysis or not
+it
+it's the same but the point is can we do
+a synthesis
+uh and this is what shelling is
+saying and he is also uh
+on my account cautious when he talks
+about khan because he does not say
+does an analysis and so it's
+uh it's different from is incompatible
+with what i do no he says
+kant's standpoint is different from mine
+he takes the concept of matter as a
+given
+this is not what i'm doing what i'm
+doing is i'm trying to show that i can
+i should construct this concept through
+a synthesis
+and once constructed then i can further
+i can analyze it back and when i
+bring the concept to this point of
+construction then
+i can follow in everything he's
+doing afterwards in the metaphysical
+foundations
+so the question is from a country in
+perspective can i do
+the first part of the movement
+that is constructing meta
+a priori based on a synthesis and so on
+so i agree with you that the
+metaphysical foundations is really there
+is a big tension there between empirical
+and any priority
+and sometimes he goes more in the
+direction of synthesis and sometimes
+more in the direction of analysis
+but what he does say
+is that matter is given and that he
+is analyzing determinations of matter
+and the difficulty is to understand what
+determinations of matter
+mean is it determinations of a substrate
+if it is determinations of a substrate
+shelling will not agree with that
+but if it is essential determinations
+that
+only express what matter actually is
+then perhaps we could find a common
+ground
+somewhere yeah okay thanks
+yeah philip schwab
+if we have a minute i will just like
+surely follow up on the discussion of of
+um
+of intellectual intuition is that okay
+do we still have a couple of minutes
+okay i just wanted to i didn't want to
+squeeze that into my first remark but i
+think um
+intellectual intuition there in
+philosophy of nature is a super
+interesting topic
+and um one remark is i do think
+historically that it
+is um that shelling has it in about the
+same years so
+he's writing these articles algomainu
+and there he has sort of a dynamic
+conception of intellectual intuition
+which
+should be interesting for what you're
+doing there precisely where you're
+locating the difference between content
+shelling
+and i think also in the first outline
+although he doesn't use the term
+intellectual intuition
+he has this idea of an infinite
+intuition quite in the first pages
+and this must be an intellectual sort of
+intuition
+and i think already the way that you're
+putting it it's pretty clear why
+shelling has to have something like that
+because if he wants to construct matter
+as an a priori concept
+and says this is in a way the missing
+principles in kant as victor and
+shelling had done with transcendental
+philosophy before so now philosophy of
+nature the missing principle is
+in a way that the attraction repulsion
+or expansion contraction figure
+then to understand these as a priori
+concept you need some sort of an
+intellectual intuition otherwise you
+won't be able to grasp them
+so there are several forms of
+intellectual intuition and i think your
+argument was basically
+it is not this one unity intellectual
+intuition that he has
+where he refers to the 50 and i or the
+absolute as such
+but it's a more dynamic one and i think
+especially in these
+uh general overview
+he does develop a dynamic understanding
+of an intellectual intuition and i
+think he has that in the background uh
+where you locate the difference between
+content shelling so i
+just to suggest that
+yeah i i i totally agree and
+um and i think he uses also on the text
+on the eye
+the notion of intellectual intuition and
+uh
+he has the notion already and
+um and and and my argument was really in
+this
+going in this direction that you just
+mentioned so we
+we try to understand the problem and the
+development of a certain notion
+that will further be identified with the
+intellectual intuition
+but i didn't want to use from the start
+as he does not use so that we can
+avoid the identification of intellectual
+intuition with a certain definition
+because when we do that we lose a lot of
+what he's doing
+okay i've got two questions on my list
+um
+depending on how the the first one goes
+we may have to continue with the second
+one
+uh in the informal session after um
+but uh i think we can go over a few
+minutes can we start a few minutes late
+okay um next one is antoine kameshkin
+yeah thank you thank you luis um very
+interesting paper
+um a question um which you kind of
+kind of mentioned in the discussion
+before also about the same
+empirical and the priority approaches
+within the
+within the work right the ideas um
+so you also talk about a lot about
+shelling
+about the squad going deeper into the
+factual right and
+uh and you emphasize this engagement
+with sciences and the results uh results
+of um
+yeah chemistry and so on um and i wonder
+so how how exactly you see the
+relationship so between this uh
+more empirically oriented like the first
+book
+of the ideas and the more sort of uh
+top down uh second so i myself usually
+i tend to read this as uh kind of
+comprehensible what he says in the
+introduction to the first outline when
+he says um
+there that something to the effect that
+well we
+know everything through experience
+initially um
+and all knowledge consists of the
+judgments of experience but then
+they become a priority once we become
+conscious of them as necessary once we
+sort of gain this
+insight into the necessity so once we
+derive some kind of
+derivation from the first principles of
+whatever system he is developing at the
+moment
+um yeah so do you think that's what he's
+doing in the ideas also so like
+the first book basically is this some
+kind of discussion of the
+uh experiential knowledge and then this
+but already just with some kind of
+philosophical interpretation and then
+the second book is this
+uh derivation and an attempt to make
+them a priority in
+his kind of terminology
+so thank you thank you anton
+this is this is very good i i think that
+[Music]
+he would define chemistry in the uh in
+the ideas
+as applied dynamics and what he
+is doing in the text is really to
+develop
+a dynamical theory of matter to develop
+the dynamics
+and he starts from an engagement with
+chemistry
+so from an engagement of what he will
+later define
+as applied dynamics and in his
+philosophy of chemistry
+there is a passage where he will say
+that
+[Music]
+even though the structure
+the dynamical structure is something a
+priori our knowledge of it
+is not a priority so i totally agree
+with you
+that that i mean the path through which
+we get to know that this is a priori
+is not a path that is in itself a priori
+so
+we need to construct our knowledge of it
+in order to grasp it in order to
+achieve the understanding of it as a
+priori
+and what he does in his engagement with
+chemistry
+i take to be that so
+how can i by exploring this
+domain of science get
+to know and to see that there are some a
+priori structures
+there rendering possible the
+explanation of different notions
+being employed in this domain
+so this is
+a first part of the bridge on my account
+and the second part of the bridge would
+be a more
+philosophical perhaps uh or
+metaphysical answer that would be to say
+that shelling is trying to
+understand the notion of becoming and
+this this is the point that i
+i am still trying to make it's not
+entirely clear
+i see but i am trying to grasp it
+better that chemistry is the science
+that
+observes matter in its becoming and so
+he will try to engage with the science
+that is
+investigating this investigating
+the becoming in nature and from
+that from that science he will try to
+extract the a priori structure
+that allows us to grasp
+what becoming is so it is really about
+trying to understand the structure of
+becoming and
+yeah okay yeah thank you anthem
+okay our final question from johannes
+georg shulin
+thank you thank you very much lewis for
+this talk i i learned a lot
+um from it and i'd like to take a look a
+bit from the outside on it
+and you presented the issue between kant
+and shelling and the issue of nature
+pretty much as a theoretical issue or an
+issue of theoretical
+philosophy and i was wondering what you
+would say
+about a reading that focused more on the
+practical connection or on the
+application implications
+for practical philosophy between um
+kant and shelling so in the sense of the
+third critique and the question of
+freedom and nature
+do you have any intuition and with
+regard to
+freedom in nature and what the concept
+of a matter that shelling is trying to
+develop
+plays in this in in this role or would
+you rather argue that
+it is in essence a theoretical
+ontological issue
+um that we should focus on
+this this is this is a great question
+i think that and it's only an intuition
+really only an intuition but i think
+that what shelling is trying to do in
+the long run
+is to understand
+how can i conceive the material world
+in a way that the material world is
+compatible
+with the emergence of humanity and of
+human mind
+and of course of human freedom so in a
+certain sense
+in the long run i totally agree with you
+there will be a connection with
+practical philosophy
+we and and it is very interesting that
+on his essay on frieden
+he will mention the philosophy of nature
+again
+and he will say that the philosophy of
+nature is
+something that made possible what he
+will do there
+in the essay on freedom so in a certain
+sense
+i think that he is trying to understand
+how matter should be conceived
+so that we can understand mind as
+emerging from it so yeah
+okay excellent um thank you very much so
+before we move
+i'll leave the before we bring this to a
+close i'll leave afterwards the
+session open for an informal chat
+before we do that i'd like to mention
+our next event which is already on may
+6th
+it's a book launch for the volume
+women women in philosophy in 18th
+century germany which is edited by
+corey dyke and it will include
+contributions from some of the
+um contributors to the volume including
+stephanie bouchanau cristiano leduc
+and pollock and reed vinegar um okay so
+please join me in thanking
+luis for the excellent talk and for
+philip for his um
+penetrating comments and for everybody
+who's um
+who's participated and audience

@@ -192,49 +192,21 @@ class Document:
 # Helpers
 # --------------------------------------------------------------------------- #
 
-def mask_inline_code(text: str) -> str:
-    """Replace inline `code` spans with same-length spaces (newlines kept).
+import sys
+import os
 
-    Prevents footnote/CriticMarkup/bracket checks from tripping on literal
-    backtick-quoted text such as `^[` or `{++`. Inline spans are delimited by a
-    run of N backticks and closed by the next run of exactly N backticks; they
-    may cross a single newline but not a blank line.
-    """
-    out = list(text)
-    i = 0
-    n = len(text)
-    while i < n:
-        if text[i] == "`":
-            j = i
-            while j < n and text[j] == "`":
-                j += 1
-            run = j - i                      # opening backtick count
-            k = j
-            blanks = 0
-            close = None
-            while k < n:
-                if text[k] == "\n":
-                    blanks = blanks + 1 if (k + 1 < n and text[k + 1] == "\n") else 0
-                    if blanks:
-                        break
-                if text[k] == "`":
-                    p = k
-                    while p < n and text[p] == "`":
-                        p += 1
-                    if p - k == run:
-                        close = p
-                        break
-                    k = p
-                    continue
-                k += 1
-            if close is not None:
-                for m in range(i, close):
-                    if out[m] != "\n":
-                        out[m] = " "
-                i = close
-                continue
-        i += 1
-    return "".join(out)
+SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'scripts'))
+sys.path.insert(0, SCRIPTS_DIR)
+import draftdown
+
+def mask_inline_code(text: str) -> str:
+    # Use draftdown inline draftnote matching, but mask normal inline code
+    def repl(m):
+        content = m.group(1)
+        if content.startswith('draftnote ') or content.startswith('? '):
+            return m.group(0) # Preserve inline notes for parsing
+        return "`" + " " * len(content) + "`"
+    return re.sub(r'(?<!`)`((?:(?!\n\n)[^`])+)`(?!`)', repl, text)
 
 
 def offset_to_linecol(text: str, offset: int):

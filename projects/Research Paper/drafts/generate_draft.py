@@ -388,8 +388,10 @@ def main():
             )
             return
 
-    print("Gathering git history...")
-    history = get_git_history(target_file)
+    history = None
+    if not args.no_history:
+        print("Gathering git history...")
+        history = get_git_history(target_file)
 
     if history:
         if history[0]['hash'] == 'Working Copy':
@@ -400,10 +402,18 @@ def main():
                 latest_hash = "uncommited"
         else:
             latest_hash = history[0]['hash']
-
         last_edited = f"{history[0]['date']} {history[0]['time']}"
     else:
-        latest_hash = "no-git"
+        # Fast path if history is disabled or failed
+        try:
+            head_hash = subprocess.run(['git', 'log', '-1', '--format=%h', target_file], capture_output=True, text=True, check=True).stdout.strip()
+            diff_check = subprocess.run(['git', 'status', '--porcelain', target_file], capture_output=True, text=True, check=True).stdout.strip()
+            if diff_check:
+                latest_hash = f"{head_hash}-uncommited" if head_hash else "uncommited"
+            else:
+                latest_hash = head_hash if head_hash else "no-git"
+        except subprocess.CalledProcessError:
+            latest_hash = "no-git"
         last_edited = "Unknown"
 
     # Build filename suffix based on Semantic Profile

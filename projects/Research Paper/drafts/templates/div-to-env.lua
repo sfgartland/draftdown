@@ -88,16 +88,15 @@ function Code(el)
 end
 
 -- Track footnote context. We walk the children ourselves (so the depth flag is
--- live while Code/Span fire on them) and return `false` to stop the top-down
+-- live while Span fires on them) and return `false` to stop the top-down
 -- traversal from descending again and double-processing.
 function Note(el)
   note_depth = note_depth + 1
-  local walked = el:walk({ Code = Code, CodeBlock = CodeBlock, Span = Span, Note = Note })
+  local walked = el:walk({ Span = Span, Note = Note, Div = Div })
   note_depth = note_depth - 1
   return walked, false
 end
 
--- Backward compatibility: still honour the legacy ::: draftnote / ::: keepnote divs.
 function Div(el)
   if el.classes:includes('draftnote') then
     if FORMAT:match('latex') then
@@ -133,6 +132,27 @@ local critic_docx_style = {
 }
 
 function Span(el)
+  if el.classes:includes('draftnote-inline') then
+    local inside_footnote = note_depth > 0
+    if FORMAT:match('latex') then
+      local cmd = inside_footnote and '\\draftinline{' or '\\draftfootnote{'
+      table.insert(el.content, 1, pandoc.RawInline('latex', cmd))
+      table.insert(el.content, pandoc.RawInline('latex', '}'))
+      return el.content
+    elseif FORMAT:match('docx') then
+      el.attributes['custom-style'] = 'DraftnoteFootnote'
+      if inside_footnote then
+        return el
+      end
+      return pandoc.Note({pandoc.Plain({el})})
+    else
+      if inside_footnote then
+        return el.content
+      end
+      return pandoc.Note({pandoc.Plain(el.content)})
+    end
+  end
+
   for class, cmd in pairs(critic_latex_cmd) do
     if el.classes:includes(class) then
       if FORMAT:match('latex') then

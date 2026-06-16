@@ -1,10 +1,16 @@
 import subprocess
 import os
+import sys
 import re
 import argparse
 import tempfile
 import zipfile
 import shutil
+
+# Add scripts dir to path to load shared library
+SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'scripts'))
+sys.path.insert(0, SCRIPTS_DIR)
+import draftdown
 
 def run_command(command, capture_output=True):
     try:
@@ -233,114 +239,36 @@ def get_created_date(file_path):
                 return date_str
     return "Unknown"
 
-def strip_draftnotes(content):
-    """Remove ```draftnote ... ``` fenced blocks from markdown content."""
-    return re.sub(r'^```draftnote[ \t]*\r?\n.*?\n```[ \t]*$', '', content,
-                  flags=re.DOTALL | re.MULTILINE)
-
-def strip_keepnotes(content):
-    """Remove ```keepnote ... ``` fenced blocks from markdown content."""
-    return re.sub(r'^```keepnote[ \t]*\r?\n.*?\n```[ \t]*$', '', content,
-                  flags=re.DOTALL | re.MULTILINE)
-
 def count_words(content):
     """Count words on the accepted-changes view: keepnotes and CriticMarkup markers stripped."""
-    return len(transform_criticmarkup(strip_keepnotes(content), mode='strip').split())
+    # We strip draftnotes, keepnotes, etc using the new draftdown utility.
+    bd = draftdown.compute_breakdown(content)
+    return bd['body'] + bd['proper_footnotes']
 
-
-def transform_criticmarkup(content, mode='render'):
-    """Convert CriticMarkup markers in a markdown string.
-
-    mode='render': produce pandoc bracketed-spans (handled by div-to-env.lua).
-    mode='strip':  accept all changes — deletions removed, insertions/substitutions kept,
-                   highlights kept (plain), comments removed.
-
-    Supported markers:
-      {++ ins ++}, {-- del --}, {~~ old ~> new ~~}, {== hl ==}, {>> comment <<}
-
-    Substitutions are decomposed into a deletion span followed by an insertion span so
-    that the lua filter can style them independently.
-    """
-    if mode == 'strip':
-        content = re.sub(r'\{~~(.*?)~>(.*?)~~\}', r'\2', content, flags=re.DOTALL)
-        content = re.sub(r'\{\+\+(.*?)\+\+\}', r'\1', content, flags=re.DOTALL)
-        content = re.sub(r'\{--(.*?)--\}', '', content, flags=re.DOTALL)
-        content = re.sub(r'\{==(.*?)==\}', r'\1', content, flags=re.DOTALL)
-        content = re.sub(r'\{>>(.*?)<<\}', '', content, flags=re.DOTALL)
-        return content
-
-    # render mode — substitution first so its inner ~> doesn't get partially matched
-    content = re.sub(
-        r'\{~~(.*?)~>(.*?)~~\}',
-        lambda m: f'[{m.group(1)}]{{.criticDel}}[{m.group(2)}]{{.criticIns}}',
-        content, flags=re.DOTALL,
-    )
-    content = re.sub(r'\{\+\+(.*?)\+\+\}', r'[\1]{.criticIns}', content, flags=re.DOTALL)
-    content = re.sub(r'\{--(.*?)--\}', r'[\1]{.criticDel}', content, flags=re.DOTALL)
-    content = re.sub(r'\{==(.*?)==\}', r'[\1]{.criticHighlight}', content, flags=re.DOTALL)
-    content = re.sub(r'\{>>(.*?)<<\}', r'[\1]{.criticComment}', content, flags=re.DOTALL)
-    return content
-
-def strip_inline_footnotes(content):
-    """Remove ^[...] inline footnotes from markdown content, handling nested brackets."""
-    result = []
-    i = 0
-    while i < len(content):
-        if content[i:i+2] == '^[':
-            # Walk forward matching brackets
-            depth = 0
-            j = i + 1
-            matched = False
-            while j < len(content):
-                if content[j] == '[':
-                    depth += 1
-                elif content[j] == ']':
-                    depth -= 1
-                    if depth == 0:
-                        j += 1
-                        matched = True
-                        break
-                elif content[j:j+2] == '\n\n':
-                    # Inline footnotes in pandoc cannot contain multiple paragraphs.
-                    # If we see \n\n, this is likely an unclosed bracket eating the document.
-                    break
-                j += 1
-            
-            if matched:
-                i = j
-            else:
-                result.append(content[i])
-                i += 1
-        else:
-            result.append(content[i])
-            i += 1
-    return ''.join(result)
-
-def strip_inline_draftnotes(content):
-    """Remove inline draftnotes (`draftnote ...` or `? ...`) from markdown content."""
-    content = re.sub(r'`draftnote\s+[^`]*`', '', content)
-    content = re.sub(r'`\?\s+[^`]*`', '', content)
-    return content
 
 def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept_changes):
     """Read source, apply requested filters, return path to use for pandoc.
 
     Returns (path_to_use, temp_file_or_None).
-
-    CriticMarkup is always transformed: stripped if accept_changes is True, otherwise
-    rewritten to pandoc bracketed-spans (handled downstream by div-to-env.lua).
     """
     with open(source_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
     if remove_draftnotes:
-        content = strip_draftnotes(content)
-        content = strip_inline_draftnotes(content)
+        content = draftdown.RE_DIV_DRAFTNOTE.sub('', content)
+        content = draftdown.RE_FENCED_DRAFTNOTE.sub('', content)
+        content = draftdown.RE_INLINE_DRAFTNOTE.sub('', content)
+        
     if remove_footnotes:
-        content = strip_inline_footnotes(content)
-    content = transform_criticmarkup(
-        content, mode='strip' if accept_changes else 'render'
-    )
+        content = draftdown.strip_inline_footnotes(content)
+        content = re.sub(r'\[\^[^\]]+\]', '', content)
+        content = draftdown.RE_REF_FOOTNOTE_DEF.sub('', content)
+        
+    if accept_changes:
+        content = draftdown.transform_criticmarkup(content, mode='strip')
+    else:
+        # Normal rendering prepares everything into native Pandoc spans/divs
+        content = draftdown.prepare_for_pandoc(content)
 
     tmp = tempfile.NamedTemporaryFile(
         mode='w', suffix='.md', dir='.', delete=False, encoding='utf-8'

@@ -79,6 +79,23 @@ def transform_criticmarkup(content: str, mode: str = 'render') -> str:
     content = RE_CRITIC_COM.sub(r'[\1]{.criticComment}', content)
     return content
 
+def prepare_for_pandoc(content: str) -> str:
+    """Pre-process the raw DraftDown text before passing it to Pandoc.
+    Converts custom dialect syntax into standard Pandoc elements (Divs/Spans)
+    so the downstream Lua filters can safely and predictably style them."""
+    
+    # Convert Fenced Draftnotes to Pandoc native Divs (::: draftnote)
+    content = RE_FENCED_DRAFTNOTE.sub(r'::: draftnote\n\1\n\2\n:::', content)
+    # Convert Fenced Keepnotes to Pandoc native Divs (::: keepnote)
+    content = RE_FENCED_KEEPNOTE.sub(r'::: keepnote\n\1\n\2\n:::', content)
+    
+    # Convert Inline Draftnotes to Pandoc bracketed Spans
+    content = RE_INLINE_DRAFTNOTE.sub(r'[\1]{.draftnote-inline}', content)
+    
+    # Convert CriticMarkup
+    content = transform_criticmarkup(content, mode='render')
+    return content
+
 def strip_inline_footnotes(content: str) -> str:
     """Remove ^[...] inline footnotes, correctly handling nested brackets."""
     result = []

@@ -246,7 +246,7 @@ def count_words(content):
     return bd['body'] + bd['proper_footnotes']
 
 
-def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept_changes):
+def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, accept_changes):
     """Read source, apply requested filters, return path to use for pandoc.
 
     Returns (path_to_use, temp_file_or_None).
@@ -254,13 +254,13 @@ def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept
     with open(source_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    if remove_draftnotes:
+    if remove_blocknotes:
         content = draftdown.RE_DIV_DRAFTNOTE.sub('', content)
         content = draftdown.RE_FENCED_DRAFTNOTE.sub('', content)
-        content = draftdown.RE_INLINE_DRAFTNOTE.sub('', content)
         
-    if remove_footnotes:
+    if remove_inlinenotes:
         content = draftdown.strip_inline_footnotes(content)
+        content = draftdown.RE_INLINE_DRAFTNOTE.sub('', content)
         
     if accept_changes:
         content = draftdown.transform_criticmarkup(content, mode='strip')
@@ -330,12 +330,12 @@ def main():
         description='Generate a PDF or DOCX draft from working-draft-repaper.md with git revision history.'
     )
     parser.add_argument(
-        '--no-draftnotes', action='store_true',
+        '--no-blocknotes', action='store_true',
         help='Remove ```draftnote blocks from the output'
     )
     parser.add_argument(
         '--no-inlinenotes', action='store_true',
-        help='Remove ^[...] inline footnotes from the output'
+        help='Remove ^[...] and `? ...` inline footnotes from the output'
     )
     parser.add_argument(
         '--format', choices=['pdf', 'docx', 'md'], default='pdf',
@@ -351,7 +351,7 @@ def main():
     )
     parser.add_argument(
         '--clean', action='store_true',
-        help='Clean output: activates --no-draftnotes, --no-inlinenotes, --no-history, --accept-changes'
+        help='Clean output: activates --no-blocknotes, --no-inlinenotes, --no-history, --accept-changes'
     )
     parser.add_argument(
         '--no-lint', action='store_true',
@@ -360,7 +360,7 @@ def main():
     args = parser.parse_args()
 
     if args.clean:
-        args.no_draftnotes = True
+        args.no_blocknotes = True
         args.no_inlinenotes = True
         args.no_history = True
         args.accept_changes = True
@@ -406,21 +406,19 @@ def main():
         latest_hash = "no-git"
         last_edited = "Unknown"
 
-    # Build filename suffix from options
-    suffix_parts = []
-    if args.no_draftnotes:
-        suffix_parts.append('no-draftnotes')
-    if args.no_inlinenotes:
-        suffix_parts.append('no-inlinenotes')
-    if args.accept_changes:
-        suffix_parts.append('accepted')
-    suffix = '-' + '-'.join(suffix_parts) if suffix_parts else ''
+    # Build filename suffix based on Semantic Profile
+    if args.clean:
+        suffix = '-clean'
+    elif args.no_blocknotes or args.no_inlinenotes or args.no_history or args.accept_changes:
+        suffix = '-custom'
+    else:
+        suffix = '-annotated'
 
     created_date = get_created_date(target_file)
 
     # Preprocess markdown (always runs — handles CriticMarkup at minimum)
     pandoc_input, tmp_file = preprocess_markdown(
-        target_file, args.no_draftnotes, args.no_inlinenotes, args.accept_changes
+        target_file, args.no_blocknotes, args.no_inlinenotes, args.accept_changes
     )
 
     if args.format == 'md':

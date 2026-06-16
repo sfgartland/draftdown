@@ -51,6 +51,8 @@ except ImportError as e:
 
 server = LanguageServer("zettel-lsp", "v1.0")
 
+import draftdown
+
 # --- Configuration & State ---
 BIB_LIBRARY = None
 ZK_NOTES_CACHE = None
@@ -85,20 +87,20 @@ TOKEN_TYPES = [
 TOKEN_MODIFIERS = []
 
 PATTERNS = [
-    (r'\{\+\+[\s\S]*?\+\+\}', "criticAddition"),
-    (r'\{--[\s\S]*?--\}', "criticDeletion"),
-    (r'\{~~[\s\S]*?~>[\s\S]*?~~\}', "criticSubstitution"),
-    (r'\{==[\s\S]*?==\}', "criticHighlight"),
-    (r'\{>>[\s\S]*?<<\}', "criticComment"),
-    (r'(?m)^```\s*draftnote[\s\S]*?^```', "draftnoteBlock"),
-    (r'(?m)^```\s*keepnote[\s\S]*?^```', "keepnoteBlock"),
-    (r'(?<!`)`(?:draftnote|\?)\s+(?:(?!\n\n)[^`])+`(?!`)', "draftnoteInline"),
+    (draftdown.RE_CRITIC_ADD, "criticAddition"),
+    (draftdown.RE_CRITIC_DEL, "criticDeletion"),
+    (draftdown.RE_CRITIC_SUB, "criticSubstitution"),
+    (draftdown.RE_CRITIC_HL, "criticHighlight"),
+    (draftdown.RE_CRITIC_COM, "criticComment"),
+    (draftdown.RE_FENCED_DRAFTNOTE, "draftnoteBlock"),
+    (draftdown.RE_FENCED_KEEPNOTE, "keepnoteBlock"),
+    (draftdown.RE_INLINE_DRAFTNOTE, "draftnoteInline"),
 ]
 
 def encode_semantic_tokens(text: str) -> List[int]:
     matches = []
     for pattern, t_type in PATTERNS:
-        for m in re.finditer(pattern, text):
+        for m in pattern.finditer(text):
             matches.append((m.start(), m.end(), t_type))
     matches.sort(key=lambda x: x[0])
     
@@ -259,7 +261,7 @@ def hover(params: SemanticTokensParams):
         try:
             # We calculate breakdown for the whole file and then find this section
             # This is slightly inefficient but good enough for hover
-            root = wordcount_toc.parse_markdown(document.source)
+            root = draftdown.parse_markdown(document.source)
             def find_section(node, target_title):
                 if node.title in target_title: return node
                 for c in node.children:
@@ -288,7 +290,7 @@ def code_action(params: CodeActionParams):
     pos = params.range.start.character
     
     # 1. Accept Addition
-    for m in re.finditer(r'\{\+\+([\s\S]*?)\+\+\}', line):
+    for m in draftdown.RE_CRITIC_ADD.finditer(line):
         if m.start() <= pos <= m.end():
             content = m.group(1)
             items.append(CodeAction(
@@ -309,7 +311,7 @@ def code_action(params: CodeActionParams):
             ))
             
     # 2. Accept Deletion (Remove it)
-    for m in re.finditer(r'\{--([\s\S]*?)--\}', line):
+    for m in draftdown.RE_CRITIC_DEL.finditer(line):
         if m.start() <= pos <= m.end():
             items.append(CodeAction(
                 title="Accept Deletion (Remove)",

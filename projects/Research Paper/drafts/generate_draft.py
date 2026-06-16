@@ -261,8 +261,6 @@ def preprocess_markdown(source_path, remove_draftnotes, remove_footnotes, accept
         
     if remove_footnotes:
         content = draftdown.strip_inline_footnotes(content)
-        content = re.sub(r'\[\^[^\]]+\]', '', content)
-        content = draftdown.RE_REF_FOOTNOTE_DEF.sub('', content)
         
     if accept_changes:
         content = draftdown.transform_criticmarkup(content, mode='strip')

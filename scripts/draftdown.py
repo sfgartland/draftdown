@@ -36,7 +36,7 @@ RE_DIV_KEEPNOTE = re.compile(r':::\s*keepnote([\s\S]*?):::')
 # Inline Elements
 RE_INLINE_DRAFTNOTE = re.compile(r'(?<!`)`(?:draftnote|\?)\s+((?:(?!\n\n)[^`])+)`(?!`)')
 RE_INLINE_FOOTNOTE = re.compile(r'\^\[([\s\S]*?)\]')
-RE_REF_FOOTNOTE_DEF = re.compile(r'(?m)^\s*\[\^([^\]]+)\]:(.*)$')
+RE_REF_FOOTNOTE_DEF = re.compile(r'(?m)^\s*\[\^([^\]]+)\]:(?:[^\n]|\n(?:[ \t]+.*|\s*(?=\n|\Z)))*')
 
 # Headings
 RE_HEADING = re.compile(r"^(#+)\s+(.*?)(?:\s*\[\d+(?:/\d+)?\])?$")

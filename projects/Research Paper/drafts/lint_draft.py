@@ -197,16 +197,20 @@ import os
 
 SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'scripts'))
 sys.path.insert(0, SCRIPTS_DIR)
-import draftdown
+import draftdown  # type: ignore[import-not-found]  # resolved at runtime via SCRIPTS_DIR
 
 def mask_inline_code(text: str) -> str:
-    # Use draftdown inline draftnote matching, but mask normal inline code
-    def repl(m):
-        content = m.group(1)
-        if content.startswith('draftnote ') or content.startswith('? '):
-            return m.group(0) # Preserve inline notes for parsing
-        return "`" + " " * len(content) + "`"
-    return re.sub(r'(?<!`)`((?:(?!\n\n)[^`])+)`(?!`)', repl, text)
+    """Replace all inline code spans (including inline draftnotes) with spaces.
+
+    Inline draftnotes (`? ...` and `draftnote ...`) are commentary that gets
+    stripped before rendering, so footnote references and other syntax inside
+    them should not be checked by lint rules.
+    """
+    return re.sub(
+        r'(?<!`)`((?:(?!\n\n)[^`])+)`(?!`)',
+        lambda m: "`" + " " * len(m.group(1)) + "`",
+        text,
+    )
 
 
 def offset_to_linecol(text: str, offset: int):
@@ -221,6 +225,61 @@ def iter_paragraphs(prose: str):
     """Yield (start_offset, paragraph_text) split on blank lines."""
     for m in re.finditer(r"[^\n]+(?:\n[^\n]+)*", prose):
         yield m.start(), m.group(0)
+
+
+def strippable_inline_spans(text: str) -> List[tuple]:
+    """Char intervals (start, end) for inline elements *deleted* before rendering:
+    inline `? ...` / `draftnote ...` notes and `^[ ... ]` inline footnotes.
+
+    Used to reconstruct the text the reader actually sees, so a rule can spot
+    artefacts (e.g. a space left stranded before punctuation) that exist only
+    after these spans are removed.
+    """
+    spans: List[tuple] = []
+    for m in draftdown.RE_INLINE_DRAFTNOTE.finditer(text):
+        spans.append((m.start(), m.end()))
+    n = len(text)
+    i = 0
+    while i < n - 1:
+        if text[i] == "^" and text[i + 1] == "[":  # ^[...] inline footnote
+            depth = 0
+            j = i + 1
+            while j < n:
+                if text[j] == "[":
+                    depth += 1
+                elif text[j] == "]":
+                    depth -= 1
+                    if depth == 0:
+                        j += 1
+                        break
+                elif text[j : j + 2] == "\n\n":
+                    break
+                j += 1
+            spans.append((i, j))
+            i = j
+            continue
+        i += 1
+    return spans
+
+
+def render_with_map(text: str):
+    """Delete strippable inline spans; return (rendered_text, offset_map).
+
+    `offset_map[k]` is the offset in `text` of rendered character `k`, so a rule
+    can run on the rendered text yet still report positions in the source.
+    """
+    spans = strippable_inline_spans(text)
+    deleted = bytearray(len(text))
+    for s, e in spans:
+        for k in range(s, min(e, len(text))):
+            deleted[k] = 1
+    out: List[str] = []
+    omap: List[int] = []
+    for k, ch in enumerate(text):
+        if not deleted[k]:
+            out.append(ch)
+            omap.append(k)
+    return "".join(out), omap
 
 
 # --------------------------------------------------------------------------- #
@@ -409,6 +468,84 @@ def rule_criticmarkup_balance(doc: Document) -> Iterable[Diagnostic]:
                 f"Unbalanced CriticMarkup {label}: {len(opens)} opener(s) vs "
                 f"{closes} closer(s).",
             )
+
+
+@rule
+def rule_stray_space_before_punct(doc: Document) -> Iterable[Diagnostic]:
+    """Flag a space before `.,;:` in the *rendered* text.
+
+    When an inline `? ...` note or `^[...]` footnote sits between a word and its
+    punctuation, stripping it leaves the space stranded — `word .` — in the
+    output. The artefact is invisible in the source view (the note is still
+    there), so it slips through to the PDF. We reconstruct the rendered text by
+    deleting the strippable spans, then look for a space hugging punctuation.
+    """
+    rendered, omap = render_with_map(doc.prose)
+    for m in re.finditer(r"\S[ \t]+([.,;:])", rendered):
+        orig = omap[m.start(1)]
+        line, col = offset_to_linecol(doc.prose, orig)
+        yield Diagnostic(
+            line, col, Severity.WARNING, "stray-space-before-punct",
+            f"Space before '{m.group(1)}' in the rendered text — usually a stripped "
+            f"inline note leaving its space behind. Move the '{m.group(1)}' to hug "
+            f"the preceding word.",
+        )
+
+
+@rule
+def rule_footnote_in_footnote(doc: Document) -> Iterable[Diagnostic]:
+    """`^[...]` inline footnotes may not nest inside another footnote.
+
+    Pandoc forbids footnotes within footnotes: an `^[...]` inside a named
+    footnote definition (`[^id]: ... ^[...] ...`) or inside another `^[...]`
+    is dropped or aborts the build. Inline `? ...` / `draftnote ...` notes are
+    fine inside footnotes — they are stripped before pandoc — so we run on
+    `prose_no_code` (which masks them out) and never flag them.
+    """
+    text = doc.prose_no_code
+    def_regions = [(m.start(), m.end())
+                   for m in draftdown.RE_REF_FOOTNOTE_DEF.finditer(text)]
+
+    def in_named_def(pos: int) -> bool:
+        return any(s <= pos < e for s, e in def_regions)
+
+    n = len(text)
+    i = 0
+    fn_open = 0            # currently-open inline footnotes (^[ … )
+    stack: List[str] = []  # 'fn' or 'br', so we know which ] closes a footnote
+    while i < n:
+        c = text[i]
+        if c == "^" and i + 1 < n and text[i + 1] == "[":
+            if fn_open > 0 or in_named_def(i):
+                where = ("inside another inline footnote `^[...]`"
+                         if fn_open > 0 else "inside a named footnote definition")
+                line, col = offset_to_linecol(text, i)
+                yield Diagnostic(
+                    line, col, Severity.ERROR, "footnote-in-footnote",
+                    f"Inline footnote `^[ … ]` {where}. Pandoc does not allow "
+                    f"footnotes within footnotes — the inner note will be dropped "
+                    f"or abort the build. Move it out, or make it a `? …` draft "
+                    f"note if it is only commentary.",
+                )
+            stack.append("fn")
+            fn_open += 1
+            i += 2
+            continue
+        if c == "[":
+            stack.append("br")
+            i += 1
+            continue
+        if c == "]":
+            if stack and stack.pop() == "fn":
+                fn_open -= 1
+            i += 1
+            continue
+        if c == "\n" and i + 1 < n and text[i + 1] == "\n":
+            stack.clear()      # a blank line ends any footnote scope
+            fn_open = 0
+            i += 1
+            continue
+        i += 1
 
 
 # --------------------------------------------------------------------------- #

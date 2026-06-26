@@ -454,7 +454,8 @@ def main():
             f'--lua-filter="templates/div-to-env.lua" '
             f'--citeproc --bibliography="repaper-bibliography.bib" '
             f'--csl="{csl_file}" '
-            f'-t markdown'
+            f'--wrap=none '
+        f'-t markdown'
         )
 
         run_command(pandoc_cmd)

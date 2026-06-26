@@ -133,18 +133,21 @@ The alternation of the two forces requires a _tertium quid_ — a third principl
 
 The dynamical process (magnetism → electricity → chemistry) proceeds from the state of gravitational indifference (mass) by _disturbing and restoring_ it at progressively higher levels:
 
-1. **Magnetism** — Unity of the product. The reproduction and recanceling of the antithesis becomes itself "an object of perception" (p. 224). This is the first stage at which the universal gravitational process becomes _locally visible_. Magnetism is gravity becoming a product for intuition — the universal process objectifying itself at the first stage.
+1. **Magnetism** — Unity of the product. The reproduction and recanceling of the antithesis becomes itself "an object of perception" (p. 224). This is the first stage at which the universal gravitational process becomes _locally visible_. Magnetism is gravity becoming a product for intuition — the universal process objectifying itself at the first stage. Magnetism is also "for universal Nature what sensibility is for organic [nature]" (FO, SW III [74]) — the universal form of receptivity, of which organic sensibility is a higher-potency modification. Read together with gravity (real universal attraction), magnetism (form/receptivity) and gravity (matter) furnish the foundational ideal/real pair of the chiasm (§V.d).
 2. **Electricity** — Duplicity of the products. The antithesis distributes itself among different objects; it is now the _factors_ of products that are opposed.
-3. **Chemical process** — Unity of the products. Whole products become opposed and dissolve into each other; the _products themselves_ gravitate toward each other.
+3. **Chemical process** — Unity of the products. Whole products become opposed and dissolve into each other; the _products themselves_ gravitate toward each other. This is the locus of _actual_ intussusception: two heterogeneous bodies pass "into one identical occupation of space," a real interpenetration Schelling calls "simply mechanically impossible" and opposes by name to the atomist "aggregate of parts" and to "mechanical juxtaposition" (FO pp. 172–74 / SW III [246]–[248]; German _Ineinander_, "into-one-another," vs. _Außereinander_, "outside-one-another").
 
 At each stage, the same structure repeats: the indifference is canceled and restored, difference and striving toward indifference are "one and contemporary" (p. 220).
 
-### The organic/anorganic as the poles of the duplicity
+### The organic/anorganic relation: potency and assimilation, not force-dominance
 
-- The **organic** is the side where productivity _dominates_: life as continuous self-reproduction, overcoming of limits. "In Nature as subject there is only infinite activity" (SW III, 289).
-- The **anorganic** is the side where the product _dominates_: matter as arrested force. "All persistence also only exists in Nature as object" (SW III, 289).
+**[Corrected 2026-06-24 — see discussion report.]** Nature-as-subject ("only infinite activity") and nature-as-object ("all persistence also only exists in Nature as object," SW III, 289) are the **universal** productivity/product duplicity — they run through _all_ of nature, organic and inorganic alike. They are _not_ the organic/anorganic distinction, and neither force "dominates" a sphere: "neither pure productivity nor pure product can ever exist" (FO), and "the organism should be neither pure productivity … nor pure product, but both at once" (FO p. 64).
 
-This is not a strict dichotomy but a _polarity_: both sides contain both forces. The anorganic involves active forces (magnetism, electricity, chemistry); the organic produces products (the body). The distinction is one of dominance.
+The organic and the inorganic differ instead by **potency**, and relate by **assimilation**:
+
+- The organic is the inorganic "raised to a higher power" — "there is only one expression for the construction of a product; there are only products of different potency" (FO ~p. 233).
+- Organic/anorganic is **relational**: "if the former is, in relation to the latter, organic, the latter must be anorganic in relation to the former. Therefore: no organic nature, no anorganic. No anorganic, no organic" (FO p. 69).
+- Across these potencies the recurring structure is **intussusception** — real interpenetration, the outside passing _into_ the inside (_Ineinander_). It is most fully articulated in the chemical process (FO pp. 172–74; see §IV "dynamical stages"); at the organic level it returns as a higher potency, where "the universal organism operates absolutely by assimilation, i.e., it admits no production within its sphere that does not fit into it" (FO p. 118). Gravity founds "the tendency toward universal intussusception" as its _first impulse_, with the chemical process supplying the further action that makes it actual (FO p. 94, ~p. 194). Because the structure runs from gravity up and recurs by potency, the taking-within is not regional to the organism.
 
 ### No natural determination is purely regional: the Stufenfolge as reciprocal conditioning
 
@@ -210,14 +213,16 @@ The STI derives this from the self's self-opposition. The First Outline derives 
 
 > "that which determines the occupancy of space has a mere existence in time, and that which, conversely, fixes time has a mere existence in space" (STI, SW III, 468-69)
 
-### V.d. The chiastic crossing: why this is not a simple parallel
+### V.d. The chiastic crossing: an ideal/real register-crossing
 
-Each force produces the form of intuition associated with the _other_ domain:
+**[Revised 2026-06-24.]** The crossing is _not_ that one force "dominates" the organic and the other the anorganic — that mapping is dropped (the organic and inorganic differ by _potency_, not force-dominance; see §V.b). The two derivations (V.b–V.c) converge on the same forms from opposite starting points, and the crossing is between the **ideal** and the **real**:
 
-- The retarding force produces _time_ (slowing, duration, the measure of lingering) — but the retarding force dominates in the _anorganic_ (arresting products in space)
-- The productive force produces _space_ (extension, the measure of expansion) — but the productive force dominates in the _organic_ (temporal becoming, life)
+- _Time_ — the ideal form (the point, inner sense, the self's activity driven back into itself) — becomes **real** only through space.
+- _Space_ — the real form (infinite extension, outer sense, the dissolved self) — becomes **determinate** only through time.
 
-The organism IS the expansive/productive force, and its form of self-awareness (inner sense/time) has the structure of the _retarding_ force (the point, the boundary). The anorganic IS the retarding force, but it appears to outer sense in the form of _space_ — the structure of the _expansive_ force (infinite extension). Each domain's form of experience is constituted by the force of the other domain.
+"Time becomes finite only through space, space only through time" (STI, SW III, 468). Each form gives the other what it lacks: the ideal supplies determination, the real supplies actuality. This is the same structure as the organic's assimilation of the anorganic — the inside giving form, the outside giving reality — which is why the crossing recurs across the levels (space/time, organic/anorganic, NP/TP).
+
+> **#followup / NEEDS ELABORATION (2026-06-24):** the recurrence across the three levels is so far a _homology_, not an established _identity_. Treating them as the numerically same structure leans on the identity of the ideal and the real — firm in the 1801 Identity Philosophy, only asserted via the parallelism in 1799–1800. For the seminar paper claim homology; develop the identity claim separately.
 
 ### V.e. Time's dual character
 
@@ -328,7 +333,7 @@ Moreover, when Schelling says Naturphilosophie is "original," he is saying that 
 | Source | Focus | Engages organic/anorganic? | Engages space/time? | Engages Grant? |
 |--------|-------|---------------------------|---------------------|----------------|
 | Nassar 2014 | Categories, 3rd Critique | Indirectly | No | No |
-| Sturma 2015 | Subjectivity, critical function | Partially | Marginally | No |
+| Sturma 2000 | Subjectivity, critical function | Partially | Marginally | No |
 | Garcia 2024 | Schematism, _MFNS_ dynamics | Yes — both domains | Yes — space central | No |
 | Garcia 2021 | Fichte/Schelling rupture, _MFNS_ | Yes — architecturally | Space in correspondence | No |
 | Di Giovanni 1979 | Transition problem, _MFNS_ | No | Kant's side only | No |

@@ -2,11 +2,11 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[projects/Research Paper/drafts/working-draft-repaper.md|The Matter of Cyber-time]] (by Severin Gartland) (2026-06-15)
-- [[index.md|Current readings]] (2026-06-15)
+- [[index.md|Current readings]] (2026-06-25)
+- [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-06-25)
+- [[projects/Research Paper/drafts/working-draft-repaper.md|Self-Writing Memory]] (by Severin Gartland) (2026-06-19)
 - [[projects/Research Paper/drafts/feedback-on-drafts/sign-paradigm-spine-integration-2026-06-13.md|Sign-Paradigm Spine — Integration Plan (2026-06-13)]] (2026-06-13)
 - [[projects/Research Paper/drafts/feedback-on-drafts/hui-positioning-research-2026-06-13.md|Research Brief: Positioning "The Matter of Cyber-time" Against Yuk Hui]] (2026-06-13)
-- [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-05-28)
 <!--_end-->
 
 ## Recently Edited Book Sources
@@ -590,6 +590,16 @@
   > Chinese thought appear as a transcendental phenomenology, specifically the post 60s phenomenology they effeace the transcendental ego for thought processes. (Who are the western thinkers here and how does Descola relate to this #followup )
 
 
+- [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md]]
+
+  > > **#followup / NEEDS ELABORATION (2026-06-24):** the recurrence across the three levels is so far a _homology_, not an established _identity_. Treating them as the numerically same structure leans on the identity of the ideal and the real — firm in the 1801 Identity Philosophy, only asserted via the parallelism in 1799–1800. For the seminar paper claim homology; develop the identity claim separately.
+
+
+- [[projects/ReSem -- Kants early reception/final-paper/paper-drafting/work-reports/research-memo-june24.md]]
+
+  > > **#followup (2026-06-24):** the ideal/real crossing recurs across space/time, organic/anorganic, and NP/TP as a structural _homology_. Whether it is the numerically _same_ structure (identity) or three analogues is open — the identity claim leans on the ideal/real identity, firm in the 1801 Identity Philosophy but only asserted via the parallelism in 1799–1800. Claim homology, not identity, for the seminar paper; elaborate separately. See the 2026-06-24 discussion report.
+
+
 - [[sources/@Boer-2026-schelling-part-2.md]]
 
   > **Q:** What does this mean for the apporach of Schelling and e.g. Hegel? #followup/2
@@ -664,6 +674,25 @@
   > Seems that Leibniz's main problem with Descartes argument about the existence of God is its lack of apriori status. Simply having the idea is not enough, one needs to show its apriori status. There is some more stuff about limitation, but I won't get into it. (p. 136) #followup/llm
 
   > There seems to be a interesting connection between apriori and possibility here. #followup/llm
+
+
+- [[projects/Research Paper/drafts/repaper-7fb5f03-uncommited-custom.md]]
+
+  > #followup/1 REVIEW -- motivation-for-genetic-account, 2026-06-15
+
+  > #followup/1
+
+  > #followup/1
+
+  > #followup/1 --- mnemotechnics vs. mnemotechnology Verify whether
+
+  > #followup/1 --- packet-as-matter: grounding the sign-quality of the
+
+  > #followup/1 --- body-schema / operative memory terminology The flint is
+
+  > #followup/1 So in the new framework, this should deal with the
+
+  > #followup/1
 
 
 - [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md]]

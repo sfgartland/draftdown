@@ -257,9 +257,12 @@ closing sentence."
   nature's own (FO [81]); Grant's "pure productivity" is then either self-governing (your
   view) or "pure identity … nothing distinguishable" = no nature (SW III 288). Dilemma.
 - [ ] **Double reversal, one thesis two ways:** contra Grant (*reach* — condition of
-  regionality, not a region); contra Beiser (*order* — condition/first, not highest-potency/
-  last). If possible, make the Beiser inversion substantive (already half-there: "highest
-  potency comes last / forms of determinacy come first").
+  regionality, not a region); contra Beiser, **NOT a flipped subordination** but
+  **co-constitution** — the transcendental is a condition operative throughout (not a late
+  product) *and* the forms are nature's own, so neither science grounds the other (reciprocal
+  conditioning). Do **not** say "the transcendental comes first" — that just reinstates a
+  one-way priority in the other direction (per user, 2026-06-27). Beiser's error is
+  *subordination as such*, not its direction.
 - [ ] Keep and tighten Grant's-own-definition turn (self-objectification universalizes the
   I-structure) and the genesis-objection reply (inorganic eternal / organic originated,
   IO §6 / SW III [322]).

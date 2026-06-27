@@ -123,6 +123,32 @@ _Barton's transcendental conditions being-an-organism (regional); the paper's co
 > "Schelling now calls Naturphilosophie the 'Spinozism of physics' because it **posits nature as the absolute and unconditioned** (III, 273)." (p. 488)
 _The NP-senior error the paper opposes — the opposite pole from Grant. **NB for naming:** "transcendental naturalism" is Beiser's term (p. 483) with the NP-senior valence — confirms the plan (Beiser's "transcendental naturalism" = the umbrella/camp; your "natural transcendentalism" = the co-conditioning position)._
 
+## §3b / §4 — Proto-governance: "Nature becomes object to itself" (added 2026-06-27, R1)
+
+_Read directly from the FO (Peterson) and STI (Heath) Third-Division / principle passages. This is the keystone for proto-governance: self-objectification is Schelling's own structure, predicated of **Nature as a whole**, in the **same words** he uses for the I — so Grant's definition of the I universalizes._
+
+**✅ Nature becomes object to itself (the keystone)** — FO, Third Division
+> "If Nature is to be thought as absolute totality … It is impossible that this unlimited … change itself into a finite being for intuition **except insofar as it becomes object to itself**, i.e., in its infinitude."
+— FO, **SW III [256]** (Peterson ~p. 180).
+> "Nature is absolute identity within itself … and yet in this identity it is opposed to itself once more, **object to itself**.—The general expression of Nature is therefore 'identity in duplicity and duplicity in identity.'"
+— FO, **SW III [257]** (Peterson ~p. 181). _Self-objectification = condition of nature's becoming determinate/finite-for-intuition; universal (Nature as totality), not regional._
+
+**✅ The I "becomes an object to itself" — same phrase (closes the Grant loop)** — STI (Heath)
+> "**The self is nothing else but a producing that becomes an object to itself**, that is, an intellectual intuition."
+— STI, Heath ~p. 27 (SW III locator to confirm; early "principle" deduction).
+> "in the **original act of self-consciousness, of at once becoming an object to oneself** … the reality of all sensation depends."
+— STI, Heath ~p. 56 (running head [405–6]). _"becoming an object to oneself" is **Grant's exact phrase** (Grant 2006, p. 162) — Schelling's own._
+
+**⚠️ CORRECTION — "magnetism = gravity becoming object of perception" is a conflation.** What becomes distinguishable in magnetism is the **universal duplicity / the absolutely-nonobjective ground**, not gravity:
+> the cause of magnetism "is the condition of everything objective … **is absolutely nonobjective** … we can yet … establish the stage of Nature at which it is itself still distinguishable"; "in the [phenomenon of magnetism] alone do we distinguish universal duplicity in its first origin." — FO, SW III [257].
+> Gravity is a **subordinate** cause that already presupposes duplicity: "The action of **gravity presupposes** at least a mechanical juxtaposition … What will be the cause … **higher than all those subordinate causes**?" — FO, Peterson p. 158; "the ground of gravity must be a common ground … this opposition … the Earth is magnetic to infinity" — SW III [~83].
+_Reformulate (affects §3b/Task E): magnetism is the stage where Nature's nonobjective self-opposition first becomes distinguishable; gravity and magnetism are **co-subordinates of one nonobjective ground** — a ground/appearance structure, not a symmetric magnetism↔gravity chiasm._
+
+**✅ Bonus (proto-governance ammunition, all FO):**
+> "sensibility does not belong exclusively to organic nature, but is a property of **the whole of Nature** … the sensibility of plants and animals is only a modification of the **universal sensibility of Nature**." — Peterson p. 117. _Form-giving/receptive pole is sub-organic._
+> "an identity of the final cause must be accepted, by means of which (as through a **shared soul of Nature**) organic and anorganic, i.e., universal Nature, is ensouled. The same cause that … inhibits the universe from disintegrating … this very cause also inhibits the dissolution of the organism." — Peterson p. 158. _One self-governing function across both spheres (organic₁ / two-modes)._
+> "the philosophy of nature is seen to be the **Spinozism of physics**." — Peterson p. 118 (the line Beiser cites as III, 273). _Nature as self-positing absolute._
+
 ## §5 — Conclusion
 
 **✅ "necessary counterparts that can never merge into one"** — STI

@@ -120,7 +120,7 @@ Förster objects (per Pinkard) that Schelling confused Fichte's insight — you 
 
 ### C. Why two sciences?
 
-Because the duplicity is **irreducible**. The activity is ONE but internally divided into two tendencies that can never merge. If productivity dominates completely: undifferentiated flux. If the product dominates completely: dead mechanism. Nature exists only as the *tension* between them — "a hovering (Schweben) of nature between productivity and product" (FO, p. 6).
+Because the duplicity is **irreducible**. The activity is ONE but internally divided into two tendencies that can never merge. If productivity dominates completely: undifferentiated flux. If the product dominates completely: dead mechanism. Nature exists only as the *tension* between them — a "wavering" (_Schweben_) of nature "between productivity and product" (IO, SW III [277]; Peterson pp. 197–98). <!-- locator corrected 2026-07-02: the passage is in the IO, not "FO p. 6"; Peterson renders Schweben as "wavering" — "hovering" came from the excerpt PDF's different translation (see quote-report fidelity table) -->
 
 The two sciences correspond to the two poles — not as "perspectives" on the same thing, but as investigations of the two moments whose irreducible tension constitutes the thing:
 

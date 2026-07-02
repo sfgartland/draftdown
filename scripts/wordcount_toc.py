@@ -17,14 +17,17 @@ def _strip_noncounting(text: str) -> str:
     text = re.sub(r'(?m)^```(.*)$\n([\s\S]*?)^```\s*$', repl_fenced, text)
     
     # 2. Strip inline code that is NOT an inline draftnote
-    # We negative-lookahead for draftnote or ? to preserve them.
-    # We also prevent matching across paragraphs (\n\n) to avoid runaway matches on unbalanced backticks.
+    # Backticks must pair strictly left-to-right: with lookaround guards
+    # (the previous version), two adjacent spans like `? a``? b` mispair and
+    # real prose after them gets swallowed. Sequential non-overlapping
+    # matching pairs them correctly.
+    # We still prevent matching across paragraphs (\n\n) to avoid runaway matches on unbalanced backticks.
     def repl_inline(m):
         content = m.group(1)
         if content.startswith('draftnote ') or content.startswith('? '):
             return m.group(0)
         return ''
-    text = re.sub(r'(?<!`)`((?:(?!\n\n)[^`])+)`(?!`)', repl_inline, text)
+    text = re.sub(r'`((?:(?!\n\n)[^`])+)`', repl_inline, text)
     
     # 3. Strip HTML comments
     text = re.sub(r'<!--[\s\S]*?-->', '', text)

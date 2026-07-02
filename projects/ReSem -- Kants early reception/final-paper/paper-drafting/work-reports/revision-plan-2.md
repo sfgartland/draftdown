@@ -75,7 +75,7 @@ Task letters continue round 1 (which ended at H; research at R2).
 
 ## Prerequisite research (gates the sections noted)
 
-- [ ] **R3 — Locate + transcribe the new FO finds into quote-report.md.
+- [x] **R3 — Locate + transcribe the new FO finds into quote-report.md.
   [gates K, L, M, N, O, P]** All found in the Peterson PDF this session
   (scratchpad `fo.txt` line refs in parentheses; get SW marginal numbers +
   Peterson pages for each):
@@ -117,32 +117,40 @@ Task letters continue round 1 (which ended at H; research at R2).
   - **Excitability/act-being:** the organic's existence "is not an actual being
     but rather a continual being-reproduced (through itself)" — Peterson p. 107,
     ≈ [172–73] (l. 5278). → O4.
-- [ ] **R4 — STI reflection-epoch check. [gates the J4 capstone + O4]** Locate
+- [x] **R4 — STI reflection-epoch check. [gates the J4 capstone + O4]** Locate
   where the STI's history of self-consciousness has the concept/intuition
   separation — and with it a concept merely *possible* relative to its
   fulfilment — arise with **reflection/abstraction** (third-epoch material).
   This is the *internal* ground for the modal argument (see J4): Schelling's own
   system locates the possible/actual gap at the reflective stage. Structural
   claim is standard STI doctrine; needs locators before it bears weight.
-- [ ] **R5 — Grant textual base. [gates J1, O2]** Transcribe the pp. 10–11
+- [x] **R5 — Grant textual base. [gates J1, O2]** Transcribe the pp. 10–11
   mapping verbatim into quote-report.md (biocentrist roster incl. Beiser 2002;
   "the cliché regarding Romantic naturephilosophy"; "organization is a power or
   Potenz of 'the self-construction of matter'"; also p. 17 "number or animal",
   p. 61 Lenoir). Pull 1–2 further Grant passages showing the *authority* claim
   (beyond pp. 5, 161–62), or add the one-sentence flag that the three-senses
   reconstruction is the strongest version of his thesis.
-- [ ] **R6 — Transcribe Fisher fn 1 into quote-report.md.** HPQ 34.3 (2017),
+- [x] **R6 — Transcribe Fisher fn 1 into quote-report.md.** HPQ 34.3 (2017),
   p. 286 n. 1: Forster (equally basic, complementary) vs Beiser 2002 / Richards
   2002 as "alternative views"; Fisher concurs with Forster. → I2, P.
-- [ ] **R7 — Pull the FO §§3–4 "speculative physics" definition** (SW III
-  [195–96]) for §1's still-open quote slot.
+- [x] **R7 — Pull the FO §§3–4 "speculative physics" definition** (SW III
+  [195–96]) for §1's still-open quote slot. *(Done — and the locator was
+  wrong: [195–96] were Peterson pages; the definition is IO §§3–4, SW III
+  [274]–[276]. Corrected in the draft.)*
 - [ ] **R8 — German lexeme check (citation pass).** For load-bearing
   form-passages, confirm what Peterson's "form" renders (Form / Gestalt /
   Bildung) in SW before the final text leans on any single occurrence.
+  *(PARTIAL — only the Einleitung German PDF is local; the FO German is not.
+  Mitigation adopted in the draft: form defined as determination, argument
+  carried by space/time. AUTHOR CALL pending: acquire SW III or accept.)*
 - [ ] **R9 — Sourcing decisions (AUTHOR CALL — carried from quote-report).**
   (a) Meillassoux _After Finitude_ (for [^prize]); (b) full CPR (B274, for the
   Sturma/Refutation thread); (c) the late "genesis of the transcendental I"
   (lead: 1830 lectures, ed. Ehrhardt). Acquire, or keep the standing hedges?
+  *(DECIDED 2026-07-02: parked — no acquisitions; the passages that need them
+  ([^prize] Meillassoux, §5's 1830-lectures sentence) are budget-cut
+  candidates instead.)*
 
 ---
 
@@ -400,5 +408,19 @@ Verify with `wordcount_toc.py` after each section task, not only at the end.
    hedges? (No ad-hoc downloads without your go-ahead.)
 2. **Cut depth on the two ornamental footnotes:** [^organon] cut vs halved;
    [^chora] halved vs kept. (Plan assumes: cut / halved.)
+   *(EXECUTED in Batch 5: [^organon] halved and kept — the FO [180] organ
+   link in O5 is kept; [^chora] halved.)*
 3. **O2b footnote (Spinoza third-option + Lenoir color):** include or drop?
    (Plan assumes: include the Spinoza point, drop Lenoir if budget is tight.)
+   *(EXECUTED in Batch 3: Spinoza included as [^spinoza]; Lenoir dropped.)*
+
+## Batch 5 status (2026-07-02, session resumed after spend-limit cutoff)
+
+- Task Q trims applied, but **the budget failed**: post-batch count is
+  **7,226** by `wordcount_toc.py` (target ~4,500; pre-round-2 baseline was
+  5,847). The batches added ~1,400 net words against the estimated 400–500.
+  Reaching 4,500 needs ~2,700 out — beyond tightening; a strand-level cut
+  decision is pending with the author (cut list to be drafted).
+- Task R still outstanding: unify FO locators (Peterson pages vs SW
+  marginals), verify the two quote-report correction tables are fully
+  applied, mark the last settled `?`-comments, execute R9-as-cuts.

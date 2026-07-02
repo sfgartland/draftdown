@@ -191,3 +191,105 @@ Options: (a) you point me to a full CPR / After Finitude if you have them elsewh
 ---
 
 _All eight planned sources processed (STI + Ideas by direct extraction; Garcia, Brady, Beiser, Barton, Gardner, Sturma via Sonnet readers). Every section now has its core quotes. Outstanding ❌ (all optional / non-blocking): Kant Refutation B274 (covered via Sturma's reading); Meillassoux (footnote); §5 late-Schelling "genesis of the I" (lead: Ehrhardt 1830 lectures)._
+
+---
+
+# Round 2 additions (2026-07-02) — R3–R8 for revision-plan-2
+
+All FO locators re-verified against the Peterson PDF (full FO, `Primary/Schelling_2004_First outline…pdf`); SW marginal numbers are Peterson's printed brackets; Peterson pages are the printed book pages.
+
+## R3 — FO finds
+
+**✅ "Transcendental proof" of gravity + retarding force** — FO, SW III [269] (Peterson pp. 190–91) → M3
+> "The transcendental proof of those two forces, gravity and retarding force, as forces independent of one another is, in brief, the following: There must be for every finite being a limited intuition of the world; this original restrictedness is, for the intellectual world, just that which gravity is for the physical world, that which binds the individual to a determinate system of things and assigns to it its position in the universe. … The degree of its occupation of space is only determinable through the form of time, by the inverse ratio of time in which the space is filled to the occupied space."
+_Present ALWAYS together with the counter-footnote below (the methodological seam); never cite [269] alone._
+
+**✅ Counter-footnote: NP gives no transcendental proofs** — FO, SW III [141]n (Peterson p. 75n — **not p. 76** as the plan estimated) → M3, P1
+> "…or one can give a synthetic proof from the original construction of matter from the antithetical activities that come together in intuition and are unified. This is found in the _System of Transcendental Idealism_. This proof does not belong in the philosophy of nature, which gives no such transcendental proofs—and what it cannot prove physically it does not prove at all."
+
+**✅ Parallelism footnote** — FO, SW III [78]n (Peterson p. 14n; anchored at "Nature should be viewed as unconditioned") → M2
+> "The philosopher of nature treats nature as the transcendental philosopher treats the self. Thus Nature itself is an unconditioned to him. This is not possible, however, if we proceed from objective being in Nature. In philosophy of nature objective being is as little something originary as in transcendental philosophy."
+
+**✅ Formless/form footnotes** — FO, SW III [91–92]n (Peterson p. 27n, two notes to the fluid discussion) → M4, O4
+> "*The most original product of Nature is, therefore, the formless or the fluid."
+> "†…For the dynamical philosopher the formless is the original, because it is that which comes nearest to pure productivity. In the pure productivity of Nature there is yet no determination, thus also no form. The nearer Nature is to pure productivity the more formless, the nearer to the product, the more formed."
+
+**✅ Whirlpool (footnote version)** — FO, SW III [83]n (Peterson p. 18n) → K, N4
+> "Example: a stream flows in a straight line forward as long as it encounters no resistance. Where there is resistance—a whirlpool forms. Every original product of nature is such a whirlpool, every organism. The whirlpool is not something immobilized, it is rather something constantly transforming—but reproduced anew at each moment. Thus no product in nature is fixed, but it is reproduced at each instant through the force of nature entire. (We do not really see the subsistence of Nature's products, just their continual being-reproduced.) Nature as a whole co-operates in every product."
+
+**✅ Whirlpool (Introduction version, beside "pure identity")** — IO, SW III [289] (Peterson p. 206) → K, N4
+> "The product is originally nothing but a mere point, a mere limit, and it is only through Nature's battling against this point that it is, so to speak, raised to a full sphere, to a product. (Suppose, for illustration, a stream; it is pure identity; where it meets resistance, a whirlpool is formed; this whirlpool is not an abiding thing, but something that vanishes at every moment, and every moment springs up anew.…)"
+
+**✅ "Nature condensed"** — FO, SW III [229–30] (Peterson p. 158, immediately before the "shared soul" passage) → L1, J3
+> "What then is the organism other than Nature condensed, or the UNIVERSAL organism in the state of its greatest contraction?"
+_Same page: "That which is source of all activity is … itself no longer objectively knowable (as the sensibility in the organism is not). It is something absolutely nonobjective. But only that which is itself cause of everything objective, i.e., cause of Nature itself, can be absolutely nonobjective."_
+
+**✅ Corrected gravity quote (full syntax)** — FO, SW III [159] (Peterson p. 94) → N1
+> "Now, if one assumes as certain based on experience that intussusception is actual … then, at any rate, the action of _gravity_ will be the first impulse to all intussusception—(and so _the cause of gravity_ is the ultimate which ensouls the whole of Nature, as Lichtenberg already surmised)—but if actual intussusception is to be achieved, then yet another particular action, different from the influence of gravity (but standing in connection with it) must be adduced."
+_Confirms the draft's current ellipsis welds two subjects: the **ensouling belongs to the cause/ground of gravity**, not to gravity. Directly below (same page, [159–60]): "Intussusception exists only in the chemical process."_
+
+**✅ Whole-priority synopsis line** — FO overview ("survey of the first outline"), SW III [69] (Peterson p. 6) → K
+> "Individual products have been posited in Nature, but Nature implies a universal organism.—Nature's struggle against everything individual."
+
+**✅ Excitability / act-being** — FO, SW III [172–73] (Peterson p. 107) → O4, J4
+> "The organic distinguishes itself from the dead simply in that the existence of the first is not an actual being but rather a continual being-reproduced (through itself)."
+
+## R4 — STI reflection-epoch (Third Epoch, "From Reflection to the Absolute Act of Will")
+
+**✅ Abstraction = first condition of reflection** — STI, Heath pp. 134–35 (SW III 506–7)
+> "This separating of the act from the product is referred to in ordinary usage as abstraction, which therefore appears as the first condition of reflection. So long as the intelligence is nothing distinct from its acting, no consciousness thereof is possible."
+> "That which arises for us, when we separate the acting as such from the outcome, is called the concept."
+
+**✅ Judgment first separates concept and intuition** — STI, Heath p. 136 (SW III 507–8)
+> "a separation of the two is utterly inconceivable without a special act whereby they become opposed in consciousness. Such an act is that which is most expressively denoted by the word judgment (Urteil), in that by this we first have a separation of what was hitherto inseparably united, the concept and the intuition."
+
+**✅ THE MODAL KEYSTONE: possible/actual arise only with the highest reflection** — STI, Heath pp. 142–43 (SW III 515–16)
+> "But now in the original mechanism of intuition no object actually presents itself as possible or impossible… Objects first appear as possible, actual and necessary only through the highest act of reflection… These terms express a mere relation of the object to the cognitive faculty as a whole… neither through the concept of possibility, nor even through that of actuality, is any determination whatever posited in the object itself. This relating of the object to the whole cognitive faculty is, however, indubitably first possible only when the self has completely divorced itself from the object… by means of the highest act of reflection."
+_Schelling's own doctrine that the modal pair is indexed to reflection — the internal premise J4's capstone needs. Stronger than hoped: modality posits "no determination in the object itself."_
+
+## R5 — Grant textual base
+
+**✅ The pp. 10–11 mapping (verbatim, p. 11 by printed pagination)** — Grant 2006, pp. 10–11 → J1, O2
+> "Given that Bernouilli and Kern's (1926: viii) characterization of naturephilosophy's 'biocentrism' has become the dominant mode of understanding Schelling's in particular, but Naturphilosophie in general (cf. Jaspers 1955, Ayrault 1976, Esposito 1977, Gould 1977, Bach 2001, Jardine 2000, **Beiser 2002**), the problem of organization warrants attention…"
+> "…this elimination does not merely entail a transcendental or ideal organicism applied all the way down to so-called inanimate matter, as **the cliché regarding Romantic naturephilosophy** would have it; it also entails an uninterrupted physicalism leading from 'the real to the ideal'… In other words, rather than a projection of organicism 'downstream' in the scale of nature, **organization is a power or Potenz of 'the self-construction of matter'** (IV, 4)."
+
+**✅ Further authority passages (beyond pp. 5, 161–62)** — Grant 2006
+> "for Schelling, the knowledge is not transcendental insofar as it determines nature for consciousness; rather nature is transcendental with regard to the production and producing of intelligence." (p. 162)
+> "Reflection is not only regional in regard to natural production, but even to natural production insofar as it occurs as ideation." (pp. 181–82)
+
+**✅ "number or animal"** — p. 17 ("we find the exclusive disjunction 'number or animal' dominating the metaphysics of nature: pure formalism versus organicism"); first occurrence p. 9. **Lenoir** — p. 61 ("Timothy Lenoir (1982: 5) is therefore right to note that it is not Schelling's Naturphilosophie, but rather Kant's that has the larger influence on the development of the nineteenth-century life sciences").
+
+## R6 — Fisher fn 1
+
+**✅ Fisher 2017, p. 286 n. 1** (HPQ 34.3) → I2/J1, P
+> "See Forster (2012, 228, 247) for the view that Schelling sees the philosophy of nature and transcendental philosophy as two equally basic, complementary aspects of philosophy, and Beiser (2002, 471, 483); Richards (2002) for alternative views. On this issue I concur with Forster."
+_Bonus for [^foerster]: n. 13 — "This is my main disagreement with Förster, who claims that it is 'obvious' that in nature, 'that which is intuited (that which is doing the producing)…' This identity of the philosopher and nature, which Förster here rejects…"_
+
+## R7 — speculative-physics definition
+
+**✅ IO §§3–4, SW III [274]–[276] (Peterson pp. 195–97).** ⚠️ **The draft's current locator "(SW III [195]–[196])" confuses Peterson pages with SW marginals — fix in Task R.** Candidate quotes for §1's slot:
+> "Our science… is thoroughly and completely realistic; it is therefore nothing other than physics, it is only speculative physics." ([274], p. 195)
+> "[speculative physics] occupies itself solely and entirely with the original causes of motion in Nature… [empirical physics] deals only with the secondary motions… The former, in fact, aims generally at the inner clockwork and what is nonobjective in Nature; the latter… only at the surface of Nature, and what is objective and, so to speak, outside in it." ([275], p. 196)
+> "we can be said to know objects only when they are such that we see the principles of their possibility." ([276], pp. 196–97, §4a)
+
+## R8 — German lexeme check (PARTIAL — flagged)
+
+Only the **Einleitung** German PDF is local (`Readings/Schelling_2004_Einleitung zum Entwurf…pdf`); the FO main text in German (SW III) is **not** locally available. The load-bearing form-passages (formless/form fn [91–92]n; "form of time" [269]) therefore cannot be lexeme-checked here. Mitigation adopted in the draft: the body never leans on a single occurrence of Peterson's "form" — M1/M4 define form as _determination_ (arrest of productivity) and carry the argument on space and time as the universal forms, which is lexeme-safe. **Author call:** acquire SW III German for a final check, or accept the mitigation.
+
+## ⚠️ Fidelity corrections found during Task R (all now fixed in draft.md)
+
+- **"hovering (Schweben)" (was "FO, p. 6") — WRONG TEXT AND WRONG WORDING.** The passage is in the **IO** (SW III **[277]**, Peterson pp. 197–98), and the Peterson volume renders it "Such a **wavering** of Nature … between productivity and product." The "hovering (Schweben)" wording comes from the standalone excerpt PDF (`cited-documents/schelling2004introduction.pdf`), which is a **different English translation** (not the SUNY Peterson text — cf. its "not arbitrary" vs Peterson's "involuntary" in the same sentence). Draft now quotes Peterson's "wavering" with _Schweben_ as a German gloss. **The same wrong cite lives in `main/dynamic-matter-is-both-self-determining-and-consumable.md` and `work-reports/research-memo-june24.md` — not corrected there.**
+- **"productivity passes over into product…" (was "FO, p. 307")** = **IO, SW III [307]** (Peterson p. 218) — the "307" was an SW marginal, and the text is the IO, not the FO.
+- **"one identical occupation of space" (was bundled under "FO pp. 172–74")** = Peterson **p. 183, SW III [261]**; the pp. 172–74 material ([246–47]) covers "mechanically impossible," "aggregate of parts," "mechanical juxtaposition," "individuality … absolutely canceled."
+- **"Sensibility is present before its organ…" (quote-report had "FO [113]")** = **FO, SW III [180]** (Peterson p. 112).
+- **"products of different potency" (was "FO [125]", round-1 note said ≈ p. 233)** = **FO, SW III [126]** (Peterson p. 60).
+- **"operates absolutely by assimilation…"** spans **SW III [117–18]** (Peterson p. 54).
+- **Theater of dynamical construction** = FO section "The Theater of the Dynamic Organization of the Universe," **SW III [265]–[270]** (Peterson pp. 186–91); draft's "pp. 187–89" replaced.
+- Magnetism~sensibility [74] ✓; pure identity SW III [288] (Peterson p. 204) ✓; "cease to be its own object" Peterson p. 118 ✓; epigenesis/preformation **FO p. 37n (SW III [104]n)** ✓ (also pp. 47–48).
+
+## Extra locator corrections found this pass (execute in Task R)
+
+- "the attraction of all matter within its field is real, not merely apparent" = FO, **SW III [141] (Peterson p. 75)** — draft says "FO ~p. 94" (wrong page).
+- STI time/space reciprocity = **Heath p. 104, SW III 467–68** — draft says "SW III ~467"; the old "PDF p. 142" is the PDF page, not the book page.
+- STI "The self is nothing else but a producing that becomes an object to itself, that is, an intellectual intuition" = **Heath p. 28 (SW III ~370)** — draft cites bare "(STI)".
+- KU locators for the J4 footnote: §65 natural end regulative (trans. p. 247); §73 living matter a contradiction (**5:394**: "the possibility of a living matter (the concept of which contains a contradiction, because lifelessness, _inertia_, constitutes its essential characteristic), cannot even be conceived"); §76 modal pair subjective (**5:402**: "the distinction of possible from actual things is one that is merely subjectively valid for the human understanding"); §77 synthetic universal (**5:407**: an intuitive understanding "goes from the synthetically universal (of the intuition of a whole as such) to the particular, i.e., from the whole to the parts"); Spinoza/subsistence (**5:393–94**, trans. p. 264).

@@ -1,0 +1,908 @@
+{
+  "summary": {
+    "average_human_score_percentage": 94.94,
+    "total_words_scanned": 4099,
+    "chunks_processed": 8
+  },
+  "section_results": [
+    {
+      "section_title": "## \u00a70 \u2014 Introduction",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 466,
+      "response": {
+        "status": 200,
+        "length": 3066,
+        "score": 99.7,
+        "sentences": [
+          {
+            "length": 80,
+            "score": 100,
+            "text": "Schelling's philosophy of nature is defined by the autonomy it grants to nature."
+          },
+          {
+            "length": 206,
+            "score": 100,
+            "text": "Nature is to be explained on its own terms, as \"a circle which returns into itself, a self-enclosed system\" (Ideas, p. 63), and not by reference to a knowing subject for which it would be a mere correlate."
+          },
+          {
+            "length": 226,
+            "score": 100,
+            "text": "This autonomy is what marks Schelling's break with Fichte, and it has encouraged a reading of Schelling as anti-Kantian: a philosopher who abandons the critical project in favour of a nature that owes nothing to subjectivity."
+          },
+          {
+            "length": 201,
+            "score": 100,
+            "text": "\n\nThe most uncompromising version of that reading is Iain Hamilton Grant's. For Grant, \"an exposition of Schellingianism \u2026 entails the systematic undoing of the critical revolution\" (Grant 2006, p. 5)."
+          },
+          {
+            "length": 143,
+            "score": 100,
+            "text": "His central thesis is that transcendental philosophy is _regional_: \"the transcendental philosophy is regional with respect to the whole\" (pp."
+          },
+          {
+            "length": 94,
+            "score": 100,
+            "text": "161\u201362). That the transcendental subject arises within nature, Schelling would readily grant."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "Grant's claim is the stronger one that its authority is _confined_ there, to the organism in which it appears: nature beyond the organism is free of transcendental legislation, and philosophy may proceed without appeal to subjectivity."
+          },
+          {
+            "length": 176,
+            "score": 100,
+            "text": "\n\nThis paper argues that Grant has the relation backwards. The transcendental is not regional with respect to nature; it is the condition under which nature has regions at all."
+          },
+          {
+            "length": 217,
+            "score": 100,
+            "text": "Far from undoing the critical project, Schelling's philosophy of nature carries it through: it shows that nature's own self-organization is possible only under the forms the critical philosophy called transcendental."
+          },
+          {
+            "length": 181,
+            "score": 100,
+            "text": "\n\nThe argument proceeds in three steps. The philosophy of nature faces a problem of its own making: nature's infinite productivity threatens to make a science of it impossible (\u00a72)."
+          },
+          {
+            "length": 218,
+            "score": 100,
+            "text": "Schelling's answer is that nature organizes itself into a whole that consumes itself, a \"universal organism\" with no outside, and this self-consumption supplies the systematic closure the infinite series lacked (\u00a73a)."
+          },
+          {
+            "length": 218,
+            "score": 100,
+            "text": "That closure is achieved only through the forms of intuition, space and time, which nature's own forces construct and cross, so that the philosophy of nature's central explanatory move is already transcendental (\u00a73b)."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "The act of self-consumption itself, _intussusception_, is a real, non-conceptual taking-within and not a logical subsumption (\u00a73c)."
+          },
+          {
+            "length": 189,
+            "score": 100,
+            "text": "The result is a reversal of Grant (\u00a74): to call the transcendental \"regional\" is to presuppose the very determinacy the transcendental conditions, so the transcendental cannot be regional."
+          },
+          {
+            "length": 139,
+            "score": 100,
+            "text": "The forms in which nature becomes determinable are nature's own, a position one might call, against Beiser, a _natural transcendentalism_."
+          },
+          {
+            "length": 327,
+            "score": 100,
+            "text": "[^prize]\n\n[^prize]: The stake is not merely exegetical. A transcendental that is nature's own, neither imposed on nature by a subject nor confined to the subject's region, is what would answer the charge that the critical philosophy locks thought into a \"correlation\" between mind and world from which nature as such drops out."
+          },
+          {
+            "length": 83,
+            "score": 100,
+            "text": "<!-- TODO: cite Meillassoux, After Finitude, on correlationism (not yet local) -->"
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 39.1,
+        "credits_used": 465,
+        "credits_remaining": 488817,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a71 \u2014 What kind of inquiry is the philosophy of nature?",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 618,
+      "response": {
+        "status": 200,
+        "length": 4063,
+        "score": 92.27,
+        "sentences": [
+          {
+            "length": 121,
+            "score": 99.5,
+            "text": "To see why the transcendental cannot be merely regional, we must first see what the philosophy of nature is trying to do."
+          },
+          {
+            "length": 186,
+            "score": 78.85,
+            "text": "It is not empirical physics. It does not describe how given bodies behave under known laws; it asks how there can be determinate bodies, anything determinate at all, in the first place."
+          },
+          {
+            "length": 302,
+            "score": 99.65,
+            "text": "Schelling calls this _speculative physics_, and devotes the opening sections of the _Introduction to the Outline_ to its very possibility (SW III [195]\u2013[196]): an inquiry that explains the real through the real, tracing nature's products back to the conditions under which a product can appear at all."
+          },
+          {
+            "length": 158,
+            "score": 99.72,
+            "text": "Philosophy here \"becomes genetic,\" letting \"the whole necessary series of our ideas \u2026 arise and take its course, as it were, before our eyes\" (Ideas, p. 53)."
+          },
+          {
+            "length": 110,
+            "score": 98.74,
+            "text": "A question about the conditions under which anything can appear is, however, transcendental in its very form."
+          },
+          {
+            "length": 128,
+            "score": 93.1,
+            "text": "The philosophy of nature does not import the transcendental from a neighbouring discipline; it is critical in its own question."
+          },
+          {
+            "length": 82,
+            "score": 99.31,
+            "text": "\n\nWhat that question puts at stake is, in Kantian terms, the reality of the other."
+          },
+          {
+            "length": 149,
+            "score": 46.59,
+            "text": "As Sturma observes, the systematic task of the philosophy of nature \"consists in reformulating Kant's refutation of idealism\" (Sturma 2000, p. 219)."
+          },
+          {
+            "length": 289,
+            "score": 71.32,
+            "text": "Kant's own Refutation was, on Schelling's view, \"half-hearted\": the immediate consciousness of outer things does not yet break \"the immanence of subjectivity,\" which \"may only actually be broken if subjectivity is capable of recognizing itself precisely in that which it is not\" (p. 221)."
+          },
+          {
+            "length": 155,
+            "score": 71.45,
+            "text": "This is the demand the philosophy of nature exists to meet, the demand Sturma captures as \"no relation to the self without a relation to nature\" (p. 227)."
+          },
+          {
+            "length": 182,
+            "score": 99.8,
+            "text": "What it asks for is an empirical realism secured _by_ transcendental idealism instead of at its expense: knowledge of the genuinely other whose form is nonetheless the knower's own."
+          },
+          {
+            "length": 112,
+            "score": 98.9,
+            "text": "\n\nIt is here that the present reading parts company with the dominant alternatives, which divide into two camps."
+          },
+          {
+            "length": 90,
+            "score": 94.2,
+            "text": "When Grant calls the transcendental \"regional with respect to the whole\" (Grant 2006, pp."
+          },
+          {
+            "length": 105,
+            "score": 77.5,
+            "text": "161\u201362), \"regional\" can mean three things: spatially local, logically isolable, or limited in authority."
+          },
+          {
+            "length": 123,
+            "score": 90.21,
+            "text": "The reading offered here concedes the first sense, since self-conscious subjects are indeed local, and contests the third."
+          },
+          {
+            "length": 147,
+            "score": 99.73,
+            "text": "The two camps err in opposite directions. Grant _eliminates_ the transcendental: it is a regional affair, and nature at large proceeds without it."
+          },
+          {
+            "length": 366,
+            "score": 99.99,
+            "text": "Beiser and Barton _subordinate_ it. Beiser's \"transcendental naturalism\" is \"the doctrine that everything is explicable according to the laws of nature, including the rationality of the transcendental subject\" (Beiser 2002, p. 483), and it issues in \"a complete reversal: Naturphilosophie began as the servant to the Wissenschaftslehre but ended as its master\" (pp."
+          },
+          {
+            "length": 176,
+            "score": 74.59,
+            "text": "483\u201384). Barton's \"transcendental parameters\" are \"the conditions for being an organism\" (Barton 2021, p. 284): a transcendental _of_ the organism, not of determinacy as such."
+          },
+          {
+            "length": 151,
+            "score": 99.56,
+            "text": "\n\nAgainst both, the transcendental at issue here is neither eliminated nor demoted to a product of nature: it is the condition of nature's determinacy."
+          },
+          {
+            "length": 217,
+            "score": 98.4,
+            "text": "This is the transcendental in Gardner's \"substantive rather than methodological\" sense (Gardner 2019, p. 274), a claim about \"the constitution of [cognition's] real object\" (p. 279) and not a procedure of reflection."
+          },
+          {
+            "length": 340,
+            "score": 99.83,
+            "text": "One might name the position by inverting Beiser's term. Where Beiser's _transcendental naturalism_ has nature explain the transcendental, a _natural transcendentalism_ has the transcendental condition nature: transcendentalism, because the forms of determinacy are conditions and not results; natural, because those forms are nature's own."
+          },
+          {
+            "length": 210,
+            "score": 71.37,
+            "text": "[^foerster]\n\n[^foerster]: This is also where the present reading exceeds F\u00f6rster's, for whom the philosophy of nature and transcendental philosophy are two parallel and methodologically independent schematisms."
+          },
+          {
+            "length": 164,
+            "score": 92.46,
+            "text": "The claim made here is stronger: not parallelism but mutual conditioning, with the transcendental as the condition of determinacy that nature's own forces realize."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 39.45,
+        "credits_used": 621,
+        "credits_remaining": 488196,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a72 \u2014 The problem of infinite productivity",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 288,
+      "response": {
+        "status": 200,
+        "length": 1839,
+        "score": 97.69,
+        "sentences": [
+          {
+            "length": 85,
+            "score": 93.3,
+            "text": "The argument begins with a difficulty the philosophy of nature raises against itself."
+          },
+          {
+            "length": 266,
+            "score": 74.64,
+            "text": "Schelling takes nature to be constituted by two opposing forces, an expansive, productive force and a retarding, inhibiting one, whose interplay is to explain how anything finite and determinate can appear immanently in nature instead of being imposed from without."
+          },
+          {
+            "length": 171,
+            "score": 99.86,
+            "text": "Nature limits its own productivity, and what results is neither pure activity nor inert thing but \"a hovering (_Schweben_) \u2026 between productivity and product\" (FO, p. 6)."
+          },
+          {
+            "length": 150,
+            "score": 98.3,
+            "text": "These are not things in the ordinary sense; they are the ways in which anything comes to appear at all: magnetism, electricity, the chemical process."
+          },
+          {
+            "length": 218,
+            "score": 99.88,
+            "text": "\n\nThese products are not termini. Each, once produced, becomes itself productive of the next: \"productivity passes over into product, and where it is again restored, product passes over into productivity\" (FO, p. 307)."
+          },
+          {
+            "length": 193,
+            "score": 86.37,
+            "text": "Magnetism gives rise to electricity, electricity to the chemical process, in a graduated series, the _Stufenfolge_, that climbs from the most elementary dynamical relations toward the organic."
+          },
+          {
+            "length": 288,
+            "score": 99.87,
+            "text": "\n\nThe difficulty is that this productivity is, in principle, without end. \"The genuine concept of an empirical infinity is the concept of an activity that is infinitely inhibited\"; and \"if Nature is absolute activity, then this activity must appear as inhibited _ad infinitum_\" (FO [81])."
+          },
+          {
+            "length": 115,
+            "score": 99.39,
+            "text": "The series has no internal stopping point: every product reopens into further production, and so on without limit."
+          },
+          {
+            "length": 93,
+            "score": 99.26,
+            "text": "Yet a nature that were only this endless chain could never be grasped as a systematic whole."
+          },
+          {
+            "length": 117,
+            "score": 97.37,
+            "text": "The philosophy of nature would be an infinite enumeration of products, and an infinite enumeration is not a science."
+          },
+          {
+            "length": 143,
+            "score": 99.79,
+            "text": "If nature is to be an object of knowledge at all, something must arrest the regress without simply cancelling the productivity that drives it."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 27.94,
+        "credits_used": 287,
+        "credits_remaining": 487909,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### 3a. Nature's self-organization and the universal organism",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 407,
+      "response": {
+        "status": 200,
+        "length": 2519,
+        "score": 98.91,
+        "sentences": [
+          {
+            "length": 253,
+            "score": 100,
+            "text": "The infinite productivity of the previous section is not Schelling's last word. Nature does not merely generate an endless series of products; it _organizes_ itself, and it does so by dividing into two spheres that exist only in relation to one another."
+          },
+          {
+            "length": 172,
+            "score": 100,
+            "text": "On the one hand there is organic nature, the sphere of self-causing, self-maintaining beings; on the other there is the anorganic, the sphere of arrested, \"dead\" products."
+          },
+          {
+            "length": 80,
+            "score": 100,
+            "text": "Neither is intelligible apart from the other: \"no organic nature, no anorganic."
+          },
+          {
+            "length": 190,
+            "score": 100,
+            "text": "No anorganic, no organic\" (FO p. 69). The anorganic is not determinate matter in its own right; it becomes determinate _as_ anorganic only in its opposition to the organic that takes it up."
+          },
+          {
+            "length": 117,
+            "score": 100,
+            "text": "\n\nThis taking-up is assimilation, and Schelling pitches it, in the first instance, at the level of nature as a whole."
+          },
+          {
+            "length": 158,
+            "score": 100,
+            "text": "The _universal_ organism \"operates absolutely by assimilation, i.e., it admits no production within its sphere that does not fit into it\" (FO, SW III [118])."
+          },
+          {
+            "length": 117,
+            "score": 100,
+            "text": "It has, in the strict sense, no outside: there is nothing that is not already a moment of its own self-organization."
+          },
+          {
+            "length": 182,
+            "score": 100,
+            "text": "Each individual reproduces this structure in turn: \"in order that it not be assimilated, it must assimilate; in order that it not be organized, it must organize\" (FO, SW III [118])."
+          },
+          {
+            "length": 168,
+            "score": 100,
+            "text": "The individual does so against an outer nature it must consume, whereas the universal organism assimilates only itself.\n\nThis distinction is decisive for what follows."
+          },
+          {
+            "length": 182,
+            "score": 100,
+            "text": "It is tempting to locate the closure that the infinite _Stufenfolge_ lacked in the _finite_ organism: the living being grasps its environment as a whole, and so arrests the regress."
+          },
+          {
+            "length": 155,
+            "score": 100,
+            "text": "But a closure secured by the finite organism is precisely what Grant requires, a local achievement confined to the region where organisms happen to arise."
+          },
+          {
+            "length": 250,
+            "score": 100,
+            "text": "The closure that answers the regress is not the organism's digestion of an environment but nature's _self_-consumption: the universal organism, which has no outside, and within which the difference of organic and anorganic first becomes determinate."
+          },
+          {
+            "length": 93,
+            "score": 100,
+            "text": "Organic and anorganic are not two kinds of thing but \"products of different potency\" (FO ~p."
+          },
+          {
+            "length": 220,
+            "score": 100,
+            "text": "233) of one self-organizing nature.\n\nWhat this self-organization does not yet tell us is _how_ nature's products become determinate at all: how there comes to be a \"this\" to be assimilated instead of sheer productivity."
+          },
+          {
+            "length": 182,
+            "score": 100,
+            "text": "This is the question of the forms under which nature first becomes determinable, and it is there that the philosophy of nature shows itself to be, without remainder, transcendental."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 41.13,
+        "credits_used": 408,
+        "credits_remaining": 487501,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### 3b. The forces construct space and time",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 557,
+      "response": {
+        "status": 200,
+        "length": 3522,
+        "score": 76.68,
+        "sentences": [
+          {
+            "length": 133,
+            "score": 75.83,
+            "text": "The universal organism assimilates its products only as _determinate_ products, locatable, bounded, distinguishable one from another."
+          },
+          {
+            "length": 197,
+            "score": 81.91,
+            "text": "The condition of that determinacy is the forms of intuition, space and time; and Schelling's decisive claim is that these forms are not imposed on nature by a subject but are nature's own product."
+          },
+          {
+            "length": 239,
+            "score": 95.15,
+            "text": "He derives them twice over. In the _First Outline_, the two original forces, the expansive and the retarding, generate respectively infinite space and the point, the \"theater\" within which any dynamical construction can take place (FO pp."
+          },
+          {
+            "length": 175,
+            "score": 44.15,
+            "text": "187\u201389). In the _System of Transcendental Idealism_, the self's own activity, expansive and limiting, yields the same two forms from the side of intelligence (SW III 467\u201369)."
+          },
+          {
+            "length": 381,
+            "score": 32.2,
+            "text": "The two derivations do not stand as independent confirmations of one another, since they are one author's, composed within months; what they show is a systematic coherence, the same structure appearing whether one begins from nature's forces or from the self's activity: space and time are constructed, and constructed by the very forces that constitute everything else in nature."
+          },
+          {
+            "length": 181,
+            "score": 95.13,
+            "text": "\n\nWhat this coherence reveals is a crossing. Space and time are not independent containers but realize one another: \"Time becomes finite only through space, space only through time."
+          },
+          {
+            "length": 123,
+            "score": 95.1,
+            "text": "That one becomes finite through the other means that one is determined and measured through the other\" (STI, SW III ~467)."
+          },
+          {
+            "length": 252,
+            "score": 94.69,
+            "text": "The ideal form (time, the point, the side of inner sense) becomes _real_, gains extensive measure, only through space; the real form (space, infinite extension, the side of outer sense) becomes _determinate_, gains a here and a now, only through time."
+          },
+          {
+            "length": 206,
+            "score": 95.13,
+            "text": "Each gives the other what it lacks. This reciprocal determination is the chiasm, and at the level of space and time it is already transcendental, because space and time simply _are_ the forms of intuition."
+          },
+          {
+            "length": 219,
+            "score": 95.15,
+            "text": "The closure the philosophy of nature requires and the transcendental forms thus coincide: to arrest the regress is nothing other than to bring nature's products under the forms through which alone they are determinate."
+          },
+          {
+            "length": 105,
+            "score": 95.15,
+            "text": "\n\nThe crossing is legible at the most elementary level of matter, in two forces Schelling names directly."
+          },
+          {
+            "length": 306,
+            "score": 79.22,
+            "text": "Magnetism is \"for universal Nature what sensibility is for organic [nature]\" (FO, SW III [74]): it is nature's universal receptivity, the ideal, form-giving pole, and, as the schema of the first dimension, the line, the most elementary articulation of spatial form (Schelling, SW I/4, 73; Garcia 2024, pp."
+          },
+          {
+            "length": 210,
+            "score": 94.44,
+            "text": "22\u201323). Gravity is the real pole: \"the attraction of all matter within its field is real, not merely apparent,\" the force whose striving Schelling calls \"the ultimate which ensouls the whole of Nature\" (FO ~p."
+          },
+          {
+            "length": 296,
+            "score": 71.68,
+            "text": "94). Form and matter, the ideal and the real, are given together from the start, and the dimensions of space are built up through the dynamical series that unfolds between them: magnetism furnishing the line, electricity the surface, the chemical process the dimension of depth (Garcia 2024, pp."
+          },
+          {
+            "length": 165,
+            "score": 94.28,
+            "text": "22\u201323, on SW I/4, 73).\n\nRecent reconstructions read this series in one direction only: the dynamical stages are _assigned to_ the dimensions of space (Garcia 2024)."
+          },
+          {
+            "length": 208,
+            "score": 95.14,
+            "text": "The derivation, I want to suggest, runs both ways. The dimensions are no more given in advance than the stages; each is specified only through the force-structure of the other, exactly as time and space are."
+          },
+          {
+            "length": 126,
+            "score": 95.14,
+            "text": "This reciprocal, chiastic determination, and not a one-directional construction, is what the present reading adds.[^homology]"
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 40.08,
+        "credits_used": 564,
+        "credits_remaining": 486937,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### 3c. Intussusception",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 608,
+      "response": {
+        "status": 200,
+        "length": 3840,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 192,
+            "score": 100,
+            "text": "We can now say what kind of act assimilation is. When the universal organism takes its products up into itself, it does not gather them externally, piece beside piece; it interpenetrates them."
+          },
+          {
+            "length": 119,
+            "score": 100,
+            "text": "Schelling's word for this is _intussusception_, and he is most precise about it in the theory of the chemical process."
+          },
+          {
+            "length": 288,
+            "score": 100,
+            "text": "Intussusception is the passage of two heterogeneous bodies \"into one identical occupation of space\", a real interpenetration that is \"simply mechanically impossible\", and that Schelling opposes, by name, to the atomist's \"aggregate of parts\" and to all \"mechanical juxtaposition\" (FO pp."
+          },
+          {
+            "length": 397,
+            "score": 100,
+            "text": "172\u201374). The contrast is the old one between the _Ineinander_, the into-one-another of the living, and the _Au\u00dfereinander_, the outside-one-another of the merely aggregated.<!-- TODO: footnote on the term's history (Arriaga 1632; Buffon's \"intussusception des mol\u00e9cules organiques\") -- to source -->\n\nIt matters that Schelling's most exact treatment of intussusception is _chemical_, not organic."
+          },
+          {
+            "length": 196,
+            "score": 100,
+            "text": "\"Intussusception exists only in the chemical process,\" he writes; its first impulse is gravity, \"the first impulse to all intussusception \u2026 the ultimate which ensouls the whole of Nature\" (FO ~p."
+          },
+          {
+            "length": 257,
+            "score": 100,
+            "text": "94). The taking-within is therefore already at work below the organism: it has its first impulse in gravity, the force that pervades all matter, and becomes actual in the chemical process, recurring at the organic level as a higher potency of the same act."
+          },
+          {
+            "length": 201,
+            "score": 100,
+            "text": "This is exactly why it cannot be confined to a region. The assimilative structure by which nature closes upon itself is operative well below the organism, and so is no late achievement of the organic."
+          },
+          {
+            "length": 117,
+            "score": 100,
+            "text": "\n\nOne might hear in this a dialectic, products sublated into higher products. But intussusception is not _Aufhebung_."
+          },
+          {
+            "length": 241,
+            "score": 100,
+            "text": "When two bodies interpenetrate, \"the individuality of each individual is absolutely canceled and a new body is formed as common product\" (FO p. 173): the cancellation is real and dynamical, not the preservation-in-cancellation of a concept."
+          },
+          {
+            "length": 107,
+            "score": 100,
+            "text": "Nothing is subsumed under a higher universal; one product is really consumed in the production of another."
+          },
+          {
+            "length": 168,
+            "score": 100,
+            "text": "(Hegel is not, of course, Schelling's target in 1799; the contrast is mine, drawn to mark what is distinctive in his non-conceptual account of nature's self-relation.)"
+          },
+          {
+            "length": 223,
+            "score": 100,
+            "text": "This is also why the forms in play are forms of _intuition_ and not categories: what intussusception secures is the reality of the other that is taken in, an empirical realism, and not its reduction to a moment of thought."
+          },
+          {
+            "length": 234,
+            "score": 100,
+            "text": "\n\nIntussusception in this way returns us to space. Its very definition is a passage into \"one identical occupation of space,\" so that the act by which nature assimilates itself is also the act by which spatial determinacy is produced."
+          },
+          {
+            "length": 298,
+            "score": 100,
+            "text": "This is the point recent commentary has begun to press: the inner and the outer are divided only \"in an act of opposition,\" an activity \"that doesn't presuppose space, but engenders it,\" so that \"the transcendental construction of space (and time) is the mark of the organic as such\" (Brady 2024)."
+          },
+          {
+            "length": 347,
+            "score": 100,
+            "text": "Intussusception is the dynamical underside of that construction. With it the argument is complete: nature's self-consumption is at once its self-organization (3a), the construction of the forms under which it is determinate (3b), and a real, non-conceptual taking-within (3c), and that threefold structure is what the word \"transcendental\" names."
+          },
+          {
+            "length": 144,
+            "score": 100,
+            "text": "\n\n[^homology]: The same ideal/real crossing recurs at the level of organic and anorganic, and again at the level of the two sciences themselves."
+          },
+          {
+            "length": 92,
+            "score": 100,
+            "text": "I claim here only a structural _homology_ among these levels, not their numerical identity."
+          },
+          {
+            "length": 219,
+            "score": 100,
+            "text": "The stronger claim, that they are one and the same structure, rests on the identity of the ideal and the real, which is secured only in the Identity Philosophy of 1801 and is, in 1799\u20131800, asserted rather than argued."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 36.78,
+        "credits_used": 608,
+        "credits_remaining": 486329,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a74 \u2014 The reversal: transcendental as condition of regionality",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 768,
+      "response": {
+        "status": 200,
+        "length": 4732,
+        "score": 94.56,
+        "sentences": [
+          {
+            "length": 186,
+            "score": 94.02,
+            "text": "Grant's thesis draws its force from a genuine fact. Self-consciousness, the transcendental as a form that has become transparent to itself, does emerge late and locally, in the organism."
+          },
+          {
+            "length": 130,
+            "score": 99.8,
+            "text": "But this is one mode of the transcendental, not its whole. The transcendental names a single function that operates in two modes."
+          },
+          {
+            "length": 221,
+            "score": 99.4,
+            "text": "As the _condition of determinacy_, it is at work throughout nature, from the first determinate product onward: nothing could be determinately _this_, here and now, without the forms under which products are individuated."
+          },
+          {
+            "length": 156,
+            "score": 81.78,
+            "text": "As _self-conscious form_, the same function becomes transparent to itself, and this happens only where nature has organized itself into a knowing organism."
+          },
+          {
+            "length": 151,
+            "score": 97.58,
+            "text": "Call these Level 1 and Level 2. They are not two senses of a word but two powers of one function, so the distinction does not rest on an equivocation."
+          },
+          {
+            "length": 121,
+            "score": 72.13,
+            "text": "\n\nThis lets us be exact about \"regional.\" The term can mean spatially local, logically isolable, or limited in authority."
+          },
+          {
+            "length": 161,
+            "score": 99.81,
+            "text": "In the first sense the transcendental is indeed regional, and the point may be conceded: Level 2, the self-conscious subject, is one local product among others."
+          },
+          {
+            "length": 215,
+            "score": 99.02,
+            "text": "In the sense of authority, which is the sense Grant's thesis requires, it is not regional at all: Level 1, the condition of determinacy, holds wherever anything is determinate, which is to say everywhere in nature."
+          },
+          {
+            "length": 124,
+            "score": 97.27,
+            "text": "Nor is it isolable, for \u00a73 has shown that its forms are constituted by the very forces that constitute every other product."
+          },
+          {
+            "length": 84,
+            "score": 87.92,
+            "text": "Grant's regionalization succeeds only by sliding from the first sense to the third."
+          },
+          {
+            "length": 201,
+            "score": 99.54,
+            "text": "\n\nThat slide is the error. From the genuine locality of self-consciousness Grant infers the regional _authority_ of the transcendental as such, and concludes that nature at large carries on without it."
+          },
+          {
+            "length": 82,
+            "score": 99.32,
+            "text": "But the locality of Level 2 tells us nothing against the universality of Level 1."
+          },
+          {
+            "length": 129,
+            "score": 97.22,
+            "text": "Grant's own definition cuts against him here: if the I is \"merely the concept of becoming an object to oneself\" (Grant 2006, pp."
+          },
+          {
+            "length": 248,
+            "score": 99.92,
+            "text": "161\u201362), then the structure he would confine to the subject is exactly what recurs at every stage of the _Stufenfolge_, where each product becomes an object for the next. What Grant means to regionalize, his own account distributes through nature."
+          },
+          {
+            "length": 199,
+            "score": 99.48,
+            "text": "\n\nThe opposing camp makes the converse mistake at the same level. Beiser and Barton rightly take the transcendental to be nature's own, but they identify it with Level 2 and so demote it to a result."
+          },
+          {
+            "length": 225,
+            "score": 73.03,
+            "text": "For Beiser the transcendental subject becomes \"the highest potency of the organic powers of nature\" (Beiser 2002, p. 471); for Barton the transcendental furnishes \"the conditions for being an organism\" (Barton 2021, p. 284)."
+          },
+          {
+            "length": 115,
+            "score": 99.77,
+            "text": "A transcendental that is the highest potency is one that comes _last_, the crowning stage of nature's development."
+          },
+          {
+            "length": 84,
+            "score": 99.08,
+            "text": "But the forms of determinacy come _first_, with the very first determinate product."
+          },
+          {
+            "length": 146,
+            "score": 100,
+            "text": "Barton's is a transcendental _of_ the organism; what is in question is the condition of there being organisms, or any determinate region, at all."
+          },
+          {
+            "length": 226,
+            "score": 99.62,
+            "text": "\n\nHence the decisive point, which tells against both camps at once. To call the transcendental \"regional\" is to assign it a place, to treat it as a determinate item, locatable within nature and bounded off from what it is not."
+          },
+          {
+            "length": 152,
+            "score": 99.46,
+            "text": "But to be determinate, locatable, bounded just _is_ to fall under the forms of intuition, and articulating those forms is what the transcendental does."
+          },
+          {
+            "length": 175,
+            "score": 89.09,
+            "text": "The regionalizing gesture therefore presupposes what it would confine: there is no region to which the transcendental might be assigned that is not already constituted by it."
+          },
+          {
+            "length": 104,
+            "score": 99.48,
+            "text": "The transcendental cannot be regional in authority, because it is the condition of regionality as such."
+          },
+          {
+            "length": 82,
+            "score": 97.8,
+            "text": "Nor is the alternative the robust, mind-independent nature Grant means to defend."
+          },
+          {
+            "length": 210,
+            "score": 98.67,
+            "text": "Were the forms of determinacy merely local, nature beyond the organism would not be autonomous but indeterminate, a \"pure identity\" with \"absolutely nothing in it capable of being distinguished\" (SW III, 288)."
+          },
+          {
+            "length": 105,
+            "score": 97.85,
+            "text": "A nature in which nothing can be distinguished is no nature at all.\n\nOne passage appears to resist this."
+          },
+          {
+            "length": 163,
+            "score": 98.7,
+            "text": "In the _Introduction to the Outline_ Schelling writes that the inorganic is, as it were, from all eternity, whereas the organic originated in time (SW III [322])."
+          },
+          {
+            "length": 192,
+            "score": 99.89,
+            "text": "Does this not concede that the transcendental is a latecomer to nature? It concedes only that the _organic_ originated, and with it self-consciousness, the transcendental in its Level-2 mode."
+          },
+          {
+            "length": 218,
+            "score": 99.78,
+            "text": "What did not originate, because it was already the condition of there being determinate inorganic nature to call eternal, is Level 1: the forms under which even the \"eternal\" inorganic is the determinate nature it is."
+          },
+          {
+            "length": 127,
+            "score": 86.32,
+            "text": "The passage dates the emergence of self-conscious form; it says nothing against the operation of the condition of determinacy."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 44.17,
+        "credits_used": 769,
+        "credits_remaining": 485560,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a75 \u2014 Conclusion",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 387,
+      "response": {
+        "status": 200,
+        "length": 2501,
+        "score": 99.74,
+        "sentences": [
+          {
+            "length": 207,
+            "score": 80.41,
+            "text": "The result can be stated simply. Nature's infinite productivity is brought to systematic closure not by anything outside nature but by nature's consuming itself: the universal organism, which has no outside."
+          },
+          {
+            "length": 215,
+            "score": 82.68,
+            "text": "That self-consumption is accomplished through the forms of intuition, which nature's own forces construct, and those forms are therefore not a subjective overlay on nature but the very condition of its determinacy."
+          },
+          {
+            "length": 122,
+            "score": 100,
+            "text": "The philosophy of nature and transcendental philosophy are, accordingly, not competitors for the office of first science."
+          },
+          {
+            "length": 112,
+            "score": 100,
+            "text": "Neither grounds the other as master grounds servant; each states a condition the other cannot state for itself."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "\n\nThis is why Schelling holds the two sciences to be necessary counterparts that \"can never merge into one\" (STI, SW III 330\u201331): not because they treat separate domains, but because each is the condition of the other's intelligibility."
+          },
+          {
+            "length": 204,
+            "score": 100,
+            "text": "The philosophy of nature shows _that_ nature's products are determinate and self-organizing; transcendental philosophy articulates the forms in virtue of which there are determinate products to organize."
+          },
+          {
+            "length": 241,
+            "score": 100,
+            "text": "To eliminate the transcendental, with Grant, is to lose the determinacy without which there is no nature left to be autonomous; to subordinate it, with Beiser, is to make the condition of determinacy wait upon the development it conditions."
+          },
+          {
+            "length": 292,
+            "score": 100,
+            "text": "The position that survives is neither: a _natural transcendentalism_.\n\nRead this way, Schelling's later description of the philosophy of nature as tracing the genesis of the transcendental I is no relapse into idealism.<!-- TODO: cite the late self-characterization (lead: 1830 lectures, ed."
+          },
+          {
+            "length": 280,
+            "score": 100,
+            "text": "Ehrhardt) --> It records, rather, that nature's own self-organization tends toward the point at which it becomes graspable as a whole, and that this tendency is not an accident befalling nature from without but constitutive of what it is for nature to be a determinable totality."
+          },
+          {
+            "length": 285,
+            "score": 100,
+            "text": "\n\nTwo questions are left deliberately open. Whether the homologous crossings traced here, of space and time, of organic and anorganic, of the two sciences, are finally one and the same structure is a claim that belongs to the identity philosophy of 1801, not to the texts of 1799\u20131800."
+          },
+          {
+            "length": 150,
+            "score": 100,
+            "text": "And the circularity by which the philosophy of nature presupposes, in its own method, the forms it sets out to construct deserves separate treatment."
+          },
+          {
+            "length": 157,
+            "score": 100,
+            "text": "Neither question unsettles the present result: the transcendental is no region of nature, because it is the condition under which nature has regions at all."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 31.17,
+        "credits_used": 388,
+        "credits_remaining": 485172,
+        "version": "4.16",
+        "language": "en"
+      }
+    }
+  ]
+}

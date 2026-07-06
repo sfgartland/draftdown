@@ -2,7 +2,7 @@
 
 ## Recently Edited Research Paper files
 <!--_start: recent.py -n 5 --tag research-paper --exclude sources/ -->
-- [[index.md|Current readings]] (2026-06-25)
+- [[index.md|Current readings]] (2026-07-03)
 - [[projects/ReSem -- Kants early reception/final-paper/argument-report-against-grant.md|Report: Argument Against Grant on Schelling and the Critical Project]] (2026-06-25)
 - [[projects/Research Paper/drafts/working-draft-repaper.md|Self-Writing Memory]] (by Severin Gartland) (2026-06-19)
 - [[projects/Research Paper/drafts/feedback-on-drafts/sign-paradigm-spine-integration-2026-06-13.md|Sign-Paradigm Spine — Integration Plan (2026-06-13)]] (2026-06-13)
@@ -11,11 +11,11 @@
 
 ## Recently Edited Book Sources
 <!--_start: recent.py -n 5 --subtype book -->
+- [[sources/@Beiser-2002-german-idealism.md|German Idealism: The Struggle against Subjectivism, 1781-1801]] (by Frederick C. Beiser) (2026-07-01)
+- [[sources/@Gardner-2019-schelling-s-substantive-reinterpretation-of-the-transcendental-turn.md|Schelling's Substantive Reinterpretation of the Transcendental Turn: Beyond Method]] (by Sebastian Gardner) (2026-07-01)
+- [[sources/@Fisher-2017-the-epistemology-of-schelling-s-philosophy-of-nature.md|The Epistemology of Schelling's Philosophy of Nature]] (by Naomi Fisher) (2026-07-01)
+- [[sources/@Kant-2000-critique-of-the-power-of-judgment.md|Critique of the Power of Judgment]] (by Immanuel Kant) (2026-07-01)
 - [[sources/@Zendeh-2021-nature-in-gi.md|Nature in GI: Levin Zendeh - The Emergence of Sentience]] (by Levin Zendeh) (2026-06-12)
-- [[sources/@Ihde-2018-how-technology-changes-us.md|How Technology Changes Us]] (by Don Ihde & Peter-Paul Verbeek) (2026-05-04)
-- [[sources/@Schelling-1800-system-of-transcendental-idealism.md|System of Transcendental Idealism]] (by Friedrich Wilhelm Joseph Schelling) (2026-05-04)
-- [[sources/@Kierkegaard-2026-kierkegaard-reading.md|Kierkegaard Reading]] (by Søren Kierkegaard) (2026-05-03)
-- [[sources/@Hui-2024-we-are-living-in-a-gigantic-technological-system.md|“We Are Living in a Gigantic Technological System”]] (by Yuk Hui) (2026-04-13)
 <!--_end-->
 
 ## Recently Edited Lecture Notes
@@ -63,10 +63,11 @@
 **Handnotes to process:** 5
 
 
-#### Inbox notes (13)
+#### Inbox notes (14)
 - [[inbox/New idea.md]]
 - [[inbox/elaboration-kant-refutation-differance.md]]
 - [[inbox/followup-audit-2026-03-31.md]]
+- [[inbox/notes-plan-for-digitalhusserl-summer-project.md]]
 - [[inbox/phil-of-god-presentation.md]]
 - [[inbox/reflection-being-and-time-reading-circle.md]]
 - [[inbox/schelling-reading-notes-week-6.md]]
@@ -136,6 +137,11 @@
   > Might need to rename and change some metadata since we are dealing with the last bit of the text by Levinas and smth about Diagne I think he said last week. #todo/practical
 
   > **Q:** How does this relate to the difference between protestantism vs. catholicism? #todo
+
+
+- [[main/dynamic-matter-is-both-self-determining-and-consumable.md]]
+
+  > #todo/practical add [[Spinoza]] author note if missing. — Locators confirmed 2026-07-02: the _Schweben_ passage is IO, SW III [277] (Peterson pp. 197–98, "wavering" — "hovering" was the excerpt PDF's different translation; corrected above); FO [81] verified verbatim (see quote-report in the ReSem paper-drafting work-reports).
 
 
 - [[inbox/elaboration-kant-refutation-differance.md]]

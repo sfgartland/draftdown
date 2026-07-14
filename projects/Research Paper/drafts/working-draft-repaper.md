@@ -9,6 +9,12 @@ author: "Severin Gartland"
 ---
 
 ```draftnote
+Could I try to tighten my paper by focusing on the capacity for meaningfulness if the internet-connected inscription, but then arrive at it through bigger questions of synchronisity, memory, and consciousness constitution? And in this way these questions are with me the whole way through, and then I could also from the other side trace a line from our experience of digital internet technologies back to this question of the internet-connected (material) inscription as the sort of basic element in an extremely complex system, and in this way I am sidestepping the issue of how the internet functions as memory (i.e. the problem of the return to the same) as well as the diverging issues rather being used to contextualize the motivation for the project rather than their own lines of argumentation. The question now is of course where these decisions should land, e.g. intro or §1? Also, I feel like I have quite clear traces of many of these already, so they just need to be put clearer into relief.
+
+Also, I need to use this to figure out what I should keep and what I should leave behind from the theory sections, I feel like Simondon still is quite relevant given the materiality focus, but I think then it needs to do more work on understanding the dynamic of the internet, and not only its genesis from other technology. Similarly, I wonder if the epiphyliogenetic section on Stiegler could be cut down as what it allows me to say I think is more to do with the relation between the internet to other technology and human genetic life. But I need to do a careful review of what all of these things can contribute to my project, see what I can use to strengthen other parts and then cut what is superfluous so I can reach my word goal.
+```
+
+```draftnote
 I think a more developed and precisely formulated argument for why I think we need a genetic account of technology (which is also what distinguishes me from e.g. Wolff and post-phen) would be helpful for my whole project, and it would help give my project a motivation even if you don't accept the Stiegler/Derrida framework
 ```
 

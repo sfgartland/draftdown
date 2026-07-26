@@ -1,0 +1,202 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+\documentclass[
+  12pt
+  ]{article}
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage{graphicx}
+\usepackage{color}
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes}
+
+\usepackage{noindentafter}
+\NoIndentAfterEnv{quote}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{quote}{\small}
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={$title$},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+\usepackage[normalem]{ulem} % strikeout support
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+\definecolor{mediumgray}{gray}{0.6}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{%  the preset of fancyhdr
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+    \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage[authordate,backend=biber,dashed=true,cmsdate=both]{biblatex-chicago}
+\addbibresource{references.bib}
+
+\usepackage{fancyvrb}
+% \VerbatimFootnotes is intentionally NOT enabled: it rewrites footnote catcode
+% handling and breaks any footnote whose body contains \colorbox/\parbox (i.e.
+% every draft note). Pandoc renders inline `code` as \texttt{}, so verbatim
+% footnotes are not needed here.
+
+\usepackage{csquotes}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep}
+\setlist[enumerate]{nosep}
+
+\usepackage[breakable, skins]{tcolorbox}
+\usepackage{comment}
+
+\newtcolorbox{draftnote}{
+  enhanced,
+  colback=black!3,       % Very light gray background
+  colframe=black!3,      % Border color matches background
+  boxrule=0pt,           % No outline
+  arc=2pt,               % Slight rounded corners
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{black!20}, % Sleek left bar
+  enlarge left by=0.5cm, % Custom indent
+  width=\linewidth-0.5cm,% Adjust width to prevent overflow
+  breakable,             % Allow page breaks
+  fontupper=\small\color{black!75}, % Slightly smaller and lighter text
+  top=4pt, bottom=4pt, left=8pt, right=8pt % Inner padding
+}
+
+\newtcolorbox{keepnote}{
+  enhanced,
+  colback=black!3,
+  colframe=black!3,
+  boxrule=0pt,
+  arc=2pt,
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{blue!35}, % Blue left bar — distinguishes from draftnote
+  enlarge left by=0.5cm,
+  width=\linewidth-0.5cm,
+  breakable,
+  fontupper=\small\color{black!75},
+  top=4pt, bottom=4pt, left=8pt, right=8pt
+}
+
+% Light background shared by all draft notes (= the black!3 box tint)
+\definecolor{draftbg}{gray}{0.97}
+
+% Draft notes carry their own D-counter, independent of the main footnote series.
+\newcounter{draftnotecounter}
+
+% Standalone inline draft note -> a real footnote marked "D#". We renew \thefootnote
+% locally so the mark and the footnote text agree, then roll the main footnote
+% counter back so ordinary footnotes keep their sequential numbering.
+\newcommand{\draftfootnote}[1]{%
+  \stepcounter{draftnotecounter}%
+  \begingroup
+  \renewcommand{\thefootnote}{\textbf{\color{mediumgray}D\arabic{draftnotecounter}}}%
+  \footnote{%
+    \colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{black!75}#1%
+    }}%
+  }%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% Draft note that already sits inside a footnote: a nested footnote is impossible,
+% so render it as a small shaded block kept inside the parent note. Uses the same
+% \colorbox+\parbox construction as \draftfootnote, which (unlike soul's \hl)
+% survives citations and other markup in #1. It renders as a wrapping shaded box
+% rather than flowing inline.
+\newcommand{\draftinline}[1]{%
+  \stepcounter{draftnotecounter}%
+  \par\addvspace{3pt}%
+  \noindent\colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\color{mediumgray}D\arabic{draftnotecounter}:}~\color{black!75}#1}}%
+  \par\addvspace{3pt}%
+}
+
+\usepackage{microtype} % Added for letter spacing
+
+% Pandoc emits \begin{Shaded}/\begin{Highlighting} for fenced code blocks. Without
+% these macros an undefined-environment error aborts the LaTeX run (which silently
+% drops the bibliography, since latexmk stops before biber finishes).
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+% CriticMarkup rendering commands (used by div-to-env.lua Span handler)
+\definecolor{criticgreen}{rgb}{0, 0.5, 0}
+\definecolor{criticred}{rgb}{0.7, 0, 0}
+\definecolor{criticyellow}{rgb}{1, 0.95, 0.55}
+\newcommand{\criticIns}[1]{\textcolor{criticgreen}{\uline{#1}}}
+\newcommand{\criticDel}[1]{\textcolor{criticred}{\sout{#1}}}
+\newcommand{\criticHighlight}[1]{\colorbox{criticyellow}{#1}}
+\newcommand{\criticComment}[1]{\marginpar{\scriptsize\itshape\raggedright #1}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\LARGE\bfseries $title$\par}
+\vspace{0.6cm}
+$if(subtitle)$
+{\Large $subtitle$\par}
+\vspace{0.6cm}
+$endif$
+\vfill
+{\large \theauthor\par}
+\vspace{0.4cm}
+{\large $date$\par}
+\end{titlepage}
+
+\tableofcontents
+\thispagestyle{empty}
+
+\clearpage
+
+\pagestyle{plain}
+\pagenumbering{arabic}
+
+$body$
+
+\newpage
+\printbibliography[title={Bibliography}]
+
+\IfFileExists{git-history.tex}{\input{git-history.tex}}{}
+
+\end{document}

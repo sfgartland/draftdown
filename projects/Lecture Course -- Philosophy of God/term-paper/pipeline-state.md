@@ -10,9 +10,9 @@ updated: 2026-07-26
 **Word band:** 3000–3500 (target 3250)
 
 ## Current
-- stage: 3 (argument construction + stress test)
-- status: at gate 2
-- next action: await Gate 2 rulings (plan approval; thesis precisification; two scope declarations; @banality volume check — see work-reports/gate-2-2026-07-26.md), then Stage 4 (style profile) + Stage 5 (drafting) per references/stages-drafting.md
+- stage: 4 (voice calibration)
+- status: in progress
+- next action: Stage 4 (style profile) then Stage 5 (drafting) per references/stages-drafting.md
 
 ## Section word budgets
 | § | Section | Budget |
@@ -30,3 +30,4 @@ updated: 2026-07-26
 - 2026-07-26 — Gate 1 ruling (user, verbatim): "Great, I've located all of these sources in this folder: /home/severingartland/windows/Users/sfgar/Documents/zotfile/Uniemner/KU Leuven/Philosophy of God/For Final Paper. Please proceed" → reading list approved as recommended; all sources supplied locally, no downloads needed; CPR = the supplied Kemp Smith 2007 scan (Kant cited by A/B pagination); Gschwandtner supplied as EPUB (reflowable — page-citation caveat logged for Stage 2); vault-literature-notes question not explicitly answered → deferred, nothing written outside term-paper/ this stage (can be added retroactively on request).
 - 2026-07-26 — Stage 2 run: quote bank built (139 entries, 10 keys, lint-clean); Gschwandtner EPUB page anchors recovered (real print pages); @banality identified as Hart, Counter-Experiences printing (pp. 135–155, user check at Gate 2); Janicaud-anthology pp. 176–216 found to be Marion's essay in the 2000 translation (not banked under @janicaud); Friedman cited 1991 per the PDF's own front matter.
 - 2026-07-26 — Stage 3 run: argument map (M1–M10/T1–T7); fresh-context referee returned 25 objections (8 fatal as mapped); all fatal items answered or conceded-and-repaired in objections.md; thesis precisified (exercise-of-determination vs. transcendental need; Anticipations as diagnostic lever); two UNRESOLVED(scope) flags to be carried as explicit scope sentences; plan rebuilt (22 paragraphs, 3250 words, citations machine-checked). Gate 2 open, four questions pending.
+- 2026-07-26 — Gate 2 rulings (user, verbatim): "1) plan approved, 2) thesis precisification approved, 3) scope declarations approved, 4) @banality volume confirmed as Hart." → all four questions resolved as recommended: 22-paragraph plan is binding for Stage 5; thesis wording is the precisified exercise-of-determination vs. transcendental-need formulation; both scope sentences go into the draft; @banality stays cited to the Hart _Counter-Experiences_ printing, pp. 135–155, no re-pagination needed.

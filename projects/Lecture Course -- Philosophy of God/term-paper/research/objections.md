@@ -4,7 +4,7 @@ title: "Objections & Responses — referee pass (2026-07-26)"
 
 # Objections and responses
 
-Referee: fresh-context subagent, no stake in the thesis; full report preserved in the session record, numbering kept here. Verdicts: **answered** (response drafted, bank-cited), **conceded-and-repaired** (the criticism was right; the map/plan is revised), **UNRESOLVED(scope)** (cannot be met inside this paper; declared as scope limit in the draft). The paper-plan revisions these force are marked ▶.
+Referee: fresh-context subagent, no stake in the thesis; full report preserved verbatim in `../work-reports/referee-report-2026-07-26.md`, numbering kept here. Verdicts: **answered** (response drafted, bank-cited), **conceded-and-repaired** (the criticism was right; the map/plan is revised), **UNRESOLVED(scope)** (cannot be met inside this paper; declared as scope limit in the draft). The paper-plan revisions these force are marked ▶.
 
 ## A. The register problem — "define transcendental" (items 1, 2, 4, 5, 24)
 

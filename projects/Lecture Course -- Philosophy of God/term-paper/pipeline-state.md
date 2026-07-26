@@ -10,9 +10,9 @@ updated: 2026-07-26
 **Word band:** 3000–3500 (target 3250)
 
 ## Current
-- stage: 5 (section drafting) — complete
-- status: awaiting next invocation
-- next action: Stage 6 (global revision loop → Gate 3) per references/stages-drafting.md — continuity pass, budget pass (draft ~3717 raw / ~3400 net vs. 3250 target; trim §3–§4 first), rubric scoring, citation spot-check, builds, Gate 3 report
+- stage: 6 (global revision) — complete
+- status: at gate 3 — PIPELINE END
+- next action: await Gate 3 rulings (accept draft; Kant citation format; the one OPEN `? NOTE`; see work-reports/gate-3-2026-07-26.md). Further revision is normal collaborative editing, outside the pipeline.
 
 ## Section word budgets
 | § | Section | Budget |
@@ -34,3 +34,4 @@ updated: 2026-07-26
 - 2026-07-26 — Stage 4 run: style-profile.md written from the ReSem draft, the RePaper working draft, and the two Phil of God reflection notes (weighted heaviest — only unedited author prose); blocklist includes the user's "antithesis drone" tell from the ReSem revision.
 - 2026-07-26 — Stage 5 run: all 22 paragraphs drafted, one per plan row; both linters clean (quotebank_lint 0/0); ~3717 raw words (~3400 net of citation brackets) vs. 3250 target; 3 §4 paragraphs marginally over row band, each flagged with an inline `? PLAN-DEVIATION` note; scope sentences in P2/P22, uniform-parallel flag in P8 with extractor-verification `? NOTE`. Next: Stage 6.
 - 2026-07-26 — Style ruling (user, verbatim): "FOr my style, don't read those, read instead my Hegel and rabble paper and my husserl paper. Other than that, please proceed" → style-profile.md rewritten (v2) from the two finished term papers (_Archive: Hegel/rabble draft-1_3.md, Husserl draft-2_5.md); v1 sample set superseded; Stage 6's continuity pass doubles as a voice pass against the new profile.
+- 2026-07-26 — Stage 6 run: 2 iterations (continuity+voice+budget; verification read → stop rule). Rubric 5/4/5/4 (thesis/grounding/objections/voice), stable across iterations. Citation spot-check subagent: 10 OK / 0 MISMATCH / 0 UNVERIFIABLE. Word count 3780 body (≈3450 net of citation brackets; Kant-bracket format question raised at Gate 3). Builds: philgod-36a01b5-{annotated,clean}.pdf, philgod-36a01b5-clean.docx. Gate 3 open, four questions pending — pipeline ends on its ruling.

@@ -10,9 +10,9 @@ updated: 2026-07-26
 **Word band:** 3000–3500 (target 3250)
 
 ## Current
-- stage: 5 (section drafting)
-- status: in progress
-- next action: draft §1–§5 per drafting/paper-plan.md, lint after each section, commit per section
+- stage: 5 (section drafting) — complete
+- status: awaiting next invocation
+- next action: Stage 6 (global revision loop → Gate 3) per references/stages-drafting.md — continuity pass, budget pass (draft ~3717 raw / ~3400 net vs. 3250 target; trim §3–§4 first), rubric scoring, citation spot-check, builds, Gate 3 report
 
 ## Section word budgets
 | § | Section | Budget |
@@ -31,3 +31,5 @@ updated: 2026-07-26
 - 2026-07-26 — Stage 2 run: quote bank built (139 entries, 10 keys, lint-clean); Gschwandtner EPUB page anchors recovered (real print pages); @banality identified as Hart, Counter-Experiences printing (pp. 135–155, user check at Gate 2); Janicaud-anthology pp. 176–216 found to be Marion's essay in the 2000 translation (not banked under @janicaud); Friedman cited 1991 per the PDF's own front matter.
 - 2026-07-26 — Stage 3 run: argument map (M1–M10/T1–T7); fresh-context referee returned 25 objections (8 fatal as mapped); all fatal items answered or conceded-and-repaired in objections.md; thesis precisified (exercise-of-determination vs. transcendental need; Anticipations as diagnostic lever); two UNRESOLVED(scope) flags to be carried as explicit scope sentences; plan rebuilt (22 paragraphs, 3250 words, citations machine-checked). Gate 2 open, four questions pending.
 - 2026-07-26 — Gate 2 rulings (user, verbatim): "1) plan approved, 2) thesis precisification approved, 3) scope declarations approved, 4) @banality volume confirmed as Hart." → all four questions resolved as recommended: 22-paragraph plan is binding for Stage 5; thesis wording is the precisified exercise-of-determination vs. transcendental-need formulation; both scope sentences go into the draft; @banality stays cited to the Hart _Counter-Experiences_ printing, pp. 135–155, no re-pagination needed.
+- 2026-07-26 — Stage 4 run: style-profile.md written from the ReSem draft, the RePaper working draft, and the two Phil of God reflection notes (weighted heaviest — only unedited author prose); blocklist includes the user's "antithesis drone" tell from the ReSem revision.
+- 2026-07-26 — Stage 5 run: all 22 paragraphs drafted, one per plan row; both linters clean (quotebank_lint 0/0); ~3717 raw words (~3400 net of citation brackets) vs. 3250 target; 3 §4 paragraphs marginally over row band, each flagged with an inline `? PLAN-DEVIATION` note; scope sentences in P2/P22, uniform-parallel flag in P8 with extractor-verification `? NOTE`. Next: Stage 6.

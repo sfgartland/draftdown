@@ -60,8 +60,17 @@ User's question: productive tension, move past, or other? **Recommendation: reta
 | `[^mnemotechnology]` (new) | 0 | ~+50 | discharges the §3.2 followup; SM1 locators |
 | §3.2 process-principle clause | 0 | ~+25 | blend step (iii): integrative, not churn |
 | `[^packet-roles]` (new, §1.2) | +40 | ~+50 | un-fences packet-as-matter draftnote (counts as add) |
-| **Total** | **+130** | **~+260** | overrun ≈ +130 against closure-menu item 1 (footnote-scale pass); recompute with `wordcount_toc.py` after edits |
+| **Total** | **+130** | **+351 measured** | 13,378 → 13,729 per `wordcount_toc.py` post-edit (+171 body, +180 named fn); fn overruns: `[^mnemotechnology]` ~78, `[^packet-roles]` ~62. Charged to closure-menu item 1 (footnote-scale pass). Every edit carries a `? DRAFT-2026-07-26 Claude: …` inline marker (user instruction, mid-session; markers uncounted). Lint clean except two pre-existing draftnote warnings (L339, L385). |
 
 ## 7. Sequence position
 
 Seeds land this session → §4 reprise (budget raised to ~230–250 per rubric finding 5; folds in the L319 kind/degree rewording decision and the conditional restance half-clause; milieu-neutral wording pending the stack-vs-traffic-state decision) → §5 redraft on the respine spine with the 2026-07-25 findings as drafting constraints → §0 rebuild (inherits the aporia re-task once the user confirms §5 above).
+
+## 8. Session 2 (2026-07-26, same day) — §4 reprise + §5 redraft EXECUTED
+
+- **§4 reprise drafted** (two ¶s after the second-degree-iterability ¶): worked case (page assembled per request), enacted-syntax definition (re-cites `[^OSI-model-imagination]`), non-sedimentation via the no-deposit structure (NOT via tendential unity — the two grounds kept separate per the 2026-07-25 finding), positive redescription (types of signification; Hui one clause, no new citation — §3.1 carries the locators), two-tier returnability, syntax/semantics fence ("never the sense of what is written"). Kind/degree sentence reworded to "modal, not additive … raised to another power" (Potenz-compatible, no letter-clash with the no-new-epoch claim). Restance half-clause restored (respine map #5 condition met). `[^stiegler-control]` gains the SM1-personalization nuance clause.
+- **[^epoche-method] left bracketed** — the user fenced it themselves ("bracketed this footnote for now"); un-bracketing is a user call, not taken. The §2-audit transfer items (TT3-radicalized; pre-addressed-as-transductivity) remain un-reviewed and were NOT deployed.
+- **§5 redrafted** on the respine (b1–b6, ~1,090 words, zero footnotes). Old §5 + inline `?`-comments parked verbatim in `parked-prose.md`; `[^romele]` parked with it. Each beat carries a `? DRAFT-2026-07-26 Claude:` marker.
+- **Anchor 4 final wording** (b6; recorded in the draft's §5 draftnote for the §0 rebuild): _"The inscription's capacity to carry meaning is not annulled by the live interval, nor simply preserved: it is re-formed -- secured at the level of the mark, re-achieved at the level of the composed unit."_
+- **Aporia re-task (record §5): treated as adopted** on the user's "keep going" — b6 carries the one-sentence version (fork undecidable from concepts; settled materially; recognition rhymes with re-achievement without identity). Easy to strike if the user vetoes; §0 rebuild still owes the beat-3 register change.
+- Serres fence-clause: NOT yet placed (quasi-object term sites are §3.1/§4/§5; best site = first §3.1 occurrence — do with the §0/closeout pass).

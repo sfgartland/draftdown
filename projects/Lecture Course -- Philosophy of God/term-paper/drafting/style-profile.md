@@ -3,143 +3,157 @@ title: "Style Profile — Severin Gartland (term-paper drafting)"
 updated: 2026-07-26
 ---
 
-# Style profile
+# Style profile (v2)
 
-Stage 4 output. Sources read for form: the ReSem `draft.md` (term-paper
-register, post-revision prose), the RePaper `working-draft-repaper.md`
-(MA-thesis register), and the two Philosophy of God reflection notes
-(`reflection-on-marion-discussion.md`, `reflections-on-presentation-question.md`
--- pure author voice, and directly in this paper's subject register).
-Every drafting pass obeys the blocklist and imitates the exemplars.
+Rewritten on the user's instruction at the Stage 5→6 boundary: the
+authoritative samples are the two finished term papers, **"Habit's Bad
+Habits: The Rabble as the Limit of Hegelian Ethical Life"**
+(`projects/_Archive/ReMA/Lecture course -- Rousseu, Marx, Hegel on
+Social Stability/Term Essay on Hegel, Populism, and the Rabble/draft-1_3.md`)
+and **"Moving Memory: Retentional Finitude and Temporal Kinaesthesis"**
+(`projects/_Archive/ReMA/Term paper -- Husserl in Context/second
+attempt/draft-2_5.md`). The v1 sample set (ReSem draft, RePaper draft,
+reflection notes) is superseded. Every drafting/revision pass obeys the
+blocklist and imitates the exemplars.
 
 ## Sentence habits
 
-- Default sentence is medium-long (20–35 words), one main clause with one
-  or two subordinate or appositive expansions; rhythm is varied with
-  short declaratives that land a point ("These products are not termini."
-  "The inventive animal breaks free from its world.").
-- Spaced double hyphen ` -- ` is the workhorse for glosses, appositions,
-  and qualifications; typically one or two per paragraph, never nested.
-- Colons introduce specification or a quotation that completes the
-  sentence's own grammar; semicolons chain genuinely parallel clauses.
-- First person singular appears sparingly and decisively, at
-  load-bearing moments: "I claim", "This paper argues", "My wager is
-  this:", "I will therefore call". Not "we" for the author alone; "us"
-  appears only as reader-inclusive in transitions ("returns us to").
-- Hedges actually used: "seems", "appears", "I wonder whether", "it is
-  not clear that", "can be said to", "perhaps" -- always attached to a
-  specific claim, never as blanket caution.
-- A genuine question may pivot an argument ("But _which_
-  transcendental?"); at most one or two per paper, each answered
-  immediately by what follows.
+- Direct declaratives of moderate length; clauses added one at a time,
+  not stacked. Compression is achieved by short emphatic sentences, not
+  by semicolon chains: "Philosophy can identify the rabble, but it
+  cannot get rid of it." "Consciousness seems condemned to
+  indefiniteness."
+- Sentence-initial connectives used liberally and doing real work:
+  "However," "Thus," "Rather," "That is," "In other words," "In short,"
+  "Consequently," "Crucially," — one per sentence at most, never
+  decorative.
+- Spaced double hyphen ` -- ` for glosses and asides; colons introduce
+  specifications and quotations.
+- Person: _I_ for argumentative commitments ("I will argue," "I argue
+  that," "I should stress," "I will call this..."); inclusive _we_ for
+  guided movement through the material ("we must first clarify the
+  problem at hand," "We have already established," "we can therefore
+  call..."). Both are normal; the paper walks with its reader.
+- Hedges actually used: "appears," "seems," "might," "could," "I think"
+  -- attached to specific claims ("Hegel appears incapable of providing
+  a clear solution").
+- Genuine questions pivot the argument, one or two per paper, answered
+  immediately: "Are we to accept this as a defeat for Husserl?" "The
+  central question becomes: how can consciousness organize...?"
 
 ## Argument moves
 
-- Opposing positions are stated at full strength, with their best
-  evidence, before the reply; concessions are explicit ("To be sure,
-  ...", "that much Schelling would concede") and the reply then turns on
-  a distinction, not on deflation.
-- Claims enter after their setup, not before: a paragraph builds the
-  question and states the answer late, or ends on the question the next
-  paragraph answers.
-- Transitions name what has been established and what it still lacks.
-  Real examples:
-  - "What this self-organization does not yet tell us is _how_ nature's
-    products become determinate at all -- how there comes to be a 'this'
-    to be assimilated rather than sheer productivity." (ReSem 3a→3b)
-  - "Before the philosophy of nature can show the transcendental at work
-    in it, it must face a difficulty of its own making." (ReSem §2
-    opening)
-  - "The internet's distributed recursivity poses a problem for any
-    attempt at analyzing it as externalized memory." (RePaper §0)
-- Section cross-references are compact and functional: "§3 gives
-  Schelling's answer", "which §4 takes up as", "the bridge to §5".
-- The reflective register (reflection notes) ends trains of thought on a
-  precisely formulated open question; in the paper register this becomes
-  the flagged scope sentence or the posed problem, never vagueness.
+- Openings go straight to the interlocutor's system -- no scene-setting:
+  "In the _Philosophy of Right_ (henceforth _PR_), Hegel explains the
+  cohesion of modern societies through..."; "With his transition to
+  genetic phenomenology, Husserl moves from describing static
+  structures of consciousness to accounting for their genesis."
+- The introduction ends with the thesis ("But I will argue that...")
+  and an explicit roadmap paragraph: "My argument will proceed in four
+  parts. ... I will therefore begin with... Equipped with this developed
+  notion..., we can turn to..."
+- Scope is policed in the first person: "I should stress that I do not
+  intend to ascribe this position to Hegel."
+- The literature is triangulated compactly: "Some commentators have
+  tried to downplay this aporia... Others have argued... Ruda takes up
+  this latter position... In this paper, I follow Ruda in... But I will
+  argue..."
+- Sections end by posing the question or task the next section takes
+  up; later sections open with a recap-transition: "We appear to have
+  returned to the problem of stable temporal identities raised by
+  Stiegler, now articulated as..."
+- Terms are coined explicitly and italicized at first use: "I will call
+  this formal danger inherent in habit 'overhabituation'"; "we can call
+  it a regulative or _second-order_ memory."
+- A concrete example may carry a structural point for a full paragraph
+  (the toddler learning to walk).
 
 ## Citation practice
 
-- Quotations are woven into the sentence's own grammar mid-clause, with
-  the bracket citation immediately after the closing quote: nature is "a
-  circle which returns into itself, a self-enclosed system" followed by
-  `[@key, p. N]`. Block quotes are rare -- at most one, for a passage
-  doing sustained work.
-- Citations are `[@key, p. N]` / `[@key, pp. N-M]`; Kant's first
-  Critique by A/B pagination, the third Critique with Akademie numbers
-  where natural.
-- Footnotes carry scholarly positioning, demarcations from neighboring
-  literature, and corollaries -- not steps of the main argument.
-- Quoted fragments are short (a phrase to a clause); the author's own
-  sentence does the asserting, the quote supplies the warrant.
+- Pandoc brackets with page or section: `[@pr, §268]`, `[@enz, remark
+  §410/p. 131]`, `[@ruda, pp. 32-4]`; narrative citations with
+  suppressed author: "Ruda [-@ruda] argues...". Primary texts keep
+  their own conventions (Hua volume:page; A/B for the first Critique;
+  Ak for the third).
+- Quotes are mostly woven into the sentence's grammar; one to three
+  block quotes per paper for load-bearing passages.
+- Footnotes are sparse and practical: citation conventions, and
+  scope-limitation notes ("such an exegesis exceeds the scope of this
+  paper").
 
 ## Terms of art
 
-- Underscore italics `_..._` for: term introduction (_distributed
-  recursivity_, _speculative physics_), foreign terms (_Naturphilosophie_,
-  _Stufenfolge_, _différance_, _etiam invito_), and the contrast-bearing
-  word in a distinction (_exercise_ vs _need_, the _who_ and the _what_)
-  -- the last used sparingly, only where the distinction is the point.
-- German/Latin technical terms stay in the original with italics on
-  first use; established anglicized terms (a priori, a posteriori) stay
-  roman.
-- Once a term of art is introduced it is reused exactly, not varied for
-  elegance.
+- Underscore italics `_..._` in this workspace (standing preference;
+  the archived papers use asterisks, the convention is the same).
+  Italicize: coined terms at first use (_retentional finitude_,
+  _temporal kinaesthetics_), foreign terms with the original in
+  parentheses (_Herabsinken_, _Vergegenwärtigung_), and the
+  contrast-bearing word of a distinction (_being_ its affections vs.
+  _possessing_ them) -- sparingly.
+- Once coined, a term is reused exactly, never varied for elegance.
 
 ## Blocklist (LLM tells to avoid)
 
-- Dramatic or scene-setting openings; the paper opens on the
-  interlocutor's project, not on an image. (RePaper's café is a
-  deliberate exception in another genre of introduction; this paper's
-  plan does not license one.)
-- Triadic flourishes ("not only X, nor Y, but Z" as ornament) and the
-  "not X but Y" antithesis drone -- flagged in the ReSem revision as a
-  recurring machine tell; one antithesis is a tool, three in a paragraph
-  is the drone.
-- Rhetorical questions as filler; every question asked must be answered
-  by the text that follows.
-- "Crucially", "importantly", "Indeed," as intensifier inflation;
-  "delve", "tapestry", "landscape", "nuanced", "rich" and kin.
-- Italics for emphasis beyond the terms-of-art uses above; bold in
-  prose; em-dash without spaces (the author writes ` -- `).
-- Over-signposting ("In this section I will first... then... finally")
-  beyond the introduction's single roadmap paragraph.
-- Paragraph-final summary sentences that restate what the paragraph just
-  said ("Thus, as we have seen...").
-- The uniform hedging blanket ("might arguably suggest") -- hedge
-  specific claims or assert.
+- Dramatic or scene-setting openings; open on the interlocutor's
+  position.
+- The "not X but Y" antithesis as ornament or drone. (A single
+  load-bearing use is in the voice: "not as an external challenge to
+  Husserl's account, but as one that arises from within." Three in a
+  paragraph is the machine.)
+- Triadic flourishes; "delve," "tapestry," "landscape," "nuanced,"
+  "rich" and kin; intensifier inflation ("importantly," "it is worth
+  noting").
+- Italics for mere emphasis beyond the terms-of-art uses; bold outside
+  a possible thesis-statement block; em-dash without spaces.
+- Rhetorical questions left unanswered; blanket hedging ("might
+  arguably suggest").
+- Semicolon-chained compression that packs three argument steps into
+  one sentence -- the author gives each step its own sentence.
+- Paragraph-final restatements of what the paragraph just said.
+
+NOT blocked (v1 wrongly banned these; the papers use them):
+"Crucially," as an occasional connective; inclusive "we"; block quotes;
+an explicit roadmap paragraph; concrete example paragraphs.
 
 ## Few-shot exemplars
 
-**Expository** (reflection-on-marion-discussion.md -- pure author voice,
-this paper's own subject):
+**Expository** (Husserl paper -- system exposition with citations woven
+in):
 
-> Marion's basic distinction is between "poor" phenomena, where the
-> concept exceeds the intuition filling it and so the understanding can
-> govern the experience, and saturated phenomena, where this relation is
-> inverted. In the saturated phenomenon intuition gives more than
-> intention or concept would have foreseen. The concept is no longer
-> what governs, it is what is lacking. Marion finds a precedent for this
-> already in Kant's discussion of the aesthetic idea -- the "inexposable
-> representation of the imagination" which furnishes so much to think
-> that no determinate concept is adequate to it.
+> Spatial objects are originarily given to consciousness as
+> 'adumbrations' (*Abschattung*). As mere shadows of the object,
+> adumbrations "only manifests the spatial object from one side" (Hua
+> 11:3). Because of this perspectival character, "inadequate modes of
+> givenness belong essentially to the spatial structure of things" (Hua
+> 11:19). This inadequacy is not a mere problem for human consciousness
+> but fundamental to what it means to be spatial. Because of this
+> inherent inadequacy, spatial objects must rely on a unity established
+> outside of the object's immediate givenness.
 
-**Argumentative** (ReSem draft, §3a -- concede, then distinguish):
+**Argumentative pivot** (Husserl paper -- paradox stated, question
+posed, first-person proposal):
 
-> It is tempting to locate the closure the _Stufenfolge_ lacked in this
-> finite organism: the living being grasps its environment as a whole
-> and so arrests the regress. But that closure is exactly what Grant
-> requires -- local, confined to the region where organisms arise. What
-> answers the regress is instead nature's _self_-consumption: the
-> _universal_ organism, which "operates absolutely by assimilation [...]
-> admits no production within its sphere that does not fit into it" (FO,
-> SW III [117–18]), and so, in the strict sense, has no outside.
+> Stiegler's argument from retentional finitude presents us with a
+> paradox. Husserl claims that the passive synthesis of memory has to
+> be governed by a teleology aimed at an infinite chain of pure
+> self-givenness. Only then can we speak of definite experience. But in
+> the retentional structure outlined by Husserl, Stiegler appears to
+> have identified the impossibility of such a teleology assuming
+> governance. Consciousness seems condemned to indefiniteness. Are we
+> to accept this as a defeat for Husserl? Stiegler himself does not
+> deal extensively with the problem of definitive experience, rather
+> prioritizing the socio-political implications of his argument.
+> However, I think there is a solution to this paradox hiding in
+> Husserl's notion of 'kinaesthesis' and its 'I can'.
 
-**Transition** (RePaper §0 -- name what stands, pose what it lacks):
+**Recap-transition** (rabble paper -- name what was established, what
+has changed, where the argument goes):
 
-> The internet's distributed recursivity poses a problem for any attempt
-> at analyzing it as externalized memory. Writing is paradigmatic of
-> memory because it ensures the capacity to _return to the same_. I
-> write in my diary so that I might one day return to the memory.
-> Derrida captures this capacity of the written sign in his concept of
-> _iterability_: the capacity to produce difference in repetition.
+> The necessary emergence of the rabble alters the structural tensions
+> I identified in the *Encyclopedia*. There, overhabituation appeared
+> as a formal, and therefore inherent, tension in habit. Bad habits, on
+> the other hand, were a matter of habitual content, and therefore a
+> challenge that could be overcome through a habitual system of right.
+> However, it has become apparent that such a habitual system, if Hegel
+> is correct in his reliance on the free market, necessarily produces
+> bad habits.

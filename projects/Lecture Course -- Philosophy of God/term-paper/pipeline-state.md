@@ -10,9 +10,9 @@ updated: 2026-07-26
 **Word band:** 3000–3500 (target 3250)
 
 ## Current
-- stage: 4 (voice calibration)
+- stage: 5 (section drafting)
 - status: in progress
-- next action: Stage 4 (style profile) then Stage 5 (drafting) per references/stages-drafting.md
+- next action: draft §1–§5 per drafting/paper-plan.md, lint after each section, commit per section
 
 ## Section word budgets
 | § | Section | Budget |

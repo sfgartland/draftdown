@@ -60,6 +60,8 @@ Identified ≈ **−2,740–3,070** against a need of ≈2,400 — the budget cl
 
 ## 6. Re-anchored verdicts — §2 intro (L119–133; 773 → ~600)
 
+**Intro architecture (ruled 2026-07-28; supersedes the unit-table's implicit order — the table's verdicts still price the donor material):** four ¶s, *demands → gap → framework → program*. **¶A** picks up the §1.2 close's framework-promise + §0 ¶8's doubling flag; two collapses each in own sentence before the conundrum is named; smartwatch kept. **¶B** = motivation ¶ (rivals, half a genesis each; placement ruled: after conundrum, before Stiegler). **¶C** = twin-faces (TT1 p. 178 quote kept) + dyad-with-registers; RIDER: carries the spatial→temporal handoff (material genesis = where the network's own dynamics get their temporal account; continues §1.2-close's memory-time/system-time thread). **¶D** = program in the job description's words, closing to §0 ¶6's two registers. Budget ~420–500 (beats the ~650 target).
+
 | # | Anchor @ `7657dee` | Verdict (07-22 audit, updated) |
 |---|---|---|
 | 0 | ADD ¶: donor draftnote **L121–125** "Wolff traces the genesis of skilled, embodied action…" | **ADD** as §2's opening, ~90–110; the draftnote text is near-deployable as written; it also carries the limit-case sentence (open item 2) |

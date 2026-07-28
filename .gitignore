@@ -23,6 +23,10 @@ inbox
 
 **/*.pdf
 repaper*.docx
+# RePaper generated .md exports (regenerable via generate_draft.py from the hash in the filename)
+repaper-*clean*.md
+repaper-*uncommited*.md
+repaper-*no-draftnotes*.md
 
 build.log
 

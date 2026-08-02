@@ -408,3 +408,32 @@ Simondon anticipated the scale but left it untheorized: technical ensembles "tak
 
 **Mark ¶, old Hui-framed sentences (replaced by criterion-run versions):**
 But the concession says more than the typology can record. [...] So, Hui's mistake is not a misranking within the typology; it is the point at which the object-register gives out. What he took for a digital object is a _determinate symbolic mark_.
+
+_§4 pass + §5 integration, 2026-08-02 (order swap: derivation before milieu; checkpoint 2659efb holds the pre-pass state)._
+
+**§4 old A'+B' (merged into the new opening ¶):**
+Distributed recursivity describes _how_ a centreless computational system can return to the same (§3.2). That activity is carried out through the recurrent causality of the network's nodes -- its servers, routers, and the like. The cybernetic sign is not itself a node in this causality but the matter worked over by it: having no reciprocal mechanism of its own (§3.1), it does nothing of itself, and is held stable only from outside by the network's process-stability. The operation runs without a who in the interval, binding the who instead at its edges: data _of_ experience entering, outputs _for_ uptake leaving. [...] To describe the operation is not yet to describe what it conditions. [...] This section works out the consequences for how such a sign is given.
+
+**§4 old C' middle sentence (third §3.1-recap, cut):**
+That milieu is what made the internet an individual rather than a mere ensemble: the higher-order associated milieu through which the network conditions itself.
+
+**§4 old D' (reworked; orphan + runner detail cut):**
+[...] The fading is not a matter of reach. [...] the runner's, for instance: her exertion, her physiology, her felt readiness, which the network converts to data and returns to her recomposed. The natural is given through the technical. _Hyper-textuality_ names the structure of givenness proper to this mixed milieu -- one whose signs are not merely inscribed but continuously recomposed by the network that carries them: not a property the internet possesses but a _how_ of cybernetic memory, the manner in which whatever appears here is given.
+
+**§4 old E' opener (content promoted to ¶2; the HT-first naming direction retired):**
+This modality is _second-degree iterability_.
+
+**§4 old F'+G' (merged; the "governing only as implemented[^OSI-model-imagination]" crutch and the "bears on meaning only through what is inscribed into it and what is taken up from it" tail absorbed):**
+The rules by which signs compose into a presented whole are not deposited in the artifact, as a book's composition is fixed at printing; they are _enacted_, performed by the network at each access -- a syntax existing nowhere but in its material exercise, governing only as implemented[^OSI-model-imagination]. [...] Returnability thus splits in two: the mark is token-returnable -- the same bytes delivered under the same address -- while the composed unit is returnable otherwise [...] its operation bears on meaning only through what is inscribed into it and what is taken up from it.
+
+**§4 old H' clause (fourth metastable restatement, cut):**
+Yet it is returnable without being self-identical, the same re-achieved across recomposition rather than found at rest; and
+
+**§4 old fenced [^www-hypertext] (deployed trimmed; the three-features illustration cut WITH the user's comments):**
+The format does, however, neatly illustrate cyberspace's spatial structure, with the three protocol features legible at the document level: hypertext documents embed the addresses of other documents (addressability), can embed any data structure (content-agnosticism)`? Is this accurate though, cause it can only really encode text and then link to e.g. media, but maybe I am wrong...`, and coexist in a flat space without a coordinating central document (decentralization).`? Alright points made, but I think it needs to be sharpened... A bit to vauge still on the difference, maybe my GSC script can help here?` `? REVIEW -- §4 draft, 2026-06-11: deploys, trimmed, the WWW-as-illustration block held in the §1.2 draftnote; that draftnote can be retired if this is accepted.`
+
+**§4 old fenced [^epoche-method] tail (trimmed on deployment):**
+-- the conditions of experience are read off the configuration that houses them, never derived from an outside.
+
+**§5 b1 old two-level frame / b2 old middle / b4 old example list (compressed to recalls per the integration):**
+It must be answered twice over, for what is read stands at two levels -- the marks a composition draws on, and the unit it yields -- and the live interval does not treat them alike. [...] The stored file is a mark like any other: the same bytes held deliverable under the same address by the network's process-stability. The page that opens is not that file: it is assembled for this request from marks held elsewhere -- resources fetched by address, order and adjacency computed for the glance -- under a syntax the network enacts at the moment of access. The two levels are joined by that operation, and the operation deposits nothing: the assembled page is stored nowhere, the rules of its assembly exist only in their exercise, and the composing never settles into a standing form, because the individuation it belongs to is never finished. The unit's stability must accordingly be of a different kind. There is no token to return to, and no need of one: what is re-achieved, composition after composition, is recognizability, the page given as the same page for a reading across assemblies that never repeat. [...] the rankings, the caches, the schemas, the standards -- [...] the cache a precipitate of past requests, the model of past behaviour, the standard of implementations that ran.

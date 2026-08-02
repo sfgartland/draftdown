@@ -332,3 +332,11 @@ This is the methodological standing of everything that follows. When the remaind
 
 **§2.2 closer, cut sentences (trimmed 2026-08-02 -- the distinct-question/double-standing re-explanations now carried by the function core; the unintelligible sentence cut per the user's own comment, which moves here discharged):**
 This consistency question is distinct from the delimitation question the epoché has answered. The epoché is necessitated by the technical object's double standing as both existent and transcendental condition. [...] The epoché responds to this foreclosure by instituting a boundary. [...] A configuration that holds itself together through its own material becoming, yet nowhere marks where it ends -- coherence without a natural boundary -- is precisely what a concretized configuration embedded in a jointless system of differentiations would exhibit`? This sentence is a bit unintelligible to me, what is actually being said? Could it be cut?`
+
+_Emergence middle-path cut, 2026-08-02 (checkpoint 2ce74b7 holds the pre-cut state; consumer trace in-session: différance definition, genetic-as-inscription kernel, phusis quote, epiphylogenesis derivation, exteriorization quote, meaning-genesis guard, and landing all retained in the draft)._
+
+**§2.1 life ¶, cut sentences (cut whole 2026-08-02 -- organism elaboration uncited downstream; two-closures content survives as the flint-clause epigenetic gloss + the p. 177 quote):**
+: an organism is never simply present, holding to what has passed and anticipating what has not yet come, related always to what it is not. [...] Yet life's memory comes in two forms, each with its own closure: genetic memory transmits only the species-form, blind to what the organism lives [@tt1, p. 140]; epigenetic memory retains lived experience, but as the memory of a single body.
+
+**§2.1 flint ¶, old joint (reworded 2026-08-02 -- "double closure breaks" lost its setup with the two-closures cut; replaced by the self-standing epigenetic-gloss clause, "This is" -> "This break is"):**
+ -- and the double closure breaks: lived experience, inscribed in the dead, enters the memory of the species. This is _epiphylogenesis_,

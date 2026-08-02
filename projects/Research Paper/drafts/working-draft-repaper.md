@@ -57,14 +57,6 @@ The paper's five sections develop the empirical and transcendental registers of 
 
 ### §1.1 Cyber-Experience -- a phenomenological account
 
-```draftnote
-How much work does this section actually do now that I have moved away from framing my paper around orientation? Or I could potentially use it more clearly in the example of what running _means_ to me, and thus use it as an example to illustrate hypertext not as something given but a modality of givenness.
-```
-
-```draftnote
-I plan to rewrite this section with a more "internet" native example. As it stands I think the sensors and processing of the smartwatch is too foregrounded. However, I would still remain committed to opening up with a phenomenological description of the internet.
-```
-
 One hand on the brick wall, I stretch, then press a button on the device on my wrist. A beep is heard, and I set off. I am going for a run. A multitude of phenomena help me orient myself in this activity: modern science has much to tell me about the health benefits of cardiovascular exercise, from a social perspective it gives me a sense of community and an arena for competition, and from a phenomenal perspective it allows me to experience my body and the world in a particular modality. These perspectives congeal into what running _means_ for me -- its _sens_ (in both senses of the French word): at once the significance running holds and the direction in which it orients me within its world.`? Add reflection about this being the dual meaning of _sens_ in French` Common to the phenomena that lends running its sense is that little device on my wrist, whose beep signals that my run has _truly_ begun.`? This is sort of implying the centrallity of the internet, which I have been trying to deal with to counter an essentialization tendency. Should this stay in or should i move it?`
 
 Throughout my run, the device translates my exertion into data: heart rate, location, pace, etc. This data feeds back to me at once`? Feeds back where, unclear!` -- my own movement returned as the numbers on my screen. But it does not stay between me and my device: it is transmitted through the internet to remote servers, where it is joined with what the system already holds about me -- yesterday's run, months of recovery patterns -- and processed alongside models built from countless other runners. From there it returns as something shared -- before long, my solo effort surfaces as a notification on a friend's phone.`? I think this paragraph has been cut a bit too heavily, there is no real connection between the sentences anymore`

@@ -449,3 +449,6 @@ These three features let us describe the internet as a space in its own right: t
 
 **§1.2 B3 border tail (cut 2026-08-03 per Tier-2 ruling -- duplicated ¶6's borders point, which keeps the concrete smartphone example; "network's own topology" salvaged into the B3 landing):**
 -- yielding addressable points that correlate with geographic, social, and political borders without being reducible to them. Because those points track the network's own topology rather than any border, the data moving through the space is not bound by them.
+
+**§1.2 [^end-to-end] (folded into the body 2026-08-03, dedup a -- the respine made the body state its claim; "division of labour codified in network engineering as the end-to-end argument" + Saltzer cite carried into the body, the rest cut):**
+This division of labour is codified in network engineering as the _end-to-end argument_: functions that concern the content of a communication can be completely and correctly implemented only at the endpoints, and should therefore not be built into the communication fabric itself [@saltzer1984endtoend].

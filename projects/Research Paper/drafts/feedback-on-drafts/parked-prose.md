@@ -340,3 +340,11 @@ _Emergence middle-path cut, 2026-08-02 (checkpoint 2ce74b7 holds the pre-cut sta
 
 **§2.1 flint ¶, old joint (reworded 2026-08-02 -- "double closure breaks" lost its setup with the two-closures cut; replaced by the self-standing epigenetic-gloss clause, "This is" -> "This break is"):**
  -- and the double closure breaks: lived experience, inscribed in the dead, enters the memory of the species. This is _epiphylogenesis_,
+
+_§2.2 trim pass, 2026-08-02 (post-restage; checkpoint 6286454 holds the pre-trim state)._
+
+**§2.2 ¶3 reflexive-turn clause (cut per trim ruling -- the §2.1-proceeded-generally observation, the restage's reflexive turn on §2.1):**
+ -- and §2.1 proceeded in exactly this way, on technics as such, before anything was said of networks.
+
+**[^differance-materiality] tail (cut per the user's own inline comment, which moves here discharged along with the alterity question):**
+Materiality is then no added premise but what iterability already demands: a differentiation conditions experience only by persisting beyond its bearers, and only inscription secures such persistence; and only as material does the condition stay distinct from what it conditions, preserving the mutual alterity`? should I cut this alterity point?` of the who and the what.

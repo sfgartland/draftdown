@@ -348,3 +348,6 @@ _§2.2 trim pass, 2026-08-02 (post-restage; checkpoint 6286454 holds the pre-tri
 
 **[^differance-materiality] tail (cut per the user's own inline comment, which moves here discharged along with the alterity question):**
 Materiality is then no added premise but what iterability already demands: a differentiation conditions experience only by persisting beyond its bearers, and only inscription secures such persistence; and only as material does the condition stay distinct from what it conditions, preserving the mutual alterity`? should I cut this alterity point?` of the who and the what.
+
+**§2.2 closer, old limit/turn sentences (replaced 2026-08-02, second-half unit C -- the embeddedness kernel survives in the rebuilt argument; the "genesis of another order" phrasing absorbed):**
+Thus, the limit of epiphylogenesis and tertiary retention is the delimitation of a domain of analysis: consciousness is so embedded in the technical system that no section of it can be delimited as a region of memory. We must instead turn to a genesis of another order: the material genesis.

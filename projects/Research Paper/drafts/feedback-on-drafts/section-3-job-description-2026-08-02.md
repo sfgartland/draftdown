@@ -38,5 +38,6 @@ Three jobs: (i) consistency debt paid immanently — quasi-object with the **ten
 ## 5. Execution ledger
 
 - **Done 2026-08-02:** [^no-formal-proof] cut whole; [^derrida-simondon-synthesis] cut whole; [^storage-stability] shortened ~100→~45 (§0 ¶6 carries the first answer; storage/access core kept). All parked; checkpoint `665107d`.
+- **Done 2026-08-02 (respine):** §3.2 rebuilt to the five-beat map (combined-question form, B1--B5 markers in draft); old body parked verbatim; [^iteration-not-replacement] folded, [^mnemotechnology] extracted (tendency-nuance parked as §3.1 clause candidate); checkpoint `281dc3d`.
 - **Queued:** [^mnemotechnology] extraction + [^iteration-not-replacement] fold; dedups (concretion-of-signs ×2, routing/caches ×2, example triplet ×3); intro re-crown + typo; §3.1 batches (Hui relocation w/ §4 receiving edit; typology flattening; Guimbal/ensemble tails; bare-matter sentence); §3.2 rebuild as whole-subsection tandem preview.
 - **Arithmetic:** §3.2 rebuild −800/−950; §3.1 −350/−450; intro −40; ~280 reinvested in Center 2. Verified per batch with `wordcount_toc.py`.

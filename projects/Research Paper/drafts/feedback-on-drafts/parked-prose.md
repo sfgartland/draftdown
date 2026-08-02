@@ -391,3 +391,20 @@ Addressability keeps the recomposed mark recognizable as a mark returned to by p
 
 **[^mnemotechnology] (clause extracted into B3; NOTE the lost tendency-nuance below, candidate for a §3.1 clause if wanted):**
 Stiegler marks the threshold as that from mnemotechnics to _mnemotechnologies_ -- "technologies and no longer simply technics" [@stiegler2014symbolic1, p. 8] -- and couples it to the network's concretization: "the mnemotechnical becomes mnemotechnology," functionally assimilated into the technical system [@stiegler2014symbolic1, p. 70; cf. p. 66]. The internet is a mnemotechnology in this strict sense: memory organized by the technical system's own individuation. Where Stiegler names the networked system a technical individual outright [@stiegler2014symbolic1, p. 66], §3.1 holds the individual-form to a tendency.
+
+_§3.1 batch, 2026-08-02 (checkpoint 2a32657 holds the pre-batch state)._
+
+**Guimbal ¶ tail (compressed; "site of individuation" wording parked):**
+Recurrent causality is thus not a new mechanism but the reach this mutual conditioning attains when it acts outward -- so what the industrial machine changes is not whether the object concretizes but how far its concretizing reaches: now out past the object's own body, into the surroundings it organizes into a milieu, and with that the _site_ at which individuation takes place.
+
+**Typology ¶, cut elaboration (criterion + triad + results-quote kept in the flattened version):**
+The ensemble is where this mutual conditioning stops short. It engenders no associated milieu of its own; what holds it together is looser -- [...] combining the outputs its individuals deliver without any of them bearing on how the others work. Each individual closes its own loop with its own milieu; what the ensemble lacks is a milieu of the higher order that would let those individuals condition one another. The recurrence that binds an individual to its milieu thus never extends across the ensemble [...]
+
+**Internet-¶ closing recap (cut whole; user's review-flag discharged):**
+This is what a set of individuals merely interacting would not have: not each tending its own separate milieu and trading results, but all of them bound through one shared milieu that makes them condition one another.
+
+**Hui positioning ¶ (dissolved: role-critique + task-quote -> [^hui-roles]; "first question answered" -> quasi-object ¶; concession -> warrant-clause in the mark ¶):**
+Simondon anticipated the scale but left it untheorized: technical ensembles "take on a network structure" that "dominates and frames the action of the individual" [@simondon, pp. 227--230], and theorizing this reticulation is "the task that befalls philosophical thought" [@simondon, p. 229]. Hui takes up the task but assigns the roles the wrong way round, making each digital object the technical individual and the network its associated milieu [@huiExistenceDigitalObjects2016, pp. 53, 57] -- reinstating Simondon's industrial schema on the digital domain. But his own analysis undoes it: he concedes that "there is no such reciprocal causal mechanism inside the digital object that allows for its self-stabilization" [@huiExistenceDigitalObjects2016, p. 56]. To keep the object an individual he redescribes the associated milieu as a logical-relational infrastructure of schemas, standards, and databases -- yet Simondon's criterion is causal through and through: the associated milieu is a condition of functioning _sine qua non_ [@simondon, p. 63], not a logical frame, and an object without one is no individual but an element [@simondon, p. 66]. Individuation belongs to the network, not the digital object nested within it; Stiegler's first question is answered.
+
+**Mark ¶, old Hui-framed sentences (replaced by criterion-run versions):**
+But the concession says more than the typology can record. [...] So, Hui's mistake is not a misranking within the typology; it is the point at which the object-register gives out. What he took for a digital object is a _determinate symbolic mark_.

@@ -1,7 +1,7 @@
 ---
 id: 202604131001
 title: "Self-Writing Memory"
-subtitle: "Iterability and the Material Genesis of the Internet"
+subtitle: "Second-Degree Iterability and the Meaningfulness of the Cybernetic Inscription"
 created: 2026-05-04
 updated:
 tags: ["#ReMA/research-paper/draft"]
@@ -173,12 +173,16 @@ The apparatus is now in place: a bilateral analysis (transductivity), mounted fr
 ```
 
 
-## §3 Distributed recursivity: from concretion to the self-temporalizing system
+## §3 The material genesis: from concretion to distributed recursivity
+
+`? DRAFT-2026-08-02 Claude: §3 retitled (was "Distributed recursivity: from concretion to the self-temporalizing system") -- uses the §2.2 handoff term, spans both subsections, ends the title-duplication with §3.2`
 
 Our question concerning the internet as memory requires an account of its material genesis. This is the task §2.2 left unsettled: the epoché presupposes a configuration that coheres through its own becoming, and concretion supplies that account. Iterability has always been able to function without a who, but what the internet does is make that capacity run as a _material operation_, a reconfiguration of the inscription-series, not the arrival of a new structural possibility. The aporia's empirical question -- how a system that rewrites itself can secure return -- is thus resolved in the convergence of two genetic processes; what such securing lets an inscription carry remains the transcendental question, and §4's.`? DRAFT-2026-08-02 Claude: intro re-crowned -- aporia scoped to its empirical half per the two-register discipline; "of paper" typo resolved by rephrase` The mnemonic genesis, iterability, which had so far waited on a who, turns _self-operative_; the material genesis, concretion, which in Simondon had nothing to do with consciousness or its remembering, here takes up matter that is already mnemonic: the retention, recomposition, and return of the internet's symbolic content come to run by the technologic of concretion.`? DRAFT-2026-07-26 Claude: mnemonic-concretion flip` `? This still needs to be cashed out -- §3.2 asserts "concretion at the register of signs" (L347) but doesn't yet demonstrate _that_ concretion-as-such becomes mnemonic rather than merely being recurrent causality applied to marks. Flag for the larger argumentative pass. ? HANDLED 2026-07-26: direction flipped -- the mnemonic is drawn into the material genesis, not concretion into memory; derivation and SM1 warrant in feedback-on-drafts/conclusion-complex-decisions-2026-07-26.md §§1--2.` Both halves of this convergence are §3's work, but concretion's logic must be given first. §3.1 develops it, beginning from Simondon and the two questions Stiegler draws from him; §3.2 then shows what concretion does to the marks it operates on -- and in doing so, how iterability turns self-operative.
 
 
-### §3.1 Concretion: the technical object in its own becoming
+### §3.1 Concretion: the internet as quasi-object
+
+`? DRAFT-2026-08-02 Claude: §3.1 retitled (was "Concretion: the technical object in its own becoming") -- names the finding, not the tool`
 
 ```draftnote
 **§0 bare-matter debt (2026-07-28). [EXECUTED 2026-08-02: correction sentence added at the concretization ¶; §3.2's B3 levels-emergence discharges it again at the sign-register.]** §0 now runs on a bare matter vs. organization contrast (¶3: bare matter inert, subsisting outside consciousness; ¶5: instability belongs not to bare matter but to the activity of the organization that holds the inscriptions). This is operational, physical-level vocabulary -- and it is form-imposed-on-matter talk, which this section's anti-hylomorphism ([^packet-roles]: determinacy positional, no form/matter scheme) rejects. When reworking §3.1, honour the debt: a sentence or two taking up the intro's provisional picture and refining it -- concretion shows the "organization" is not a form imposed on a bare substrate but the system's own genesis (recurrent causality), so the intro's contrast survives as a first approximation, not an ontology.
@@ -252,7 +256,9 @@ The flint is memory that is not symbolic -- deposited practical know-how (the sh
 
 
 
-## §4 Hyper-Textuality: distributed temporal synthesis
+## §4 Hyper-textuality: second-degree iterability and the composed field
+
+`? DRAFT-2026-08-02 Claude: §4 retitled (was "Hyper-Textuality: distributed temporal synthesis") -- old gloss asserted the distributed synthesis the section denies (field-not-synthesis); new gloss names the core + the field`
 
 Distributed recursivity describes _how_ a centreless computational system can return to the same (§3.2). That activity is carried out through the recurrent causality of the network's nodes -- its servers, routers, and the like. The cybernetic sign is not itself a node in this causality but the matter worked over by it: having no reciprocal mechanism of its own (§3.1), it does nothing of itself, and is held stable only from outside by the network's process-stability. The operation runs without a who in the interval, binding the who instead at its edges: data _of_ experience entering, outputs _for_ uptake leaving.
 
@@ -299,7 +305,9 @@ Ricoeur lead (2026-06-10): narrative identity (_Oneself as Another_) and the con
 ```
 
 
-## §5 Conclusion
+## §5 Conclusion: the second-degree organization of memory
+
+`? DRAFT-2026-08-02 Claude: §5 retitled (was "Conclusion") -- answers §0 ¶2's topic question in the title; pairs with §4's title as condition -> consequence`
 
 This paper set out from an inconspicuous thing: the cybernetic inscription, a networked mark held under an address -- magnetization states on a platter, charge trapped in a cell. The question was what such a mark can carry: whether an inscription whose interval is live retains the capacity to mean, and in what way. A mark carries meaning only as returnable; on the internet the return is performed by the network's own activity; and what is read is never the mark itself but a composition of marks -- a page, a feed, a score -- assembled at the moment of access. So the question sharpens: when the composing of the readable goes live, what becomes of what is read? It must be answered twice over, for what is read stands at two levels -- the marks a composition draws on, and the unit it yields -- and the live interval does not treat them alike.`? DRAFT-2026-07-26 Claude: b1 v2 -- one question kept; two-level frame announced to set up b2's tiers`
 

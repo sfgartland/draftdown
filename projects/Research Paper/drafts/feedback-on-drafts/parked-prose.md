@@ -351,3 +351,14 @@ Materiality is then no added premise but what iterability already demands: a dif
 
 **§2.2 closer, old limit/turn sentences (replaced 2026-08-02, second-half unit C -- the embeddedness kernel survives in the rebuilt argument; the "genesis of another order" phrasing absorbed):**
 Thus, the limit of epiphylogenesis and tertiary retention is the delimitation of a domain of analysis: consciousness is so embedded in the technical system that no section of it can be delimited as a region of memory. We must instead turn to a genesis of another order: the material genesis.
+
+_§3 footnote cuts, 2026-08-02 (first batch of the §3.2 descriptive refocus; checkpoint 665107d holds the pre-cut state)._
+
+**[^no-formal-proof] (cut whole per user ruling -- defensive strand retired; the regressive method already covers the proof-demand; user's own cut-flag discharged):**
+One might still demand a proof that the operation does reliably return the same. But to demand that is to demand a proof that the internet works as memory -- an immensely complex empirical matter, and not one a transcendental analysis undertakes: it takes the working configuration as its given actuality and asks after its conditions, not after a derivation of the actuality. Nor, in a system with no centre, could such reliability be read off a central specification; that it is achieved without one is the point.
+
+**[^derrida-simondon-synthesis] (cut whole per user ruling; the user's doubt-flag moves here with it):**
+The Simondonian individual persists by continuously re-individuating through a milieu it re-engenders -- identity _through_ difference; the iterable mark returns as the same through the differing contexts the network recomposes -- identity _in_ difference. The network produces the conditions of its own functioning without a for-itself, much as the noetic act is itself a synthesis divided by retention rather than a simple self-presence [@derridaspeech, pp. 61, 66].`? This needs to be checked, I feel slightly out of the water on this one`
+
+**[^storage-stability] original (shortened ~100->~45; §0 ¶6's scanned-book passage now carries the objection's first answer):**
+It might be objected that much of the internet does not rewrite itself -- the Internet Archive or a DOI-registered publication is an inscription of exemplary stability, seemingly just the stable point the account denies. But storage stability fixes only what is stored, not how it is returned: recomposition is the network's mode of _access_, not merely of storage. The archived page is reached through a ranking computed now; the cited paper arrives embedded in a feed. Even the stablest inscription is thus given only as recomposed -- a claim not about the infrastructure that routes it but about the manner of return, the modality §4 takes up.

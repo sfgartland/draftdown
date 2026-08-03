@@ -201,6 +201,16 @@ context: Phenomenology's promise as Marion states it: the principle of all princ
 
 context: Marion names the two conditions of phenomenality he will attack — horizon and reduction to the I — and states the governing hypothesis as a double reversal of both.
 
+### p. 26
+> the ideal of adequation is realized only in those domains where the intention of signification requires merely a pure or formal intuition (e.g., space in mathematics), or even no intuition at all (e.g., empty tautology in logic) in order to be fulfilled in a phenomenon. Mathematics and formal logic offer, precisely, only an ideal object—that is, strictly speaking, an object that does not have to give itself in order to appear, in short, a minute or zero degree of phenomenality.
+
+context: Marion's own examples of poor phenomena: mathematical and logical idealities, whose adequate evidence costs only "a minute or zero degree of phenomenality." (Banked 2026-08-03 from the scan; OCR period after "phenomenon" repaired.)
+
+### p. 26
+> The senses deceive, not at all through a provisional or an accidental deception, but through an inescapable weakness; even an indefinite sum of intuited outlines will never fill intention with the least real object.
+
+context: The common-law case in Marion's own words: the thing of sense is given through "intuited outlines" (adumbrations) whose indefinite sum never achieves adequate fulfillment.
+
 ### p. 32
 > To the phenomenon that is supposed to be poor in intuition, can one not oppose a phenomenon that is saturated with intuition? To the phenomenon that is most often characterized by a defect of intuition and therefore by a disappointment of the intentional aim and, in particular instances, by the equality between intuition and intention, why would there not correspond the possibility of a phenomenon in which intuition would give more, indeed immeasurably more, than intention ever would have intended or foreseen?
 
@@ -292,9 +302,14 @@ context: The conclusion's central claim — saturation surpasses the conditions 
 context: Cites the Kantian sublime (alongside the aesthetic idea) as a precedent for saturation, including the reversal of the judging faculty's relation to the phenomenon.
 
 ### p. 47
-> Let me recapitulate. Phenomena can be classified, according to their increasing intuitive content, in three fundamental domains. (a) Phenomena that are deprived of intuition or that are poor in intuition [...] (b) Common-law phenomena, whose signification (aimed at by intention) can ideally receive an adequate intuitive fulfillment but that, right at the start and most of the time, do not reach such fulfillment. In these first two domains, the constitution of objects is rendered possible precisely because the shortage of intuition authorizes comprehension, foresight, and reproduction. (c) There remain, finally, saturated phenomena, which the excess of intuition shields from objective constitution.
+> Let me recapitulate. Phenomena can be classified, according to their increasing intuitive content, in three fundamental domains. (a) Phenomena that are deprived of intuition or that are poor in intuition: for example, formal languages (endowed with categorial intuition by Husserl) or mathematical idealities (whose pure intuition is established by Kant). (b) Common-law phenomena, whose signification (aimed at by intention) can ideally receive an adequate intuitive fulfillment but that, right at the start and most of the time, do not reach such fulfillment. In these first two domains, the constitution of objects is rendered possible precisely because the shortage of intuition authorizes comprehension, foresight, and reproduction. (c) There remain, finally, saturated phenomena, which the excess of intuition shields from objective constitution.
 
-context: The closing taxonomy, which makes constitutability a function of intuitive shortage and declares saturated phenomena shielded from objective constitution.
+context: The closing taxonomy, which makes constitutability a function of intuitive shortage and declares saturated phenomena shielded from objective constitution. (Elision in (a) restored 2026-08-03: the examples are Marion's own.)
+
+### p. 47
+> (i) First, pure historical events: by definition nonrepeatable, most often they occur without having been foreseen. Since through an excess of intuitive given they escape objectivation, their intelligibility excludes comprehension and demands that one turn to hermeneutics. Intuitive saturation surpasses a single horizon and imposes multiple hermeneutics within several horizons.
+
+context: The recap's first type of saturated phenomenon: pure historical events, whose intelligibility "demands that one turn to hermeneutics" — Marion's own pairing of saturation with hermeneutics and historical phenomena (the recap's second type is revelation, in three domains: the idol, the icon, the theophany). (Banked 2026-08-03; OCR period after "foreseen" repaired.)
 
 ARGUMENT RECONSTRUCTION — @satphen
 1. Metaphysics (Leibniz, Kant) makes appearing conditional on a reason/power of knowing; phenomenology's "principle of all principles" frees the phenomenon by grounding it in giving intuition alone (pp. 19-23).
@@ -923,6 +938,44 @@ ARGUMENT RECONSTRUCTION — @cpj
 6. The General Remark separates enthusiasm — blind affect, yet aesthetically sublime (p. 154) — from Schwärmerei ("visionary rapture"), the delusion of being able to see beyond all bounds of sensibility, which is incompatible with the sublime (pp. 156-157). [Added 2026-08-03 with the three General Remark entries, from work-reports/verification-2026-08-03.md.]
 
 COVERAGE GAPS (recorded by the extractor): the first Critique's constitutive/regulative distinction is not present here (the mathematically/dynamically sublime division of §24 is a different distinction and must not be conflated with it); Marion's vocabulary is absent; the "maximum" of aesthetic comprehension (Ak 5:251-252) belongs to the aesthetic power of judgment, not to the Anticipations' doctrine of degree.
+
+## @allison
+source: Allison, Henry E. _Kant's Transcendental Idealism: An Interpretation and Defense_. Revised and enlarged edition. New Haven: Yale University Press, 2004. (Banked 2026-08-03 from work-reports/allison-report-2026-08-03.md; pages are the 2004 revised edition; the Zotero record's "1984" is a filename artifact — see the report.)
+
+### p. 11
+> By an epistemic condition is here understood a necessary condition for the representation of objects, that is, a condition without which our representations would not relate to objects or, equivalently, possess objective reality. As such, it could also be termed an "objectivating condition," since it fulfills an objectivating function.
+
+context: Allison's formal definition of an epistemic condition, opening §II of ch. 1.
+
+### p. 11
+> As conditions of the possibility of representing objects, epistemic conditions are distinguished from both psychological and ontological conditions. By the former is meant a propensity or mechanism of the mind, which governs belief and belief acquisition. Hume's custom or habit is a prime example of such a condition. By the latter is meant a condition of the possibility of the existence of things, which conditions these things quite independently of their relation to the human (or any other) mind. Newton's absolute space and time are conditions in this sense.
+
+context: The three-way taxonomy — epistemic vs. psychological vs. ontological — with Hume and Newton as the paradigms of the rejected types.
+
+### p. 11
+> Epistemic conditions share with the former the property of being "subjective," that is, they reflect the structure and operations of the human mind. They differ from them with respect to their objectivating function. Correlatively, they share with the latter the property of being objective or objectivating. They differ in that they condition the objectivity of our _representations_ of things rather than the very existence of the things themselves.
+
+context: Why "subjective" alone fails to sort the registers — epistemic conditions are subjective _and_ objectivating.
+
+### p. 12
+> Thus, critics intent on denying any link between conditions of cognition and Kant's idealism point to empirical examples, such as the fact that our eyes can perceive things only if they reflect light of a certain wavelength. [...] And the same may be said about the other sensory modalities, each of which involves built-in restrictions on the range of data that can be received and processed.
+
+context: The empirically indexed sensory limit — "built-in restrictions on the range of data that can be received and processed" — as the candidate-condition Allison is about to exclude; the structural analogue of Marion's threshold of tolerance.
+
+### p. 12
+> All of this is certainly true, but beside the point. Conditions of this sort are not epistemic in the relevant sense, because they have no objective validity or objectivating function. On the contrary, as with the Humean psychological conditions, an appeal to them presupposes the existence of an objective, spatiotemporal world, the representation of which is supposedly to be explained.
+
+context: The verdict plus the presupposition test: empirical conditions of reception presuppose the objective world rather than conditioning it.
+
+### p. 175
+> The "me" at issue here is not a particular cognizer but the accusative form of the I of apperception, whose transcendental unity constitutes the form of the thought of an object.
+
+context: Blocks the empirical-indexical reading of Kant's first person — the transcendental "I" is not a particular cognizer; support for criterion (γ).
+
+### p. 259
+> The point is not that we can know a priori that the sensation of sunlight stands in precisely that (or any other) determinate relation to the illumination of the moon. It is rather that we can know a priori that it must have some determinate degree and that there is a mathematically constructible ratio between it and that of any other body (in this case the moon).
+
+context: Allison's only comment touching the Anticipations' content: a priori we know that sensation has some degree, never which — he otherwise declines to analyze the Anticipations (p. 225), so he must not be cited as a commentator on them.
 
 ## @janicaud
 source: Janicaud, Dominique. _Phenomenology and the "Theological Turn": The French Debate_. New York: Fordham University Press, 2000.

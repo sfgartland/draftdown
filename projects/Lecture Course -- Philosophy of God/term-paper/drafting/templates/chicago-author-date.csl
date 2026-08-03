@@ -4055,12 +4055,19 @@
   <macro name="citation-author-date-item">
     <group delimiter=", ">
       <choose>
+        <!-- LOCAL MODIFICATION: `classic` works are cited by shorthand alone
+             ("KrV, A100/B120"), the convention in philosophy, rather than
+             CMOS18 14.147's author + short title ("Kant, KrV, A100/B120").
+             Restore the <text macro="author-inline"/> line below to get the
+             unmodified CMOS behaviour. -->
         <if type="classic">
-          <text macro="author-inline"/>
           <choose>
             <if variable="author">
               <text macro="title-and-descriptions-short"/>
             </if>
+            <else>
+              <text macro="author-inline"/>
+            </else>
           </choose>
         </if>
         <else-if match="any" type="interview personal_communication">

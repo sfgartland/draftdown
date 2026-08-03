@@ -1,13 +1,27 @@
 % Bibliography for the Phil of God term paper — populated at Stage 2 from the approved reading list.
 % Keys match research/quote-bank.md (citation hard rule: draft cites only banked keys/pages).
 
+% Canonical text: cited by A/B pagination, not by this edition's pages.
+% Edition corrected from "Palgrave Macmillan, Basingstoke, 2007" to the copy on
+% disk, whose title page reads "MACMILLAN AND CO., LIMITED / ST. MARTIN'S
+% STREET, LONDON / 1929". The draft's page cites are this printing's pages (the
+% passage cited at p. 208 is on its printed p. 208), and Palgrave re-typeset the
+% 2007 reissue, so the old entry sent readers to a book with other pagination.
+% Moot once the page cites become A/B: this scan carries the marginals (the
+% p. 208 passage sits between A 176 and B 218).
+% `shorttitle` -> CSL `title-short` and `keywords` -> CSL `keyword` are the
+% standard markers for CSL's `classic` item type (CMOS18 14.143-14.147);
+% they are inert for the current pipeline but keep that route open.
 @book{krv,
   author     = {Kant, Immanuel},
   title      = {Critique of Pure Reason},
+  shorttitle = {KrV},
+  keywords   = {classic},
   translator = {Kemp Smith, Norman},
-  publisher  = {Palgrave Macmillan},
-  address    = {Basingstoke},
-  year       = {2007},
+  publisher  = {Macmillan},
+  address    = {London},
+  year       = {1929},
+  origdate   = {1781/1787},  % A and B editions; emitted as a literal date
   note       = {Cited by A/B pagination}
 }
 
@@ -17,16 +31,24 @@
   translator = {Guyer, Paul and Matthews, Eric},
   publisher  = {Cambridge University Press},
   address    = {Cambridge},
-  year       = {2000}
+  year       = {2000},
+  origdate   = {1790}
 }
 
+% Original date verified in print: the Janicaud volume (Fordham 2000) reprints
+% this essay as Part II ch. 8 and its copyright page states that Part II "was
+% originally published in French as Phenomenologie et theologie by Fleurus-Mame.
+% Copyright (c) 1992 -- Criterion, Paris." The essay was later collected in Le
+% visible et le revele (2005), which is what this Fordham 2008 volume translates.
 @incollection{satphen,
-  author    = {Marion, Jean-Luc},
-  title     = {The Saturated Phenomenon},
-  booktitle = {The Visible and the Revealed},
-  publisher = {Fordham University Press},
-  address   = {New York},
-  year      = {2008},
+  author     = {Marion, Jean-Luc},
+  title      = {The Saturated Phenomenon},
+  booktitle  = {The Visible and the Revealed},
+  translator = {Gschwandtner, Christina M.},
+  publisher  = {Fordham University Press},
+  address    = {New York},
+  year       = {2008},
+  origdate   = {1992},
   pages     = {18--48}
 }
 
@@ -36,26 +58,41 @@
   translator = {Kosky, Jeffrey L.},
   publisher  = {Stanford University Press},
   address    = {Stanford},
-  year       = {2002}
+  year       = {2002},
+  origdate   = {1997}
 }
 
+% TODO metadata: retargeted from Counter-Experiences (Hart ed., Notre Dame 2007)
+% to The Essential Writings, which is the volume the PDF on disk actually comes
+% from -- both reprint the essay at pp. 135-155, so the page cites in the draft
+% hold either way, but the bibliography named a book that was not read. CHECK:
+% (a) the editor -- Hart edited both volumes, but this entry's editor is carried
+% over from the old one and is unverified; (b) the year -- Fordham first issued
+% The Essential Writings in print, and 2022 is the De Gruyter e-edition the PDF
+% came from; (c) no original-date, same French-provenance problem as `satphen`.
 @incollection{banality,
   author    = {Marion, Jean-Luc},
   title     = {The Banality of Saturation},
   editor    = {Hart, Kevin},
-  booktitle = {Counter-Experiences: Reading Jean-Luc Marion},
-  publisher = {University of Notre Dame Press},
-  address   = {Notre Dame, IN},
-  year      = {2007},
-  pages     = {135--155}
+  booktitle = {The Essential Writings},
+  publisher = {Fordham University Press},
+  address   = {New York},
+  year      = {2022},
+  pages     = {135--155},
+  doi       = {10.1515/9780823292905-007}
 }
 
+% Year verified: the PDF's copyright page reads "Copyright (c) 2010 Fordham
+% University Press ... First edition", with the cited pages 131-133 present.
+% The "2022" in the filename and in Zotero is De Gruyter's re-hosting date, not
+% a new edition.
 @book{mackinlay,
   author    = {Mackinlay, Shane},
   title     = {Interpreting Excess: Jean-Luc Marion, Saturated Phenomena, and Hermeneutics},
   publisher = {Fordham University Press},
   address   = {New York},
-  year      = {2010}
+  year      = {2010},
+  doi       = {10.1515/9780823291823}
 }
 
 @book{gschwandtner,
@@ -77,6 +114,9 @@
   doi     = {10.1080/21692327.2022.2127421}
 }
 
+% Year verified against the article's own first page: "The Southern Journal of
+% Philosophy (1991) Volume XXX, Supplement". Wiley's metadata and DOI say 1992
+% (the online deposit year) -- do not "correct" this to 1992.
 @article{friedman,
   author  = {Friedman, Michael},
   title   = {Regulative and Constitutive},
@@ -84,14 +124,23 @@
   volume  = {30},
   number  = {S1},
   pages   = {73--102},
-  year    = {1991}
+  year    = {1991},
+  doi     = {10.1111/j.2041-6962.1992.tb00658.x}
 }
 
+% Verified against the volume: the title page lists exactly these six names as
+% authors, Fordham University Press, New York, 2000, and the copyright page
+% states Part I "was originally published in French as Le tournant theologique
+% de la phenomenologie francaise by Editions de l'Eclat. Copyright (c) 1991".
+% Janicaud's Part I is translated by Bernard G. Prusak, pp. 3-103.
+% NOTE: nothing in draft.md cites this key, so it does not reach the
+% bibliography at all. Cite it or drop it.
 @book{janicaud,
   author    = {Janicaud, Dominique and Courtine, Jean-Fran{\c c}ois and Chr{\'e}tien, Jean-Louis and Henry, Michel and Marion, Jean-Luc and Ricoeur, Paul},
   title     = {Phenomenology and the "Theological Turn": The French Debate},
   publisher = {Fordham University Press},
   address   = {New York},
   year      = {2000},
+  origdate  = {1991},
   note      = {Cited for Janicaud's title essay}
 }

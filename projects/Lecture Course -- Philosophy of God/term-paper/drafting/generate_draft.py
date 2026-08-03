@@ -1,6 +1,7 @@
 import subprocess
 import os
 import sys
+import json
 import re
 import argparse
 import tempfile
@@ -270,6 +271,47 @@ def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, acce
     tmp.close()
     return tmp.name, tmp.name
 
+def build_csl_json(bib_path, out_path):
+    """Convert references.bib to CSL JSON, promoting canonical texts.
+
+    references.bib stays the single source of truth; this is a build artifact.
+    The conversion exists because CSL's `classic` item type -- which cites a
+    work by shorthand and canonical locator ("KrV, A100/B120") instead of
+    author-date, per CMOS18 14.143-14.147 -- has no BibTeX entry type pandoc
+    recognises. Flag such entries in the .bib with `keywords = {classic}` and
+    give them a `shorttitle`; both survive the conversion (as `keyword` and
+    `title-short`), and the type is rewritten here.
+    """
+    result = subprocess.run(
+        ['pandoc', bib_path, '-t', 'csljson'],
+        capture_output=True, text=True
+    )
+    if result.returncode != 0:
+        print(f"Error converting {bib_path} to CSL JSON:\n{result.stderr}")
+        sys.exit(1)
+
+    entries = json.loads(result.stdout)
+    for entry in entries:
+        keywords = [k.strip() for k in entry.pop('keyword', '').split(',')]
+        if 'classic' not in keywords:
+            continue
+        entry['type'] = 'classic'
+
+        # A canonical text may exist in two authoritative editions rather than
+        # over a span of years -- the Critique's A (1781) and B (1787). Written
+        # `origdate = {1781/1787}`, that arrives as a two-part CSL date and
+        # would render as the range "(1781–1787)", which reads as composition
+        # time. Emit it as a literal so both editions show as printed.
+        parts = entry.get('original-date', {}).get('date-parts', [])
+        if len(parts) > 1:
+            entry['original-date'] = {'literal': '/'.join(str(p[0]) for p in parts)}
+
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump(entries, f, indent=1)
+
+    return out_path
+
+
 def fix_docx_toc(docx_path):
     """Patch a docx so Word auto-updates fields (TOC) on open."""
     tmp_dir = docx_path + '_tmp'
@@ -365,6 +407,8 @@ def main():
     reference_doc = 'templates/reference_resem.docx'
     csl_file = 'templates/chicago-author-date.csl'
     bibliography_file = 'references.bib'
+    # citeproc reads the generated CSL JSON, not the .bib -- see build_csl_json()
+    csl_json_file = 'references.json'
 
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
@@ -422,6 +466,9 @@ def main():
 
     created_date = get_created_date(target_file)
 
+    # Regenerate the CSL JSON every build so it cannot drift from references.bib
+    build_csl_json(bibliography_file, csl_json_file)
+
     # Preprocess markdown (always runs — handles CriticMarkup at minimum)
     pandoc_input, tmp_file = preprocess_markdown(
         target_file, args.no_blocknotes, args.no_inlinenotes, args.accept_changes
@@ -448,7 +495,7 @@ def main():
         pandoc_cmd = (
             f'pandoc "{md_input}" -o "{output_md}" '
             f'--lua-filter="templates/div-to-env.lua" '
-            f'--citeproc --bibliography="{bibliography_file}" '
+            f'--citeproc --bibliography="{csl_json_file}" '
             f'--csl="{csl_file}" '
             f'--wrap=none '
         f'-t markdown'
@@ -493,7 +540,7 @@ def main():
         pandoc_cmd = (
             f'pandoc "{docx_input}" -o "{output_docx}" '
             f'--lua-filter="templates/div-to-env.lua" '
-            f'--citeproc --bibliography="{bibliography_file}" '
+            f'--citeproc --bibliography="{csl_json_file}" '
             f'--csl="{csl_file}" '
             f'--toc '
         )
@@ -526,17 +573,19 @@ def main():
 
         print(f"Generating {output_pdf}...")
 
-        # Stage 1: pandoc → .tex (with --biblatex so citations pass through to biber)
+        # Stage 1: pandoc → .tex, with citations and the bibliography already
+        # rendered by citeproc (no biblatex, so no biber stage to lose)
         tex_output = output_pdf.replace('.pdf', '.tex')
         pandoc_cmd = (
             f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
-            f'--biblatex '
+            f'--citeproc --bibliography="{csl_json_file}" '
+            f'--csl="{csl_file}" '
             f'--lua-filter="templates/div-to-env.lua" '
             f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
         )
         run_command(pandoc_cmd, capture_output=False)
 
-        # Stage 2: latexmk → PDF (handles pdflatex + biber passes automatically)
+        # Stage 2: latexmk → PDF
         latexmk_cmd = f'latexmk -pdf -interaction=nonstopmode "{tex_output}"'
         run_command(latexmk_cmd, capture_output=False)
 

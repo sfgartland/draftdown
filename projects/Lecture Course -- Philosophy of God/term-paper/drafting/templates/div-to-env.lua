@@ -166,3 +166,19 @@ function Span(el)
     end
   end
 end
+
+-- Raw LaTeX authored in the draft (e.g. the `\newpage` before the bibliography)
+-- is meaningless outside the PDF build. The docx writer drops it on its own, but
+-- the markdown writer can represent it and so writes it back out as a literal
+-- `\newpage`{=latex} in the generated .md. Drop it explicitly instead.
+function RawInline(el)
+  if el.format:match('tex') and not FORMAT:match('latex') then
+    return {}
+  end
+end
+
+function RawBlock(el)
+  if el.format:match('tex') and not FORMAT:match('latex') then
+    return {}
+  end
+end

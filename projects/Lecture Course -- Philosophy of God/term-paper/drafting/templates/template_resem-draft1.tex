@@ -73,8 +73,39 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
-\usepackage[authordate,backend=biber,dashed=true,cmsdate=both]{biblatex-chicago}
-\addbibresource{references.bib}
+% Citations and the bibliography are rendered by citeproc (CSL) before LaTeX
+% ever runs -- the same engine and the same .csl file the md and docx builds
+% use, so all three outputs agree. No biblatex, no biber pass to lose.
+% These definitions are pandoc's own (see `pandoc -s -o x.tex --citeproc`);
+% pandoc emits \citeproc calls and a CSLReferences list that need them.
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ \let\@cite@ofmt\@firstofone      % allow citations to break across lines
+ \def\@biblabel#1{}               % no bracketed labels in the reference list
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
 \usepackage{fancyvrb}
 % \VerbatimFootnotes is intentionally NOT enabled: it rewrites footnote catcode
@@ -199,10 +230,10 @@ $endif$
 \pagestyle{plain}
 \pagenumbering{arabic}
 
+% The bibliography is part of the body below -- citeproc places it at the
+% `#refs` div that draft.md ends with, under its own heading. (Do not write
+% template variables in these comments: pandoc expands them regardless.)
 $body$
-
-\newpage
-\printbibliography[title={Bibliography}]
 
 \IfFileExists{git-history.tex}{\input{git-history.tex}}{}
 

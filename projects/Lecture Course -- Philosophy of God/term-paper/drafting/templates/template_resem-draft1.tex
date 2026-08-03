@@ -4,6 +4,13 @@
   ]{article}
 \usepackage{titling}
 \usepackage[utf8]{inputenc}
+% Greek letters used as inline enumeration labels in the prose. Under
+% pdflatex+inputenc these are a FATAL error, which aborts the run before
+% biber -- silently killing both the TOC and the bibliography.
+\usepackage{textgreek}
+\DeclareUnicodeCharacter{03B1}{\textalpha}
+\DeclareUnicodeCharacter{03B2}{\textbeta}
+\DeclareUnicodeCharacter{03B3}{\textgamma}
 \usepackage{geometry}
 \geometry{
  a4paper,

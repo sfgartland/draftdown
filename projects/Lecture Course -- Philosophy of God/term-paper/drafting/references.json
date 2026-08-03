@@ -1,0 +1,309 @@
+[
+ {
+  "author": [
+   {
+    "family": "Kant",
+    "given": "Immanuel"
+   }
+  ],
+  "id": "krv",
+  "issued": {
+   "date-parts": [
+    [
+     1929
+    ]
+   ]
+  },
+  "note": "Cited by A/B pagination",
+  "original-date": {
+   "literal": "1781/1787"
+  },
+  "publisher": "Macmillan",
+  "publisher-place": "London",
+  "title": "Critique of pure reason",
+  "title-short": "KrV",
+  "translator": [
+   {
+    "family": "Kemp Smith",
+    "given": "Norman"
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "family": "Kant",
+    "given": "Immanuel"
+   }
+  ],
+  "id": "cpj",
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "note": "Cited by Akademie volume:page",
+  "original-date": {
+   "date-parts": [
+    [
+     1790
+    ]
+   ]
+  },
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "title": "Critique of the power of judgment",
+  "title-short": "KdU",
+  "translator": [
+   {
+    "family": "Guyer",
+    "given": "Paul"
+   },
+   {
+    "family": "Matthews",
+    "given": "Eric"
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "family": "Marion",
+    "given": "Jean-Luc"
+   }
+  ],
+  "container-title": "The visible and the revealed",
+  "id": "satphen",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "page": "18-48",
+  "publisher": "Fordham University Press",
+  "publisher-place": "New York",
+  "title": "The saturated phenomenon",
+  "translator": [
+   {
+    "family": "Gschwandtner",
+    "given": "Christina M."
+   }
+  ],
+  "type": "chapter"
+ },
+ {
+  "author": [
+   {
+    "family": "Marion",
+    "given": "Jean-Luc"
+   }
+  ],
+  "id": "beinggiven",
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1997
+    ]
+   ]
+  },
+  "publisher": "Stanford University Press",
+  "publisher-place": "Stanford",
+  "title": "Being given: Toward a phenomenology of givenness",
+  "title-short": "Being given",
+  "translator": [
+   {
+    "family": "Kosky",
+    "given": "Jeffrey L."
+   }
+  ],
+  "type": "book"
+ },
+ {
+  "DOI": "10.1515/9780823292905-007",
+  "author": [
+   {
+    "family": "Marion",
+    "given": "Jean-Luc"
+   }
+  ],
+  "container-title": "The essential writings",
+  "editor": [
+   {
+    "family": "Hart",
+    "given": "Kevin"
+   }
+  ],
+  "id": "banality",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "page": "135-155",
+  "publisher": "Fordham University Press",
+  "publisher-place": "New York",
+  "title": "The banality of saturation",
+  "type": "chapter"
+ },
+ {
+  "DOI": "10.1515/9780823291823",
+  "author": [
+   {
+    "family": "Mackinlay",
+    "given": "Shane"
+   }
+  ],
+  "id": "mackinlay",
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "publisher": "Fordham University Press",
+  "publisher-place": "New York",
+  "title": "Interpreting excess: Jean-luc marion, saturated phenomena, and hermeneutics",
+  "title-short": "Interpreting excess",
+  "type": "book"
+ },
+ {
+  "author": [
+   {
+    "family": "Gschwandtner",
+    "given": "Christina M."
+   }
+  ],
+  "id": "gschwandtner",
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "publisher": "Indiana University Press",
+  "publisher-place": "Bloomington",
+  "title": "Degrees of givenness: On saturation in jean-luc marion",
+  "title-short": "Degrees of givenness",
+  "type": "book"
+ },
+ {
+  "DOI": "10.1080/21692327.2022.2127421",
+  "author": [
+   {
+    "family": "Karpinski",
+    "given": "Andrzej"
+   }
+  ],
+  "container-title": "International Journal of Philosophy and Theology",
+  "id": "karpinski",
+  "issue": "1\u20133",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "page": "43-63",
+  "title": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion: A systematic comparison based on their philosophical origins",
+  "title-short": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion",
+  "type": "article-journal",
+  "volume": "83"
+ },
+ {
+  "DOI": "10.1111/j.2041-6962.1992.tb00658.x",
+  "author": [
+   {
+    "family": "Friedman",
+    "given": "Michael"
+   }
+  ],
+  "container-title": "The Southern Journal of Philosophy",
+  "id": "friedman",
+  "issue": "S1",
+  "issued": {
+   "date-parts": [
+    [
+     1991
+    ]
+   ]
+  },
+  "page": "73-102",
+  "title": "Regulative and constitutive",
+  "type": "article-journal",
+  "volume": "30"
+ },
+ {
+  "author": [
+   {
+    "family": "Janicaud",
+    "given": "Dominique"
+   },
+   {
+    "family": "Courtine",
+    "given": "Jean-Fran\u00e7ois"
+   },
+   {
+    "family": "Chr\u00e9tien",
+    "given": "Jean-Louis"
+   },
+   {
+    "family": "Henry",
+    "given": "Michel"
+   },
+   {
+    "family": "Marion",
+    "given": "Jean-Luc"
+   },
+   {
+    "family": "Ricoeur",
+    "given": "Paul"
+   }
+  ],
+  "id": "janicaud",
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "note": "Cited for Janicaud\u2019s title essay",
+  "original-date": {
+   "date-parts": [
+    [
+     1991
+    ]
+   ]
+  },
+  "publisher": "Fordham University Press",
+  "publisher-place": "New York",
+  "title": "Phenomenology and the \"theological turn\": The french debate",
+  "title-short": "Phenomenology and the \"theological turn\"",
+  "type": "book"
+ }
+]

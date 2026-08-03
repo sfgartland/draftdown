@@ -1,0 +1,654 @@
+{
+  "summary": {
+    "average_human_score_percentage": 55.12,
+    "total_words_scanned": 3648,
+    "chunks_processed": 5
+  },
+  "section_results": [
+    {
+      "section_title": "## \u00a71 -- Introduction",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 395,
+      "response": {
+        "status": 200,
+        "length": 2716,
+        "score": 24.61,
+        "sentences": [
+          {
+            "length": 245,
+            "score": 69.83,
+            "text": "Marion's saturated phenomenon is the centerpiece of a phenomenology that would be non-metaphysical: one in which appearing is not conditioned in advance, and the religious phenomenon is therefore no longer excluded by the discipline's own frame."
+          },
+          {
+            "length": 387,
+            "score": 70.4,
+            "text": "Even Husserl's \"principle of all principles,\" which grounds the phenomenon in giving intuition alone, retains two such conditions -- the horizon and the reduction to the I. Marion asks what would happen if \"an intuitive givenness were accomplished that was absolutely unconditioned (without the limits of a horizon) and absolutely irreducible (to a constituting *I*)\" (Marion 2008, 24)."
+          },
+          {
+            "length": 310,
+            "score": 69.73,
+            "text": "The saturated phenomenon is that hypothesis made description: a phenomenon in which intuition gives \"more, indeed immeasurably more, than intention ever would have intended or foreseen\" (Marion 2008, 32), and which Marion describes by running Kant's table of categories \"in a negative mode\" (Marion 2008, 34)."
+          },
+          {
+            "length": 515,
+            "score": 60.95,
+            "text": "\n\nIn this paper, I argue that Marion's Kantian derivation of that figure conflates two registers which the System of Principles itself separates: the transcendental conditions that give any appearance its form -- the constitutive principles, which set no maximum and are satisfied, not exceeded, by high degrees of intuition -- and the finite subject's exercise of objective determination under the dynamical principles, an exercise that can fail in a given encounter without any condition of phenomenality falling."
+          },
+          {
+            "length": 142,
+            "score": 6.33,
+            "text": "The \"subjective maximum\" whose crossing defines saturation is, on Marion's own description, an empirically indexed threshold of the receiver."
+          },
+          {
+            "length": 344,
+            "score": 14.06,
+            "text": "Its crossing defeats the subject's act, not the conditions of experience. I should stress the limits of this claim: the paper adjudicates Marion's Kantian derivation and its transcendental billing, and neither the descriptive worth of his phenomenology nor the prospects of a re-founded, non-Kantian sense of \"transcendental\" is at issue here."
+          },
+          {
+            "length": 136,
+            "score": 39.71,
+            "text": "\n\nMy argument proceeds in four parts. \u00a72 reconstructs Marion's argument with the quality moment -- intensive magnitude -- at its center."
+          },
+          {
+            "length": 188,
+            "score": 35.64,
+            "text": "\u00a73 sets out the Kantian frame that argument invokes: the highest principle of the Analytic, the Anticipations of Perception, and the constitutive/regulative division among the principles."
+          },
+          {
+            "length": 171,
+            "score": 21.68,
+            "text": "\u00a74 makes the case: a criterion of transcendentality, the distinction between the need for determination and its exercise, and Marion's strongest replies at full strength."
+          },
+          {
+            "length": 148,
+            "score": 65.73,
+            "text": "\u00a75 draws the double consequence. Positively, the counter-experience Marion describes is genuine -- an experience of the subject's defeat by excess."
+          },
+          {
+            "length": 130,
+            "score": 67.82,
+            "text": "Negatively, the saturated phenomenon remains in principle determinable, and reverse constitution loses its transcendental ground."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 15.51,
+        "credits_used": 390,
+        "credits_remaining": 479358,
+        "version": "4.17",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a72 -- Marion on intensive magnitude and the categories",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 798,
+      "response": {
+        "status": 200,
+        "length": 5386,
+        "score": 86.1,
+        "sentences": [
+          {
+            "length": 329,
+            "score": 90.28,
+            "text": "Marion sorts phenomena by their intuitive content: poor phenomena, deprived of intuition or nearly so; common-law phenomena, whose adequate fulfillment mostly fails to arrive; and in both, constitution succeeds \"precisely because the shortage of intuition authorizes comprehension, foresight, and reproduction\" (Marion 2008, 47)."
+          },
+          {
+            "length": 141,
+            "score": 98.88,
+            "text": "The saturated phenomenon inverts the relation: intuition gives more \"than intention ever would have intended or foreseen\" (Marion 2008, 32)."
+          },
+          {
+            "length": 322,
+            "score": 97.73,
+            "text": "Marion describes it by taking \"the categories of the understanding defined by Kant\" as his guiding thread and \"inverting them\": the saturated phenomenon will be *invisable* according to quantity, *unbearable* according to quality, *absolute* according to relation, *irregardable* according to modality (Marion 2002, 199)."
+          },
+          {
+            "length": 200,
+            "score": 100,
+            "text": "And the excess is billed from the start as an excess over the system, not over concepts alone: the saturated phenomenon \"exceeds the categories and the principles of understanding\" (Marion 2008, 34)."
+          },
+          {
+            "length": 373,
+            "score": 97.58,
+            "text": "\n\nThe quality moment carries the analysis this paper examines. Marion first restates the Anticipations of Perception as he reads them: quality \"allows intuition to give a degree of reality to the object by limiting it, possibly as far as negation: every phenomenon will have to admit a degree of intuition, and that is what perception can anticipate\" (Marion 2008, 35--36)."
+          },
+          {
+            "length": 269,
+            "score": 99.98,
+            "text": "Kant, he adds, examines this heterogeneity only \"on the basis of the simplest cases: the first degrees starting from zero, imperceptible perceptions\" -- reading intensity from its degree zero because the poor phenomenon is his paradigm (Marion 2008, 36; 2002, 202--3)."
+          },
+          {
+            "length": 243,
+            "score": 99.63,
+            "text": "Saturation is the counter-case: intuition \"reaches an intensive magnitude without (common) measure, such that, starting from a certain degree, the intensity of the real intuition exceeds all the anticipations of perception\" (Marion 2008, 36)."
+          },
+          {
+            "length": 234,
+            "score": 99.82,
+            "text": "Intuition, \"blind\" in poor phenomenality, here proves \"blinding\": what the gaze cannot bear it perceives \"only in the negative mode of an impossible perception,\" bedazzlement (Marion 2008, 36).\n\nWhat Marion adds to Kant is a maximum."
+          },
+          {
+            "length": 215,
+            "score": 77.94,
+            "text": "The Kantian description of intensive magnitudes, \"however original and to the point,\" maintains \"a resounding silence\" about \"the notion most characteristic of intensive magnitude---the maximum\" (Marion 2002, 206)."
+          },
+          {
+            "length": 142,
+            "score": 89.01,
+            "text": "Marion supplies it: \"Even if it can undoubtedly not be defined objectively, there is always a subjective maximum, the threshold of tolerance."
+          },
+          {
+            "length": 93,
+            "score": 69.54,
+            "text": "Bedazzlement begins when perception passes beyond its subjective maximum\" (Marion 2008, 37)."
+          },
+          {
+            "length": 233,
+            "score": 83.42,
+            "text": "The threshold is indexed to the receiver -- it holds \"for each gaze and in each case\" and \"cannot be defined universally\" (Marion 2002, 206) -- and its value is left open, varying \"with the scope of each gaze\" (Marion 2002, 205--6)."
+          },
+          {
+            "length": 185,
+            "score": 99.92,
+            "text": "Only its existence is universal: bedazzlement \"can be universalized to every form of the intuition of an intensity surpassing the degree that a gaze can sustain\" (Marion 2002, 205--6)."
+          },
+          {
+            "length": 165,
+            "score": 99.79,
+            "text": "And what its crossing discloses is finitude, \"experienced as much through excess as through lack---indeed, more through excess than through lack\" (Marion 2008, 37)."
+          },
+          {
+            "length": 375,
+            "score": 70.64,
+            "text": "\n\nRelation and modality can be compressed, for the pattern repeats. Under relation, Marion takes Kant's restriction of the Analogies of Experience to a use \"not constitutive but only regulative\" (Marion 2008, 39) and reads it as an admission: the analogies \"do not really constitute their objects, but instead express subjective needs of the understanding\" (Marion 2008, 40)."
+          },
+          {
+            "length": 242,
+            "score": 99.61,
+            "text": "So weakened, they cannot bind a phenomenon that already exceeds quantity and quality; escaping them, the saturated phenomenon escapes the horizon, \"this condition of possibility par excellence,\" and is \"unconditioned\" (Marion 2002, 211--12)."
+          },
+          {
+            "length": 303,
+            "score": 97.77,
+            "text": "Under modality, the disagreement between the phenomenon and \"the subjective conditions of its experience\" defeats objectivation without defeating appearing: what appears \"in spite of and in disagreement with the conditions of possibility for experience\" yields a *counter-experience* (Marion 2008, 43)."
+          },
+          {
+            "length": 261,
+            "score": 99.99,
+            "text": "And in counter-experience the relation of constitution inverts: \"far from being able to constitute this phenomenon, the *I* experiences itself as constituted by it\"; to the constituting subject succeeds the constituted witness (Marion 2008, 44; 2002, 216--17)."
+          },
+          {
+            "length": 368,
+            "score": 93.87,
+            "text": "\n\nThe descriptions must deliver a conclusion of a precise strength, and Marion states it in the same words in both versions of the argument: phenomenology here finds \"not only the possibility that surpasses actuality, but the possibility that surpasses the very conditions of possibility, the possibility of unconditioned possibility\" (Marion 2002, 218; 2008, 45--46)."
+          },
+          {
+            "length": 172,
+            "score": 86.13,
+            "text": "The claim is transcendental or it is nothing: the failure of subsumption must reach the conditions of possibility themselves, not merely this or that act of comprehension."
+          },
+          {
+            "length": 90,
+            "score": 76.3,
+            "text": "And it is meant to be delivered uniformly, by four parallel inversions of a single table."
+          },
+          {
+            "length": 431,
+            "score": 53.33,
+            "text": "But that set is not architectonically uniform. The principles corresponding to quantity and quality stand, in Kant's system, on the constitutive side of a division that the principles of relation and modality do not share -- and Marion, who leans on \"merely regulative\" where it weakens the Analogies, nowhere registers that his quality-moment target belongs to the constitutive class. That asymmetry is the lever of what follows."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 21.7,
+        "credits_used": 794,
+        "credits_remaining": 478564,
+        "version": "4.17",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a73 -- The System of Principles and the constitutive/regulative distinction",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 880,
+      "response": {
+        "status": 200,
+        "length": 5811,
+        "score": 23.6,
+        "sentences": [
+          {
+            "length": 88,
+            "score": 5.07,
+            "text": "Before that asymmetry can carry any argument, we must set out the system Marion invokes."
+          },
+          {
+            "length": 228,
+            "score": 33.54,
+            "text": "Its foundation is the principle this paper takes as its premise: \"the conditions of the possibility of experience in general are likewise conditions of the possibility of the objects of experience\" (A158/B197) (Kant 2007, 194)."
+          },
+          {
+            "length": 146,
+            "score": 8.98,
+            "text": "This is not an optional gloss but the highest principle of all synthetic judgments, under which every principle of pure understanding is derived."
+          },
+          {
+            "length": 240,
+            "score": 67.48,
+            "text": "What \"conditions\" covers, however, is internally divided. The categories can be applied to appearances in two employments: to \"the mere intuition of an appearance in general,\" or to \"its existence\" (A160-161/B199-200) (Kant 2007, 195--96)."
+          },
+          {
+            "length": 145,
+            "score": 71.18,
+            "text": "On the first employment, the mathematical, the conditions \"are absolutely necessary conditions of any possible experience\" (Kant 2007, 195--96)."
+          },
+          {
+            "length": 250,
+            "score": 71.19,
+            "text": "On the second, the dynamical, they are \"in themselves only accidental\": these principles carry their a priori necessity \"only under the condition of empirical thought in some experience, therefore only mediately and indirectly\" (Kant 2007, 195--96)."
+          },
+          {
+            "length": 193,
+            "score": 71.21,
+            "text": "\n\nThe Anticipations of Perception are the principle of quality: \"In all appearances, the real that is an object of sensation has intensive magnitude, that is, a degree\" (B207) (Kant 2007, 201)."
+          },
+          {
+            "length": 355,
+            "score": 71.32,
+            "text": "The proof turns on what sensation is not. Since sensation contains neither the intuition of space nor that of time, \"its magnitude is not extensive but intensive\": it is generated in apprehension as a rise \"from nothing = 0 to the given measure\" (B208) (Kant 2007, 202), in an instant, with no part-to-whole synthesis (A167/B209-210) (Kant 2007, 202--3)."
+          },
+          {
+            "length": 438,
+            "score": 71.27,
+            "text": "The principle's a priori content is minimal. Sensation \"is just that element which cannot be anticipated\" -- at any degree, not only past a threshold (A166-167/B209) (Kant 2007, 202); what can be known a priori is only that every reality in appearance \"has a degree... which can always be diminished,\" continuously toward zero (A169/B211) (Kant 2007, 203); \"everything else has to be left to experience\" (A176/B217-218) (Kant 2007, 208)."
+          },
+          {
+            "length": 157,
+            "score": 70.89,
+            "text": "Nothing in the proof supplies a ceiling: a maximum of degree would be additional synthetic a priori content, and the Anticipations' proof provides for none."
+          },
+          {
+            "length": 268,
+            "score": 71.29,
+            "text": "\n\nWithin the system, then, Kant divides his own principles. The Axioms and Anticipations \"may therefore be called constitutive\": they show how appearances \"can be generated according to rules of a mathematical synthesis\" -- how an appearance is generated as magnitude."
+          },
+          {
+            "length": 225,
+            "score": 71.13,
+            "text": "Existence, by contrast, \"cannot be constructed,\" so principles that bring it under rules a priori \"can apply only to the relations of existence, and can yield only regulative principles\" (A178-179/B221-222) (Kant 2007, 210)."
+          },
+          {
+            "length": 332,
+            "score": 69.66,
+            "text": "An Analogy of Experience is accordingly \"not a principle constitutive of the objects, that is, of the appearances, but only regulative\" -- yet what separates it from the mathematical principles lies \"not indeed in certainty --- both have certainty a priori --- but in the nature of their evidence\" (A180/B222-223) (Kant 2007, 211)."
+          },
+          {
+            "length": 91,
+            "score": 63.02,
+            "text": "That is, \"merely regulative\" marks a difference in evidence, never a discount on validity."
+          },
+          {
+            "length": 321,
+            "score": 69.69,
+            "text": "And \"regulative\" here still carries the full weight of the Analytic: taken together the analogies declare that all appearances \"lie, and must lie, in one nature,\" since without their a priori unity \"no unity of experience, and therefore no determination of objects in it, would be possible\" (A216/B263) (Kant 2007, 237)."
+          },
+          {
+            "length": 83,
+            "score": 49.44,
+            "text": "\n\n\"Regulative,\" moreover, is said in two ways, and Kant himself disambiguates them."
+          },
+          {
+            "length": 199,
+            "score": 71.02,
+            "text": "In the Dialectic it names the use of reason's ideas, which \"never allow of any constitutive employment\" and merely direct the understanding toward a *focus imaginarius* (A644/B672) (Kant 2007, 533)."
+          },
+          {
+            "length": 278,
+            "score": 71.22,
+            "text": "Looking back from there, Kant states the difference exactly: \"In the Transcendental Analytic we have distinguished the dynamical principles of the understanding, as merely regulative principles of intuition, from the mathematical, which, as regards intuition, are constitutive."
+          },
+          {
+            "length": 201,
+            "score": 69.2,
+            "text": "None the less these dynamical laws are constitutive in respect of experience, since they render the concepts, without which there can be no experience, possible a priori\" (A664/B692) (Kant 2007, 546)."
+          },
+          {
+            "length": 183,
+            "score": 62.66,
+            "text": "The only principles Kant classifies as subjective maxims are reason's, \"derived, not from the constitution of an object but from the interest of reason\" (A666/B694) (Kant 2007, 547)."
+          },
+          {
+            "length": 210,
+            "score": 58.07,
+            "text": "Friedman fixes the resulting taxonomy: constitutive with respect to intuition (the mathematical principles), with respect to experience (the dynamical), in no respect (the ideas of reason) (Friedman 1991, 79)."
+          },
+          {
+            "length": 175,
+            "score": 69.73,
+            "text": "Constitutivity with respect to experience has determinate content: the dynamical principles make empirical laws possible -- \"the proper natural laws\" (Friedman 1991, 86--87)."
+          },
+          {
+            "length": 226,
+            "score": 59.57,
+            "text": "\n\nThe upshot is twofold. First, Marion's reading of \"merely regulative\" as an admission -- that the Analogies \"do not really constitute their objects, but state the subjective needs of the understanding\" (Marion 2002, 208; cf."
+          },
+          {
+            "length": 218,
+            "score": 69.81,
+            "text": "Marion 2008, 40) -- is an inference, not Kant's sentence: the subjective-maxim classification belongs to reason's principles alone, and A664/B692 says of the dynamical laws precisely the opposite (Kant 2007, 546--47)."
+          },
+          {
+            "length": 141,
+            "score": 46.3,
+            "text": "Mackinlay, remarking that Kant \"would agree\" with the gloss (Mackinlay 2010, 132--33), concedes the same inference and misses the same text."
+          },
+          {
+            "length": 286,
+            "score": 71.05,
+            "text": "Second, the target of Marion's quality moment is a constitutive principle, and one that sets no ceiling; the only exceedable element in that moment is therefore the one Marion himself relocates into the receiver -- the subjective maximum, the threshold of tolerance (Marion 2002, 206)."
+          },
+          {
+            "length": 134,
+            "score": 71,
+            "text": "The question has thus become precise: when that threshold is crossed, what exactly is defeated, and in which register? \u00a74 answers it."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 38.88,
+        "credits_used": 883,
+        "credits_remaining": 477681,
+        "version": "4.17",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a74 -- Subjective capacity vs.\u00a0transcendental conditions",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 1087,
+      "response": {
+        "status": 200,
+        "length": 7223,
+        "score": 43.76,
+        "sentences": [
+          {
+            "length": 245,
+            "score": 100,
+            "text": "We can begin with what the quality moment could in principle defeat. The anticipatory function never promised foresight of content: sensation \"is just that element which cannot be anticipated\" (A166-167/B209) (Kant 2007, 202) -- at every degree."
+          },
+          {
+            "length": 194,
+            "score": 100,
+            "text": "What is a priori is only that the real has a degree (B207) (Kant 2007, 201). An intuition of extreme intensity therefore satisfies the principle -- it has a degree -- and defeats nothing in it."
+          },
+          {
+            "length": 290,
+            "score": 100,
+            "text": "That intuition \"exceeds all the anticipations of perception\" (Marion 2008, 36) can only mean that a perceiver could not foresee or bear it; and Marion's own descriptions stay at that level: what saturation disagrees with are \"the subjective conditions of its experience\" (Marion 2008, 43)."
+          },
+          {
+            "length": 346,
+            "score": 95.9,
+            "text": "His conclusion requires more: that a condition of possibility fell. Between \"this receiver could not bear this intuition\" and \"a condition of experience gave way\" lies the distance between two registers of the word \"subjective\" -- Kant's transcendental subjective conditions, universal and form-determining, and an empirically indexed threshold."
+          },
+          {
+            "length": 103,
+            "score": 95.9,
+            "text": "The argument lives in that gap.\n\nThe two registers can be told apart by a criterion, not by assertion."
+          },
+          {
+            "length": 441,
+            "score": 95.9,
+            "text": "Within the invoked frame, a condition is transcendental only if (a) its specific structure holds universally and necessarily; (\u03b2) it enters constitutively into the possibility of the object of experience (A158/B197) (Kant 2007, 194); (\u03b3) it is invariant under variation of the subject's empirical constitution: \"The grossness of our senses does not in any way decide the form of possible experience in general\" (A226/B273) (Kant 2007, 243)."
+          },
+          {
+            "length": 127,
+            "score": 46.88,
+            "text": "The criterion is the paper's construction, but each clause is Kant's. Marion's maximum fails all three on his own description."
+          },
+          {
+            "length": 97,
+            "score": 46.88,
+            "text": "It \"cannot be defined universally,\" holding \"for each gaze and in each case\" (Marion 2002, 206)."
+          },
+          {
+            "length": 108,
+            "score": 46.88,
+            "text": "The appearance's form survives its crossing (Marion 2008, 43). And a finer or duller sensibility shifts it."
+          },
+          {
+            "length": 176,
+            "score": 46.88,
+            "text": "What *is* universalizable -- that finite receptivity has some limit -- is universal only in existential form: a generalization about receivers, not a transcendental structure."
+          },
+          {
+            "length": 369,
+            "score": 97.79,
+            "text": "Kant himself has a subject-indexed maximum, and his handling of it is the precedent: aesthetic comprehension \"soon reaches its maximum\" (Ak 5:251-252) (Kant 2000, 134), yet its crossing grounds a feeling -- respect (Kant 2000, 139--40) -- never a limit of phenomenality; the sublime stays in the judging subject, whose reason reasserts itself (Karpinski 2022, 44, 58)."
+          },
+          {
+            "length": 297,
+            "score": 100,
+            "text": "\n\nThe same distinction settles the dynamical side. The dynamical principles are constitutive in respect of experience: they \"render the concepts, without which there can be no experience, possible a priori\" (A664/B692) (Kant 2007, 546) -- the possibility of empirical laws (Friedman 1991, 86--87)."
+          },
+          {
+            "length": 117,
+            "score": 99.45,
+            "text": "A token failure of one subject's act of determination no more touches them than a miscalculation touches arithmetic."
+          },
+          {
+            "length": 100,
+            "score": 96.78,
+            "text": "What lapses in bedazzlement is determination, the analogies' business (A216/B263) (Kant 2007, 237)."
+          },
+          {
+            "length": 141,
+            "score": 98.86,
+            "text": "Appearing, however, survives -- the failure to objectivize \"in no way implies that absolutely nothing appears\" (Marion 2008, 43; 2002, 213)."
+          },
+          {
+            "length": 125,
+            "score": 97.71,
+            "text": "And within the invoked frame, to appear as appearance at all is to satisfy the constitutive principles (Kant 2007, 210--11)."
+          },
+          {
+            "length": 162,
+            "score": 99.44,
+            "text": "A defeat that leaves every form-condition satisfied and varies with the receiver is a defeat of the exercise of determination; the need for determination stands."
+          },
+          {
+            "length": 310,
+            "score": 99.44,
+            "text": "Quantity meets the same fork: either the saturated appearance retains extensive magnitude -- the \"instantaneous synthesis\" concedes a synthesis occurs (Marion 2002, 200) -- and only foresight, a capacity, fails; or it forfeits it and exits the invoked frame, which is not Marion's position (Marion 2007, 136)."
+          },
+          {
+            "length": 174,
+            "score": 99.43,
+            "text": "The same holds for \"without (common) measure\" (Marion 2002, 203--4): a determinate but unmasterable degree is the capacity reading, and an indeterminate one exits the frame."
+          },
+          {
+            "length": 87,
+            "score": 99.43,
+            "text": "\n\nHowever, Marion has replies, and the strongest deserve to be stated at full strength."
+          },
+          {
+            "length": 488,
+            "score": 99.43,
+            "text": "(i) The de-identification: the conditions of possibility of experience \"concern only objects and therefore are valid only for phenomena understood as objects\" -- the highest principle's *zugleich* read as a restriction (Marion 2007, 146) -- so that \"nothing suggests that the possibility of experience should be equivalent to the possibility of experiencing objects\" (Marion 2007, 149); the conditions cut experience \"to the measure of what the 'subject' can receive\" (Marion 2007, 147)."
+          },
+          {
+            "length": 311,
+            "score": 99.47,
+            "text": "(ii) Essential finitude: the finite I \"will always have less givable meaning... than the intuitive given calls for\" (Marion 2002, 216--17); the gifted \"cannot by definition adequately receive the given such as it gives itself\" (Marion 2002, 309); \"the gifted always keeps within its limits\" (Marion 2002, 319)."
+          },
+          {
+            "length": 290,
+            "score": 97.81,
+            "text": "(iii) Self-verification: the excess is imposed *etiam invito*, attested by \"the resistance, possibly the pain, that it imposes\" (Marion 2007, 150); the conditions remain in place \"insofar as they are contradicted and subverted by phenomena that are not limited by them\" (Marion 2007, 148)."
+          },
+          {
+            "length": 118,
+            "score": 100,
+            "text": "(iv) \"One cannot play on the opposition between a transcendental 'subject' and an empirical 'me'\" (Marion 2007, 153)."
+          },
+          {
+            "length": 117,
+            "score": 98.07,
+            "text": "\n\nI will answer these in order. (i) Within Kant, the identification is the highest principle itself (Kant 2007, 194)."
+          },
+          {
+            "length": 247,
+            "score": 82.91,
+            "text": "Grant Marion a wider concept of experience, and \"surpasses the conditions of possibility\" holds only under the abandoned senses: under the new nothing is left to surpass, under the old the surpassing is unshown -- the force evaporates either way."
+          },
+          {
+            "length": 364,
+            "score": 100,
+            "text": "(ii) Essential finitude proves too much or too little. Universalized, it is inexhaustibility, Kant's own asymptotic picture of empirical cognition (Friedman 1991, 73), compatible with objective constitution; and it levels the poor/saturated contrast: every seeing has Steinbock's \"essential poverty... peculiar to every kind of seeing\" (Gschwandtner 2014, 9--10)."
+          },
+          {
+            "length": 326,
+            "score": 99.19,
+            "text": "Episodic, it is the capacity reading. (iii) Involuntary affection is still affection: pain, Marion's own analogy, is imposed, indubitable, and empirical; the phenomenon-sided description interprets receiver-sided evidence -- alteration, disappointment, resistance (Marion 2007, 150) -- and nothing in that evidence forces it."
+          },
+          {
+            "length": 165,
+            "score": 95.61,
+            "text": "(iv) Inside an argument conducted in Kant's apparatus the neither/nor is unavailable; outside it, derivation and billing lapse together -- the scope declared in \u00a71."
+          },
+          {
+            "length": 343,
+            "score": 95.61,
+            "text": "\n\nIs the argument already in the literature? Not this one. Mackinlay's verdict -- that in the Analogies Kant \"does not place conditions on what appears, but only on how it is seen by a consciousness\" -- concerns the relational principles alone, and it concedes Marion's subjective-needs gloss in the same breath (Mackinlay 2010, 131, 132--33)."
+          },
+          {
+            "length": 139,
+            "score": 100,
+            "text": "Gschwandtner's degrees of givenness revise the phenomenology from inside, without touching the Kantian apparatus (Gschwandtner 2014, 193)."
+          },
+          {
+            "length": 115,
+            "score": 100,
+            "text": "Karpinski argues from the third Critique's sublime, not from the first Critique's principles (Karpinski 2022, 58)."
+          },
+          {
+            "length": 191,
+            "score": 100,
+            "text": "The route taken here -- the Anticipations' ceiling-less constitutive status, the two senses of \"regulative,\" the two registers of \"subjective\" -- is Kant-internal, and it is the paper's own."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": true
+        },
+        "readability_score": 38.51,
+        "credits_used": 1073,
+        "credits_remaining": 476608,
+        "version": "4.17",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a75 -- Conclusion",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 488,
+      "response": {
+        "status": 200,
+        "length": 3315,
+        "score": 97.51,
+        "sentences": [
+          {
+            "length": 167,
+            "score": 91.16,
+            "text": "Two conclusions follow, and they run in opposite directions. The positive one first: as phenomenological description, the counter-experience Marion reports is genuine."
+          },
+          {
+            "length": 294,
+            "score": 99.8,
+            "text": "There are encounters in which the gaze cannot bear what it receives, in which perception registers \"its own powerlessness to master the measurelessness of the intuitive given\" (Marion 2002, 215--16), and in which finitude is disclosed through excess rather than through lack (Marion 2008, 37)."
+          },
+          {
+            "length": 237,
+            "score": 100,
+            "text": "Nothing in the constitutive principles excludes intuitions of extreme degree -- empirical consciousness \"can in inner sense be raised from 0 to any higher degree\" (Kant 2007, 208) -- and the appearance keeps appearing (Marion 2008, 43)."
+          },
+          {
+            "length": 163,
+            "score": 99.43,
+            "text": "What is denied is not the experience but its transcendental kind.\n\nThe negative conclusion is that saturation is a fact about reception, not a class of phenomena."
+          },
+          {
+            "length": 142,
+            "score": 81.68,
+            "text": "The failure Marion describes is de facto, receiver-indexed, and variable -- and he says so himself wherever the description becomes concrete."
+          },
+          {
+            "length": 308,
+            "score": 99.01,
+            "text": "Whether a phenomenon is object or saturated \"is not decided abstractly and arbitrarily\" but case by case, through \"attentiveness, discernment, time, and hermeneutics\" (Marion 2007, 148); the doubled interpretation \"depends upon the demands of my ever-changing relation\" to the phenomenon (Marion 2007, 140)."
+          },
+          {
+            "length": 372,
+            "score": 99.91,
+            "text": "Gschwandtner documents the same variability from inside the school: historical phenomena are not all saturated \"in the same fashion or to the same degree\" (Gschwandtner 2014, 44), there are \"better and worse accounts\" of the same event (Gschwandtner 2014, 46), and reduced saturation is \"not due only to the fault or incapacity of the recipient\" (Gschwandtner 2014, 193)."
+          },
+          {
+            "length": 294,
+            "score": 99.61,
+            "text": "What converts this variable defeat into an in-principle exemption from objective determination is nothing in the descriptions but the definition of the gifted, who \"cannot by definition adequately receive\" (Marion 2002, 309) and whose reception is what saturation saturates (Marion 2002, 313)."
+          },
+          {
+            "length": 180,
+            "score": 94.97,
+            "text": "The saturated phenomenon therefore remains in principle determinable, and reverse constitution loses its transcendental ground: the I is humbled in fact, not deposed in principle."
+          },
+          {
+            "length": 452,
+            "score": 99.26,
+            "text": "\n\nMarion's own sentence on revelation states the result. Revelation, the maximum of saturation, \"still remains inscribed within the transcendental conditions of possibility\" -- a concession rescued only by redefining the condition: no longer what delimits possibility a priori, but what frees it \"by destroying all prerequisite conditions for phenomenality\" (Marion 2002, 235--36). A condition in that sense can neither be exceeded nor ground anything."
+          },
+          {
+            "length": 209,
+            "score": 56.34,
+            "text": "The dilemma closes on Marion's own text: under the old sense of \"condition,\" the possibility \"that surpasses the very conditions of possibility\" (Marion 2002, 218) is unshown; under the new, it is a renaming."
+          },
+          {
+            "length": 276,
+            "score": 81.33,
+            "text": "Whether phenomenology can re-found the transcendental on the phenomenon's own self-showing, or make a widened concept of experience stand on its own, this paper has not judged: with those projects, the anti-Kantian conclusion changes subject; without them, it stands unshown."
+          },
+          {
+            "length": 221,
+            "score": 99.78,
+            "text": "What remains for a non-metaphysical phenomenology is the humbled subject, to whose finitude alone givenness \"gives itself over\" (Marion 2002, 319) -- a phenomenology of reception, not a counter-transcendental philosophy."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 23.61,
+        "credits_used": 483,
+        "credits_remaining": 476125,
+        "version": "4.17",
+        "language": "en"
+      }
+    }
+  ]
+}

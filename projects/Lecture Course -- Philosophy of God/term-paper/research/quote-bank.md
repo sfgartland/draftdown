@@ -166,6 +166,36 @@ COVERAGE GAPS (recorded by the extractor): topics (c) and (d) of the brief are a
 ## @satphen
 source: Marion, Jean-Luc. "The Saturated Phenomenon." In _The Visible and the Revealed_. New York: Fordham University Press, 2008, pp. 18–48.
 
+### p. 18
+> The field of religion could be defined simply as whatever philosophy excludes or at best subjugates. [...] The religious phenomenon thus amounts to an impossible phenomenon, or at least it marks the limit from which the phenomenon in general is no longer possible. Thus, beyond the question of the possibility of religion, the religious phenomenon poses the question of the general possibility of the phenomenon.
+
+context: The essay's opening move: religion as what philosophy excludes; the religious phenomenon as an "impossible phenomenon" whose case raises the question of the possibility of the phenomenon in general.
+
+### p. 19
+> Depending, hence, on whether it is accepted or rejected, the religious phenomenon becomes a privileged index of the possibility of phenomenality.
+
+context: Elevates the religious phenomenon from a regional case to the test of what phenomenality itself permits.
+
+### p. 20
+> The possibility—and therefore also and especially the impossibility—of a phenomenon is ordered by the measure of the "power of knowing," that is, concretely, the measure of the play of intuition and of the concept within a finite mind. Any phenomenon is possible that matches the finitude of the power of knowing and its requirements.
+
+context: Marion's reading of Kant's Postulates: phenomenal possibility is indexed to the finite power of knowing — the conditioning of appearing the essay sets out to overturn.
+
+### p. 20
+> In this way, Kant merely confirms a decision already made by Leibniz. To be sure, the one thinks phenomenal possibility starting from a finite mind, while the other thinks it starting from an infinite (or indefinite) mind, but both lead to the same conditional possibility of the phenomenon. [...] As for Kant, for Leibniz the right to appear, the possibility of the phenomenon, depends on the power of knowing that implements the sufficiency of reason, which (whatever it might be) precedes what it renders possible.
+
+context: The Kant–Leibniz bridge: conditions of possibility and sufficient reason are two forms of the same metaphysical decision — the right to appear depends on an instance that precedes the phenomenon.
+
+### p. 21
+> The phenomenon attests to its lack of reason when and because it receives that reason, for it appears only under condition, as a conditional phenomenon—under the condition of what does not appear. In a metaphysical system, the possibility of appearing never belongs to what appears, nor phenomenality to the phenomenon.
+
+context: The summary verdict on metaphysics: conditional phenomenality means the phenomenon never owns its own possibility of appearing.
+
+### p. 21
+> It is this aporia that phenomenology escapes by opposing the "principle of all principles" to the principle of sufficient reason and thus surpassing conditional phenomenality through a phenomenality without condition
+
+context: Phenomenology's promise as Marion states it: the principle of all principles against sufficient reason, unconditioned phenomenality. Sets up p. 24's charge that Husserl betrays this promise through horizon and reduction.
+
 ### p. 24
 > By originarily giving intuition, "the principle of all principles" undoubtedly frees phenomena from the duty of rendering a sufficient reason for their appearance. But it thinks that givenness only on the basis of determinations that threaten its originary character: the horizon and the reduction. [...] As regards phenomenality, what would happen if an intuitive givenness were accomplished that was absolutely unconditioned (without the limits of a horizon) and absolutely irreducible (to a constituting _I_)? Could one not envision a type of phenomenon that would reverse the condition of a horizon (by surpassing it, instead of being inscribed within it) and that would reverse the reduction (by leading the _I_ back to itself, instead of being reduced to the _I_)?
 
@@ -860,6 +890,24 @@ Ak: 5:251-252
 context: Defines respect as the feeling of the imagination's inadequacy to reason's demand for absolute totality — the sublime's affect derives from a structural mismatch between faculties, not from any object.
 Ak: 5:257
 
+### p. 154
+> I should like to dwell a little on the last point. The idea of the good with affect is called enthusiasm. This state of mind seems to be sublime, so much so that it is commonly maintained that without it nothing great can be accomplished. Now, however, every affect is blind, either in the choice of its end, or, even if this is given by reason, in its implementation; for it is that movement of the mind that makes it incapable of engaging in free consideration of principles, in order to determine itself in accordance with them. Thus it cannot in any way merit a satisfaction of reason. Nevertheless, enthusiasm is aesthetically sublime, because it is a stretching of the powers through ideas, which give the mind a momentum that acts far more powerfully and persistently than the impetus given by sensory representations.
+
+context: The General Remark's account of enthusiasm (German _Enthusiasm_, per the translators' note): blind as affect, unable to merit reason's satisfaction, yet aesthetically sublime — the contrast state to Schwärmerei below.
+Ak: 5:272
+
+### p. 156
+> where the senses no longer see anything before them, yet the unmistakable and inextinguishable idea of morality remains, there it would be more necessary to moderate the momentum of an unbounded imagination so as not to let it reach the point of enthusiasm
+
+context: The hinge into the Schwärmerei passage: where nothing sensible remains to see, the imagination's momentum must be moderated.
+Ak: 5:274-275
+
+### pp. 156-157
+> This pure, elevating, merely negative presentation of morality, by contrast, carries with it no risk of visionary rapture, which is a delusion of being able to see something beyond all bounds of sensibility, i.e., to dream in accordance with principles (to rave with reason), precisely because the presentation in this case is merely negative. For the inscrutability of the idea of freedom entirely precludes any positive presentation; but the moral law is sufficient in itself in us and originally determining, so that it does not even allow us to look around for a determining ground outside it. If enthusiasm can be compared with the delusion of sense, then visionary rapture is to be compared with the delusion of mind, the latter of which is least of all compatible with the sublime, since it is brooding and absurd. In enthusiasm, as an affect, the imagination is unreined; in visionary rapture, as a deep-rooted, oppressive passion, it is unruled. The former is a passing accident, which occasionally affects the most healthy understanding; the latter is a disease that destroys it.
+
+context: Schwärmerei — "visionary rapture" in Guyer/Matthews — defined as "a delusion of being able to see something beyond all bounds of sensibility" (Kant's own spaced-type emphasis on "see"), incompatible with the sublime. "Delusion of sense" renders Wahnsinn, "delusion of mind" Wahnwitz.
+Ak: 5:275
+
 ### pp. 191-192
 > Now I maintain that this principle is nothing other than the faculty for the presentation of aesthetic ideas; by an aesthetic idea, however, I mean that representation of the imagination that occasions much thinking though without it being possible for any determinate thought, i.e., concept, to be adequate to it, which, consequently, no language fully attains or can make intelligible. One readily sees that it is the counterpart (pendant) of an idea of reason, which is, conversely, a concept to which no intuition (representation of the imagination) can be adequate. [...] The poet ventures to make sensible rational ideas of invisible beings, the kingdom of the blessed, the kingdom of hell, eternity, creation, etc., as well as to make that of which there are examples in experience, e.g., death, envy, and all sorts of vices, as well as love, fame, etc., sensible beyond the limits of experience, with a completeness that goes beyond anything of which there is an example in nature, by means of an imagination that emulates the precedent of reason in attaining to a maximum; and it is really the art of poetry in which the faculty of aesthetic ideas can reveal itself in its full measure.
 
@@ -872,6 +920,7 @@ ARGUMENT RECONSTRUCTION — @cpj
 3. The mathematically sublime is the absolutely great (p. 130); aesthetic comprehension — unlike apprehension and unlike numerical estimation — has a maximum, a greatest point beyond which it cannot go (p. 134).
 4. The imagination's inadequacy to reason's demand for the absolute whole generates respect: the sublime is respect for our own vocation, the subject's self-relation (pp. 139-140).
 5. Independently, §49 defines the aesthetic idea as a representation of the imagination to which no concept is adequate, the imagination emulating reason "in attaining to a maximum" (pp. 191-192).
+6. The General Remark separates enthusiasm — blind affect, yet aesthetically sublime (p. 154) — from Schwärmerei ("visionary rapture"), the delusion of being able to see beyond all bounds of sensibility, which is incompatible with the sublime (pp. 156-157). [Added 2026-08-03 with the three General Remark entries, from work-reports/verification-2026-08-03.md.]
 
 COVERAGE GAPS (recorded by the extractor): the first Critique's constitutive/regulative distinction is not present here (the mathematically/dynamically sublime division of §24 is a different distinction and must not be conflated with it); Marion's vocabulary is absent; the "maximum" of aesthetic comprehension (Ak 5:251-252) belongs to the aesthetic power of judgment, not to the Anticipations' doctrine of degree.
 

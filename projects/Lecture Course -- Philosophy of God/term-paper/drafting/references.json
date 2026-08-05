@@ -161,11 +161,11 @@
     ]
    ]
   },
-  "note": "Pagination follows the 2013 Fordham print edition; the DOI resolves to the 2022 De Gruyter ebook (ISBN 978-0-8232-9290-5). First published in English in Kevin Hart (ed.), \u201cCounter-Experiences: Reading Jean-Luc Marion\u201d (Notre Dame, 2007), 383\u2013418 (= original-date); French original \u201cLa banalit\u00e9 de la saturation\u201d in \u201cLe visible et le r\u00e9v\u00e9l\u00e9\u201d (Paris: Cerf, 2005).",
+  "note": "Pagination follows the 2013 Fordham print edition; the DOI resolves to the 2022 De Gruyter ebook (ISBN 978-0-8232-9290-5). Original-date = French original, \u201cLa banalit\u00e9 de la saturation,\u201d in \u201cLe visible et le r\u00e9v\u00e9l\u00e9\u201d (Paris: Cerf, 2005), per this file's convention; first English appearance in Kevin Hart (ed.), \u201cCounter-Experiences: Reading Jean-Luc Marion\u201d (Notre Dame, 2007), 383\u2013418.",
   "original-date": {
    "date-parts": [
     [
-     2007
+     2005
     ]
    ]
   },

@@ -18,8 +18,8 @@ Working doc for the feedback-integration session. Sources: user's inline-comment
 - bg-parity footnote: keep (honest scoping; frames the remaining @beinggiven citations).
 - Both §3 objections kept (compression, not cutting — feedback ranks finitude as Marion's best reply).
 - A226/B273 ("grossness of our senses"): verified against quote bank (p. 243 entry, Second Postulate/magnetic-matter context); supports (γ). No further check needed.
-- Pending user ruling: @banality `original-date` 2007 (first English) vs 2005 (French original, _Le visible et le révélé_, Cerf) — file convention elsewhere uses original-language dates.
-- Pending user ruling: drop @banality p. 136 from quantity-fork footnote (user's inline comment suggests the claim needs no citation).
+- RULED (2026-08-05): @banality `original-date` → 2005 (French original, _Le visible et le révélé_, Cerf), per file convention; note field updated.
+- RULED (2026-08-05): @banality p. 136 dropped from quantity-fork footnote; footnote rewritten with its flank-guard job explicit, marked OPEN for possible cutting.
 
 ## A. Mechanical — DONE
 
@@ -35,7 +35,9 @@ Respine executed: P1 sized verdict (exemption-not-shown; quality-scope inheritan
 - P2 relational-class guard → compress to one sentence ("Nor can saturation retreat to a relational class: a saturation indexed to the receiver attests reception, never the phenomenon's own right") or cut. Saves ~40-70 words. Interacts with D5 (if §3's finitude rework absorbs the point, the guard weakens as a candidate to keep).
 - P4 common-root sentence. Saves ~25 words. User ruling: cuttable.
 
-## C. §2 restructure (one-by-one, next up)
+## C. §2 restructure — DONE (2026-08-05, tandem session)
+
+Applied as one joint with the §1 handoff: §1 ending rebuilt (second register of "subjective" given content; "defeat lodged in the receiver" explicit; _System of Principles_ named). §2 P1: "what Kant names" opening (user's wording), two classes with all four principle-families, existence motivation, "test" for "adjudication." §2 P2: form/content maximum sentence deleted, replaced by the "left to experience" move; explicit §3 deferral; Mackinlay folded in as payoff. All seven §2 comments + two §1-end comments flipped to HANDLED. Original items for reference:
 
 1. New opening picking up §1's handoff (§1 ends "...to that system I now turn").
 2. P1 rebuilt per user's comment: (i) highest principle as standard of condition-hood; (ii) both classes of principles introduced together, examples named; (iii) existence-cannot-be-constructed as the motivation for the division; (iv) "regulative" = mode of evidence, not demotion; (v) hone in on the Anticipations as the constitutive site of Marion's target. "Mere intuition" is correct per A160-161/B199-200 (confirmed). "Grades the principles" clarified or cut. "Adjudication" wording decision.
@@ -63,7 +65,10 @@ Respine executed: P1 sized verdict (exemption-not-shown; quality-scope inheritan
 
 - DONE: @banality p. 150 → @satphen p. 44; @beinggiven p. 248 → @satphen pp. 45-46 (both in §4).
 - NOW (subagent): quantity-fork footnote @beinggiven p. 200 → @satphen p. 35 ("instantaneous synthesis," banked pp. 34-35); §1 "for each gaze and in each case" @beinggiven pp. 205-206 → p. 206 (page precision; phrase banked at p. 206).
-- PENDING: @banality p. 136 drop (see log).
+- DONE (subagent, post-checkpoint e878696): the two NOW items above.
+- DONE (2026-08-05, user-ruled): @banality p. 136 dropped — quantity-fork footnote rewritten (job stated up front: quantity = Marion's independent Axioms claim, outside the quality-inheritance scope sentence; second horn derived from the definition of saturation). Footnote carries an OPEN marker: cuttable for scope discipline at the cost of reopening the quantity flank.
+- RULED (2026-08-05): keep "cf. @beinggiven, p. 208" in the relation-demotion footnote — it bridges to Mackinlay's BG-based quotation (BG 208), so a reader following [@mackinlay, p. 134] meets no mismatch.
+- PLANNED ADDITION (with D5, not a switch): satphen p. 37 "sometimes... essential passivity" — episodic-horn support from the focal essay.
 - KEEP (essay lacks equivalent; extractor gap-notes confirm): @beinggiven p. 206 "cannot be defined universally" (α needs "universally"; satphen has only "objectively"); @beinggiven pp. 235-236 (revelation concession + condition redefinition — the dilemma's anchor); @beinggiven p. 309 (gifted definition; _l'adonné_ absent from the essay); @banality pp. 146/149/153 (Marion's actual replies — zugleich, no transcendental/empirical sorting); @banality p. 148 (case-by-case hermeneutics; satphen p. 47 corroborates but lacks the decision procedure).
 
 ## F. Close-out

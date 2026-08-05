@@ -82,6 +82,27 @@ All items applied: §0 P1 as-answer rephrase with beyond-objecthood context (wor
 - PLANNED ADDITION (with D5, not a switch): satphen p. 37 "sometimes... essential passivity" — episodic-horn support from the focal essay.
 - KEEP (essay lacks equivalent; extractor gap-notes confirm): @beinggiven p. 206 "cannot be defined universally" (α needs "universally"; satphen has only "objectively"); @beinggiven pp. 235-236 (revelation concession + condition redefinition — the dilemma's anchor); @beinggiven p. 309 (gifted definition; _l'adonné_ absent from the essay); @banality pp. 146/149/153 (Marion's actual replies — zugleich, no transcendental/empirical sorting); @banality p. 148 (case-by-case hermeneutics; satphen p. 47 corroborates but lacks the decision procedure).
 
+## F2. Feedback-v2 + blindspot-pass findings (2026-08-05, pre-cut-plan)
+
+Docs: `feedback-on-drafts/feedback-on-draft-5th-of-august-v2.md` (external, 17/20), `work-reports/eval-response-2026-08-05.md` (Claude's response), Opus blindspot pass (session log).
+
+**Rulings pending (user), with third-opinion verdicts:**
+- D1 metaphysical-gesture close → verdict: demote to conditional. BG 235-236 disclaims the delimiting office (retains the word "condition," not the office), so the categorical verdict lacks its middle premise; BG p. 309's "phenomenological principle... remains intact" supports a conditional only. Also reconciles §3's "transformation is legitimate" with §4. (~-120 words vs current)
+- D2 theological paragraph → verdict: cut Schwärmerei sentences entirely (guard disclaims its own target; 5:275/5:251-252 register-splice risk) + cut corroborate sentence (mis-summarizes Karpinski: his thesis is sublime ≠ saturated); KEEP credential-denial + hermeneutics return (~55 words, Philosophy-of-God course payoff). Overrides the earlier trim-with-charity ruling if accepted.
+- D3 α-β-γ framework → verdict: delete for the single objective-validity standard; keep A226/B273 as its textual anchor + Allison p. 12 (same standard); keep §2 premise-flag; update §0 roadmap's "fails every criterion" promise.
+
+**Repair items (cut-plan session):**
+1. LINT FAILURE: @mackinlay p. 134 not bank-covered ("would agree" banked at pp. 132-133); conflicts with 27cd1ea's "corrected to p. 134" — check the Mackinlay PDF (path in verification-2026-08-04.md) and fix draft or bank. Also [@cpj, 5:256-257] overruns bank (respect at 5:257).
+2. Inheritance flip: cite satphen p. 40 "already exceeds the categories of quantity (unforeseeable) and quality (unbearable)" — the relation/modality dependency is DEMONSTRABLE from the focal essay, not merely assertable; replaces the soften-"build on" plan.
+3. Add one sentence conceding the act-reading ambiguity of "exceeds all the anticipations of perception" (principle vs perceptual anticipation), routed into §3.
+4. Re-anchor the two-register argument on BG p. 206 "for each gaze and in each case," not the p. 36 scare quotes (B207-208's "merely subjective representation" is a third sense of "subjective").
+5. Harmonize regulative glosses: §2's "never how far it binds" overstates vs §3's correct A664/B692 gloss; A180/B222-223 also says "not constitutive of the objects."
+6. §4 P1: reframe "Marion says so himself" as the Gschwandtner p. 199 vacillation point (banality p. 148 adds "not decided abstractly and arbitrarily").
+7. α a-fortiori gap: CPJ 5:251-252 is Kant's own structural subject-indexed maximum; if D3 lands, this dissolves; otherwise needs argument, not assertion.
+8. Attribute the "essential poverty" quote to Steinbock (quoted in Gschwandtner).
+9. Novelty-claim tension with [^relation-demotion] reporting Mackinlay testing the regulative inference — reword one or the other.
+10. Eval's cut table internally inconsistent (its §7 wants §2 at 550-600 which it already is; §3 rows overshoot its own target): redistribute §2's 60-80 to §1/§3.
+
 ## F. Close-out
 
 Wordcount vs budget (paper-plan budgeted 450 for the conclusion; watch total against ~3550), regenerate clean export, final commit. Final-read checklist: metaphysical-gesture close (see log), marker purge, HANDLED sweep.

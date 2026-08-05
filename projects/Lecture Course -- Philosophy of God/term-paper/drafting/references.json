@@ -157,7 +157,15 @@
   "issued": {
    "date-parts": [
     [
-     2022
+     2013
+    ]
+   ]
+  },
+  "note": "Pagination follows the 2013 Fordham print edition; the DOI resolves to the 2022 De Gruyter ebook (ISBN 978-0-8232-9290-5). First published in English in Kevin Hart (ed.), \u201cCounter-Experiences: Reading Jean-Luc Marion\u201d (Notre Dame, 2007), 383\u2013418 (= original-date); French original \u201cLa banalit\u00e9 de la saturation\u201d in \u201cLe visible et le r\u00e9v\u00e9l\u00e9\u201d (Paris: Cerf, 2005).",
+  "original-date": {
+   "date-parts": [
+    [
+     2007
     ]
    ]
   },
@@ -185,7 +193,7 @@
   },
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
-  "title": "Interpreting excess: Jean-luc marion, saturated phenomena, and hermeneutics",
+  "title": "Interpreting excess: Jean-Luc Marion, saturated phenomena, and hermeneutics",
   "title-short": "Interpreting excess",
   "type": "book"
  },
@@ -206,7 +214,7 @@
   },
   "publisher": "Indiana University Press",
   "publisher-place": "Bloomington",
-  "title": "Degrees of givenness: On saturation in jean-luc marion",
+  "title": "Degrees of givenness: On saturation in Jean-Luc Marion",
   "title-short": "Degrees of givenness",
   "type": "book"
  },
@@ -229,8 +237,8 @@
    ]
   },
   "page": "43-63",
-  "title": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion: A systematic comparison based on their philosophical origins",
-  "title-short": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion",
+  "title": "The concepts of the sublime and the saturated phenomenon in Immanuel Kant and Jean-Luc Marion: A systematic comparison based on their philosophical origins",
+  "title-short": "The concepts of the sublime and the saturated phenomenon in Immanuel Kant and Jean-Luc Marion",
   "type": "article-journal",
   "volume": "83"
  },
@@ -248,7 +256,7 @@
   "issued": {
    "date-parts": [
     [
-     1991
+     1992
     ]
    ]
   },
@@ -262,28 +270,9 @@
    {
     "family": "Janicaud",
     "given": "Dominique"
-   },
-   {
-    "family": "Courtine",
-    "given": "Jean-Fran\u00e7ois"
-   },
-   {
-    "family": "Chr\u00e9tien",
-    "given": "Jean-Louis"
-   },
-   {
-    "family": "Henry",
-    "given": "Michel"
-   },
-   {
-    "family": "Marion",
-    "given": "Jean-Luc"
-   },
-   {
-    "family": "Ricoeur",
-    "given": "Paul"
    }
   ],
+  "container-title": "Phenomenology and the \"theological turn\": The French debate",
   "id": "janicaud",
   "issued": {
    "date-parts": [
@@ -292,7 +281,7 @@
     ]
    ]
   },
-  "note": "Cited for Janicaud\u2019s title essay",
+  "note": "Part I of the volume. The Translator\u2019s Introduction (pp. 3\u201315) is Prusak\u2019s, not Janicaud\u2019s.",
   "original-date": {
    "date-parts": [
     [
@@ -300,11 +289,18 @@
     ]
    ]
   },
+  "page": "16-103",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
-  "title": "Phenomenology and the \"theological turn\": The french debate",
-  "title-short": "Phenomenology and the \"theological turn\"",
-  "type": "book"
+  "title": "The theological turn of French phenomenology",
+  "title-short": "The theological turn",
+  "translator": [
+   {
+    "family": "Prusak",
+    "given": "Bernard G."
+   }
+  ],
+  "type": "chapter"
  },
  {
   "author": [

@@ -10,7 +10,7 @@ Stage 2 output, 2026-07-26. Verbatim, page-referenced extractions from the Gate-
 Page conventions:
 - `@krv` — pages are Kemp Smith 2007 print pages; every entry carries an `A/B:` line, and the draft cites Kant by A/B pagination.
 - `@cpj` — Cambridge print pages; `Ak:` lines give Akademie volume 5 numbers.
-- `@banality` — pagination of the offprint (pp. 135–155), identified from running feet as the printing in Hart (ed.), _Counter-Experiences_ (Notre Dame, 2007).
+- `@banality` — pagination of the offprint (pp. 135–155), identified from running feet as the printing in Hart (ed.), _The Essential Writings_ (Fordham, 2013; the verso running foot "Saturation, Gift, and Icon" is that volume's section title). [Corrected 2026-08-05: an earlier note misidentified the volume as _Counter-Experiences_ (2007), where the essay sits at pp. 383–418.]
 - `@gschwandtner` — Indiana print pages recovered from the EPUB's embedded page anchors.
 - `@beinggiven` — Stanford print pages from running headers (extraction offsets were corrected against headers by the reader).
 
@@ -466,8 +466,8 @@ ARGUMENT RECONSTRUCTION — @beinggiven
 COVERAGE GAPS (recorded by the extractor): (i) the maximum of intensive magnitude is asserted against Kant's silence, never independently derived, and the threshold is explicitly left uncalibrated (p. 205). (ii) Marion nowhere distinguishes mathematical from dynamical principles as classes; "constitutive/regulative" occurs only in the relation analysis (p. 208), never applied to the Anticipations he inverts under quality. (iii) No passage distinguishes a psychological from a transcendental register by name; the psychologism worry is dismissed rather than analysed (p. 248). (iv) The claim that saturation defeats conditions of possibility (p. 218) and the claim that non-appearance is due to the gifted's finite capacity (pp. 309, 319) are asserted in different books and never reconciled. Extraction artifact note: the pdftotext extracts contained duplicated pages (189, 199, 212, 221, 308) — an artifact, not repeated text.
 
 ## @banality
-source: Marion, Jean-Luc. "The Banality of Saturation." In Kevin Hart (ed.), _Counter-Experiences: Reading Jean-Luc Marion_ (Notre Dame: University of Notre Dame Press, 2007), pp. 135–155.
-(Volume identified from running feet — verso "Saturation, Gift, and Icon" = part title of the Hart collection; the offprint carries no title page.)
+source: Marion, Jean-Luc. "The Banality of Saturation." In Kevin Hart (ed.), _Jean-Luc Marion: The Essential Writings_ (New York: Fordham University Press, 2013), pp. 135–155. First English appearance: Hart (ed.), _Counter-Experiences_ (Notre Dame, 2007), pp. 383–418.
+(Volume identified from running feet — verso "Saturation, Gift, and Icon" = section title of _The Essential Writings_; the offprint carries no title page. Corrected 2026-08-05 from an earlier misidentification as _Counter-Experiences_, whose pagination does not match.)
 
 ### p. 136
 > My innovation intervenes in the wake of these two: it consists only in paying attention to a third possible relation between intuition and concept—that in which intuition would surpass the concept (in multiple senses) by inverting the common situation where the concept exceeds intuition and the exceptional situation of an equality between them. In other words, it concerns the situation in which intuition would not only validate all that for which the concept assures intelligibility but would also add a given (sensations, experiences, information, it matters little) that this concept would no longer be able to constitute as an object or render objectively intelligible. Such an excess of intuition over and above the concept would invert the common situation without, however, abandoning phenomenality (or the terms of its definition), since the two elements of the phenomenon are still operative. The ideal norm of evidence (equality between intuition and the concept) is no longer threatened only and as usual by a shortage of intuition, but by its excess.
@@ -803,7 +803,7 @@ ARGUMENT RECONSTRUCTION — @karpinski
 COVERAGE GAPS (recorded by the extractor): the constitutive/regulative (mathematical/dynamical) principles distinction is not addressed anywhere in the article — its "mathematically/dynamically sublime" division is a different distinction; the article never uses "Anticipations of Perception," "intensive magnitude," "counter-experience," or "l'adonné" — nearest equivalents extracted at pp. 54, 57, 48, 44.
 
 ## @friedman
-source: Friedman, Michael. "Regulative and Constitutive." _The Southern Journal of Philosophy_ 30, Supplement (1991): 73–102.
+source: Friedman, Michael. "Regulative and Constitutive." _The Southern Journal of Philosophy_ 30, Supplement (1992): 73–102. [Year corrected 2026-08-05: the Spindel Conference was 1991, the supplement issue appeared 1992 (per Crossref for DOI 10.1111/j.2041-6962.1992.tb00658.x).]
 
 ### p. 73
 > The understanding-together with its pure concepts or categories-is constitutive of the possibility of experience. All experience must conform to the concepts and principles of the understanding, which, accordingly, are necessarily realized or instantiated in experience: experience necessarily contains substances, causal connections, and so on.

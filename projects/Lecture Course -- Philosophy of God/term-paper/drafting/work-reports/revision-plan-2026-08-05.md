@@ -1,0 +1,71 @@
+---
+title: "Revision Plan — feedback integration (5 Aug feedback doc + Marion-project feedback)"
+created: 2026-08-05
+updated: 2026-08-05
+---
+
+# Revision Plan — 2026-08-05
+
+Working doc for the feedback-integration session. Sources: user's inline-comment pass, `feedback-on-drafts/feedback-on-draft-5th-of-august.md` (reviewed the pre-respine draft), and the Marion-project feedback pasted in-session (also reviewed the old conclusion; verdict: adopt locally, refuse the attribution-problem repivot). Protocol: checkpoint-commit before edit sessions; every LLM edit carries a `? DRAFT-2026-08-05 Claude:` marker; draft items go propose → discuss → apply.
+
+## Decisions log
+
+- **No repivot.** The attribution-problem restructure is refused: it trades the paper's novel ground (System-of-Principles test) for Mackinlay/Gschwandtner territory; the attribution point already lives in §4 P3 as a consequence.
+- Common-root move: kept, resized to corroboration; cuttable later (user may also cut the §0 secondary-lit gloss).
+- Schwärmerei: trimmed to two sentences with explicit charity.
+- Metaphysics close: explicit choose-vs-posit distinction. Remains the paper's most contestable claim (both feedback docs press it); defense = Marion posits givenness as principle (satphen pp. 45-46) + Janicaud. Re-check at final read.
+- §4 P2: user's plain "The experience itself is granted, but its transcendental status is denied" replaces the chiasmus. Confirmed fine.
+- bg-parity footnote: keep (honest scoping; frames the remaining @beinggiven citations).
+- Both §3 objections kept (compression, not cutting — feedback ranks finitude as Marion's best reply).
+- A226/B273 ("grossness of our senses"): verified against quote bank (p. 243 entry, Second Postulate/magnetic-matter context); supports (γ). No further check needed.
+- Pending user ruling: @banality `original-date` 2007 (first English) vs 2005 (French original, _Le visible et le révélé_, Cerf) — file convention elsewhere uses original-language dates.
+- Pending user ruling: drop @banality p. 136 from quantity-fork footnote (user's inline comment suggests the claim needs no citation).
+
+## A. Mechanical — DONE
+
+- references.json: Friedman → 1992; Janicaud → chapter entry (Janicaud alone, "The theological turn of French phenomenology," pp. 16-103, trans. Prusak); Banality → _The Essential Writings_ print 2013, original-date 2007 added; capitalization fixes (Mackinlay/Gschwandtner/Karpinski titles). Report: `work-reports/bib-fixes-2026-08-05.md`.
+- Quote bank: @banality source note corrected (was misidentified as _Counter-Experiences_; running foot matches _Essential Writings_; C-E pagination is 383-418); @friedman source line → 1992.
+- Feedback doc's "missing page ranges" claim confirmed false.
+
+## B. §4 Conclusion — DONE, user-reviewed
+
+Respine executed: P1 sized verdict (exemption-not-shown; quality-scope inheritance; danglers removed), P2 survives + relational-class guard, P3 metaphysics climax (choose-vs-posit; revelation as deliberate reconceptualization; dilemma), P4 coda (Schwärmerei trimmed + charity; common-root as corroboration). Satphen-first swaps done: @banality p. 150 → @satphen p. 44; @beinggiven p. 248 → @satphen pp. 45-46.
+
+**Deferred cut ledger** (decide after C/D land and the wordcount is visible; §4 grew ~530 → ~645):
+- P2 relational-class guard → compress to one sentence ("Nor can saturation retreat to a relational class: a saturation indexed to the receiver attests reception, never the phenomenon's own right") or cut. Saves ~40-70 words. Interacts with D5 (if §3's finitude rework absorbs the point, the guard weakens as a candidate to keep).
+- P4 common-root sentence. Saves ~25 words. User ruling: cuttable.
+
+## C. §2 restructure (one-by-one, next up)
+
+1. New opening picking up §1's handoff (§1 ends "...to that system I now turn").
+2. P1 rebuilt per user's comment: (i) highest principle as standard of condition-hood; (ii) both classes of principles introduced together, examples named; (iii) existence-cannot-be-constructed as the motivation for the division; (iv) "regulative" = mode of evidence, not demotion; (v) hone in on the Anticipations as the constitutive site of Marion's target. "Mere intuition" is correct per A160-161/B199-200 (confirmed). "Grades the principles" clarified or cut. "Adjudication" wording decision.
+3. Maximum paragraph narrowed to the convergent fix (user + feedback agree): the principle **prescribes** no maximum — a priori commitments run downward toward zero; a maximum would anticipate content. The form/content argument and all engagement with Marion's structural reading move to §3. Explicit deferral sentence pointing to §3.
+4. Stray Mackinlay sentence folded in as the paragraph's payoff (Marion never registers his target is constitutive).
+
+## D. §3 rework (one-by-one)
+
+1. Announce the two-prong structure (constitutive/dynamical) at section opening + one-sentence justification for the dynamical prong given quality-only scope (Marion locates the *defeat* in objectivation while locating the *excess* in quality — the prongs track his own claims).
+2. α expanded with material moved from §2: "every receiver has some limit" is universally quantified over receivers, not a structure of experience; even granted as structural, it is structural to *reception* — β still holds. **Amendment (Marion-feedback):** add scope-echo clause — Kantian criteria are the right measure for a claim phrased as surpassing Kant's conditions; the transformed project is not on trial.
+3. Decompress β and γ. Bedazzlement gets a defining clause at first use in §1 (satphen p. 36 banked).
+4. Zugleich paragraph rewritten: name the dilemma; kill "within the frame"; state why the force lapses. **Amendment:** frame second horn as transformation-vs-derivation — transformation legitimate, Kant's warrant not inheritable; drop "evaporates."
+5. Finitude reply rebuilt: introduce the gifted in a clause; adopt stronger response (the Anticipations never demanded adequate reception — only degree); keep episodic horn + satphen p. 37 "sometimes... essential passivity" find. **Amendments (Marion-feedback):** don't force the universal/episodic binary — pose the open question (what *kind* of non-adequation distinguishes saturation from inexhaustibility?); add the adonné circularity point (saturation evidenced by constitution-failure; failure read phenomenon-led because the phenomenon constitutes the recipient; the reversal evidenced by the failure) — 1-2 sentences or footnote.
+6. Quantity-fork footnote: fix "invoked frame" referent; @banality p. 136 pending ruling (see log).
+7. "One nature" sentence (A216/B263) rephrased for clarity.
+8. Indirect constructions at §3 open and the α-γ list rephrased (user's comments).
+
+## E. §0 + §1 sweep (one-by-one, quick items)
+
+- §0: repair "the internal articulation of the Kantian [system]" + add "to my knowledge" hedge (same sentence). **Amendment (Marion-feedback):** ground the authority-motivation in Marion's own claims ("exceeds the categories *and the principles*" p. 34; "surpasses the very conditions of possibility" p. 45) instead of imputing a strategy; add one clause granting the diagnostic/schema reading and isolating the tested claim (a negative schema cannot earn the surpassing claim). Also answers user's own comment there.
+- §0: saturated-phenomenon-as-answer rephrase; Husserl stays; "precise strength" wording; _System of Principles_ italics + first-_Critique_ locator.
+- §1: dense derivation sentence → **equivocal-transfer phrasing** (Marion slides from a categorial claim about sensation's degree to a phenomenological claim about the recipient's capacity to bear — the transfer carries Kant's authority to a relation Kant's concept does not establish). Remaining phrasing items per user comments (poor-as-type, matter-of-sensation mention, reversed intro of intensive magnitude, "gaze its patient" cut, semicolon/dash simplifications, active voice for "supplying sentence," contentful second register of "subjective," "defeat so located" referent). Keep "a limit of bearing, not a bound in the principle" (praised by feedback); simplify around it.
+
+## G. Citation switches (satphen focus)
+
+- DONE: @banality p. 150 → @satphen p. 44; @beinggiven p. 248 → @satphen pp. 45-46 (both in §4).
+- NOW (subagent): quantity-fork footnote @beinggiven p. 200 → @satphen p. 35 ("instantaneous synthesis," banked pp. 34-35); §1 "for each gaze and in each case" @beinggiven pp. 205-206 → p. 206 (page precision; phrase banked at p. 206).
+- PENDING: @banality p. 136 drop (see log).
+- KEEP (essay lacks equivalent; extractor gap-notes confirm): @beinggiven p. 206 "cannot be defined universally" (α needs "universally"; satphen has only "objectively"); @beinggiven pp. 235-236 (revelation concession + condition redefinition — the dilemma's anchor); @beinggiven p. 309 (gifted definition; _l'adonné_ absent from the essay); @banality pp. 146/149/153 (Marion's actual replies — zugleich, no transcendental/empirical sorting); @banality p. 148 (case-by-case hermeneutics; satphen p. 47 corroborates but lacks the decision procedure).
+
+## F. Close-out
+
+Wordcount vs budget (paper-plan budgeted 450 for the conclusion; watch total against ~3550), regenerate clean export, final commit. Final-read checklist: metaphysical-gesture close (see log), marker purge, HANDLED sweep.

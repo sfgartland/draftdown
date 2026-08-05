@@ -31,7 +31,10 @@ Working doc for the feedback-integration session. Sources: user's inline-comment
 
 Respine executed: P1 sized verdict (exemption-not-shown; quality-scope inheritance; danglers removed), P2 survives + relational-class guard, P3 metaphysics climax (choose-vs-posit; revelation as deliberate reconceptualization; dilemma), P4 coda (Schwärmerei trimmed + charity; common-root as corroboration). Satphen-first swaps done: @banality p. 150 → @satphen p. 44; @beinggiven p. 248 → @satphen pp. 45-46.
 
-**Deferred cut ledger** (decide after C/D land and the wordcount is visible; §4 grew ~530 → ~645):
+**Deferred cut ledger** (all cut rulings deferred to the cut-plan session per user, 2026-08-05; authoritative post-session count 4,388 vs 3,550 baseline, §3 = +599 of the +838; proposed section budgets: §3→~1,150, §4→~650, §1→~700, §0→~530, §2→~550):
+- §3 P8 compression to ~160 words (compressed text drafted in session log) + Friedman relocation to P4's A664/B692 sentence as cf. pp. 78-79 (banked support verified) — PENDING ruling. Both replies stay: zugleich is structurally required by §2's premise flag; finitude is Marion's best reply per both feedback docs.
+- §3 consolidations: survives-thrice (P3 β / P4 / §4 P2) to once with references (~40); likewise stated in both §2 P1 and §3 P1 (~25); P3 form-claim scaffold + weight analogy (~35); P8 criterion question absorbing horns (~40, superseded if P8 compression lands); P4 one parity example + punchline (~25).
+- §0 secondary-lit gloss (~25) — linked decision with §4 common-root sentence (cut both or keep both).
 - P2 relational-class guard → compress to one sentence ("Nor can saturation retreat to a relational class: a saturation indexed to the receiver attests reception, never the phenomenon's own right") or cut. Saves ~40-70 words. Interacts with D5 (if §3's finitude rework absorbs the point, the guard weakens as a candidate to keep).
 - P4 common-root sentence. Saves ~25 words. User ruling: cuttable.
 
@@ -44,7 +47,13 @@ Applied as one joint with the §1 handoff: §1 ending rebuilt (second register o
 3. Maximum paragraph narrowed to the convergent fix (user + feedback agree): the principle **prescribes** no maximum — a priori commitments run downward toward zero; a maximum would anticipate content. The form/content argument and all engagement with Marion's structural reading move to §3. Explicit deferral sentence pointing to §3.
 4. Stray Mackinlay sentence folded in as the paragraph's payoff (Marion never registers his target is constitutive).
 
-## D. §3 rework (one-by-one)
+## D. §3 rework — DONE (2026-08-05, tandem session, two chunks)
+
+Chunk 1 (constitutive prong): P1 "overwhelming" + two-prong announcement, repetitive middle cut; P2 direct opening + scope-echo; P3 rebuilt on user's worry 2 — form-claim shape conceded, condition-hood made functional via the B208 correspondence-transfer (degree ascribed to the object, maximum ascribed to the gaze), α quantifier point + analogy, γ mechanism. §2 gained the premise-flag sentence (worry 1: identification is exegetical, contest heard in §3).
+
+Chunk 2 (dynamical prong + replies): P4 second-prong opener + empirical-parity cases (noon sun / a glass too many; "dignity, not register") + one-nature rebuilt from banked A216/B263 + worry-1 objecthood link (B207-208, matter for an object in general); P5 plainened, both replies kept; P6 dilemma named; P7 rebuilt on transformation-vs-derivation (warrant not inheritable); P8 rebuilt — gifted introduced, Anticipations-never-demanded-adequacy leads, criterion question posed, satphen p. 37 "sometimes" on the episodic horn, adonné circularity, closer kept with "test."
+
+All §3 comments flipped to HANDLED. Remaining §3-adjacent item: bedazzlement defining clause at §1 first use (rides with E-pass). Original items for reference:
 
 1. Announce the two-prong structure (constitutive/dynamical) at section opening + one-sentence justification for the dynamical prong given quality-only scope (Marion locates the *defeat* in objectivation while locating the *excess* in quality — the prongs track his own claims).
 2. α expanded with material moved from §2: "every receiver has some limit" is universally quantified over receivers, not a structure of experience; even granted as structural, it is structural to *reception* — β still holds. **Amendment (Marion-feedback):** add scope-echo clause — Kantian criteria are the right measure for a claim phrased as surpassing Kant's conditions; the transformed project is not on trial.
@@ -55,7 +64,9 @@ Applied as one joint with the §1 handoff: §1 ending rebuilt (second register o
 7. "One nature" sentence (A216/B263) rephrased for clarity.
 8. Indirect constructions at §3 open and the α-γ list rephrased (user's comments).
 
-## E. §0 + §1 sweep (one-by-one, quick items)
+## E. §0 + §1 sweep — DONE (2026-08-05)
+
+All items applied: §0 P1 as-answer rephrase with beyond-objecthood context (worry 1) + Kant-motivation grounded in Marion's exceeds-claim (Husserl kept); §0 P2 reach-the-conditions fix (absorbed a redundant sentence), broken sentence repaired + "to my knowledge" hedge, _System of Principles_ italicized/located, "adjudicates" -> "tests"; roadmap synced with rebuilt §4 (dead "fact about reception" removed); §1 poor-as-type, equivocal-transfer restatement of the dense sentence, bg-parity keep-ruling logged, P2 sweep (Anticipations-first intro with matter of sensation, "apprehended in an instant", bedazzlement defining clause, grammar-tail cut, splits, active voice, simplified close). §0 concession-clause item dropped as redundant: covered by §2's premise flag and §3's transformation-legitimate sentence, and the paper needs cuts, not another guard. Original items for reference:
 
 - §0: repair "the internal articulation of the Kantian [system]" + add "to my knowledge" hedge (same sentence). **Amendment (Marion-feedback):** ground the authority-motivation in Marion's own claims ("exceeds the categories *and the principles*" p. 34; "surpasses the very conditions of possibility" p. 45) instead of imputing a strategy; add one clause granting the diagnostic/schema reading and isolating the tested claim (a negative schema cannot earn the surpassing claim). Also answers user's own comment there.
 - §0: saturated-phenomenon-as-answer rephrase; Husserl stays; "precise strength" wording; _System of Principles_ italics + first-_Critique_ locator.

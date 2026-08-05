@@ -305,5 +305,27 @@
   "title": "Phenomenology and the \"theological turn\": The french debate",
   "title-short": "Phenomenology and the \"theological turn\"",
   "type": "book"
+ },
+ {
+  "author": [
+   {
+    "family": "Allison",
+    "given": "Henry E."
+   }
+  ],
+  "edition": "Revised and enlarged",
+  "id": "allison",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "publisher": "Yale University Press",
+  "publisher-place": "New Haven",
+  "title": "Kant\u2019s transcendental idealism: An interpretation and defense",
+  "title-short": "Kant\u2019s transcendental idealism",
+  "type": "book"
  }
 ]

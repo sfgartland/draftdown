@@ -103,6 +103,16 @@ Docs: `feedback-on-drafts/feedback-on-draft-5th-of-august-v2.md` (external, 17/2
 9. Novelty-claim tension with [^relation-demotion] reporting Mackinlay testing the regulative inference — reword one or the other.
 10. Eval's cut table internally inconsistent (its §7 wants §2 at 550-600 which it already is; §3 rows overshoot its own target): redistribute §2's 60-80 to §1/§3.
 
+## F3. Cut execution results (2026-08-05, adversary-tandem, 3 batches)
+
+4,470 → **3,805** (script count; lint 0 errors). §0 527, §1 696, §2 543, §3 1,360, §4 662 — every section on its F2 budget. Batch 1: §3 (D3 single standard + Allison co-anchor, P8 ruled compression, dilemma condense, act-reading concession). Batch 2: §4 (D1 conditional with restored antecedent, D2 payoff-only, guard compression, vacillation reframe), §0 roadmap re-sync, §1 p. 40 inheritance demonstration, §2 regulative harmonization + Friedman pp. 78-79. Batch 3: ten micro-trims + adversary's ranked de-dup list (tiers 1-2 applied; tier 3 = §3 immanence closer NOT taken). §0 contested-gloss ruled KEEP (novelty-claim support, Karpinski anchor). Lint fixes en route: satphen p. 45 → pp. 45-46 (×2), cpj 5:257, mackinlay bank pages corrected to 133-134 (PDF-calibrated; draft was right).
+
+**Rulings pending (user):**
+1. [^quantity-fork] cut (−89): adversary reversed itself FOR cutting — the p. 40 inheritance demonstration makes quality-scope an argued position, so the flank-guard is now scope insurance. User's own OPEN marker says cuttable. → lands ~3,716.
+2. [^bg-parity] cut (−30): adversary recommends; but user ruled KEEP twice this session. → with 1, lands ~3,686.
+3. Tier-3 §3 closer (−25): adversary recommends against (immanence guarantee).
+Beyond these, the adversary's verdict: no fat remains — further cuts to reach 3,500 exactly would cut argument.
+
 ## F. Close-out
 
 Wordcount vs budget (paper-plan budgeted 450 for the conclusion; watch total against ~3550), regenerate clean export, final commit. Final-read checklist: metaphysical-gesture close (see log), marker purge, HANDLED sweep.

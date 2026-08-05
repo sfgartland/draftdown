@@ -624,7 +624,8 @@ context: Marks the Kantian pivot underlying the constitutive/regulative distinct
 
 context: Reports Marion's reliance on Kant's own constitutive/regulative distinction to argue that the analogies, being merely regulative, cannot impose conditions on saturated phenomena.
 
-### pp. 132-133
+### pp. 133-134
+[Pages corrected 2026-08-05 (were 132-133): the PDF's embedded PAGE-n markers are footers, calibrated against the p. 131 anchor passage — this passage begins on print p. 133 and "would agree" falls on p. 134, matching the draft's citation.]
 > Second, Marion consistently overstates Kant's arguments, which are very disciplined in the modesty of their claims. From the outset, Kant insists that the analogies of experience are merely regulative. Rather than making claims about how phenomena are actually constituted, these analogies are restricted to elaborating the structures of consciousness in which phenomena appear. Kant does not place conditions on what appears, but only on how it is seen by a consciousness. Thus, he would agree with Marion that the regulative principles of his analogies "do not really constitute their objects, but state the subjective needs of the understanding" (BG 208/292).
 
 context: Mackinlay's own critique distinguishes what appears (not at issue in the analogies) from how a phenomenon is seen by a consciousness (regulated, subject-relative), rejecting Marion's inference from regulative status to unconditioned appearing.

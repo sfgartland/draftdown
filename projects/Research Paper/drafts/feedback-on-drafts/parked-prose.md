@@ -452,3 +452,29 @@ These three features let us describe the internet as a space in its own right: t
 
 **§1.2 [^end-to-end] (folded into the body 2026-08-03, dedup a -- the respine made the body state its claim; "division of labour codified in network engineering as the end-to-end argument" + Saltzer cite carried into the body, the rest cut):**
 This division of labour is codified in network engineering as the _end-to-end argument_: functions that concern the content of a communication can be completely and correctly implemented only at the endpoints, and should therefore not be built into the communication fabric itself [@saltzer1984endtoend].
+
+**§2.2 demarcation warrant (re-keyed 2026-08-06, ledger 2.3 -- old-spine phrasing retired per plan §7.5; replaced by composition-becomes-system-internal + single-network-by-design):**
+A bracketing proves itself by what it renders analysable, and the internet is bracketed at the grain where inscription begins to rewrite itself -- where the aporia of an unstable memory arises and where the protocol architecture constitutes, by design, a single network.
+
+**§2.2 step-2 duplication offsets (cut 2026-08-06, ledger 2.5, adversary B6):**
+As-if opener of the double-standing ¶ (the DER ¶ keeps the as-if landing): "Throughout, the bracketing remains an as-if:" -- and [^productive-epoche]'s first parenthetical (fact kept in the DER ¶ and the demarcation clause): "(the TCP/IP stack superseding prior routing to constitute a singular network)"
+
+**§3 intro old-spine phrasings (replaced 2026-08-06, ledger 3.1, adversary-vetted):**
+The question sentence: "The aporia's empirical question -- how a system that rewrites itself can secure return -- is thus resolved in the convergence of two genetic processes; what such securing lets an inscription carry remains the transcendental question, and §4's." -- and the two self-operative phrasings: "turns _self-operative_;" / "-- and in doing so, how iterability turns self-operative."
+
+**§3.1 close old-spine sentences (replaced 2026-08-06, ledger 3.3, adversary-vetted):**
+Addressability sentence: "The marks the network carries are addressable, and so determinate enough to be returned to; yet they never settle into self-identity, continuously recomposed by the recurrent causality that carries them." -- and the handoff: "Whether marks worked over in this way can still be returned to as the same -- whether they are iterable _signs_, and what follows if they are -- is what §3.2 must show."
+
+**§3.2 B1 old-spine sentences (rebuilt 2026-08-06, ledger 3.5, adversary-vetted):**
+S2 opener: "Whether those marks remain iterable signs is what this section must settle." -- and S8-S11: "Its interval, however, is no longer dead: the system that holds the mark relocates, recomposes, even rewrites it while no one reads it -- and what does the working-over is not a machine in the singular but a distributed network with no centre. This distributed live interval is what I call _distributed recursivity_. The aporia of §0 thus returns in its empirical form, sharpened: how is return secured across an interval in which nothing holds still? To answer it, ask first what, on the internet, actually returns."
+
+**§3.2 B2 old-spine pieces (rebuilt 2026-08-06, ledger 3.6, adversary-vetted):**
+T1: "The classical answer -- the mark as it was left, found by the one who returns to it -- fails on both of its sides." T2 clause: ", exercising a capacity iterability always included" T4: "And no iterator performs the return: in a distributed system there is no locus that holds a mark and comes back to it -- nothing rests, and nothing stands over the process." T5: "What, then, is being returned to, and what performs the return?" [^verbeek-mediation] phrase: "only a machine interval recomposing marks between inscription and reactivation."
+
+**§3.2 head draftnote purged 2026-08-06 (ADDRESSED; deployment record in conclusion-complex-decisions-2026-07-26.md §2):**
+
+```draftnote
+#followup/1 -- mnemotechnics vs. mnemotechnology
+[ADDRESSED 2026-07-26: verified in Symbolic Misery 1 -- pp. 7--10 (definition: "technologies and no longer simply technics"), pp. 66 + 70 (coupled to network-concretization). Deployed as [^mnemotechnology] at the concretion-of-signs paragraph. Full locators + quotes: conclusion-complex-decisions-2026-07-26.md §2.]
+Verify whether Stiegler distinguishes mnemotechnics (techniques of memory) from mnemotechnology (the industrial epoch where technology itself organizes memory). If the distinction holds, the internet is a mnemotechnology. The term could be introduced at the grid passage or the §3.2 opening.
+```

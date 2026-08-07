@@ -4,14 +4,14 @@
 **Mode (author ruling at session start): AUTONOMOUS**, adversary sole gate, ambiguous sites flagged rather than edited, rundown at the end.
 **Checkpoint:** `d0ff5db` (draft clean at session start; HEAD = checkpoint, no pre-edit commit needed).
 **Driver:** Fable for the read-through and handoff authoring, Opus from the sweep onward (author switched mid-session).
-**Wordcount:** 12,571 -> **PENDING** (see the budget section).
+**Wordcount:** 12,571 -> **12,577** (+6, all of it §1's author-ruled retitle; the purge proper netted zero).
 **Voice:** the styleguide file was read FIRST, before any wording was drafted, and the adversary's briefing named the step-6 failure and made the styleguide binding on its own alternatives.
 
 ---
 
 ## Headline
 
-**The paper was already substantially clean.** Of the eleven token families ledger 8.1 lists, nine returned **zero** hits in prose. The purge found four genuine defects, one of which neither the ledger nor the driver had booked and which the adversary caught. Step 8 is therefore a *repair* pass, not the large purge the plan anticipated -- and it nets slightly **positive** on words.
+**The paper was already substantially clean.** Of the eleven token families ledger 8.1 lists, nine returned **zero** hits in prose. The purge found four genuine defects, one of which neither the ledger nor the driver had booked and which the adversary caught. Step 8 is therefore a *repair* pass, not the large purge the plan anticipated. **The purge itself nets zero words**; the step's only delta is the +6 of §1's retitle, which the author ruled at the review.
 
 A methodological finding that governs any future sweep: the draft's `?`-markers and fenced draftnotes quote retired tokens as an audit trail, so a grep of the raw file reports the paper still says things it deliberately stopped saying. Both driver and adversary swept a prose-only view built by stripping fenced blocks **before** inline `?`-spans. That order matters: reversed, a draftnote's own backticks mispair with an inline span and swallow the fence -- the driver's first attempt did exactly this and falsely reported `live interval` surviving in §5.
 
@@ -67,9 +67,15 @@ Sites a naive sweep would flag and which were checked and left standing: §0 ¶3
 
 **A defect the driver introduced and caught at the gate.** The first version of the §2.2 marker quoted `mode` in backticks. The wordcount script's inline-note regex tolerates only a balanced inner pair, so the note closed early and roughly a dozen words of marker text were being counted as body prose -- which is also why the first gate reading did not reconcile with the edit arithmetic. Fixed by moving to the draft's actual convention (double quotes inside markers, never backticks). **Standing note for later sessions: never put a backtick inside a `?`-marker.** The reading below is post-fix and reconciles exactly.
 
-## AUTHOR-CALLS -- ONE DECISION IS YOURS
+## AUTHOR-CALLS
 
-### 1. Item 8.2: `cyberspace` survives only in §1's title. Not applied; routed to you.
+### 1. Item 8.2: RESOLVED at the review session, same day.
+
+**§1 retitled** to `The internet from within and what carries it: two descriptions and their limits`. The author ruled the retitle on seeing the finding and rejected the "as built" phrasing in the first candidate; "what carries it" replaced it -- §1's own opening verbatim ("traversed without a thought for what carries them"). Both halves are now the section's own vocabulary, the subtitle names the movement the bridge ¶ actually performs, and §1 is no longer the only top-level section without a colon. `cyberspace` is now zero paper-wide. Cost +6 words, which is the entirety of step 8's net delta.
+
+The author also asked whether the cyberspace decision had cost the paper its *materiality* and spatial rhetoric. Checked, and it had not: `matter` 27, `inorganic` 13, `electromagnetic` 5, with §0 ¶2's hard-drives/cables/radio and §5 b1's "magnetization states on a platter, charge trapped in a cell" intact, and the spatial register surviving unbranded as §1.2's "addressable space" x3 and "a single space rather than a patchwork". The two-worlds framing was dropped deliberately in July on the author's own prompting. **One genuine residue surfaced and is now booked as ledger 9.4** -- the parked "space itself out"/anticipation clause, whose earmarked home (§4 ¶6's protention passage) now exists though the material was never carried there. Author ruled: flag, decide at step 9.
+
+*The original finding, retained for the record:*
 
 `cyberspace` occurs **exactly once in the entire paper**, in the §1 heading `Cyber-experience and the architecture of cyberspace`. The body retired it at step 3 -- a §1.2 marker records `addressable cyberspace` -> `addressable space` -- and the heading was never synced. So the paper's one use of the word is in a title for a term it does not use.
 
@@ -93,7 +99,7 @@ The clause `-- and thereby what I feel as well` was added on your ruling (DRAFT-
 
 ## WORD BUDGET -- the streak breaks
 
-**12,571 -> 12,571. Net zero.** Body prose 11,505 -> 11,504 (−1); named footnotes 1,066 -> 1,067 (+1). Verified per-section against HEAD: §1.2 −2, §2.2 −1, §3.1 −1, §4 +4. The arithmetic reconciles exactly, which it did not before the marker defect described above was found and fixed at the gate.
+**12,571 -> 12,577 (+6), all of it one author-ruled heading. The purge proper netted zero.** Body prose 11,505 -> 11,504 (−1); named footnotes 1,066 -> 1,067 (+1). Verified per-section against HEAD: §1.2 −2, §2.2 −1, §3.1 −1, §4 +4 -- then §1's heading +6 when the author ruled the retitle at the review. Final: 11,510 body + 1,067 named fn = 12,577. The arithmetic reconciles exactly, which it did not before the marker defect described above was found and fixed at the gate.
 
 This is the first step since the baseline that is **not** another data point for route 3. The six preceding steps all overshot because the plan mandated content the draft lacked; step 8 mandated no new content, and both rejected wordings moved to bare deletion, which is what bought the neutrality. Four banned-word tokens cleared and four conceptual sites repaired, at no cost.
 

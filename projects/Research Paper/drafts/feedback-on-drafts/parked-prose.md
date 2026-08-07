@@ -629,3 +629,29 @@ Nothing here was miscited: Abbate p. 130 genuinely quotes Cerf ("Cerf (1980, p. 
 - §1.2: `of roughly 5500 km` (John's own chronology gives 2,900 miles; the matching figure is a Bell publicist's, about the 1914 test call)
 
 **Driver wording REJECTED by the adversary, recorded so it is not re-proposed:** `not to a content (§1.2)` at B4 — it is the technical premise from which the protected clause draws its conclusion, criterion 8 rests on the pair, and §1.2's `or a content` was added specifically to ground this back-reference (ledger 3.3), so deletion would orphan a deliberate wire.
+
+## Hard-limit cuts (2026-08-07) — Tier 1, reserves tapped
+
+**Context:** the author reported the word limit as HARD and the gap as 300. Route 3 stopped being a target to re-cost and became a constraint to meet. Every reserve named across steps 3--7 was released.
+
+**`[^differance-materiality]` tail (author's own marked cut, ≈ −50).** Removed:
+
+> Materiality is then no added premise but what iterability already demands: a differentiation conditions experience only by persisting beyond its bearers, and only inscription secures such persistence; and only as material does the condition stay distinct from what it conditions, preserving the mutual alterity of the who and the what.
+
+The footnote's own inline note had marked this ("everything after the quote could be possibly cut to save words. It would save ~45 words"), and an open `? should I cut this alterity point?` sat on the last clause; both are discharged by the cut. The argument it makes — why materiality follows from iterability — is stated in §2.2's body in the paper's own voice ("Read materially, différance has no existence apart from the system of differentiations"). The footnote keeps its actual job, the Beardsworth attribution.
+
+**§3.2 B3, duplicated traffic exhibit (ledger 3.7's named reserve, ≈ −9).** Removed the second clause of:
+
+> standards crystallize out of implementations and then constrain them; traffic reshapes the infrastructure that reshapes it.
+
+Restated two sentences later in the form the paragraph actually needs ("a routing table is past traffic become infrastructure"), which feeds the protected epigram "what composes the returns is made of past returns". The standards leg is not duplicated and stays.
+
+**§1.2 transport clause (≈ −9).** Removed:
+
+> , carried by a transport designed to touch none of it
+
+Raised at step 6 as adversary obj 19 — a near-duplicate of the repaired end-to-end sentence four sentences up — and declined then only under obj 21, which barred scavenging §1.2 to reach a target. With the target now a hard constraint, the objection revives. `every mark lies open to` is untouched (ruled licensed at 6.2).
+
+**§1.2, John sentence (≈ −4).** `the signal ran through a single circuit between New York and San Francisco` → `the signal ran between New York and San Francisco`. The adversary had approved retaining `single circuit` as unsourced-but-true, recording the cut as available "at the cost of the sentence's one vivid detail". The author called for it. Point-to-point survives in the sentence's own opening clause.
+
+**NOT taken:** `[^packet-roles]`'s second-sentence repeat (−5), listed as available at ledger 3.7 but made explicitly protected at ledger 6.2 ("not to be edited, trimmed, or merged"). Later ruling wins.

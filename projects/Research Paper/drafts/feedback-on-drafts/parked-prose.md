@@ -655,3 +655,21 @@ Raised at step 6 as adversary obj 19 — a near-duplicate of the repaired end-to
 **§1.2, John sentence (≈ −4).** `the signal ran through a single circuit between New York and San Francisco` → `the signal ran between New York and San Francisco`. The adversary had approved retaining `single circuit` as unsourced-but-true, recording the cut as available "at the cost of the sentence's one vivid detail". The author called for it. Point-to-point survives in the sentence's own opening clause.
 
 **NOT taken:** `[^packet-roles]`'s second-sentence repeat (−5), listed as available at ledger 3.7 but made explicitly protected at ledger 6.2 ("not to be edited, trimmed, or merged"). Later ruling wins.
+
+## Hard-limit cuts (2026-08-07) — Tier 2, §2's introduction
+
+**§2 intro ¶3, the roadmap paragraph (≈ −95).** Removed:
+
+> What must first be understood is the mnemonic genesis itself: what an inscription must be for experience to sediment into it and be reactivated from it -- how technically held inscription bears on what a consciousness can mean. That is §2.1's task, and it can be carried out on technics as such, before anything is said of networks. What must then be argued is the empirico-transcendental structure of the analysis itself: with what right a configuration can be delimited from within conditions that are existents among existents, why the analysis so delimited must run in two registers -- the empirical account of the system's own becoming and operation (§3) and the transcendental account of what it conditions (§4) -- and what each must attain for the two to remain one analysis. That is §2.2's task.
+
+155 words of pure roadmap, announcing each subsection's task at length and closing each with "That is §X's task" — the signposting cluster the step-9 adversary named as the paper's worst (finding D6), discharged by this cut. Replaced by one sentence naming both tasks.
+
+**On the ledger-3.1b back-sync that sat on the deleted text.** `the empirical account of the system's own becoming **and operation** (§3)` was deliberately synced to the rebuilt §3 at step 3. Nothing is lost: §2.2's double-standing paragraph carries the same content in its own words — "As existent, the configuration demands an empirical account of its own becoming -- how it came to cohere, and to hold and work upon what it holds: this is §3's register." The intro's version was always the duplicate, so 3.1b synced a redundancy rather than a load-bearing wire.
+
+**§2 intro ¶2, pre-definitions (≈ −45).** Removed the full appositive glosses:
+
+> -- one operation that Stiegler grasps at two moments: in the present encounter, as _tertiary retention_, the technical object holding experience already inscribed before any individual meets it; across the history that produced such objects, as _epiphylogenesis_, the sedimentation of experience into inorganic matter beyond the life of its bearer.
+
+replaced by `, which Stiegler grasps at two moments -- _tertiary retention_ in the present encounter, _epiphylogenesis_ across the history that produced such objects.` The intro was defining what §2.1 then develops properly, with the quotations that earn the terms; the concepts now arrive once, where they are argued.
+
+**Preserved verbatim on the author's explicit instruction:** `the time of memory that §1.2 found missing from the architecture`. §1.2's closing paragraph was rebuilt at step 3 specifically to ground that back-reference.

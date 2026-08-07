@@ -530,3 +530,55 @@ RULING attached (adversary, record against step 8): "every mark lies open to" is
 PARKED RESERVE (adversary obj 19, not taken): "carried by a transport designed to touch none of it" is available for -9 as a near-duplicate of the repaired end-to-end sentence four sentences above.
 PARKED RESERVE (adversary obj 20, DENIED as an in-step cut, routed to the author): §1.2 routing ¶'s smartphone example -- "a smartphone broadcast is picked up by a local tower, relayed through cables and fibre-optics, and arrives as a notification on another continent" (~25) -- unbooked, user-ruled prose, and the section's only concrete anchor, rhyming with §1.1's "surfaces as a notification on a friend's phone" and §5's "surfaces later on a friend's screen".
 PARKED (adversary obj 13, rejected on style): its proposed landing for the per-operation repair, "An endpoint is a role, not a place: the cache that stores a payload is an endpoint for it." Rejected because the author ruled the "X is a Y, not a Z" construction AI residue rather than their idiom (2026-08-07); the per-operation content is enacted by the cache case alone, which the adversary itself allowed.
+
+---
+
+## Step 7 — §0/§5 rewrite, mechanical pass (2026-08-07, adversary-vetted)
+
+**§5 b1, decision-12 and proven-return clauses (ledger 7.6):**
+"whether an inscription whose interval is live retains the capacity to mean, and in what way" -- and -- "on the internet the return is performed by the network's own activity; and what is read is never the mark itself but a composition of marks -- a page, a feed, a score -- assembled at the moment of access" -- and -- "when the composing of the readable goes live". The trailing "assembled at the moment of access" universalized against §4 ¶5's PDF case; the never-a-mark clause itself was KEPT (mark/unit level distinction, adversary-confirmed).
+
+**§5 b3, decision-16 shed (ledger 7.6; the crumpled-time result, co-incidence quote, schedule facts, and set-aside callback all kept whole):**
+"the ranking computed for this request," (exhibit; ranking's actuality survives at §3.2 B4 and §4 ¶6)
+"Even the operations that would synchronize them -- replication, reconvergence, retraining -- are themselves traffic; the synchronizing that keeps the network one is never finished." (compressed to a pointer-clause; §3.1 owns the never-finished synchronizing)
+"The industrial temporal object was built on the inverse principle:" (contrast now enacted, not announced)
+"The internet does not extend that gathering; its composition yields no such co-incidence in the first place." (first clause dropped)
+"The runs of strangers are inside the runner's score; her own effort surfaces later on a friend's screen;" (both directions of the reciprocity live at b5: "The runs of strangers are in it, as her effort will be in others'")
+
+**§5 b4, retention homonym and the universal close (ledger 7.6, plan §7.9):**
+"is its manner of retaining. It retains by transforming, holding what it holds only by drawing it into convergence; and the transforming preserves, since the tendency that integrates the network is the tendency that re-achieves its marks. And this retaining is for another." -- keeping-vocabulary landed instead (keeps / holds reactivatable); "re-achieves its marks" was unbooked network-side re-achievement (adversary pre-read 13), replaced with plan §5.2's makes-available-again.
+"it composes the field in which the who's own retention operates, a field always already iterated." -- the universal close; replaced by the booked mirror of §4 ¶6 (a field given, whenever it is met, as an achievement of the operation).
+
+**§5 b6, settled-materially stretch and the syntax orphans (ledger 7.6 + 7.9; crown sentence held for the author's 7.8 ruling):**
+"Nor was the matter decidable in advance: whether return requires an inert mark could not be settled from concepts alone" (first clause re-keyed to the converted slide-limb: whether meaning requires a mark left untouched)
+"It was settled materially, by the working network that secures return otherwise; analysis has done here what analysis can do: exposed the buried assumption, and articulated after the fact the manner of the securing."
+"each opened by the syntax gone live" · "unit-hood as live composition" · "whose iterability exceeds every syntax composed from them -- a _restance_ no field exhausts" · "Whether the live interval short-circuits individuation"
+RULING recorded (adversary, for ledger 8.1): after this pass the paper carries ZERO live-interval-family tokens ("live interval", "goes live", "gone live", "interval is live", "live composition") -- decision 12 fully discharged; the step-8 purge should verify, not re-derive.
+
+**[^OSI-model-imagination] tail (ledger 7.9 PRIORITY; decision 16):**
+"The only governing syntax is thus an implemented syntax -- a normativity settled après-coup, from running code rather than prior specification; §4 develops this as the network's _enacted syntax_."
+The closing promise was FALSE (decision 13 retired the coinage; §4's body enacted-free since ledger 5.8). Variant A ruled (adversary): implemented-syntax sentence kept -- citation-grounded, not the retired coinage. Decision 16's 30--40 booking against this fn RETIRED as mis-costed; actual yield -11.
+
+**§0 roadmap ¶ (ledger 7.5):**
+"§4 develops hyper-textuality, the second-degree iterability this operation conditions." (mode/field conflation against plan §3.3's map)
+"what interpretation becomes when its object no longer sits still" (universal; now modal: need not sit still)
+
+**§4 close (banned word, in the crown ¶ step 7 touches):**
+"The transcendental question is thereby answered." -> "now answered"; whole-sentence deletion (-6, enact-don't-signpost) booked as a step-9 option per adversary ruling.
+
+**§0 ¶6 originals (ledger 7.2/7.2a/7.3, author-approved rewrite, 2026-08-07):**
+"At the level of user experience, this instability can appear as the constant adaptation of a content feed, or disappear totally, for instance, in the stable reproduction of a scanned book accessed remotely. Yet the disappearance is phenomenal only: the scanned book too is held and delivered by the network's activity and thus is given within the field of possible meaning established by the internet's distributed recursive activity."
+"The aporia thus leaves two questions standing, and they set this paper's two registers: _how_ the return is secured -- an empirical question about the operation of the network -- and what such securing lets an inscription carry -- a transcendental question about the sense in which electromagnetic potentials, continuously and automatically worked upon by the system that holds them, can be meaningful for those who encounter them." (the second clause was the paper's last statement of the banned per-mark universal, twin of the §1.1 clause repaired at step 6)
+"The two meet in the internet's own case: the empirical activity of the network, its distributed recursivity, realizes the conditions under which a material inscription can function as a _cybernetic inscription_ -- structuring the field of what can appear as meaningful through it." (trailing field-formula cut per the user's old trim note + adversary obj 7; the definition now lands instead)
+
+**§5 b6 crown original (ledger 7.8, author-approved reconciliation, 2026-08-07):**
+"The inscription's capacity to carry meaning is not annulled by the live interval, nor simply preserved: it is _re-formed_ -- secured at the level of the mark, re-achieved at the level of the composed unit -- by a recurrence that never gathers into a self." (the "secured" gloss was the securing-vocabulary residue; decision 11's differentiated triple replaces it)
+
+**§0 ¶5 originals (ledger 7.1 + 7.2, author-ruled rewrite, adversary APPROVE, 2026-08-07):**
+"As a global computational system, the internet reprocesses the data that passes through it. This capacity, which this paper develops as _distributed recursivity_ -- distributed across the network's nodes rather than centrally governed, recursive in that the system's output continuously becomes its own input -- makes the internet a system of distributed inscription that continuously rewrites the inscriptions flowing through it. The instability this introduces belongs not to bare matter -- each stored potential persists as inertly as ink until the system rewrites it -- but to the inscriptions' existence _on the network_, to the activity of the organization that holds them. Yet it was precisely the inertness of matter that grounded the written sign's iterability: what alters nothing of itself can be returned to as the same. We appear to hit an aporia. _Either_ inert persistence is what signification requires -- in which case the internet, whose inscriptions are continually rewritten, is not the writing it appears to be -- _or_ it is not, and the return can be secured otherwise than by the mark's inertness alone. This paper pursues the second reading -- less a thesis to be proven from concepts than the reading the working internet forces."
+(All five universal-rewriting tokens lived here -- adversary count; the two-limb DR gloss is superseded by §3.2 B1's definition; the closing tail was redundant with ¶6's "For...". Rejected intermediate: "Paper never gave a reason to tell them apart; the network does, for its inscriptions remain as inert as ink, while the organization that holds them does not" -- author ruled too dramatic/LLM-ish, replaced by the modal dependence form.)
+
+**§0 ¶8 originals (ledger 7.7 + 7.4 + 7.8 + 7.9, author-ruled rewrite, adversary APPROVE-WITH-CHANGES taken, 2026-08-07):**
+"The return is secured, but no longer by the inertness of the mark alone: the mark stays inert, while the experience sedimented into it is sustained and reactivated through the network's distributed recursive activity upon it. And what is so sustained is a text of a new kind: de-centered, adaptively recomposable at every level, from the syntax that orders and links its parts down to the very marks that compose them."
+"And what makes all of this possible is a single structure: whatever consciousness meets on the network arrives already iterated by the system -- an iterating of what has already been iterated, an iterability of the second degree." (the paper's last per-mark universal in §0; its second-degree gloss survives as the §3.11 nesting formula)
+Rejected intermediates (author rulings): "Electromagnetic potentials no more mean in isolation than ink does" (corny); "a capacity as old as writing is exercised" (replaced by named iterability, plan §5.3's own wording).

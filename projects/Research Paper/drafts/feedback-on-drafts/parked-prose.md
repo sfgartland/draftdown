@@ -582,3 +582,25 @@ The closing promise was FALSE (decision 13 retired the coinage; §4's body enact
 "The return is secured, but no longer by the inertness of the mark alone: the mark stays inert, while the experience sedimented into it is sustained and reactivated through the network's distributed recursive activity upon it. And what is so sustained is a text of a new kind: de-centered, adaptively recomposable at every level, from the syntax that orders and links its parts down to the very marks that compose them."
 "And what makes all of this possible is a single structure: whatever consciousness meets on the network arrives already iterated by the system -- an iterating of what has already been iterated, an iterability of the second degree." (the paper's last per-mark universal in §0; its second-degree gloss survives as the §3.11 nesting formula)
 Rejected intermediates (author rulings): "Electromagnetic potentials no more mean in isolation than ink does" (corny); "a capacity as old as writing is exercised" (replaced by named iterability, plan §5.3's own wording).
+
+## Step 8 — global conceptual purge (2026-08-07, adversary-vetted)
+
+Nothing in this step warranted parking as reusable prose: every removal was a single connective word or a one-word substitution, and each original is recorded verbatim in its `? DRAFT-2026-08-07 Claude: 8.1 ...` marker at the edit site. Logged here so the step is not silently absent from the parked record.
+
+**Four `thereby` deletions** (styleguide §1 banned word; `thus` ruled unavailable — 15 already in prose, and 7.9 cut one from the OSI footnote as banned-adjacent):
+- §1.2 etymology: "..., thereby *inter*linking existing telecommunication networks into..."
+- §1.2 B5: "The third question is thereby answered in the negative:"
+- §2.2 demarcation: "-- thereby changes status: it asks not where the natural joint lies..."
+- §3.1 quasi-object close: "Stiegler's first question is thereby answered, in the mode the question itself proposed:"
+
+**Three one-word substitutions:**
+- §2.2: "the **modality** of givenness it establishes" → "the **mode** of givenness it establishes"
+- §4 ¶5: "never the same twice yet recognizable across its recompositions" → "recognizable **for a reading** across its recompositions"
+- `[^www-hypertext]`: "as first-degree as a page" → "as first-degree as a **printed** page"
+
+**Driver wordings REJECTED by the adversary, recorded so they are not re-proposed:**
+- §3.2 B4: "the recursion runs on the conditions" → "these operations run on..." — rejected, and the driver withdrew. The definite singular is anaphoric to distributed recursivity, which decision 12 fixed as *the organization*, one thing; the replacement would deny by grammar what decision 12 ruled, and is near-tautological with its own frame ("answers what **they** can be"). Licence confirmed per ledger 3.11; B4 untouched by step 8.
+- §2.2: "changes status **accordingly**" — rejected. "The analysis divides accordingly" already stands four sentences up in the same paragraph, and the word is at 5 paper-wide. Bare deletion taken instead.
+- §3.1: "**That answers** Stiegler's first question" — rejected. Its nearest antecedent would be the preceding sentence's protected "a self-conditioning that never gathers into a self", where what answers the question is the tendential satisfaction of the criterion two sentences back. Bare deletion taken, author's comma kept.
+
+**Not applied, routed to the author:** §1.1 ¶4's fifth `thereby` ("-- and thereby what I feel as well"), which is author-written wording. Variants offered: "and with it" (referential wobble — a second "it" sits four words earlier with a different antecedent), "and so" (marks consequence twice with the following sentence), "and with that,". Also §1's heading `cyberspace` — see the rundown.

@@ -606,3 +606,26 @@ Nothing in this step warranted parking as reusable prose: every removal was a si
 - §3.1: "**That answers** Stiegler's first question" — rejected. Its nearest antecedent would be the preceding sentence's protected "a self-conditioning that never gathers into a self", where what answers the question is the tendential satisfaction of the criterion two sentences back. Bare deletion taken, author's comma kept.
 
 **Not applied, routed to the author:** §1.1 ¶4's fifth `thereby` ("-- and thereby what I feel as well"), which is author-written wording. Variants offered: "and with it" (referential wobble — a second "it" sits four words earlier with a different antecedent), "and so" (marks consequence twice with the following sentence), "and with that,". Also §1's heading `cyberspace` — see the rundown.
+
+## Step 9 — verification (2026-08-07, adversary-vetted)
+
+**§1.2 content-agnosticism ¶ — the Cerf quotation removed whole (locus 5).** Original:
+
+> ...the TCP/IP standard is designed, as Cerf articulated the principle, "around the premise that few assumptions can be made about the type of service available from any given network" [quoted in @abbate1999inventing, 130] -- optimized for reliable transmission of _any_ digital data, indifferent to what the bits encode.
+
+Nothing here was miscited: Abbate p. 130 genuinely quotes Cerf ("Cerf (1980, p. 10) wrote:"), and page, wording and attribution all verified. The quotation was **misread**. Cerf's subject is the Internet Protocol and his premise is agnosticism about the *constituent networks* IP runs over; the sentence's claim is agnosticism about the *payload*. The adversary first approved separating the two (route a) and then reversed itself: any construction keeping the quote in the sentence lets its authority bleed onto the uncited claim beside it, and the intermediate wording I proposed —
+
+> -- as indifferent to the networks it crosses as to the bits it carries.
+
+— asserted the payload half by parallelism, re-introducing the defect as syntax. Removal was ruled the only clean branch. It also dissolved a constraint: with the whole stack back as subject, `reliable` is correct (TCP supplies reliability) and needed no change.
+
+**Available for reinstatement, as drafting rather than verification:** Cerf's premise correctly read is the design principle that makes the internet a network of networks, which is what §1.2 ¶3 already asserts (`*inter*linking existing telecommunication networks into a single globe-spanning _inter_-network`) and what §3.1's ensemble argument runs on. That is the quotation's true home. Cost ≈ +25, netting ~0 against the removal.
+
+**Also removed this step:**
+- §4 close: `The transcendental question is now answered.` (signposting; the next sentence performs the move)
+- §3.2 B4: `, not a stored identity` and `rather than to digital memory as such` (the second converts an asserted opposition into an enacted one — the colon-gloss already performs the contrast)
+- §5 b1: `a networked mark held under an address` — replaced, having defined the paper's core term by addressability alone
+- `[^www-hypertext]`: `What makes givenness hyper-textual is not the format but the organization...` — duplicated sentence 1's proposition
+- §1.2: `of roughly 5500 km` (John's own chronology gives 2,900 miles; the matching figure is a Bell publicist's, about the 1914 test call)
+
+**Driver wording REJECTED by the adversary, recorded so it is not re-proposed:** `not to a content (§1.2)` at B4 — it is the technical premise from which the protected clause draws its conclusion, criterion 8 rests on the pair, and §1.2's `or a content` was added specifically to ground this back-reference (ledger 3.3), so deletion would orphan a deliberate wire.

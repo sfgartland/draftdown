@@ -673,3 +673,23 @@ Raised at step 6 as adversary obj 19 — a near-duplicate of the repaired end-to
 replaced by `, which Stiegler grasps at two moments -- _tertiary retention_ in the present encounter, _epiphylogenesis_ across the history that produced such objects.` The intro was defining what §2.1 then develops properly, with the quotations that earn the terms; the concepts now arrive once, where they are argued.
 
 **Preserved verbatim on the author's explicit instruction:** `the time of memory that §1.2 found missing from the architecture`. §1.2's closing paragraph was rebuilt at step 3 specifically to ground that back-reference.
+
+## Hard-limit cuts — final pass (2026-08-07, adversary-corrected)
+
+**§4 ¶5, quasi-object appositive (−11).** Removed `, a unit in the mode of the quasi-object, tendential, never final`. A near-duplicate inside its own paragraph: the same wire is made 40 words earlier ("the composing never settles into a standing form, because the individuation it belongs to never completes (§3.1)") and a third time at §5 b2. The cut lands step 8's `for a reading` in final position, strengthening that repair.
+
+**§4 ¶6, constitutive-orientation gloss (−11).** Removed `: what they are, they are only as oriented toward a reactivation`. It restated the clause immediately before it. Plan §3.12's for-another leg, which it carried, survives explicitly at §3.2 B2 ("the recomposition's outputs exist _for_ uptake") and §5 b4 ("this keeping is for another… compositions existing for an uptake").
+
+**NOT taken — §4 ¶4's runner sentence (−24), author's property.** `The runner does not stand over against the internet as against an instrument; she orients herself within a milieu whose iterability-structure conditions that orientation.` It carries the author's `? Good!` marker, which a general authorization to find words does not override. The adversary argued against it on the merits too: it is the anti-instrumentalist payoff of the third-milieu argument and the only place §4 cashes the `[^positioning]`/`[^verbeek-mediation]` thread phenomenologically.
+
+## RESTORED (+12) — a driver error the adversary caught
+
+`[^differance-materiality]`'s closing clause is back: `and only as material does the condition stay distinct from what it conditions.`
+
+The ground given for cutting it was **wrong**. It was not a duplicate of §2.2's body. The body *asserts* "Read materially, différance has no existence apart from the system of differentiations"; this clause is the **warrant** for that assertion, and it is what answers the Derrida objection §2.2 is in the middle of answering. Cut whole, the section conceded the point with nothing supporting the concession — in the very paragraph carrying the author's open comments *"What is the consession, I don't quite see it following from the above"* and *"Could need rephrasing… to make the problem clear."*
+
+The rest of the tail stays cut per the author's own marked ruling; only the load-bearing clause returned.
+
+## REWRITTEN — §2 intro ¶3, second attempt
+
+The first replacement was worse than what it replaced. It read `§2.1 takes up the mnemonic genesis…; §2.2 then argues…`, making two §-refs the grammatical subjects and *concentrating* the signposting it was meant to discharge — 13.7 §-refs/1k, the densest bookkeeping passage in the paper. Replaced at zero word cost with the adversary's reshape, which removes the section-subjects and enacts the opposition (`can be taken up… cannot`) instead of announcing it. §2's intro now runs 10.8/1k.

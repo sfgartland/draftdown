@@ -504,3 +504,29 @@ A packet is not a substance but a formal entity whose identity is its address an
 [ADDRESSED 2026-07-26: verified in Symbolic Misery 1 -- pp. 7--10 (definition: "technologies and no longer simply technics"), pp. 66 + 70 (coupled to network-concretization). Deployed as [^mnemotechnology] at the concretion-of-signs paragraph. Full locators + quotes: conclusion-complex-decisions-2026-07-26.md §2.]
 Verify whether Stiegler distinguishes mnemotechnics (techniques of memory) from mnemotechnology (the industrial epoch where technology itself organizes memory). If the distinction holds, the internet is a mnemotechnology. The term could be introduced at the grid passage or the §3.2 opening.
 ```
+
+---
+
+## Step 6 — §1.2 correction and §1.1 alignment (2026-08-07, adversary-vetted)
+
+**§1.1 close, defective clause (ledger 6.1, plan §7.2):**
+"The question is in what sense electromagnetic potentials, continuously and automatically worked upon by a distributed system, can be meaningful" -- the working-upon was predicated attributively of the potentials, i.e. every potential actually worked upon throughout (plan §6 bullets 1--2; §9's no-passage-implies criterion). NOTE: §0 ¶6 still carries the identical clause ("worked upon by the system that holds them"); booked at ledger 7.2.
+
+**§1.2 stack ¶, keyed twin (ledger 6.1b):**
+"not yet the continuous working-upon it makes possible" -- "continuous" swapped for "automatic", keeping the keying to §1.1's question visible.
+
+**§1.2 routing ¶, universal-reachability token 2 of 4 (ledger 6.2):**
+"The addressable space is made completely accessible through the large-scale cooperation of the devices at each address."
+
+**§1.2 three-features ¶, token 3 of 4 (ledger 6.2):**
+"together they settle where anything can happen to a mark."
+
+**§1.2 three-features ¶, the end-to-end and layer-ontology prose (ledger 6.2, plan §7.3 closing ¶):**
+"The fabric never operates on what it carries; indifferent to content, it leaves the endpoints free to perform any operation on the data," -- and -- "every operation falls to the endpoints where connections terminate -- and those endpoints are not users of a finished architecture but constitutive of it, the points at which, and only at which, the network acts." Both were false on the section's own terms: ¶5 grants that an intermediary may read a packet's raw content, §3.1's milieu runs on caches forming where requests concentrate, and [^packet-roles] denies exactly this layer ontology two paragraphs above. Saltzer/Reed/Clark 1984 themselves allow partial in-network implementation "as a performance enhancement", so the source supports the design reading, not the exceptionless one.
+
+**§1.2 DR landing, tokens 1 and 4 of 4 (ledger 6.2, plan §6 bullet 7):**
+"an inscription system in which every mark lies open to rewriting from any address, carried by a transport that touches none of it. But the architecture is only the static condition of that rewriting: it settles what _can_ happen to an inscription -- anything, at any host -- not what _does_ happen, continuously, once the network runs."
+RULING attached (adversary, record against step 8): "every mark lies open to" is LICENSED -- the universal quantifies the standing capacity, which plan §3.2 requires, and it is what makes the unchanged PDF belong to the field (§4 ¶5). Only the modifier was defective.
+PARKED RESERVE (adversary obj 19, not taken): "carried by a transport designed to touch none of it" is available for -9 as a near-duplicate of the repaired end-to-end sentence four sentences above.
+PARKED RESERVE (adversary obj 20, DENIED as an in-step cut, routed to the author): §1.2 routing ¶'s smartphone example -- "a smartphone broadcast is picked up by a local tower, relayed through cables and fibre-optics, and arrives as a notification on another continent" (~25) -- unbooked, user-ruled prose, and the section's only concrete anchor, rhyming with §1.1's "surfaces as a notification on a friend's phone" and §5's "surfaces later on a friend's screen".
+PARKED (adversary obj 13, rejected on style): its proposed landing for the per-operation repair, "An endpoint is a role, not a place: the cache that stores a payload is an endpoint for it." Rejected because the author ruled the "X is a Y, not a Z" construction AI residue rather than their idiom (2026-08-07); the per-operation content is enacted by the cache case alone, which the adversary itself allowed.

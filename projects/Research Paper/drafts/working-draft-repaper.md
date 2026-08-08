@@ -189,6 +189,22 @@ That dynamic does not stop at the object's edge. With the industrial individual 
 
 Not every technical object reaches that far, and the criterion that separates an individual from a mere ensemble turns on exactly this reach: "we shall speak of a technical individual whenever the associated milieu exists as a condition of functioning _sine qua non_, whereas it is an ensemble in the contrary case" [@simondon, p. 63]. The criterion sorts three levels: technical _elements_, components with no milieu of their own, are integrated into _individuals_, and individuals are in turn coordinated into _ensembles_ [@tt1, p. 68]. The ensemble is where the mutual conditioning stops short: engendering no milieu of its own, it draws on "only the results of [its objects'] functioning, without allowing any interaction with their conditioning" [@simondon, pp. 66--67] -- a coordination through results, not through conditioning, in which each individual closes its own loop with its own milieu, no milieu of a higher order binds them, and the parts remain external to one another.
 
+```draftnote
+TODO (2026-08-08, author-ruled): bring ENDPOINT and DISTRIBUTION back together here, explicitly.
+
+**Why it is owed.** §1.2's end-to-end paragraph was sharpened on 2026-08-08 to say that the network acts on what it carries *at the endpoints, and only there* -- the transport touching none of it. That leaves the reader with a live question §1.2 cannot answer: if every operation on content happens at scattered endpoints, what makes their operations the operations of ONE system rather than of many machines that happen to be wired together? Concretion is the answer, but the two vocabularies never touch: "endpoint" occurs nowhere in §3 as it stands.
+
+**Where.** This ¶ is the seam. Its "a network of networks, coordinating machines that each function on their own" IS §1.2's endpoint-picture restated in Simondon's vocabulary -- the identification is currently left for the reader to make.
+
+**Minimal form** (one clause, ~10 words), appended to the opening sentence:
+    -- the endpoints to which §1.2 consigned every operation on content.
+Then the ¶'s existing movement does the rest: the endpoints start as an ensemble's externally-coordinated parts and end bound in one associated milieu (the TCP/IP stack), i.e. the reunion is ENACTED by the argument already here rather than asserted.
+
+**What it pays for downstream.** §3.2 B4's decentralization leg ("the composing is cooperative, performed by the distribution itself, seated at no point within it") becomes the completed reunion rather than a fresh claim -- it is precisely the endpoints' composing, now read as the distribution's own. Check at that site whether a two-word back-reference is wanted once this lands.
+
+**Caution.** Keep it to the identification. Do NOT import §1.2's design-vocabulary (end-to-end, host-to-host) into §3 -- §3's register is the system in operation, and the §1.2 material is architecture-at-rest.
+```
+
 The internet is built as exactly such an ensemble -- a network of networks, coordinating machines that each function on their own. What it does not remain is a _mere_ ensemble. Telecommunication annuls the distance and delay on which the ensemble's externality depended: the slack that let its parts exchange results without ever touching one another's conditioning. When components exchange at the speed of light that slack closes, the parts begin to condition one another, and coordination tightens toward the mutual determination that defines an individual -- concretization must then, in Stiegler's words, "no longer be thought on the scale of the object, but also not on the scale of the system" [@tt1, p. 80]. What binds them is a single associated milieu of the higher order the ensemble had lacked: the TCP/IP stack, one sine-qua-non condition through which every node functions and through which the network conditions itself -- routing tables adjust to traffic, caches form where requests concentrate, each node conditioning and conditioned by the rest.[^stiegler-IP-milieu]
 
 [^stiegler-IP-milieu]: Stiegler reaches the same point independently, naming the IP standard the technical milieu through which the network of networks forms [@stiegler2017automatic, p. 39].

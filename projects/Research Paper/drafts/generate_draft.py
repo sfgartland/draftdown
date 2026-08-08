@@ -12,6 +12,11 @@ SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'
 sys.path.insert(0, SCRIPTS_DIR)
 import draftdown
 
+ABSTRACT_FILE = 'abstract.md'
+ABSTRACT_FILTER = 'templates/abstract-page.lua'
+MARKDOWN_TEMPLATE = 'templates/template_repaper.md'
+
+
 def run_command(command, capture_output=True):
     try:
         result = subprocess.run(command, shell=True, capture_output=capture_output, text=True, check=True)
@@ -325,6 +330,23 @@ def generate_docx_history(history):
     return '\n'.join(lines)
 
 
+def get_abstract_pandoc_args(no_abstract, abstract_file=ABSTRACT_FILE):
+    """Return shared Pandoc arguments for the standalone abstract."""
+    if no_abstract:
+        return ''
+    try:
+        with open(abstract_file, 'r', encoding='utf-8'):
+            pass
+    except OSError as exc:
+        raise OSError(
+            f'Cannot read {abstract_file}; restore it or use --no-abstract.'
+        ) from exc
+    return (
+        f'-M abstract-file="{abstract_file}" '
+        f'--lua-filter="{ABSTRACT_FILTER}" '
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Generate a PDF or DOCX draft from working-draft-repaper.md with git revision history.'
@@ -354,6 +376,10 @@ def main():
         help='Clean output: activates --no-blocknotes, --no-inlinenotes, --no-history, --accept-changes'
     )
     parser.add_argument(
+        '--no-abstract', action='store_true',
+        help='Omit abstract.md from PDF, DOCX, and Markdown output'
+    )
+    parser.add_argument(
         '--no-lint', action='store_true',
         help='Skip the pre-build syntax check (lint_draft.py)'
     )
@@ -372,6 +398,12 @@ def main():
 
     if not os.path.exists(target_file):
         print(f"Error: {target_file} not found.")
+        return
+
+    try:
+        abstract_pandoc_args = get_abstract_pandoc_args(args.no_abstract)
+    except OSError as exc:
+        print(f'Error: {exc}')
         return
 
     # Pre-build syntax check. Errors block the build (they otherwise produce a
@@ -417,7 +449,9 @@ def main():
         last_edited = "Unknown"
 
     # Build filename suffix based on Semantic Profile
-    if args.clean:
+    if args.no_abstract:
+        suffix = '-custom'
+    elif args.clean:
         suffix = '-clean'
     elif args.no_blocknotes or args.no_inlinenotes or args.no_history or args.accept_changes:
         suffix = '-custom'

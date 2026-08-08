@@ -705,3 +705,13 @@ The first replacement was worse than what it replaced. It read `§2.1 takes up t
 **Tier 2: roadmap sentence cut whole (−18).** `We begin with a phenomenological description of one such augmented experience, and turn then to its technical architecture.` The §1.1/§1.2 headings announce the two passes by sequence, and "one such augmented experience" had pointed at no named instance since the run-gesture was dropped. If "-- a run, say" ever returns to the augmentation limb, this sentence is the natural restoration alongside it.
 
 Bridge 126 → 90 words; countable total 12,382 → 12,346 (back to the hard-limit landing). Prior bridge versions: git b0a9a98 (author's rewrite), 9c1b4ba (grammar pass).
+
+## §2 intro ¶3 cut whole (2026-08-08, author-ruled, −66)
+
+> The internet is a recent inflection of this twofold genesis, and the question §1.2 left standing distributes across it accordingly. The mnemonic genesis can be taken up on technics as such, before anything is said of networks; the empirico-transcendental structure of the analysis itself cannot, and with it stands the question with what right a configuration is delimited from within conditions that are existents among existents.
+
+**Why cut.** (i) Its first limb had become FALSE against the current §2.1, which does speak of networks — "The internet, in turn, inherits the sign…" and "on the network, part of that working-upon passes into the system itself." (ii) Its second limb, the with-what-right question, is stated more precisely twice downstream: §2.1's close ("How, then, is it to proceed from within conditions it cannot get behind?") and §2.2 ¶2 ("With what right the analysis, from within that system, brackets the configuration we call 'the internet'…"). (iii) Verified nothing back-references it: "twofold genesis" and "recent inflection" occurred only here.
+
+**Distribution replacement.** The genesis-to-section mapping this ¶ half-carried is now one clause at the end of ¶2: "Both geneses take up the same terrain, organized inorganic matter: this section follows it as memory, §3 as material becoming." (Also fixes the author's "the same terrain of tracing organized inorganic matter", where "terrain of tracing" garbled the phrase.)
+
+**Also gone in this round, author-ruled** (recorded, nothing depends on it): ¶2's two-times clause, "and each carries its own time: sedimentation and reactivation span a time of memory that no architecture of transmission holds; concretion unfolds in the time of the system's own becoming, whose account is §3's." Consequence on record: the paper now nowhere states that memory's time is missing from the architecture, so §1.2's "engagement with the phenomenology of time-consciousness" rests on §1.1's held-past material alone.

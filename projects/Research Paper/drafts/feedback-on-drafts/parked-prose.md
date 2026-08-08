@@ -693,3 +693,15 @@ The rest of the tail stays cut per the author's own marked ruling; only the load
 ## REWRITTEN — §2 intro ¶3, second attempt
 
 The first replacement was worse than what it replaced. It read `§2.1 takes up the mnemonic genesis…; §2.2 then argues…`, making two §-refs the grammatical subjects and *concentrating* the signposting it was meant to discharge — 13.7 §-refs/1k, the densest bookkeeping passage in the paper. Replaced at zero word cost with the adversary's reshape, which removes the section-subjects and enacts the opposition (`can be taken up… cannot`) instead of announcing it. §2's intro now runs 10.8/1k.
+
+## §1 bridge shortening (2026-08-08, author-ruled, both tiers)
+
+**S1, dedicated-space limb (−7).** Removed `where we can live out our lives` — the "daily lives… our lives" repetition dissolved with it.
+
+**S2 compressed (−11).** `the internet can be described as a complex globe-spanning technical architecture and infrastructure composed of cables, server halls, and so on, bound by protocols…` → `the internet is a globe-spanning infrastructure: cables and server halls, bound by protocols…`. Resolves the architecture-AND-infrastructure doubling; "technical architecture" now stands in §1's body only where the heading's term is echoed.
+
+**S3 pole renamed (0).** `Cybernetic experience` → `Lived experience` — clears the collision with the paper's term system: _cyber-experience_ (§1.1 heading) and _cybernetic inscription_ (§0 ¶6, subtitle).
+
+**Tier 2: roadmap sentence cut whole (−18).** `We begin with a phenomenological description of one such augmented experience, and turn then to its technical architecture.` The §1.1/§1.2 headings announce the two passes by sequence, and "one such augmented experience" had pointed at no named instance since the run-gesture was dropped. If "-- a run, say" ever returns to the augmentation limb, this sentence is the natural restoration alongside it.
+
+Bridge 126 → 90 words; countable total 12,382 → 12,346 (back to the hard-limit landing). Prior bridge versions: git b0a9a98 (author's rewrite), 9c1b4ba (grammar pass).

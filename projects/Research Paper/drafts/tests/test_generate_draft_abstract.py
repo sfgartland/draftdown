@@ -59,6 +59,38 @@ def test_abstract_arguments_include_count_from_shared_counter(tmp_path):
     assert '-M abstract-word-count="3"' in args
 
 
+def test_paper_count_uses_shared_counter_and_excludes_frontmatter():
+    source = (
+        "---\n"
+        "title: Metadata Words\n"
+        "author: Test Name\n"
+        "---\n\n"
+        "## Heading words\n\n"
+        "Body compound-word.\n\n"
+        "[^n]: Named footnote words.\n"
+    )
+
+    assert generate_draft.count_words(source) == 7
+    assert (
+        generate_draft.count_words(source)
+        == generate_draft.draftdown.count_words(source)[0]
+    )
+
+
+def test_paper_count_delegates_to_shared_counter(monkeypatch):
+    monkeypatch.setattr(
+        generate_draft.draftdown,
+        "count_words",
+        lambda _content: (23, 99),
+    )
+
+    assert generate_draft.count_words("ignored content") == 23
+
+
+def test_citation_syntax_remains_counted():
+    assert generate_draft.count_words("Body [@doe2020, p. 10].") == 4
+
+
 def test_abstract_arguments_omit_count_when_requested(tmp_path):
     abstract = tmp_path / "abstract.md"
     abstract.write_text("One two three.\n", encoding="utf-8")

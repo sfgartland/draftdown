@@ -245,10 +245,8 @@ def get_created_date(file_path):
     return "Unknown"
 
 def count_words(content):
-    """Count words on the accepted-changes view: keepnotes and CriticMarkup markers stripped."""
-    # We strip draftnotes, keepnotes, etc using the new draftdown utility.
-    bd = draftdown.compute_breakdown(content)
-    return bd['body'] + bd['proper_footnotes']
+    """Return the shared DraftDown primary count for build metadata."""
+    return draftdown.count_words(content)[0]
 
 
 def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, accept_changes):

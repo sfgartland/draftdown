@@ -50,6 +50,27 @@ def test_default_abstract_returns_shared_pandoc_arguments(tmp_path):
     assert '--lua-filter="templates/abstract-page.lua"' in args
 
 
+def test_abstract_arguments_include_count_from_shared_counter(tmp_path):
+    abstract = tmp_path / "abstract.md"
+    abstract.write_text("One two three.\n", encoding="utf-8")
+
+    args = generate_draft.get_abstract_pandoc_args(False, str(abstract))
+
+    assert '-M abstract-word-count="3"' in args
+
+
+def test_abstract_arguments_omit_count_when_requested(tmp_path):
+    abstract = tmp_path / "abstract.md"
+    abstract.write_text("One two three.\n", encoding="utf-8")
+
+    args = generate_draft.get_abstract_pandoc_args(
+        False, str(abstract), no_wordcount=True
+    )
+
+    assert "abstract-file=" in args
+    assert "abstract-word-count=" not in args
+
+
 def test_cli_help_exposes_no_abstract_flag():
     result = subprocess.run(
         [sys.executable, str(ROOT / "generate_draft.py"), "--help"],
@@ -105,6 +126,26 @@ def test_markdown_template_omits_abstract_without_metadata(tmp_path):
     assert "# Abstract" not in result.stdout
     assert "\\newpage" not in result.stdout
     assert "Paper body." in result.stdout
+
+
+def test_markdown_abstract_is_unlisted_and_reports_word_count(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    paper.write_text("## Body\n\nPaper body.\n", encoding="utf-8")
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    result = run_pandoc(
+        paper,
+        "-s",
+        "-t", "markdown",
+        "--template", MARKDOWN_TEMPLATE,
+        "--metadata", f"abstract-file={abstract}",
+        "--metadata", "abstract-word-count=2",
+        "--lua-filter", FILTER,
+    )
+
+    assert "# Abstract {.unnumbered .unlisted}" in result.stdout
+    assert "**Word count:** 2 words." in result.stdout
 
 
 def test_docx_abstract_is_wrapped_in_page_breaks(tmp_path):
@@ -164,3 +205,29 @@ def test_latex_template_places_abstract_before_contents(tmp_path):
 
     assert abstract_pos < contents_pos < body_pos
     assert "\\clearpage" in result.stdout[abstract_pos:contents_pos]
+
+
+def test_latex_abstract_is_unlisted_and_uses_compact_spacing(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    paper.write_text(
+        "---\ntitle: Test Paper\nauthor: Test Author\n---\n\n## Body\n\nPaper body.\n",
+        encoding="utf-8",
+    )
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    result = run_pandoc(
+        paper,
+        "-s",
+        "-t", "latex",
+        "--template", LATEX_TEMPLATE,
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+        "-V", "created_date=01 Jan 2026",
+        "-V", "last_edited=01 Jan 2026",
+    )
+
+    front_matter = result.stdout[:result.stdout.index("\\tableofcontents")]
+    assert "\\begin{spacing}{1.15}" in front_matter
+    assert "\\end{spacing}" in front_matter
+    assert "\\addcontentsline{toc}{section}{Abstract}" not in front_matter

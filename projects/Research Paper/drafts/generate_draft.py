@@ -330,19 +330,28 @@ def generate_docx_history(history):
     return '\n'.join(lines)
 
 
-def get_abstract_pandoc_args(no_abstract, abstract_file=ABSTRACT_FILE):
+def get_abstract_pandoc_args(
+    no_abstract, abstract_file=ABSTRACT_FILE, no_wordcount=False
+):
     """Return shared Pandoc arguments for the standalone abstract."""
     if no_abstract:
         return ''
     try:
-        with open(abstract_file, 'r', encoding='utf-8'):
-            pass
+        with open(abstract_file, 'r', encoding='utf-8') as f:
+            abstract_source = f.read()
     except OSError as exc:
         raise OSError(
             f'Cannot read {abstract_file}; restore it or use --no-abstract.'
         ) from exc
+
+    word_count_arg = ''
+    if not no_wordcount:
+        abstract_words = count_words(abstract_source)
+        word_count_arg = f'-M abstract-word-count="{abstract_words:,}" '
+
     return (
         f'-M abstract-file="{abstract_file}" '
+        f'{word_count_arg}'
         f'--lua-filter="{ABSTRACT_FILTER}" '
     )
 
@@ -401,7 +410,9 @@ def main():
         return
 
     try:
-        abstract_pandoc_args = get_abstract_pandoc_args(args.no_abstract)
+        abstract_pandoc_args = get_abstract_pandoc_args(
+            args.no_abstract, no_wordcount=args.no_wordcount
+        )
     except OSError as exc:
         print(f'Error: {exc}')
         return
@@ -464,6 +475,21 @@ def main():
     pandoc_input, tmp_file = preprocess_markdown(
         target_file, args.no_blocknotes, args.no_inlinenotes, args.accept_changes
     )
+
+    # Word-count statement at the end of the text (required for submission).
+    # Counted on the same basis as wordcount_toc.py — body prose plus proper
+    # footnotes, with draftnotes, inline notes and the bibliography excluded —
+    # and computed before the statement itself is appended, so it never counts
+    # itself. Lands after the last section and before the bibliography.
+    if not args.no_wordcount:
+        with open(target_file, 'r', encoding='utf-8') as f:
+            draft_words = count_words(f.read())
+        with open(pandoc_input, 'a', encoding='utf-8') as f:
+            f.write(
+                f'\n\n**Word count:** {draft_words:,} words '
+                f'(body text and footnotes; bibliography excluded).\n'
+            )
+        print(f"Word count: {draft_words:,}")
 
     if args.format == 'md':
         output_md = f"repaper-{latest_hash}{suffix}.md"

@@ -27,9 +27,28 @@ function Meta(meta)
     pandoc.Header(
       1,
       pandoc.Inlines({pandoc.Str('Abstract')}),
-      pandoc.Attr('', {'unnumbered'}, {})
+      pandoc.Attr('', {'unnumbered', 'unlisted'}, {})
     )
   )
+
+  local abstract_word_count = meta['abstract-word-count']
+  if abstract_word_count ~= nil then
+    table.insert(
+      blocks,
+      pandoc.Para({
+        pandoc.Strong({
+          pandoc.Str('Word'),
+          pandoc.Space(),
+          pandoc.Str('count:')
+        }),
+        pandoc.Space(),
+        pandoc.Str(pandoc.utils.stringify(abstract_word_count)),
+        pandoc.Space(),
+        pandoc.Str('words.')
+      })
+    )
+  end
+  meta['abstract-word-count'] = nil
 
   if FORMAT == 'docx' then
     -- Pandoc's DOCX template otherwise adds its own localized title before

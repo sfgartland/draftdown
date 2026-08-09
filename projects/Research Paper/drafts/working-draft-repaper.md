@@ -170,6 +170,34 @@ Our question concerning the internet as memory requires an account of its materi
 
 ### §3.1 Concretion: the internet as quasi-object
 
+```draftnote
+TODO (2026-08-09): §3.1's opening two sentences now re-argue what §2.2's
+close settles. Do NOT act on this until §3's intro is decided -- the same
+seam is in play there.
+
+**What changed upstream.** §2.2's final ¶ was rebuilt today into: the
+bracket's own limit ("a bracket renders nothing analysable if what falls
+inside it holds together only in the drawing") -> tertiary retention and
+epiphylogenesis reaching theirs -> what therefore goes missing (a material
+consistency of its own, "neither a unity our analysis projects onto it nor
+one its protocols merely specify") -> "Coherence can be shown only from the
+object's own side" -> concretion named as the theory that supplies it.
+
+**The duplication.** §3.1 sentence 1 restates §2.2's bracket-limit.
+Sentence 2's protasis restates the projected-unity foil; its apodosis
+("concretion is the account of how a technical object does") restates
+§2.2's closing sentence. Roughly 45 words, and the §3 front matter is the
+paper's most over-signposted stretch (§3 intro at 21.5 §-refs/1000 against
+a ≲8 ceiling), so this is the cheapest place to buy some back.
+
+**Caution.** Sentence 3 ("For Simondon a technical object is not a finished
+thing...") is NOT duplicative -- it introduces Simondon and must stay. And
+check before cutting that the projected-unity foil is not orphaned: §2.2
+now states it, so §3.1 need not, but the paragraph's later "Were the
+internet's unity merely projected" phrasing is what §2.2's "our analysis
+projects onto it" was written to be picked up by.
+```
+
 The §2.2 bracket can hold only something that holds itself together. Were the internet's unity merely projected by the analysis, the epoché would isolate nothing real; the configuration must cohere of itself, and concretion is the account of how a technical object does. For Simondon a technical object is not a finished thing present before us but a becoming, defined by its genesis: "the individual technical object is not this or that thing given _hic et nunc_, but that of which there is genesis" [@simondon, p. 26]. Reading Simondon, Stiegler draws two questions for the contemporary technical system: "could not the contemporary technical system itself be apprehended as an object, tending toward concretization?" and "what is the third milieu engendered by contemporary technics?" [@tt1, pp. 82--83]. The first asks whether the internet can be grasped as a technical _individual_; the second, what new milieu it engenders -- a milieu whose temporal structure is §4's concern. This section answers the first; the second is §4's. Answering it turns on Simondon's criterion for when a technical object individuates at all -- and on _recurrent causality_, the principle that criterion rests on.
 
 A technical object individuates itself, on Simondon's account, through the functional integration of its parts. Technical objects develop from the abstract to the concrete: an abstract design assigns a separate part to each function, whereas in a concrete one the functions converge, each component serving several at once and determining the others -- a developed motor lets a single cast component at once enclose the cylinder and shed its heat -- until each part "cannot be anything other than what it is" [@simondon, p. 26]. This convergence is what Simondon names _concretization_ -- in Stiegler's gloss, a becoming proper to "organized inorganic matter" [@tt1, p. 68] -- and within the object it is already a mutual conditioning: the parts reciprocally determine one another's operation. This corrects §0's first approximation: the "organization" there set against bare matter is no form imposed on a substrate but the matter's own genesis -- what the object's functioning does, not what is done to it. It is the general tendency of technical matter as such, not anything specifically industrial.

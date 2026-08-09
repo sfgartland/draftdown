@@ -1,6 +1,8 @@
 from pathlib import Path
+import re
 import subprocess
 import sys
+import zipfile
 
 import pytest
 
@@ -8,6 +10,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import generate_draft
+
+
+FILTER = ROOT / "templates" / "abstract-page.lua"
+MARKDOWN_TEMPLATE = ROOT / "templates" / "template_repaper.md"
+LATEX_TEMPLATE = ROOT / "templates" / "template_repaper-draft1.tex"
+
+
+def run_pandoc(*args):
+    return subprocess.run(
+        ["pandoc", *map(str, args)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
 
 
 def test_no_abstract_skips_missing_source(tmp_path):
@@ -51,3 +68,99 @@ def test_approved_abstract_is_body_only_and_within_character_cap():
     assert text
     assert not any(line.startswith("#") for line in text.splitlines())
     assert len(text) <= 3500
+
+
+def test_markdown_template_places_abstract_before_body(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    paper.write_text("## Body\n\nPaper body.\n", encoding="utf-8")
+    abstract.write_text("An *iterable* abstract.\n", encoding="utf-8")
+
+    result = run_pandoc(
+        paper,
+        "-s",
+        "-t", "markdown",
+        "--template", MARKDOWN_TEMPLATE,
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+    )
+
+    assert result.stdout.index("# Abstract") < result.stdout.index("## Body")
+    assert "An *iterable* abstract." in result.stdout
+    assert "\\newpage" in result.stdout
+
+
+def test_markdown_template_omits_abstract_without_metadata(tmp_path):
+    paper = tmp_path / "paper.md"
+    paper.write_text("## Body\n\nPaper body.\n", encoding="utf-8")
+
+    result = run_pandoc(
+        paper,
+        "-s",
+        "-t", "markdown",
+        "--template", MARKDOWN_TEMPLATE,
+        "--lua-filter", FILTER,
+    )
+
+    assert "# Abstract" not in result.stdout
+    assert "\\newpage" not in result.stdout
+    assert "Paper body." in result.stdout
+
+
+def test_docx_abstract_is_wrapped_in_page_breaks(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    output = tmp_path / "paper.docx"
+    paper.write_text(
+        "---\ntitle: Test Paper\nauthor: Test Author\n---\n\n## Body\n\nPaper body.\n",
+        encoding="utf-8",
+    )
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    run_pandoc(
+        paper,
+        "-o", output,
+        "--toc",
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+    )
+
+    with zipfile.ZipFile(output) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8")
+    breaks = [
+        match.start()
+        for match in re.finditer(r'<w:br\s+w:type="page"\s*/>', xml)
+    ]
+    abstract_pos = xml.index("Abstract")
+    body_pos = xml.index("Paper body")
+
+    assert len(breaks) >= 2
+    assert breaks[0] < abstract_pos < breaks[1] < body_pos
+
+
+def test_latex_template_places_abstract_before_contents(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    paper.write_text(
+        "---\ntitle: Test Paper\nauthor: Test Author\n---\n\n## Body\n\nPaper body.\n",
+        encoding="utf-8",
+    )
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    result = run_pandoc(
+        paper,
+        "-s",
+        "-t", "latex",
+        "--template", LATEX_TEMPLATE,
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+        "-V", "created_date=01 Jan 2026",
+        "-V", "last_edited=01 Jan 2026",
+    )
+
+    abstract_pos = result.stdout.index("Abstract body.")
+    contents_pos = result.stdout.index("\\tableofcontents")
+    body_pos = result.stdout.index("Paper body.")
+
+    assert abstract_pos < contents_pos < body_pos
+    assert "\\clearpage" in result.stdout[abstract_pos:contents_pos]

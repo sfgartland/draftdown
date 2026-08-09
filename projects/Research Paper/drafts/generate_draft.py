@@ -485,11 +485,13 @@ def main():
 
         pandoc_cmd = (
             f'pandoc "{md_input}" -o "{output_md}" '
+            f'-s --template="{MARKDOWN_TEMPLATE}" '
+            f'{abstract_pandoc_args}'
             f'--lua-filter="templates/div-to-env.lua" '
             f'--citeproc --bibliography="repaper-bibliography.bib" '
             f'--csl="{csl_file}" '
             f'--wrap=none '
-        f'-t markdown'
+            f'-t markdown'
         )
 
         run_command(pandoc_cmd)
@@ -530,6 +532,7 @@ def main():
 
         pandoc_cmd = (
             f'pandoc "{docx_input}" -o "{output_docx}" '
+            f'{abstract_pandoc_args}'
             f'--lua-filter="templates/div-to-env.lua" '
             f'--citeproc --bibliography="repaper-bibliography.bib" '
             f'--csl="{csl_file}" '
@@ -576,6 +579,7 @@ def main():
         pandoc_cmd = (
             f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
             f'--biblatex '
+            f'{abstract_pandoc_args}'
             f'--lua-filter="templates/div-to-env.lua" '
             f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
         )

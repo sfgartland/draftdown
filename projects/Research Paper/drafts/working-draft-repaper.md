@@ -36,7 +36,7 @@ The paper's five sections develop the empirical and transcendental registers of 
 
 [^books]: Google alone reports more than 40 million books digitized [@google2019books], against Google's 2010 estimate that approximately 130 million unique titles had been published [@wuSearchingOnlineBook2013, p. 81].
 
-[^positioning]: My analysis is therefore distinguished from approaches that locate technicity on the side of human subjectivity rather than in the externalized material object with which, as §2 will argue, that subject is co-constituted. Post-phenomenology takes the artifact to mediate a subject's perception and action [@ihde1990technology; @verbeek2005what], presupposing the subject--object--technology triad rather than accounting for the genesis of that relation (its restriction to the appearance of mediation is taken up in §3.2).
+[^positioning]: My analysis is therefore distinguished from approaches that locate technicity on the side of human subjectivity rather than in the externalized material object with which, as §2 will argue, that subject is co-constituted. Post-phenomenology takes the artifact to mediate a subject's perception and action [@ihde1990technology; @verbeek2005what], presupposing the subject--object--technology triad rather than accounting for the genesis of that relation. Its mediation theory operates, by Verbeek's own stipulation, at the level of short human--artifact chains [@verbeek2005what, pp. 130--131, 165--166]; the relation this paper describes exceeds that scale, and at the site where marks are recomposed there is no primary perceiving subject at all.
 
 ## §1 The internet as lived and its technical architecture: two descriptions and their limits
 
@@ -172,40 +172,11 @@ The scale is not the only thing unsettled; so is the subject of concretion. Conc
 
 ### §3.1 Concretion: the internet as quasi-object
 
-```draftnote
-TODO (2026-08-09): §3.1's opening two sentences now re-argue what §2.2's close settles. Do NOT act on this until §3's intro is decided -- the same seam is in play there.
-
-**What changed upstream.** §2.2's final ¶ was rebuilt today into: the
-bracket's own limit ("a bracket renders nothing analysable if what falls inside it holds together only in the drawing") -> tertiary retention and epiphylogenesis reaching theirs -> what therefore goes missing (a material consistency of its own, "neither a unity our analysis projects onto it nor one its protocols merely specify") -> "Coherence can be shown only from the object's own side" -> concretion named as the theory that supplies it.
-
-**The duplication.** §3.1 sentence 1 restates §2.2's bracket-limit.
-Sentence 2's protasis restates the projected-unity foil; its apodosis
-("concretion is the account of how a technical object does") restates
-§2.2's closing sentence. Roughly 45 words, and the §3 front matter is the paper's most over-signposted stretch (§3 intro at 21.5 §-refs/1000 against a ≲8 ceiling), so this is the cheapest place to buy some back.
-
-**Caution.** Sentence 3 ("For Simondon a technical object is not a finished thing...") is NOT duplicative -- it introduces Simondon and must stay. And check before cutting that the projected-unity foil is not orphaned: §2.2 now states it, so §3.1 need not, but the paragraph's later "Were the internet's unity merely projected" phrasing is what §2.2's "our analysis projects onto it" was written to be picked up by.
-```
-
 In Simondon the question of scale is a question of individuation, and a technical object individuates itself through the functional integration of its parts. Technical objects develop from the abstract to the concrete: an abstract design assigns a separate part to each function, whereas in a concrete one the functions converge, each component serving several at once and determining the others -- a developed motor lets a single cast component at once enclose the cylinder and shed its heat -- until each part is "so well connected to the others via reciprocal exchanges of energy that it cannot be anything other than what it is" [@simondon, p. 26]. This convergence is what Simondon names _concretization_ -- in Stiegler's gloss, a becoming proper to "organized inorganic matter" [@tt1, p. 68] -- and within the object it is already a mutual conditioning: the parts reciprocally determine one another's operation. The "organization" §0 set against bare matter is no form imposed on a substrate but the matter's own genesis -- what the object's functioning does, not what is done to it.
 
 That dynamic does not stop at the object's edge. With the industrial individual the same mutual conditioning reaches past the object's body and into its surroundings, producing an _associated milieu_. Simondon's paradigm is the Guimbal turbine, sunk into the very pipeline whose water it converts: the same water both drives it and carries off the heat of the oil that lubricates and cools its generator, so the flow is not an environment the turbine merely sits in but a working part of its operation -- the turbine engenders the milieu that in turn conditions it. When the mutual conditioning closes a loop through a milieu the object itself engenders, Simondon calls it _recurrent causality_, and "this phenomenon of self-conditioning defines the principle" of the technical individual [@simondon, p. 59]. What the industrial machine changes compared to pre-industrial technical objects is thus not whether the object concretizes but how far the concretizing reaches -- past the object's body, into a milieu of its own making.
 
 Not every technical object reaches that far, and the criterion that separates an individual from a mere ensemble turns on exactly this reach: "we shall speak of a technical individual whenever the associated milieu exists as a condition of functioning _sine qua non_, whereas it is an ensemble in the contrary case" [@simondon, p. 63]. The criterion sorts three levels: technical _elements_, components with no milieu of their own, are integrated into _individuals_, and individuals are in turn coordinated into _ensembles_ [@tt1, p. 68]. The ensemble is where the mutual conditioning stops short: engendering no milieu of its own, it draws on "only the results of [its objects'] functioning, without allowing any interaction with their conditioning" [@simondon, pp. 66--67] -- a coordination through results, not through conditioning, in which each individual closes its own loop with its own milieu, no milieu of a higher order binds them, and the parts remain external to one another. It is to an arrangement of just this kind that Stiegler puts two questions: "could not the contemporary technical system itself be apprehended as an object, tending toward concretization?" and, if it could, "what is the third milieu engendered by contemporary technics?" [@tt1, pp. 82--83].
-
-```draftnote
-TODO (2026-08-08, author-ruled): bring ENDPOINT and DISTRIBUTION back together here, explicitly.
-
-**Why it is owed.** §1.2's end-to-end paragraph was sharpened on 2026-08-08 to say that the network acts on what it carries *at the endpoints, and only there* -- the transport touching none of it. That leaves the reader with a live question §1.2 cannot answer: if every operation on content happens at scattered endpoints, what makes their operations the operations of ONE system rather than of many machines that happen to be wired together? Concretion is the answer, but the two vocabularies never touch: "endpoint" occurs nowhere in §3 as it stands.
-
-**Where.** This ¶ is the seam. Its "a network of networks, coordinating machines that each function on their own" IS §1.2's endpoint-picture restated in Simondon's vocabulary -- the identification is currently left for the reader to make.
-
-**Minimal form** (one clause, ~10 words), appended to the opening sentence: -- the endpoints to which §1.2 consigned every operation on content.
-Then the ¶'s existing movement does the rest: the endpoints start as an ensemble's externally-coordinated parts and end bound in one associated milieu (the TCP/IP stack), i.e. the reunion is ENACTED by the argument already here rather than asserted.
-
-**What it pays for downstream.** §3.2 B4's decentralization leg ("the composing is cooperative, performed by the distribution itself, seated at no point within it") becomes the completed reunion rather than a fresh claim -- it is precisely the endpoints' composing, now read as the distribution's own. Check at that site whether a two-word back-reference is wanted once this lands.
-
-**Caution.** Keep it to the identification. Do NOT import §1.2's design-vocabulary (end-to-end, host-to-host) into §3 -- §3's register is the system in operation, and the §1.2 material is architecture-at-rest.
-```
 
 The internet is built as exactly such an ensemble -- a network of networks, coordinating machines that each function on their own: the endpoints to which §1.2 consigned every operation on content. What it does not remain is a _mere_ ensemble. Telecommunication annuls the distance and delay on which the ensemble's externality depended: the slack that let its parts exchange results without ever touching one another's conditioning. When components exchange at the speed of light, that slack closes, the parts begin to condition one another, and coordination tightens toward the recurrent causality that defines an individual -- concretization must then, in Stiegler's words, "no longer be thought on the scale of the object, but also not on the scale of the system" [@tt1, p. 80]. What binds them is a single associated milieu of the higher order the ensemble had lacked: the TCP/IP stack, one sine-qua-non condition through which every node functions and through which the network conditions itself -- routing tables adjust to traffic, caches form where requests concentrate, each node conditioning and conditioned by the rest.[^stiegler-IP-milieu]
 
@@ -227,38 +198,9 @@ This is concretion by a route Simondon did not describe: the loop no longer clos
 
 Organized inorganic matter ordinarily lies still and alters nothing of itself. Let's take writing as an example. Between the moment of sedimentation into the mark and consciousness's return to it -- lett us call that span the _interval_ -- the mark lies inert. This interval is dead. It is this dead interval which allows the written mark to function as a tertiary retention. The internet breaks with this. The electromagnetic potential on a hard drive in a data centre, functioning as a mark, is still largely inert -- inert means only that it does nothing _of itself_. Its interval, however, is no longer dead: while no one reads it, the system that holds the mark can relocate, recompose, even rewrite it -- and, in virtue of being connected to the internet, what does the working-over is not a machine in the singular but a distributed network with no centre. This organization -- distributed across the network's nodes, recursive in that prior circulation comes to modify the operations governing later availability and composition -- is what I call _distributed recursivity_. Its operations run throughout the interval, whether or not they reach a given mark. The opening question of this paper thus returns in its empirical form: how does the system organize the operations through which its inscriptions can become operands in later composition? To answer it, we must first ask who -- or what -- performs those operations.
 
-What makes the cybernetic interval live is precisely the repetition and recomposing that happens in the absence of a who. Protocols and algorithms repeat and recompose marks without "reading" them in the traditional sense. Such formal reworking of inscriptions was always a structural possibility of iterability. As Derrida notes of mathematical notation, its symbols can be manipulated "without animating them, in an active and actual manner, with the attention and intention of signification" [@derridalimited, p. 10]. Iteration never required a reader. Thus, the machinic iteration of the distributed network neither breaks with iterability nor creates a new form of it; it merely changes the topology of its exercise. The who has not been deleted but restructured to the circuit's edges -- the data entering the recursion is data _of_ lived experience, runs, posts, requests, while the recomposition's outputs exist _for_ uptake, a feed, a ranking, a readiness score.[^verbeek-mediation] And there are iterators: routers, schedulers, services each work what passes through them. But because the network is distributed, no locus holds the total process or stands over it. If neither a who nor any iterator of the whole, what performs those operations?
+What makes the cybernetic interval live is precisely the repetition and recomposing that happens in the absence of a who. Protocols and algorithms repeat and recompose marks without "reading" them in the traditional sense. Such formal reworking of inscriptions was always a structural possibility of iterability. As Derrida notes of mathematical notation, its symbols can be manipulated "without animating them, in an active and actual manner, with the attention and intention of signification" [@derridalimited, p. 10]. Iteration never required a reader. Thus, the machinic iteration of the distributed network neither breaks with iterability nor creates a new form of it; it merely changes the topology of its exercise. The who has not been deleted but restructured to the circuit's edges -- the data entering the recursion is data _of_ lived experience, runs, posts, requests, while the recomposition's outputs exist _for_ uptake, a feed, a ranking, a readiness score. And there are iterators: routers, schedulers, services each work what passes through them. But because the network is distributed, no locus holds the total process or stands over it. If neither a who nor any iterator of the whole, what performs those operations?
 
 What performs them can only be the network's own dynamic -- the recurrent causality §3.1 found in the configuration, met now in operation. This is concretion at the register of signs: the operations of recomposition integrating until each conditions the rest. The recurrence runs across the network's strata -- hardware, protocol, schema, content: standards crystallize out of implementations and then constrain them. And what operates on content is itself sedimented content: a ranking model is aggregate behaviour retrained into an operator; a routing table is past traffic become infrastructure -- what composes the returns is made of past returns. Memory here is organized by the technical system's own individuation, it is what Stiegler calls a _mnemotechnology_ [@stiegler2014symbolic1, pp. 8, 70]. Every prior mnemotechnics divided a fixed apparatus from the content inscribed in it: the press did not become what it printed. On the internet that dividing line is itself an effect of the process of concretion; the apparatus sediments content which in turn get recursively worked into the apparatus itself.
-
-```draftnote
-TODO (2026-08-09): the decentralization leg below is where the ENDPOINT debt is
-actually discharged -- not §3.1, and more than the "two-word back-reference" the
-§3.1 note anticipated.
-
-**Why it falls here.** §3.1 now identifies its ensemble's parts as §1.2's
-endpoints, and answers what binds them: the TCP/IP stack as sine qua non
-associated milieu. But that milieu is transport-level, and §1.2 is emphatic that
-the transport touches none of the content -- operations run "at the endpoints,
-and only there". So §3.1 binds the NODES; it does not bind their CONTENT
-OPERATIONS into one process, and the identification clause makes that gap more
-visible rather than less.
-
-**The resource is here, not there.** "The recurrence runs across the network's
-strata -- hardware, protocol, schema, content" is the bridge from transport to
-content that §3.1 lacks; and the leg already says the right thing -- "the
-composing is cooperative, performed by the distribution itself, seated at no
-point within it". It just does not say that this is the endpoints' composing,
-now read as the distribution's own.
-
-**Also closes the Hui flank.** A reader who accepts §3.1's refusal of Hui (the
-associated milieu is causal, not logical-relational) can still ask what the sine
-qua non milieu of the CONTENT operations is. Answered here, it stops resting on
-a transport-level milieu.
-
-**Caution.** "Endpoint" travels; "end-to-end" and "host-to-host" do not -- those
-are architecture-at-rest vocabulary and §3.2's register is the system running.
-```
 
 This dynamic works through the same three features that fixed the internet's architecture at rest: addressable, decentralized, content-agnostic. At rest they were an architecture; read through the recurrence just described, they organize how the interval's operations run -- each answering one part of the question. _Addressability_ answers what the operations can reach: an address refers to a network interface, not to a content -- a path of renewed availability, not a criterion of the identity of what returns; what it supplies is the mark as operand, fetchable into composition. _Decentralization_ answers where they run: across distinct loci, gathered under no single locus of composition -- the composing is cooperative, performed by the distribution itself, seated at no point within it. That is what makes the operations §1.2 assigned to scattered endpoints in the network the operations of one system. _Content-agnosticism_ answers what they can be: routing decides the path a mark takes, ranking its order of arrival, recomposition what it arrives beside -- the recursion runs on the conditions under which marks appear, not on their sense. Together the three organize a standing capacity. This is what is proper to the _internet_: any computer can recompose marks without a who; what distribution adds is not the capacity but the manner of its exercise, run under no iterator of the whole.
 
@@ -267,8 +209,6 @@ The stability of this process is not that of enduring concretized objects but a 
 This organization institutes 
 
 What this organization institutes -- the conditions under which whatever appears can enter composition, and the mode in which it is given -- is §4's.
-
-[^verbeek-mediation]: Post-phenomenology's mediation theory operates, by Verbeek's own stipulation, at the level of short human--artifact chains [@verbeek2005what, pp. 130--131, 165--166]. The transductive relation restructured by the network exceeds that framework: there is no primary perceiving subject at the site of mediation, only a distributed interval in which marks can be recomposed between inscription and reactivation. Distributed recursivity begins where post-phenomenology reaches its limit.
 
 [^storage-stability]: The Internet Archive or a DOI-registered publication may seem the stable point this account denies. But storage stability fixes only what is stored, not the field it is stored within: the archived file is an inscription whose composability goes unexercised.
 

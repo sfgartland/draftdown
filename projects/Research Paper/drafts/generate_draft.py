@@ -389,6 +389,10 @@ def main():
         help='Omit abstract.md from PDF, DOCX, and Markdown output'
     )
     parser.add_argument(
+        '--no-wordcount', action='store_true',
+        help='Omit the paper and abstract word-count statements'
+    )
+    parser.add_argument(
         '--no-lint', action='store_true',
         help='Skip the pre-build syntax check (lint_draft.py)'
     )

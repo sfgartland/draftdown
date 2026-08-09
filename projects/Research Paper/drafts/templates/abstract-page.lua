@@ -21,15 +21,20 @@ function Meta(meta)
   handle:close()
 
   local blocks = pandoc.read(source, 'markdown').blocks
-  table.insert(
-    blocks,
-    1,
-    pandoc.Header(
+  local heading
+  if FORMAT == 'docx' then
+    heading = pandoc.Div(
+      {pandoc.Para({pandoc.Str('Abstract')})},
+      pandoc.Attr('', {}, {['custom-style'] = 'Abstract Title'})
+    )
+  else
+    heading = pandoc.Header(
       1,
       pandoc.Inlines({pandoc.Str('Abstract')}),
       pandoc.Attr('', {'unnumbered', 'unlisted'}, {})
     )
-  )
+  end
+  table.insert(blocks, 1, heading)
 
   local abstract_word_count = meta['abstract-word-count']
   if abstract_word_count ~= nil then

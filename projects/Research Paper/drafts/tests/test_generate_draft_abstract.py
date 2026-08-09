@@ -179,6 +179,36 @@ def test_docx_abstract_is_wrapped_in_page_breaks(tmp_path):
     assert breaks[0] < abstract_pos < breaks[1] < body_pos
 
 
+def test_docx_abstract_heading_uses_non_toc_style(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    output = tmp_path / "paper.docx"
+    paper.write_text("## Body\n\nPaper body.\n", encoding="utf-8")
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    run_pandoc(
+        paper,
+        "-o", output,
+        "--toc",
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+    )
+
+    with zipfile.ZipFile(output) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8")
+    heading = re.search(
+        r'<w:p\b.*?<w:t[^>]*>Abstract</w:t>.*?</w:p>', xml, re.DOTALL
+    )
+
+    assert heading is not None
+    assert re.search(
+        r'<w:pStyle\s+w:val="AbstractTitle"\s*/>', heading.group(0)
+    )
+    assert not re.search(
+        r'<w:pStyle\s+w:val="Heading1"\s*/>', heading.group(0)
+    )
+
+
 def test_latex_template_places_abstract_before_contents(tmp_path):
     paper = tmp_path / "paper.md"
     abstract = tmp_path / "abstract.md"

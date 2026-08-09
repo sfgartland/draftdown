@@ -38,6 +38,9 @@ function Meta(meta)
 
   local abstract_word_count = meta['abstract-word-count']
   if abstract_word_count ~= nil then
+    if FORMAT == 'latex' then
+      table.insert(blocks, pandoc.RawBlock('latex', '\\vfill'))
+    end
     table.insert(
       blocks,
       pandoc.Para({

@@ -261,3 +261,43 @@ def test_latex_abstract_is_unlisted_and_uses_compact_spacing(tmp_path):
     assert "\\begin{spacing}{1.15}" in front_matter
     assert "\\end{spacing}" in front_matter
     assert "\\addcontentsline{toc}{section}{Abstract}" not in front_matter
+
+
+def test_latex_abstract_word_count_is_pushed_to_page_bottom(tmp_path):
+    paper = tmp_path / "paper.md"
+    abstract = tmp_path / "abstract.md"
+    paper.write_text(
+        "---\ntitle: Test Paper\nauthor: Test Author\n---\n\n"
+        "## Body\n\nPaper body.\n",
+        encoding="utf-8",
+    )
+    abstract.write_text("Abstract body.\n", encoding="utf-8")
+
+    common_args = (
+        paper,
+        "-s", "-t", "latex",
+        "--template", LATEX_TEMPLATE,
+        "--metadata", f"abstract-file={abstract}",
+        "--lua-filter", FILTER,
+        "-V", "created_date=01 Jan 2026",
+        "-V", "last_edited=01 Jan 2026",
+    )
+    with_count = run_pandoc(
+        *common_args,
+        "--metadata", "abstract-word-count=2",
+    ).stdout
+    without_count = run_pandoc(*common_args).stdout
+
+    def real_abstract_section(latex):
+        heading_pos = latex.rindex("\\section*{Abstract}")
+        contents_pos = latex.index("\\tableofcontents", heading_pos)
+        return latex[heading_pos:contents_pos]
+
+    counted_section = real_abstract_section(with_count)
+    prose_pos = counted_section.index("Abstract body.")
+    fill_pos = counted_section.index("\\vfill")
+    count_pos = counted_section.index("\\textbf{Word count:} 2 words.")
+    clearpage_pos = counted_section.index("\\clearpage", count_pos)
+
+    assert prose_pos < fill_pos < count_pos < clearpage_pos
+    assert "\\vfill" not in real_abstract_section(without_count)

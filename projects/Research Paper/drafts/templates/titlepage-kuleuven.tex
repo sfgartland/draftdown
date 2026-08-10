@@ -1,0 +1,184 @@
+% =====================================================================
+% titlepage-kuleuven.tex
+% LaTeX recreation of templatetitlepageresearchpaper.docx (KU Leuven,
+% Institute of Philosophy — research paper title page).
+%
+% USAGE
+%   In the PREAMBLE:   \input{templates/titlepage-kuleuven.tex}
+%                      \renewcommand{\kutitle}{...}   % etc., see below
+%   In the DOCUMENT:   \kuleuventitlepage
+%
+% The page is drawn with a page-anchored TikZ overlay, exactly as the
+% docx anchors its header/footer artwork to the page (not the margins),
+% so the result does not depend on the host document's \geometry.
+% Requires two LaTeX passes (remember picture); latexmk handles this.
+%
+% All coordinates below are measured from the top-left corner of the A4
+% page and were taken from the docx XML (EMU/twips converted to cm).
+% =====================================================================
+
+\makeatletter
+\@ifpackageloaded{graphicx}{}{\usepackage{graphicx}}
+\@ifpackageloaded{tikz}{}{\usepackage{tikz}}
+% The docx sets Univers (KU Leuven house font) with Arial as the document
+% default. Univers is commercial and rarely installed; Helvetica is the
+% closest free grotesque and is metrically near Arial, which is what keeps the
+% letterhead and the small print here breaking where the docx breaks them. To
+% use real Univers, compile with xelatex/lualatex and replace the line below
+% with:
+%   \usepackage{fontspec}
+%   \newfontfamily\kufont{Univers}
+% and set \renewcommand{\kutitlefont}{\kufont}.
+\@ifpackageloaded{helvet}{}{\usepackage{helvet}}
+\edef\ku@sansfam{\sfdefault}
+% Roboto is loaded for the title block alone: it is the closest free
+% neo-grotesque that ships a real Medium (500) for pdflatex, which the subtitle
+% uses. Helvetica has nothing between regular and bold, and a synthetic
+% in-between weight (stroking the regular outlines) distorts the letterforms.
+% \sfdefault is put back afterwards, so \sffamily elsewhere in the document is
+% unaffected and only \kutitleblockfont reaches Roboto.
+\@ifpackageloaded{roboto}{}{\usepackage{roboto}}
+\edef\ku@titlefam{\robotofamily}
+\renewcommand*{\sfdefault}{\ku@sansfam}
+\makeatother
+
+% ---------------------------------------------------------------------
+% Content fields — override with \renewcommand in the preamble.
+% ---------------------------------------------------------------------
+\providecommand{\kutitle}{(Main Title)}
+\providecommand{\kusubtitle}{(Subtitle)}
+\providecommand{\kusupervisor}{(Prof.) dr.\ Name of Supervisor}
+\providecommand{\kuauthor}{Name Surname}
+\providecommand{\kudegree}{Research Master of Philosophy}
+\providecommand{\kuplaceyear}{Leuven, 2018}
+\providecommand{\kuinstitute}{Institute of philosophy}
+\providecommand{\kuaddressone}{Kardinaal Mercierplein 2}
+\providecommand{\kuaddresstwo}{BE-3000 Leuven}
+% Directory holding kuleuven-logo.png / -sedes.png / -assozegel.png,
+% relative to the directory latex is run from. Empty = same directory.
+\providecommand{\kuassetpath}{templates/}
+% Font switch used across the whole title page (docx: Univers).
+\providecommand{\kutitlefont}{\sffamily}
+% Family for the title and subtitle only — see the Roboto note above. Set it to
+% \relax to keep the title block in the same Helvetica as the rest of the page;
+% the subtitle then needs a series that exists there (see \kusubtitleseries).
+\makeatletter
+\providecommand{\kutitleblockfont}{\fontfamily{\ku@titlefam}\selectfont}
+\makeatother
+% Subtitle weight. The docx sets the subtitle in the same 14 pt bold as the
+% title; one step lighter makes it read as subordinate. `sb' is Roboto Medium
+% (500) — a weight the type designer drew, sitting between regular and bold.
+% Use `m' for regular, `b' to restore the docx's bold.
+\providecommand{\kusubtitleseries}{sb}
+
+% ---------------------------------------------------------------------
+% Internals
+% ---------------------------------------------------------------------
+\makeatletter
+% Horizontal offset applied to every element on the page. All coordinates below
+% are the docx's own, and the docx measures its title page inside a 3.45 cm left
+% / 1.50 cm right margin — a binding margin, which puts the whole lockup 0.975 cm
+% right of the sheet's centre. The body of this paper is set on symmetric
+% margins, so without this shift the cover sits a centimetre right of every page
+% that follows it. Shifting here moves the lockup as a unit and so leaves its
+% internal proportions untouched. Set to 0cm to restore the docx's placement.
+\providecommand{\kushift}{-0.975cm}
+% Position helper: \kupos{x}{y} = point x right of and y below the page's
+% top-left corner, offset by \kushift.
+\newcommand*{\kupos}[2]{([xshift=#1,xshift=\kushift,yshift=-#2]current page.north west)}
+% \kuifblank{\macro}{if blank}{if not blank}
+\newcommand{\kuifblank}[3]{%
+  \edef\ku@tmp{\detokenize\expandafter{#1}}%
+  \ifx\ku@tmp\@empty #2\else #3\fi}
+% The subtitle's weight. Kept as a command so a wrapped subtitle stays uniform
+% and the series never leaks past the node.
+\newcommand{\kusemibold}[1]{{\fontseries{\kusubtitleseries}\selectfont #1}}
+\makeatother
+
+\newcommand{\kuleuventitlepage}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begingroup
+  \kutitlefont
+  \frenchspacing % Word does not add extra space after sentence periods
+  % The title page carries its own leading (set per node below), so neutralise
+  % any \onehalfspacing/\setstretch in force in the host document.
+  \linespread{1}\selectfont
+  % Word does not hyphenate by default; a hyphenated title looks wrong here.
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tikzpicture}[remember picture,overlay,
+      every node/.style={inner sep=0pt,outer sep=0pt},
+      % Body text of the title page: 10 pt on 11.5 pt leading, as in the docx
+      % (Arial 10 pt, single line spacing). Set through the node's font= key
+      % so that it also reaches the rows of multi-line nodes.
+      kubody/.style={font=\fontsize{10}{11.5}\selectfont}]
+
+    % --- Letterhead artwork -------------------------------------------
+    % KU LEUVEN wordmark: 3.00 cm from left, 1.50 cm from top, 4.2 x 1.5 cm.
+    \node[anchor=north west] at \kupos{3.0cm}{1.5cm}
+      {\includegraphics[width=4.2cm,height=1.5cm]{\kuassetpath kuleuven-logo}};
+
+    % Sedes Sapientiae block: flush with the right text margin (19.5 cm
+    % from the left page edge), 1.50 cm from the top, 1.5 x 1.5 cm.
+    \node[anchor=north west] at \kupos{18.0cm}{1.5cm}
+      {\includegraphics[width=1.5cm,height=1.5cm]{\kuassetpath kuleuven-sedes}};
+
+    % Address block: 7 pt all-caps, right-aligned on 17.55 cm, vertically
+    % centred in the 1.50–3.00 cm letterhead band, 7.5 pt line spacing.
+    % \sffamily is explicit here: the address is part of the official letterhead
+    % lockup and stays sans even when \kutitlefont sets the rest in a serif.
+    \node[anchor=east,align=right,font=\sffamily\fontsize{7}{7.5}\selectfont]
+      at \kupos{17.55cm}{2.25cm}
+      {\MakeUppercase{\kuinstitute}\\
+       \MakeUppercase{\kuaddressone}\\
+       \MakeUppercase{\kuaddresstwo}};
+
+    % Associatie KU Leuven seal in the footer: right edge on 19.5 cm,
+    % 26.94 cm from the top, 0.89 x 1.26 cm.
+    \node[anchor=north west] at \kupos{18.61cm}{26.94cm}
+      {\includegraphics[width=0.89cm,height=1.26cm]{\kuassetpath kuleuven-assozegel}};
+
+    % --- Title block ---------------------------------------------------
+    % Centred on the text column (3.45–19.50 cm => centre 11.475 cm).
+    % The first line starts 13.21 cm below the top edge: the 4.5 cm top
+    % margin plus ten empty 10 pt paragraphs (12 pt space-before + 11.5 pt
+    % line each) plus the title's own 12 pt space-before.
+    % Title and subtitle are 14 pt with 12 pt between them. The docx sets both
+    % bold; the subtitle drops to \kusubtitleseries, and the block takes the
+    % family that carries that weight (see \kutitleblockfont).
+    \node[anchor=north,align=center,text width=16.05cm,
+          font=\kutitleblockfont\fontsize{14}{16.1}\selectfont\bfseries]
+      at \kupos{11.475cm}{13.21cm}
+      {\kutitle
+       \kuifblank{\kusubtitle}{}{\\[12pt] \kusemibold{\kusubtitle}}};
+
+    % --- Two-column block ----------------------------------------------
+    % Reproduces the borderless 2-column table of the docx. Column 1 text
+    % starts at 3.33 cm, column 2 at 14.28 cm (width 5.03 cm); the block
+    % starts 20.57 cm below the top edge (seven more empty paragraphs).
+    \node[kubody,anchor=north west,align=left,text width=10.58cm]
+      at \kupos{3.33cm}{20.57cm}
+      {Supervisor: \textbf{\kusupervisor}};
+
+    \node[kubody,anchor=north west,align=left,text width=5.03cm]
+      at \kupos{14.28cm}{20.57cm}
+      {% The docx splits this after "in partial", but at this column width
+       % that hard break strands a word; wrap naturally instead.
+       A research paper presented in partial
+       fulfillment of the requirements for the degree of \kudegree
+       \\[11.5pt]
+       by \textbf{\kuauthor}};
+
+    % Place and year: centred on the table's merged bottom row (3.33–19.32 cm
+    % => 11.32 cm), 25.24 cm below the top edge. That is 63.5 pt under the
+    % "by" line: 11.5 pt for that line, its 6 pt space-after, the empty
+    % paragraph that closes the cell (11.5 pt), and the three <w:br/> that
+    % open the merged row (34.5 pt).
+    \node[kubody,anchor=north,align=center] at \kupos{11.32cm}{25.24cm}
+      {\kuplaceyear};
+
+  \end{tikzpicture}%
+  \null
+  \endgroup
+  \clearpage
+}

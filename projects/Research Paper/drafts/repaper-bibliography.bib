@@ -1,12 +1,29 @@
+% Verified 2026-08-10 against the title and copyright pages of the PDF.
+% Title page: "Translated with Introduction, Commentary, Note on Recent Work,
+%   and Revised Bibliography by WILLIAM CHARLTON" -- so translator as well as editor.
+% Copyright page: "(c) Oxford University Press 1970, 1992", "Reprinted 2006",
+%   ISBN 0-19-872026-2. The key's "1983" corresponds to NO edition of this book;
+%   the first edition is 1970 and the revised (Note on Recent Work + Revised
+%   Bibliography) is 1992, which is the text in hand. Key retained because the
+%   draft cites it -- do not rename.
+% Preface: Charlton translates W. D. Ross's Greek text (Oxford, 1955).
+% The draft cites by Bekker number (Physics II.1, 192b), which is edition-
+%   independent, so the locator is unaffected by any of the above.
 @book{aristotle1983physics,
   title = {Physics {{Books I}} and {{II}}},
   author = {{Aristotle}},
   editor = {Charlton, William},
-  date = {1983},
+  translator = {Charlton, William},
+  origlanguage = {greek},
+  date = {1992},
+  origdate = {1970},
+  edition = {Revised},
   series = {Clarendon {{Aristotle Series}}},
   publisher = {Clarendon Press},
   location = {Oxford},
-  langid = {english}
+  isbn = {0-19-872026-2},
+  langid = {english},
+  file = {/home/severingartland/Downloads/Aristotle Physics_ Books I and II (Clarendon Aristotle -- Aristotle (author), William Charlton (translator and editor) -- Clarendon Aristotle series, -- isbn13 9780198720256 -- b5ed21fd48e640e8dff5b82c34dc6a2e -- Anna’s Archive.pdf}
 }
 
 @book{tt1,
@@ -61,7 +78,7 @@
   origlanguage = {french},
   date = {2016},
   origdate = {1967},
-  % edition = {Fortieth-Anniversary Edition},
+  edition = {Fortieth-Anniversary Edition},
   publisher = {Johns Hopkins University Press},
   location = {Baltimore},
   isbn = {978-1-4214-1995-4},
@@ -70,30 +87,53 @@
   keywords = {Language and languages,Philosophy,Writing}
 }
 
+% Verified 2026-08-10 against the PDF (title, copyright and contents pages) of the
+% Northwestern edition now registered in Zotero under this same key:
+%   ISBN 0-8101-0788-0 (pbk.) -> 978-0-8101-0788-5; Evanston, IL; 1988
+%   "Signature Event Context" occupies pp. 1-23 (p. 25 opens the Searle summary)
+%   Weber/Mehlman translation chosen by the press over Bass's Margins version
+%   editor (Gerald Graff, signatory of the Editor's Foreword) is absent from the
+%   Zotero record and is supplied here from the PDF; all other fields track Zotero
 @incollection{derridalimited,
   title = {Signature {{Event Context}}},
-  booktitle = {Limited Inc},
+  booktitle = {Limited {{Inc}}},
   author = {Derrida, Jacques},
+  editor = {Graff, Gerald},
   translator = {Weber, Samuel and Mehlman, Jeffrey},
   origlanguage = {french},
   date = {1988},
   origdate = {1972},
   pages = {1--23},
   publisher = {Northwestern University Press},
-  location = {Evanston, IL}
+  location = {Evanston, IL},
+  isbn = {978-0-8101-0788-5},
+  langid = {english},
+  file = {/home/severingartland/zotfile/Uniemner/KU Leuven/Research Paper/Derrida_1988_Limited Inc.pdf}
 }
 
+% Verified 2026-08-10 against the copyright page (rendered; the front matter has
+% no text layer). Reads: "Du mode d'existence des objets techniques by Gilbert
+% Simondon, (c) Aubier (department of Flammarion) Paris, 1958 and 2012";
+% "Translated by Cecile Malaspina and John Rogove"; "First Edition (c) 2017,
+% Univocal Publishing", Minneapolis; "Distributed by the University of Minnesota
+% Press"; ISBN 9781937561031; LCCN 2016954926.
+% The ISBN previously recorded here (978-1-937561-09-4) is not this book. The
+% 9781517904876 in the local filename is the Minnesota distribution ISBN, not
+% the one printed in the volume -- prefer the printed one.
 @book{simondon,
   title = {On the Mode of Existence of Technical Objects},
+  origtitle = {Du mode d'existence des objets techniques},
   author = {Simondon, Gilbert},
   translator = {Malaspina, Cécile and Rogove, John},
   origlanguage = {french},
   date = {2017},
   origdate = {1958},
+  edition = {First},
   publisher = {Univocal Publishing},
   location = {Minneapolis},
-  isbn = {978-1-937561-09-4},
-  langid = {english}
+  isbn = {978-1-937561-03-1},
+  langid = {english},
+  file = {literature/Simondon_2017_On the Mode of Existence of Technical Objects.pdf}
 }
 
 @article{beardsworthThinkingTechnicity1998,
@@ -150,9 +190,9 @@
   title = {Nanjing {{Lectures}} (2016-2019)},
   shorttitle = {Nanjing {{Lectures}}},
   author = {Stiegler, Bernard},
-  translatior = {Daniel Ross},
+  translator = {Ross, Daniel},
   date = {2020},
-  publisher = {Open Humanites Press},
+  publisher = {Open Humanities Press},
   isbn = {978-1-78542-080-1},
   langid = {english},
   file = {/home/severingartland/zotfile/Uniemner/KU Leuven/Research Paper/Stiegler_2020_Nanjing Lectures (2016-2019).pdf}
@@ -191,11 +231,22 @@
   pagetotal = {528}
 }
 
+% Verified 2026-08-10 against the official proceedings (ietf.org/proceedings/24.pdf,
+% "Proceedings of the Twenty-Fourth IETF", Cambridge MA, July 13-17 1992):
+%   the talk is section 4.7, printed pp. 539-544 of the proceedings
+%   the credo ("We reject: kings, presidents and voting. We believe in: rough
+%   consensus and running code.") is on the "A look at us" slide, printed p. 543
+%   the proceedings place it in Chapter 4, "Technical Presentations" (Thursday
+%   16 July, 4-6pm), with the "Open Plenary and IESG" listed separately at 7-9pm,
+%   so the earlier "Plenary presentation" descriptor was wrong and is corrected
 @misc{clark1992crystal,
   title = {A Cloudy Crystal Ball: Visions of the Future},
   author = {Clark, David D.},
   date = {1992},
-  howpublished = {Plenary presentation at the 24th meeting of the Internet Engineering Task Force, Cambridge, MA, 13--17 July 1992},
+  howpublished = {Technical presentation at the 24th meeting of the Internet Engineering Task Force, Cambridge, MA, 13--17 July 1992},
+  pages = {539--544},
+  url = {https://www.ietf.org/proceedings/24.pdf},
+  urldate = {2026-08-10}
 }
 
 @article{russell2006rough,
@@ -211,7 +262,7 @@
 
 @article{saltzer1984endtoend,
   title = {End-to-End Arguments in System Design},
-  author = {Saltzer, J. H. and Reed, D. P. and Clark, D. D.},
+  author = {Saltzer, J. H. and Reed, D. P. and Clark, D.},
   date = {1984},
   journaltitle = {ACM Transactions on Computer Systems},
   volume = {2},
@@ -305,18 +356,18 @@
   isbn = {978-0-7923-1536-0},
 }
 
-% ============================================================
-% PLACEHOLDER ENTRY (2026-07-28, Claude) -- metadata unverified.
-% Replace with a proper Zotero export; if the key changes, update
-% [^books] in working-draft-repaper.md to match.
-% ============================================================
-
+% Verified 2026-08-10 against the live page. Byline "Ari Marini, Contributing
+% writer"; published 27 January 2023. The key's "2019" is historical only and is
+% kept because [^books] in working-draft-repaper.md cites it -- do not rename.
+% The page is a Google Books Library Project article, not the project's landing
+% page, and its figure is the hedged "more than 40 million books in more than 500
+% languages" -- which is the wording the draft quotes. Claim nothing stronger.
 @online{google2019books,
   title = {How the {{Google Books}} team moved 90,000 books across a continent},
-  author = {{Marini, Ari}},
+  author = {Marini, Ari},
   date = {2023-01-27},
-  url = {https://blog.google/products/search/google-books-library-project/},
-  urldate = {2026-07-28},
+  url = {https://blog.google/products-and-platforms/products/search/google-books-library-project/},
+  urldate = {2026-08-10}
 }
 
 @inproceedings{wuSearchingOnlineBook2013,

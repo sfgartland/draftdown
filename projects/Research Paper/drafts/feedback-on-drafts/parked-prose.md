@@ -723,3 +723,11 @@ Bridge 126 → 90 words; countable total 12,382 → 12,346 (back to the hard-lim
 **Why cut.** Author-ruled, cut outright with no body marker. Anchored to §4's "Crucially, the cybernetic pre-emption does not saturate the iterability of the marks themselves" — that claim survives on the body's kept/had distinction. Nothing else references the footnote; @stiegler2017automatic stays in the bibliography via [^stiegler-IP-milieu].
 
 **Consequence on record.** The paper's divergence from late Stiegler's algorithmic-governmentality diagnosis (Automatic Society: anticipation short-circuits protention) is now nowhere acknowledged — the §4 "exceeds" claim runs directly against his conclusion without flagging it. If an examiner presses the late-Stiegler objection, this footnote (or a ~20-word pace-marker on the "Crucially" sentence) is the restoration.
+
+## [^packet-roles] footnote cut whole (2026-08-10, author-ruled, −55)
+
+> The packet imports no hylomorphism. Header and payload are not form imposed on matter but _roles_ the same bytes play for different operations -- code-like for the router that reads the header, content-like for the endpoint that stores the payload. Level-membership is assigned per operation, not per kind of stuff; the packet's determinacy is positional -- an address and a structure -- as §3.1 develops.
+
+**Why cut.** Anchored to §1.2's "What travels, finally, are data packets." Defended against a hylomorphic reading of header/payload -- terms the body never uses (they occurred only here). Its positional-determinacy anticipation is fully developed in §3.1 ("Its identity is positional: an address, a structure, a place in the operations"), which never back-references the packet-level version. No citations lost.
+
+**Restoration case.** If a later revision introduces header/payload vocabulary into §1.2's body, this footnote is the ready-made guard.

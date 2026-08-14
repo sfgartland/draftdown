@@ -49,3 +49,26 @@ The respect-quote, reduced in the draft to the bare term:
 Redundant with §2 P6 and §3 P13:
 
 > the maximum is the receiver's threshold of tolerance [@satphen, p. 37]
+
+## From §1 (site-selection restoration, 2026-08-14)
+
+The parked block's second half (the quality site-selection and the p. 40
+inheritance quote) was restored into §1 ¶2; this first half remains
+unused -- a claim/description point now covered by §3's two-confusions
+run.
+
+> The claim is aimed at the conditions of experience; the description
+> shows a gaze failing. Marion moves from a Kantian claim about the
+> degree of sensation to a phenomenological claim about what a finite
+> gaze can bear, and the authority of the first is made to carry the
+> second without argument.
+
+## From §4 (¶2 restructure, 2026-08-13)
+
+The criterion-of-metaphysics sentence, unused after the metaphysics
+paragraph was rebuilt around the misaimed-liberation argument; the
+"prior instance" notion survives via §0 ¶1.
+
+> metaphysics reigns wherever appearing owes its right to a prior
+> instance -- a sufficient reason, a power of knowing
+> [@satphen, pp. 20-21].

@@ -63,6 +63,17 @@ run.
 > gaze can bear, and the authority of the first is made to carry the
 > second without argument.
 
+## From §2 (user pass, 2026-08-14)
+
+The parked novelty line, deleted from the draft body during the user's
+§2 pass; kept here per the relocation rule. If ever restored, "the
+constitutive class" should read "the mathematical class" (per the
+2026-08-12 open-items note).
+
+> Marion, nowhere registering that his target belongs to the
+> constitutive class, reads the doctrine as an oversight
+> [cf. @mackinlay, p. 131].
+
 ## From §4 (¶2 restructure, 2026-08-13)
 
 The criterion-of-metaphysics sentence, unused after the metaphysics

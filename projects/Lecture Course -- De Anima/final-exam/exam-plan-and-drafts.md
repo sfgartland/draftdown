@@ -17,9 +17,6 @@ All quotations below are from the Shields translation and were checked against t
 
 ## Question 1 — The role of likeness between soul functions and their objects (max 1000 words)
 
-### What the question is really asking
-
-Not "does Aristotle believe like is known by like?" but: what _work_ does likeness do in his positive analysis of each capacity, given that he _rejects_ the inherited like-by-like principle in Book I. The strongest answer shows (a) the dialectical arc — inherited principle → critique → rehabilitation via potentiality/actuality, and (b) that likeness functions _differently_ at each level: nutrition, perception, intellect. Opsomer flagged II.5 (with II.1) as "_the_ decisive chapter" — the answer should visibly run through II.5.
 
 ### Passage map
 
@@ -48,9 +45,16 @@ Not "does Aristotle believe like is known by like?" but: what _work_ does likene
 - **Shields 2016** _ad_ 418a3–6 and 424a17–24: officially neutral, but leans intentionalist via the _logos_-not-magnitude argument; note his observation that nutrition and perception assimilate in **opposite directions** (food is made like the body; the faculty is made like the object).
 - Historical anchors if the discussion opens up: _GC_ I.7 323b–324a (assimilation doctrine); Alexander of Aphrodisias's "material intellect" for the pot1-status of nous; the medieval fortune of "form without matter" (Aquinas's _esse intentionale_).
 
+### What the question is really asking
+
+Not "does Aristotle believe like is known by like?" but: what _work_ does likeness do in his positive analysis of each capacity, given that he _rejects_ the inherited like-by-like principle in Book I. The strongest answer shows (a) the dialectical arc — inherited principle → critique → rehabilitation via potentiality/actuality, and (b) that likeness functions _differently_ at each level: nutrition, perception, intellect. Opsomer flagged II.5 (with II.1) as "_the_ decisive chapter" — the answer should visibly run through II.5.
+
 ### Argument skeleton (the thesis)
 
 Aristotle rejects likeness as a _precondition_ of cognition (the Presocratic view) and reinstates it as the _product_ of cognition: the faculty must be **unlike** its object beforehand (only potentially like it), and is **made like** it in the activity. The likeness becomes progressively less material and more complete as one ascends: nutrition ends in material likeness (with reversed direction — the object is assimilated to the body); perception in formal likeness without matter, constrained by the organ's _logos_/mean; intellect in outright formal identity, unconstrained because unmixed and organ-less.
+
+### Question 1. 
+Discuss the role of likeness between the different soul functions and their respective objects. (max. 1000 words) 
 
 ---
 
@@ -96,12 +100,9 @@ Scholarly note if pressed orally: some (Rodier 1900; Ward 1996) read II.3 as den
 
 ### DRAFT ANSWER — Question 2 (~400 words)
 
-> Same caveat: draft for your revision.
+Aristotle is here concerned with the unity of the soul; whether there is such a unity at all and, if so, which kind. The quote (402b5–8) presents two explicit options: either there is no commonality between the souls, and they are merely homonyms; or they are unified as species under a genus, and as such synonymous. The appended clause then ranks whatever is common: either nothing, or something real yet posterior to the kinds, a ranking the quote's final line extends to every common term. Aristotle is quietly excluding a third possibility: that the universal soul is prior to the particular souls. Thus he simultaneously forecloses a Platonic model of the soul and sets up his own methodological constraint: start with the particular souls and see if they can be accounted for in a unity posterior to them.
 
-
-Aristotle is here concerned with the unity of the soul; whether there is such a unity at all and, if so, which kind. The quote presents two explicit options: either there is no commonality between the souls, and they are merely homonyms; or they are unified as species under a genus, and as such synonymous. The appended clause then ranks whatever is common: either nothing, or something real yet posterior to the kinds, a ranking the quote's final line extends to every common term. Aristotle is quietly excluding a third possibility: that the universal soul is prior to the particular souls. Thus he simultaneously forecloses a Platonic model of the soul and sets up his own methodological constraint: start with the particular souls and see if they can be accounted for in a unity posterior to them.
-
-To determine the number of souls and their relation, Aristotle investigates each capacity ascribed to the soul. Each capacity is worked out through its activity, and each activity through its corresponding object, "since actualities and actions are prior in account to potentialities [...] and their corresponding objects are prior to them" (415a14-22). In this manner, the nutritive soul is defined through nourishment, the perceptive faculty through its exclusive sensible objects, and lastly the rational soul through the intelligible. From this analysis Aristotle concludes that the soul cannot be accounted for as a genus. A common account can be given, as he supplies one himself under a hedge (412b4-6), but it "will be peculiar to none" of the souls (414b25), and the nutritive, perceptive, and rational souls cannot be subsumed under it as species through differentiae. This does not preclude something real posterior to these particulars.
+To determine the number of souls and their relation, Aristotle investigates each capacity ascribed to the soul. Each capacity is worked out through its activity, and each activity through its corresponding object (announced at 402b11–16), "since actualities and actions are prior in account to potentialities [...] and their corresponding objects are prior to them" (415a14-22). In this manner, the nutritive soul is defined through nourishment, the perceptive faculty through its exclusive sensible objects, and lastly the rational soul through the intelligible. From this analysis Aristotle concludes that the soul cannot be accounted for as a genus. A common account can be given, as he supplies one himself under a hedge (412b4-6), but it "will be peculiar to none" of the souls (414b25), and the nutritive, perceptive, and rational souls cannot be subsumed under it as species through differentiae. This does not preclude something real posterior to these particulars.
 
 Aristotle instead concludes that the soul stands as figure does: "a figure is nothing beyond a triangle and the others following in a series", and likewise "a soul is nothing beyond the things mentioned" (414b20–22). The souls are ordered into a series in which "what is prior is always present potentially in what follows" (414b28–32). The soul is therefore no mere homonym, nor is there a universal soul beyond its kinds: what is common is real, yet posterior and peculiar to none. This model also allows Aristotle to account for the different souls, their interaction and co-location within one animal, as a series of the potential and the actual.
 

@@ -74,9 +74,6 @@ What "being made like" amounts to remains disputed. Sorabji reads perceptual ass
 
 ## Question 2 — 402b5–8 (max 400 words)
 
-### The lemma
-
-"And one must take care not to overlook the question of whether there is one account of soul, as there is one account of animal, or whether there is a different account for each type of soul, for example, of horse, of dog, of man, of god, while the universal animal is either nothing or is posterior to these; and it would be the same if any other common thing were being predicated." (402b5–8)
 
 ### What the concern is
 
@@ -92,17 +89,21 @@ A methodological worry about definition: if kinds of soul do not stand to "soul"
 
 Scholarly note if pressed orally: some (Rodier 1900; Ward 1996) read II.3 as denying that any common account is possible; Shields, following Bolton (1978), argues it affirms a common account but denies it is worth _seeking_ as the goal of the science — his evidence: Aristotle has just given one (412b4–6), and the parallel at _Pol._ 1275a33–b1 (citizen/constitution), where the common account is "thin."
 
+### The lemma
+
+"And one must take care not to overlook the question of whether there is one account of soul, as there is one account of animal, or whether there is a different account for each type of soul, for example, of horse, of dog, of man, of god, while the universal animal is either nothing or is posterior to these; and it would be the same if any other common thing were being predicated." (402b5–8)
+
+
 ### DRAFT ANSWER — Question 2 (~400 words)
 
 > Same caveat: draft for your revision.
 
-At 402b5–8 Aristotle warns against assuming that "soul" behaves like a genuine genus. If kinds of soul relate to soul as horse, dog, man, and god relate to animal, the common term admits no account prior to its instances: "the universal animal is either nothing or is posterior to these." A science that began by defining soul in general might be defining nothing actual at all.
 
-Aristotle's analysis of the soul functions is shaped by this concern at three points. First, when he does offer his general hylomorphic definition, he hedges it in exactly these terms: "_if_ it is necessary to say something which is common to every soul, it would be that the soul is the first actuality of an organic natural body" (412b4–6). The common account is conceded, not celebrated. Second, II.3 answers the worry directly through the comparison with figures: as "a figure is nothing beyond a triangle and the others following in a series," so "a soul is nothing beyond the things mentioned"; a common account "which fits them all" is possible, "though it will be peculiar to none," and it is therefore "ludicrous to seek a common account… while neglecting" the accounts peculiar to each kind (414b20–28).
+Aristotle's is here concerned with the unity of the soul; whether there is such a unity at all and if so, which kind of unity. The quote presents us with two explicit options. Either there could be no commonality between the souls, and they would merely by homonyms. Or they could be unified as differentia under a genus, and as such be synonymous. These are, respectively, the "either nothing or is posterior". Aristotle is quietly excluding a third option: that the universal soul is prior to the particular souls. Thus he simultaniously forcloses a Platonic model of the soul and sets up his own methodological constraints: the question of nothing or posterior can be answered by starting with the particular souls and seeing if they can be accounted for in a unity given posterior to them.
 
-Soul-kinds form a series, not coordinate species under a univocal genus`? This is really good and accurate`: "what is prior is always present potentially in what follows in a series — for example, the triangle in the square, and the nutritive faculty in the perceptual faculty" (414b28–32). The unity of soul is the unity of an ordered succession — which is precisely the status 402b7–8 assigned to "the universal animal": real only as posterior to its series.`? Needs to be clarified here why it is not like the universal animal too then as posterior`
+To determine the number of souls and their relation, Aristotle investigates each capacity proscribed to the soul. Starting with their corresponding objects, the function is worked out posteriori to this object, "since actualities and actions are prior in account to potentialities [...] and their corresponding objects are prior to them" (415a14-22). In this manner, the nutritive soul is defined through nurishment, the perceptive faculty through each sense and its exclusive sensible objects, and lastly the rational soul through its objects: the intelligible. Aristotle's analysis begins with the nutritive soul, as it is "the first and most common capacity of the soul" (415a24-5). However, Aristotle concludes from his analysis that the soul cannot be accounted for as a genus. Both because no common account can be made for it, nor can the nutritive, perceptive, and rational soul be subsumed as differentia from a common account. However, this does not perclude that there is something real posterior to these particulars.
 
-Third, the concern dictates the actual procedure of Books II–III. Aristotle investigates capacity by capacity, defining each through its activity and the activity through its correlative object, "since actualities and actions are prior in account to potentialities"`? Should we also add the object thing to this quote?` (415a14–22; anticipated at 402b11–16): the nutritive soul through nourishment (II.4), each sense through its exclusive sensible (II.5–11), intellect through the intelligible (III.4). He likewise honours his complaint that predecessors "consider only the human soul" (402b3–4), beginning from the plant's nutritive soul and ascending toward beings "of a more elevated sort" (414b18–19) — up to the god of 402b7. The science of the soul thus proceeds as the passage demands: many proper accounts, serially ordered, with the common account acknowledged as true but posterior and thin.`? Also, should we invert this explanation, starting with laying out the problem, then moving to this mode of analysis, which then leads to explaining the model of explanation he lands on?`
+Instead of the model of a genus, Aristotle concludes that the souls is ordered into a series in which "what is prior is always present potentially in what follows" (414b28–32). The soul is therefore not a mere homonym and a "nothing", nor is there such a thing as a universal soul. Instead, this model allows Aristotle to account for the different souls, their interactions and co-location: they are different faculties, but as a series of potential and actual Aristotle can also explain how they bleed into each other.
 
 ---
 

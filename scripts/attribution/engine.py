@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from typing import cast
 
 from attribution.config import Config
 from attribution.ledger import Ledger
@@ -19,6 +20,7 @@ from attribution.models import (
     TokenizedDocument,
     Unit,
 )
+from attribution.span_match import SpanIndex
 from attribution.store import GraphStore, build_cache_key
 from attribution.tokenizer import tokenize
 
@@ -57,6 +59,7 @@ class OriginEngine:
         self, events: tuple[RevisionEvent, ...], ledger_tip: str
     ) -> AnalysisResult:
         exact_index: _ExactIndex = {}
+        span_index = SpanIndex(self.cfg.matching["copy_min_tokens"])
         current: dict[str, AnalyzedFile] = {}
         commits = tuple(
             CommitInfo(event.commit, event.authored_at, event.agent, event.capture)
@@ -91,6 +94,7 @@ class OriginEngine:
                     snapshot.content,
                     previous,
                     exact_index,
+                    span_index,
                     commit_order,
                 )
                 current[snapshot.path] = file
@@ -100,6 +104,7 @@ class OriginEngine:
             # strictly-earlier view of the global index.
             for file in completed:
                 self._publish(file, exact_index)
+                span_index.add(file.tokens, commit_order[event.commit])
 
         return AnalysisResult(
             ledger_tip,
@@ -131,6 +136,7 @@ class OriginEngine:
         content: str,
         previous: AnalyzedFile | None,
         exact_index: _ExactIndex,
+        span_index: SpanIndex,
         commit_order: dict[str, int],
     ) -> AnalyzedFile:
         document = tokenize(content)
@@ -161,9 +167,19 @@ class OriginEngine:
                 commit_order,
             )
             self._inherit_local(document, previous, assigned)
+            provisional = tuple(origin is None for origin in assigned)
             for index, origin in enumerate(assigned):
                 if origin is None:
                     assigned[index] = OriginRef(event.agent, event.commit, path, index)
+            self._inherit_partial(
+                document,
+                assigned,
+                provisional,
+                span_index,
+                event,
+                path,
+                commit_order,
+            )
 
         return AnalyzedFile(
             path,
@@ -281,6 +297,56 @@ class OriginEngine:
                 assigned[current_indices[current_offset]] = previous.tokens[
                     old_index
                 ].origin
+
+    def _inherit_partial(
+        self,
+        document: TokenizedDocument,
+        assigned: list[OriginRef | None],
+        provisional: tuple[bool, ...],
+        span_index: SpanIndex,
+        event: RevisionEvent,
+        path: str,
+        commit_order: dict[str, int],
+    ) -> None:
+        start = 0
+        while start < len(provisional):
+            if not provisional[start]:
+                start += 1
+                continue
+            end = start + 1
+            while end < len(provisional) and provisional[end]:
+                end += 1
+
+            destination = tuple(
+                AttributedToken(
+                    document.tokens[index], cast(OriginRef, assigned[index])
+                )
+                for index in range(start, end)
+            )
+            for match in span_index.matches(destination):
+                for offset, destination_offset in enumerate(
+                    range(match.dest_start, match.dest_end)
+                ):
+                    index = start + destination_offset
+                    origins = tuple(
+                        candidate.origins[offset] for candidate in match.candidates
+                    )
+                    if len({origin.agent for origin in origins}) == 1:
+                        assigned[index] = min(
+                            origins,
+                            key=lambda origin: self._origin_sort_key(
+                                origin, commit_order
+                            ),
+                        )
+                    else:
+                        assigned[index] = OriginRef(
+                            "unknown",
+                            event.commit,
+                            path,
+                            index,
+                            self._candidate_refs(origins),
+                        )
+            start = end
 
     @staticmethod
     def _publish(file: AnalyzedFile, exact_index: _ExactIndex) -> None:

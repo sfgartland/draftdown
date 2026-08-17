@@ -8,6 +8,38 @@ from attribution.store import GraphStore, build_cache_key
 from attribution.tokenizer import tokenize as real_tokenize
 
 
+PHRASE_WORDS = (
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+)
+PHRASE = " ".join(PHRASE_WORDS)
+HUMAN_PHRASE_WORDS = (
+    "amber",
+    "bronze",
+    "coral",
+    "denim",
+    "emerald",
+    "fuchsia",
+    "gold",
+    "hazel",
+    "indigo",
+    "jade",
+    "khaki",
+    "lilac",
+)
+HUMAN_PHRASE = " ".join(HUMAN_PHRASE_WORDS)
+
+
 def initialize(tmp_vault, baseline_files=None):
     baseline_files = baseline_files or {}
     for rel_path, content in baseline_files.items():
@@ -226,6 +258,231 @@ def test_same_commit_files_cannot_attribute_one_another(tmp_vault):
     assert {origin.path for origin in origins(a_file)} == {"drafts/a.md"}
     assert {origin.path for origin in origins(z_file)} == {"drafts/z.md"}
     assert {origin.commit for origin in origins(a_file) + origins(z_file)} == {event}
+
+
+def test_partial_cross_file_copies_inherit_in_both_agent_directions(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude = snapshot(
+        cfg,
+        ledger,
+        "drafts/claude-source.md",
+        f"Claude source: {PHRASE}; source tail.",
+        "claude",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/human-destination.md",
+        f"Human destination ({PHRASE}) destination tail.",
+        "human",
+    )
+    human = snapshot(
+        cfg,
+        ledger,
+        "drafts/human-source.md",
+        f"Human source: {HUMAN_PHRASE}; another tail.",
+        "human",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/claude-destination.md",
+        f"Claude destination [{HUMAN_PHRASE}] final tail.",
+        "claude",
+    )
+
+    first = run_engine(cfg, ledger)
+    human_destination = analyzed_file(first, "drafts/human-destination.md")
+    claude_destination = analyzed_file(first, "drafts/claude-destination.md")
+    human_phrase = [
+        token for token in human_destination.tokens if token.token.text in PHRASE_WORDS
+    ]
+    claude_phrase = [
+        token
+        for token in claude_destination.tokens
+        if token.token.text in HUMAN_PHRASE_WORDS
+    ]
+
+    assert {(token.origin.agent, token.origin.commit) for token in human_phrase} == {
+        ("claude", claude)
+    }
+    assert {(token.origin.agent, token.origin.commit) for token in claude_phrase} == {
+        ("human", human)
+    }
+    assert run_engine(cfg, ledger, force=True).to_json() == first.to_json()
+
+
+def test_partial_copy_preserves_a_mixed_origin_vector(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    first_eleven = " ".join(PHRASE_WORDS[:11])
+    claude = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        f"Source: {first_eleven} obsolete; tail.",
+        "claude",
+    )
+    human = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        f"Source: {PHRASE}; tail.",
+        "human",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/destination.md",
+        f"Destination ({PHRASE}) done.",
+        "codex",
+    )
+
+    destination = analyzed_file(run_engine(cfg, ledger), "drafts/destination.md")
+    copied = [token for token in destination.tokens if token.token.text in PHRASE_WORDS]
+
+    assert [(token.origin.agent, token.origin.commit) for token in copied] == [
+        *(("claude", claude) for _ in range(11)),
+        ("human", human),
+    ]
+
+
+def test_deleted_partial_phrase_can_be_reintroduced_in_another_file(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    source = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        f"Source: {PHRASE}; tail.",
+        "claude",
+    )
+    snapshot(cfg, ledger, "drafts/source.md", None, "human")
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/reintroduced.md",
+        f"Reintroduced ({PHRASE}) elsewhere.",
+        "human",
+    )
+
+    file = analyzed_file(run_engine(cfg, ledger), "drafts/reintroduced.md")
+    copied = [token for token in file.tokens if token.token.text in PHRASE_WORDS]
+    assert {(token.origin.agent, token.origin.commit) for token in copied} == {
+        ("claude", source)
+    }
+
+
+def test_partial_conflict_becomes_unknown_without_overwriting_local_inheritance(
+    tmp_vault,
+):
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude = snapshot(
+        cfg,
+        ledger,
+        "drafts/claude.md",
+        f"Claude: {PHRASE}; tail.",
+        "claude",
+    )
+    first_eleven = " ".join(PHRASE_WORDS[:11])
+    human_first = snapshot(
+        cfg,
+        ledger,
+        "drafts/human.md",
+        f"Human: {first_eleven}; tail.",
+        "human",
+    )
+    human_twelfth = snapshot(
+        cfg,
+        ledger,
+        "drafts/human.md",
+        f"Human: {PHRASE}; tail.",
+        "human",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/human.md",
+        f"Edited human context ({PHRASE}) remains.",
+        "human",
+    )
+    local = analyzed_file(run_engine(cfg, ledger), "drafts/human.md")
+    local_phrase = [token for token in local.tokens if token.token.text in PHRASE_WORDS]
+    assert [token.origin.agent for token in local_phrase] == ["human"] * 12
+    assert [token.origin.commit for token in local_phrase] == [
+        *([human_first] * 11),
+        human_twelfth,
+    ]
+
+    destination_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/destination.md",
+        f"Destination [{PHRASE}] done.",
+        "codex",
+    )
+    destination = analyzed_file(run_engine(cfg, ledger), "drafts/destination.md")
+    copied = [token for token in destination.tokens if token.token.text in PHRASE_WORDS]
+
+    assert [token.origin.agent for token in copied] == ["unknown"] * 12
+    assert all(token.origin.commit == destination_commit for token in copied)
+    assert copied[0].origin.candidates == (
+        SourceRef("claude", claude, "drafts/claude.md", 2),
+        SourceRef("human", human_first, "drafts/human.md", 2),
+    )
+
+
+def test_partial_matching_is_same_commit_isolated_and_respects_threshold(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    eleven = " ".join(PHRASE_WORDS[:11])
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/prior.md",
+        f"Prior: {eleven}; tail.",
+        "claude",
+    )
+    below = snapshot(
+        cfg,
+        ledger,
+        "drafts/below.md",
+        f"Below ({eleven}) tail.",
+        "human",
+    )
+    for name, content in (
+        ("a.md", f"Alpha: {PHRASE}; tail."),
+        ("z.md", f"Zeta ({PHRASE}) tail."),
+    ):
+        (tmp_vault / "drafts" / name).write_text(content, encoding="utf-8")
+    event = commit_paths(cfg, ledger, ("drafts/z.md", "drafts/a.md"), "human")
+
+    result = run_engine(cfg, ledger)
+    below_file = analyzed_file(result, "drafts/below.md")
+    below_words = [
+        token for token in below_file.tokens if token.token.text in PHRASE_WORDS
+    ]
+    assert {(token.origin.agent, token.origin.commit) for token in below_words} == {
+        ("human", below)
+    }
+    for path in ("drafts/a.md", "drafts/z.md"):
+        file = analyzed_file(result, path)
+        copied = [token for token in file.tokens if token.token.text in PHRASE_WORDS]
+        assert {(token.origin.agent, token.origin.commit) for token in copied} == {
+            ("human", event)
+        }
+        assert {token.origin.path for token in copied} == {path}
+
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/later.md",
+        f"Later [{PHRASE}] copy.",
+        "codex",
+    )
+    later = analyzed_file(run_engine(cfg, ledger), "drafts/later.md")
+    inherited = [token for token in later.tokens if token.token.text in PHRASE_WORDS]
+    assert {(token.origin.agent, token.origin.commit) for token in inherited} == {
+        ("human", event)
+    }
+    assert {token.origin.path for token in inherited} == {"drafts/a.md"}
 
 
 def test_conflicting_prior_exact_vectors_become_unknown_with_sorted_candidates(

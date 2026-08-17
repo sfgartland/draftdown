@@ -27,6 +27,9 @@ COPY_PHRASE = " ".join(COPY_WORDS)
 CLAUDE_PARAGRAPH = (
     f"Claude traced {COPY_PHRASE} through the complete revision history."
 )
+SAME_EVENT_PARAGRAPH = (
+    "Quartz badgers calmly map violet rivers beyond seven quiet winter valleys."
+)
 
 
 def snapshot(cfg, ledger, rel_path, content, agent):
@@ -61,6 +64,14 @@ def cli_json(capsys, vault, argv):
     return exit_code, json.loads(captured.out)
 
 
+def byte_manifest(root):
+    return tuple(
+        (str(path.relative_to(root)), path.read_bytes())
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    )
+
+
 def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     tmp_vault, capsys, monkeypatch
 ):
@@ -68,6 +79,8 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     source_path = "drafts/claude-source.md"
     full_copy_path = "drafts/full-copy.md"
     partial_copy_path = "drafts/partial-copy.md"
+    same_event_a_path = "drafts/a-same-event.md"
+    same_event_z_path = "drafts/z-same-event.md"
     human_source_path = "drafts/human-source.md"
     conflict_path = "drafts/conflict-copy.md"
     (tmp_vault / baseline_path).write_text(
@@ -90,6 +103,12 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     (tmp_vault / partial_copy_path).write_text(
         f"A later note copied [{COPY_PHRASE}] and added its own conclusion.",
         encoding="utf-8",
+    )
+    (tmp_vault / same_event_a_path).write_text(
+        SAME_EVENT_PARAGRAPH, encoding="utf-8"
+    )
+    (tmp_vault / same_event_z_path).write_text(
+        SAME_EVENT_PARAGRAPH, encoding="utf-8"
     )
     same_event_commit = ledger.catchup(cfg, capture="watcher")
     assert same_event_commit is not None
@@ -140,6 +159,12 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     assert {token.origin.commit for token in partial_phrase} == {claude_commit}
     assert {token.origin.path for token in partial_phrase} == {source_path}
 
+    for path in (same_event_a_path, same_event_z_path):
+        file = analyzed_file(incremental, path)
+        assert {token.origin.agent for token in file.tokens} == {"human"}
+        assert {token.origin.commit for token in file.tokens} == {same_event_commit}
+        assert {token.origin.path for token in file.tokens} == {path}
+
     human_source = analyzed_file(incremental, human_source_path)
     human_phrase = [
         token for token in human_source.tokens if token.token.text in COPY_WORDS
@@ -156,19 +181,28 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     ]
     assert [token.origin.agent for token in conflicting_phrase] == ["unknown"] * 12
     assert {token.origin.commit for token in conflicting_phrase} == {conflict_commit}
-    assert {
-        (candidate.agent, candidate.commit, candidate.path)
-        for candidate in conflicting_phrase[0].origin.candidates
-    } == {
-        ("claude", claude_commit, source_path),
-        ("human", human_first_commit, human_source_path),
-    }
+    for index, token in enumerate(conflicting_phrase):
+        human_commit = human_first_commit if index < 11 else human_twelfth_commit
+        assert {
+            (
+                candidate.agent,
+                candidate.commit,
+                candidate.path,
+                candidate.token_index,
+            )
+            for candidate in token.origin.candidates
+        } == {
+            ("claude", claude_commit, source_path, index + 2),
+            ("human", human_commit, human_source_path, index + 4),
+        }
 
     expected_audit_exits = {
         baseline_path: 0,
         source_path: 1,
         full_copy_path: 1,
         partial_copy_path: 1,
+        same_event_a_path: 0,
+        same_event_z_path: 0,
         human_source_path: 0,
         conflict_path: 0,
     }
@@ -196,6 +230,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     assert all(count == 0 for count in agent_counts[first_unknown:])
 
     ledger_tip = ledger.tip()
+    ledger_bytes = byte_manifest(ledger.git_dir)
     source_bytes = {
         path: (tmp_vault / path).read_bytes()
         for path in expected_audit_exits
@@ -204,6 +239,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     rebuilt = analyze(cfg, ledger, cache_path)
     assert rebuilt.to_json().encode("utf-8") == incremental_json
     assert ledger.tip() == ledger_tip
+    assert byte_manifest(ledger.git_dir) == ledger_bytes
     assert {
         path: (tmp_vault / path).read_bytes()
         for path in expected_audit_exits
@@ -212,7 +248,12 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     events = LedgerReader(ledger).events()
     same_event = next(event for event in events if event.commit == same_event_commit)
     assert [file.path for file in same_event.files] == sorted(
-        (full_copy_path, partial_copy_path)
+        (
+            full_copy_path,
+            partial_copy_path,
+            same_event_a_path,
+            same_event_z_path,
+        )
     )
     reversed_events = tuple(
         replace(event, files=tuple(reversed(event.files)))
@@ -224,3 +265,9 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     cache_path.unlink()
     reversed_result = analyze(cfg, ledger, cache_path)
     assert reversed_result.to_json().encode("utf-8") == incremental_json
+    assert ledger.tip() == ledger_tip
+    assert byte_manifest(ledger.git_dir) == ledger_bytes
+    assert {
+        path: (tmp_vault / path).read_bytes()
+        for path in expected_audit_exits
+    } == source_bytes

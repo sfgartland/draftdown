@@ -50,3 +50,11 @@ _site/
 #### Editor / tool artifacts ####
 .~lock*
 .opencode/
+.attribution/ledger.git/
+.attribution/cache/
+.attribution/claims/
+.attribution/selftest/
+.attribution/watcher.heartbeat
+.attribution/watcher.lock
+.attribution/hook-failures.log
+.attribution/agent-active-codex

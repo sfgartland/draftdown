@@ -1,0 +1,18 @@
+[scope]
+paths = ["projects/**/*.md"]
+exclude = ["projects/_Archive/**"]
+include_ignored = true
+
+[agents]
+unknown = "Unknown <unknown@attribution>"
+human = "Severin <human@attribution>"
+claude = "Claude <claude@attribution>"
+codex = "Codex <codex@attribution>"
+
+[thresholds]
+surv = 0.20
+edit = 0.50
+vocab = 0.50
+
+[matching]
+copy_min_tokens = 12

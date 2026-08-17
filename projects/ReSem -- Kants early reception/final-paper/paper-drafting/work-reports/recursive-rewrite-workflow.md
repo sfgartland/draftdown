@@ -189,6 +189,87 @@ potency upgrade). Supplementary decisions from the same session:
 Next: the verification queue (decision-log point 8), then the Section 0
 brief.
 
+**2026-08-17 (later still) — verification queue results.** All PDFs located
+via the Zotero bib; text extracted and checked verbatim.
+
+1. **STI 341 — VERIFIED.** Heath p. 6, in *Schelling's own* STI Introduction
+   (not Vater's editorial introduction): "inanimate nature so-called is
+   actually as such an immature intelligence, so that in her phenomena the
+   still unwitting character of intelligence is already peeping through.
+   —Nature's highest goal, to become wholly an object to herself, is
+   achieved only through the last and highest order of reflection, which is
+   none other than man". Both draft phrases verbatim. Standard concordance:
+   SW III 340–41. **Consequence: the Q5 conditional upgrade UNLOCKS** — the
+   potency reading is citable as the STI's own programmatic frame,
+   attributed in the body per ruling 5, while the argument continues to run
+   on the four verified correspondences.
+2. **Gardner 2019, p. 280 — VERIFIED.** All four phrases verbatim on p. 280
+   (between the 279/281 page markers): "merely teleological," "requirements
+   of ideality," "do nothing to show that this need is actually fulfilled,"
+   "real origin." Locator detail: Gardner's in-text "(3–4 [III 332–3])"
+   attaches to the merely-teleological/requirements claim; "real origin"
+   carries his n. 19 = "STI, 3, 13 [III 333, 350]". The draft (§5 ¶1)
+   attaches SW III 332–3 to the real-origin clause — reposition or widen in
+   the §5 cycle. **Consequence: Q3's NP→TP dependency LANDS.** Remaining for
+   full co-constitution: the [141]n dependency-parse defence (TP→NP) — the
+   last open pre-rewrite task.
+3. **Allison 2015 — VERIFIED, locator corrected.** The quote ("an
+   epistemological reflection on the conditions of our cognition rather
+   than a metaphysical reflection on the nature of its objects") is
+   verbatim at **p. 25** (top of page), not p. 24 — draft `[^substantive]`
+   corrected to "pp. 25, 34" (applied 2026-08-17, routine citation fix).
+   P. 34 does carry the companion closing claim ("to be a transcendental
+   idealist in this sense just is to be an empirical realist… why would one
+   want to be anything more"). "Deflationary" is Allison's own word within
+   the chapter (e.g. "a deflationary proposal rather than … an ontological
+   thesis," p. 29 region). `[^realism]`'s range cite (pp. 25–31,
+   transcendental realism / Antinomies) matches the chapter's actual span —
+   consistent as a range reference.
+4. **De Boer 2020, Introduction — VERIFIED substantively.** The reform
+   thesis is stated in the Introduction (reformed general *and* special
+   metaphysics), and the contrast is explicit: "Allison's widely shared
+   epistemological reading considers the Critique to demonstrate that human
+   knowledge is based on epistemic conditions…"; "what Allison and others
+   fail to see is that Kant conceived of the categories … as instances of a
+   priori cognition that first and foremost need to be scrutinized for
+   their own sake…". **Nuance confirming the agreed reword:** she
+   immediately also criticizes "recent so-called metaphysical approaches" —
+   she opposes *both* camps, so the footnote must use her negatively
+   (epistemological construal not obligatory even for Kant) and must not
+   cast her as a middle point on a line toward Schelling. Reword due in the
+   §1 cycle.
+
+Queue state: STI 341 ✓, Gardner p. 280 ✓, Allison/de Boer (item 8) ✓ —
+remaining: the [141]n dependency-parse defence (conceptual task, §5/§3b
+briefs); FO p. 173 and FO [74] stay conditional per points 7–8 above.
+Extractions in session scratchpad. Next: the [141]n parse, then the
+Section 0 brief.
+
+**2026-08-17 — [141]n parse defence written; ruling pending.** See
+`141n-parse-defense.md`. The TP→NP dependency is argued from [141]n +
+[276] (the speculative-physics knowledge-standard) through one owned
+bridging step (P2: principle-of-possibility knowledge requires a
+necessity-warrant that physical proof cannot supply), with the [269]/[141]n
+seam — presented together per the bank's standing instruction — as
+evidence the dependency operates inside the FO itself. Recommendation:
+ratify, with P2 stated in the paper's own voice in one §5 sentence.
+Fallback if refused: joint indispensability on STI 330–31 alone. Also
+flagged for the §5 cycle: the draft's gloss of the synthetic proof as
+"the proof that they are forms" over-translates — the banked wording is a
+proof of matter's construction from activities unified *in intuition*.
+**User ruling required before §5 relies on the documented-dependency
+formulation.**
+
+**2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
+Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
+dependency is adopted per the defense; with Gardner p. 280 verified, both
+directions are documented and **§5 is licensed for full co-constitution**
+("each states a condition the other cannot state for itself, and each
+dependency is documented"), with P2 stated in the paper's own voice in one
+§5 sentence. The verification queue is cleared. Next: Section 0 brief
+(written same day, `section-0-brief.md` — user approval is the Stage A
+gate before the §0 rewrite).
+
 ## Recursive section cycle
 
 Every section is revised through the following cycle.

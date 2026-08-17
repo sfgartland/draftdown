@@ -12,6 +12,10 @@ SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'
 sys.path.insert(0, SCRIPTS_DIR)
 import draftdown
 
+# Title-page defaults for this paper. A `supervisor:` / `place_year:` field in
+# the draft's frontmatter, or the --supervisor / --place-year flags, override.
+DEFAULT_SUPERVISOR = 'Prof. Ernst Wolff'
+DEFAULT_PLACE_YEAR = 'Leuven, 2026'
 ABSTRACT_FILE = 'abstract.md'
 ABSTRACT_FILTER = 'templates/abstract-page.lua'
 MARKDOWN_TEMPLATE = 'templates/template_repaper.md'
@@ -244,9 +248,47 @@ def get_created_date(file_path):
                 return date_str
     return "Unknown"
 
+def get_frontmatter_field(file_path, field, default=''):
+    """Read a scalar field from the YAML frontmatter block, or return default.
+
+    Scoped to the leading --- block so a `supervisor:` line inside a draftnote
+    in the body cannot be picked up by mistake.
+    """
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+    if not match:
+        return default
+    field_match = re.search(
+        rf'^{re.escape(field)}:\s*(.*)$', match.group(1), re.MULTILINE
+    )
+    if not field_match:
+        return default
+    value = field_match.group(1).strip().strip('"').strip("'")
+    return value if value else default
+
+
 def count_words(content):
     """Return the shared DraftDown primary count for build metadata."""
     return draftdown.count_words(content)[0]
+
+
+# Emphasis pairs: *word*, _word_, **word**, __word__. Bounded by non-word
+# characters so that snake_case and a*b survive.
+RE_EMPHASIS = re.compile(r'(?<!\w)([*_]{1,2})(\S.*?\S|\S)\1(?!\w)')
+
+
+def count_characters(content):
+    """Characters with spaces, on the text as a reader sees it.
+
+    Emphasis markers are dropped because they are markup rather than text, and
+    runs of whitespace collapse to one space, so rewrapping the source paragraph
+    cannot move the number. Written for abstract.md, which is plain prose; it
+    makes no attempt to strip draftnotes or footnotes the way count_words does.
+    """
+    text = draftdown.strip_frontmatter(content)
+    text = RE_EMPHASIS.sub(r'\2', text)
+    return len(' '.join(text.split()))
 
 
 def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, accept_changes):
@@ -345,7 +387,11 @@ def get_abstract_pandoc_args(
     word_count_arg = ''
     if not no_wordcount:
         abstract_words = count_words(abstract_source)
-        word_count_arg = f'-M abstract-word-count="{abstract_words:,}" '
+        abstract_chars = count_characters(abstract_source)
+        word_count_arg = (
+            f'-M abstract-word-count="{abstract_words:,}" '
+            f'-M abstract-char-count="{abstract_chars:,}" '
+        )
 
     return (
         f'-M abstract-file="{abstract_file}" '
@@ -387,6 +433,23 @@ def main():
         help='Omit abstract.md from PDF, DOCX, and Markdown output'
     )
     parser.add_argument(
+        '--titlepage', action='store_true',
+        help='Use the official KU Leuven / Institute of Philosophy title page (PDF only)'
+    )
+    parser.add_argument(
+        '--final', action='store_true',
+        help='Submission-ready build: --clean plus --titlepage, and no draft timestamps '
+             'in the running header. Output is suffixed -final.'
+    )
+    parser.add_argument(
+        '--supervisor',
+        help='Supervisor name for the title page (default: the `supervisor` frontmatter field)'
+    )
+    parser.add_argument(
+        '--place-year',
+        help='Place and year line on the title page (default: Leuven, <current year>)'
+    )
+    parser.add_argument(
         '--no-wordcount', action='store_true',
         help='Omit the paper and abstract word-count statements'
     )
@@ -396,11 +459,21 @@ def main():
     )
     args = parser.parse_args()
 
+    if args.final:
+        args.clean = True
+        args.titlepage = True
+
     if args.clean:
         args.no_blocknotes = True
         args.no_inlinenotes = True
         args.no_history = True
         args.accept_changes = True
+
+    if args.titlepage and args.format != 'pdf':
+        print(
+            f"WARNING: --titlepage/--final only affects PDF output; "
+            f"the {args.format} build ignores it."
+        )
 
     target_file = 'working-draft-repaper.md'
     template_file = 'templates/template_repaper-draft1.tex'
@@ -462,7 +535,9 @@ def main():
         last_edited = "Unknown"
 
     # Build filename suffix based on Semantic Profile
-    if args.no_abstract:
+    if args.final:
+        suffix = '-final'
+    elif args.no_abstract:
         suffix = '-custom'
     elif args.clean:
         suffix = '-clean'
@@ -486,10 +561,19 @@ def main():
     if not args.no_wordcount:
         with open(target_file, 'r', encoding='utf-8') as f:
             draft_words = count_words(f.read())
+        # In the PDF the statement drops to the foot of the last text page, as
+        # the abstract's does, but capped: \wordcountgap (defined in the LaTeX
+        # template) stops it \wcgapmax below the last line rather than stranding
+        # it at the bottom of a page the text barely reached. The \newpage before
+        # the bibliography gives the glue something to stretch against. Markdown
+        # and DOCX have no such page to sit at the bottom of, so they keep the
+        # statement inline.
+        vfill = '```{=latex}\n\\wordcountgap\n```\n' if args.format == 'pdf' else ''
         with open(pandoc_input, 'a', encoding='utf-8') as f:
             f.write(
-                f'\n\n**Word count:** {draft_words:,} words '
-                f'(body text and footnotes; bibliography excluded).\n'
+                f'\n\n{vfill}'
+                f'**Word count:** {draft_words:,} words '
+                f'(body text and footnotes).\n'
             )
         print(f"Word count: {draft_words:,}")
 
@@ -602,6 +686,23 @@ def main():
 
         print(f"Generating {output_pdf}...")
 
+        # Title page variables. The template only reads these when `titlepage`
+        # is set; title/subtitle/author come from the draft's own frontmatter.
+        titlepage_vars = ''
+        if args.titlepage:
+            supervisor = args.supervisor or get_frontmatter_field(
+                target_file, 'supervisor', DEFAULT_SUPERVISOR
+            )
+            place_year = args.place_year or get_frontmatter_field(
+                target_file, 'place_year', DEFAULT_PLACE_YEAR
+            )
+            titlepage_vars = (
+                f'-V titlepage=true -V supervisor="{supervisor}" '
+                f'-V placeyear="{place_year}" '
+            )
+        if args.final:
+            titlepage_vars += '-V final=true '
+
         # Stage 1: pandoc → .tex (with --biblatex so citations pass through to biber)
         tex_output = output_pdf.replace('.pdf', '.tex')
         pandoc_cmd = (
@@ -609,6 +710,7 @@ def main():
             f'--biblatex '
             f'{abstract_pandoc_args}'
             f'--lua-filter="templates/div-to-env.lua" '
+            f'{titlepage_vars}'
             f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
         )
         run_command(pandoc_cmd, capture_output=False)

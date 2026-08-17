@@ -37,26 +37,41 @@ function Meta(meta)
   table.insert(blocks, 1, heading)
 
   local abstract_word_count = meta['abstract-word-count']
+  local abstract_char_count = meta['abstract-char-count']
   if abstract_word_count ~= nil then
     if FORMAT == 'latex' then
       table.insert(blocks, pandoc.RawBlock('latex', '\\vfill'))
     end
-    table.insert(
-      blocks,
-      pandoc.Para({
-        pandoc.Strong({
-          pandoc.Str('Word'),
-          pandoc.Space(),
-          pandoc.Str('count:')
-        }),
+    -- "Abstract word count: 409 words (2,730 characters)." The label names the
+    -- abstract because the body carries its own count statement of the same
+    -- shape; the character count is there for limits stated in characters.
+    local inlines = {
+      pandoc.Strong({
+        pandoc.Str('Abstract'),
         pandoc.Space(),
-        pandoc.Str(pandoc.utils.stringify(abstract_word_count)),
+        pandoc.Str('word'),
         pandoc.Space(),
-        pandoc.Str('words.')
-      })
-    )
+        pandoc.Str('count:')
+      }),
+      pandoc.Space(),
+      pandoc.Str(pandoc.utils.stringify(abstract_word_count)),
+      pandoc.Space(),
+      pandoc.Str('words')
+    }
+    if abstract_char_count ~= nil then
+      table.insert(inlines, pandoc.Space())
+      table.insert(
+        inlines,
+        pandoc.Str(
+          '(' .. pandoc.utils.stringify(abstract_char_count) .. ' characters)'
+        )
+      )
+    end
+    table.insert(inlines, pandoc.Str('.'))
+    table.insert(blocks, pandoc.Para(inlines))
   end
   meta['abstract-word-count'] = nil
+  meta['abstract-char-count'] = nil
 
   if FORMAT == 'docx' then
     -- Pandoc's DOCX template otherwise adds its own localized title before

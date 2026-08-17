@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "average_human_score_percentage": 94.9,
+    "total_words_scanned": 409,
+    "chunks_processed": 1
+  },
+  "section_results": [
+    {
+      "section_title": "Root",
+      "section_level": 0,
+      "chunk_index": 1,
+      "word_count": 409,
+      "response": {
+        "status": 200,
+        "length": 2692,
+        "score": 94.9,
+        "sentences": [
+          {
+            "length": 72,
+            "score": 99.28,
+            "text": "The internet has become one of the central repositories of human memory."
+          },
+          {
+            "length": 133,
+            "score": 99.18,
+            "text": "What we put there sediments as material inscription, and to remember through the internet is to reactivate what has thus sedimented."
+          },
+          {
+            "length": 136,
+            "score": 99.16,
+            "text": "In this it resembles writing, which likewise preserves experience in signs that can be returned to and composed into meaningful wholes."
+          },
+          {
+            "length": 77,
+            "score": 99.19,
+            "text": "However, the analogy holds together two claims that the network pulls apart."
+          },
+          {
+            "length": 104,
+            "score": 99.2,
+            "text": "A written mark does nothing of itself, and nothing else works upon it between one reading and the next."
+          },
+          {
+            "length": 180,
+            "score": 99.13,
+            "text": "Only the first still holds online: the mark remains inert, while the organization that stores it can select, relocate, and recompose it before a consciousness encounters it again."
+          },
+          {
+            "length": 93,
+            "score": 99.26,
+            "text": "It is tempting to conclude that an inscription so worked upon can no longer serve as memory."
+          },
+          {
+            "length": 78,
+            "score": 99.17,
+            "text": "I will argue instead that inertness was all that signification ever required."
+          },
+          {
+            "length": 169,
+            "score": 99.09,
+            "text": "Such a mark I will call a _cybernetic inscription_: a difference in electromagnetic potentials that a networked technical organization renders determinate and operable."
+          },
+          {
+            "length": 209,
+            "score": 98.9,
+            "text": "Because the conditions of its meaningfulness are themselves technical existents, they cannot be surveyed from outside; I recover them apr\u00e8s-coup, from within an epoch my analysis institutes rather than finds."
+          },
+          {
+            "length": 185,
+            "score": 99.21,
+            "text": "Empirically, the internet's protocols leave every operation on content to its endpoints, and Simondon's recurrent causality explains how those scattered operations nevertheless cohere."
+          },
+          {
+            "length": 144,
+            "score": 99.29,
+            "text": "The network satisfies his criterion for a technical individual while remaining an ensemble, a quasi-object for which his typology has no place."
+          },
+          {
+            "length": 162,
+            "score": 99.28,
+            "text": "What it works upon is a mark whose determinacy is merely positional -- Yuk Hui's digital object, which on his own account has no reciprocal mechanism of its own."
+          },
+          {
+            "length": 201,
+            "score": 98.95,
+            "text": "I call the resulting organization _distributed recursivity_, since prior circulation comes to govern what is later available and how it is composed, while no single locus holds the process as a whole."
+          },
+          {
+            "length": 204,
+            "score": 99,
+            "text": "Transcendentally, these operations institute a _second-degree iterability_: the historically specific and real possibility that already-iterable marks are selected and recomposed before conscious uptake."
+          },
+          {
+            "length": 155,
+            "score": 99.13,
+            "text": "That possibility need not be exercised. A PDF served identically at every access belongs to this field as fully as a page assembled anew for each request."
+          },
+          {
+            "length": 289,
+            "score": 99.27,
+            "text": "Two consequences follow. What is read is re-achieved at each composition, and the now in which it is given is assembled from states no other reading shares -- a temporality crumpled rather than massed, which Stiegler's diagnosis of a mass-produced temporal co-incidence no longer reaches."
+          },
+          {
+            "length": 101,
+            "score": 99.22,
+            "text": "The network thus reorganizes the rememberable. Remembering itself remains the work of consciousness."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 26.48,
+        "credits_used": 407,
+        "credits_remaining": 436668,
+        "version": "4.18",
+        "language": "en"
+      }
+    }
+  ]
+}

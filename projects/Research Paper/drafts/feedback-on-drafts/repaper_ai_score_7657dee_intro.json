@@ -1,0 +1,272 @@
+{
+  "summary": {
+    "average_human_score_percentage": 99.88,
+    "total_words_scanned": 1394,
+    "chunks_processed": 1
+  },
+  "section_results": [
+    {
+      "section_title": "## \u00a70 Introduction",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 1394,
+      "response": {
+        "status": 200,
+        "length": 8900,
+        "score": 99.88,
+        "sentences": [
+          {
+            "length": 116,
+            "score": 100,
+            "text": "Sitting in a busy caf\u00e9, you overhear someone saying: \"I stalked your social media -- I didn't know you ran so much.\""
+          },
+          {
+            "length": 151,
+            "score": 100,
+            "text": "A seemingly unremarkable exchange. The internet has become one of the central repositories for both archiving our own lives and presenting our selves."
+          },
+          {
+            "length": 96,
+            "score": 100,
+            "text": "It would have been equally unremarkable if the speaker had said: \"the whole world is on there.\""
+          },
+          {
+            "length": 214,
+            "score": 100,
+            "text": "It is not only home to internet-native content such as social media posts and other digital content; it has also become the default repository to access our shared memories not originally produced on the internet."
+          },
+          {
+            "length": 128,
+            "score": 100,
+            "text": "For instance, large archiving projects have made much of what has ever been written, photographed, or recorded available there."
+          },
+          {
+            "length": 125,
+            "score": 100,
+            "text": "[^1] The internet is not merely its own sphere of reality, but a singular network serving as a central locus of human memory."
+          },
+          {
+            "length": 153,
+            "score": 100,
+            "text": "\n\nWhat we put onto the internet becomes sedimented on a hard drive somewhere; to remember through the internet is to reactivate what has thus sedimented."
+          },
+          {
+            "length": 186,
+            "score": 100,
+            "text": "However, as with any technology, the internet does not merely naively preserve: both the sedimenting of experience onto it and its reactivation pass through the network's own operation."
+          },
+          {
+            "length": 184,
+            "score": 100,
+            "text": "Just as a hammer renders the world a place to construct, and my diary renders my day something to be articulated, the internet inflects in its own way the manner in which we remember."
+          },
+          {
+            "length": 80,
+            "score": 100,
+            "text": "This is the question of this paper: how does the internet (re-)organize memory?"
+          },
+          {
+            "length": 106,
+            "score": 100,
+            "text": "To begin articulating this question, it will be helpful to look to an analogical form of memory: writing."
+          },
+          {
+            "length": 113,
+            "score": 100,
+            "text": "Like writing, the internet inscribes past experience through signs which can be composed into meaningful wholes."
+          },
+          {
+            "length": 99,
+            "score": 100,
+            "text": "Alphabetic writing preserves meaning through the composition of letters inscribed in ink on paper."
+          },
+          {
+            "length": 186,
+            "score": 100,
+            "text": "Similarly, the internet preserves meaning through the composition of bits stored and transmitted as electromagnetic potentials on hard drives and through cables and radio transmissions."
+          },
+          {
+            "length": 221,
+            "score": 100,
+            "text": "\n\nTo explain the capacity for a material mark to function as a sign, and thus support a system of writing, Derrida introduces *iterability*: the capacity to produce difference in repetition (Derrida \\[1972\\] 1988, 7, 12)."
+          },
+          {
+            "length": 165,
+            "score": 100,
+            "text": "As a *material* inscription, the letter printed in ink persists on the page and can thus be returned to and repeated -- taken up again, each time, in a new context."
+          },
+          {
+            "length": 209,
+            "score": 100,
+            "text": "Sedimentation presupposes just this persistence: bare matter subsists outside of consciousness, inert and altering nothing of itself; as such the inscription into it remains stable -- it stays as it was left."
+          },
+          {
+            "length": 141,
+            "score": 100,
+            "text": "\n\nSeen from the material perspective, the internet is a system of electromagnetic inscription and exchange orchestrated at a planetary scale."
+          },
+          {
+            "length": 181,
+            "score": 100,
+            "text": "My wager in this paper is that this system of inscription is new in kind: in virtue of the network's own activity, it is capable of new forms of meaning for those who encounter it."
+          },
+          {
+            "length": 135,
+            "score": 100,
+            "text": "Such a system demands its own conceptual apparatus -- one able to articulate the material conditions through which it carries meaning."
+          },
+          {
+            "length": 241,
+            "score": 100,
+            "text": "This is no retreat from the internet's social and political significance: how we construct and present our identities and partake in social, political, and cultural communities increasingly runs through the network's organization of memory."
+          },
+          {
+            "length": 129,
+            "score": 100,
+            "text": "Precisely for that reason, what must be grasped first is the material operation that conditions what can be remembered, and how."
+          },
+          {
+            "length": 97,
+            "score": 100,
+            "text": "[^2]\n\nAs a global computational system, the internet reprocesses the data that passes through it."
+          },
+          {
+            "length": 339,
+            "score": 100,
+            "text": "This capacity, which this paper develops as *distributed recursivity* -- distributed across the network's nodes rather than centrally governed, recursive in that the system's output continuously becomes its own input -- makes the internet a system of distributed inscription that continuously rewrites the inscriptions flowing through it."
+          },
+          {
+            "length": 249,
+            "score": 100,
+            "text": "The instability this introduces belongs not to bare matter -- each stored potential persists as inertly as ink until the system rewrites it -- but to the inscriptions' existence *on the network*, to the activity of the organization that holds them."
+          },
+          {
+            "length": 153,
+            "score": 100,
+            "text": "Yet it was precisely the inertness of matter that grounded the written sign's iterability: what alters nothing of itself can be returned to as the same."
+          },
+          {
+            "length": 294,
+            "score": 100,
+            "text": "We appear to hit an aporia. *Either* inert persistence is what signification requires -- in which case the internet, whose inscriptions are continually rewritten, is not the writing it appears to be -- *or* it is not, and the return can be secured otherwise than by the mark's inertness alone."
+          },
+          {
+            "length": 128,
+            "score": 100,
+            "text": "This paper pursues the second reading -- less a thesis to be proven from concepts than the reading the working internet forces."
+          },
+          {
+            "length": 256,
+            "score": 100,
+            "text": "\n\nFor the working internet patently does signify. At the level of user experience, this instability can appear as the constant adaptation of a content feed, or disappear totally, for instance, in the stable reproduction of a scanned book accessed remotely."
+          },
+          {
+            "length": 228,
+            "score": 100,
+            "text": "Yet the disappearance is phenomenal only: the scanned book too is held and delivered by the network's activity and thus is given within the field of possible meaning established by the internet's distributed recursive activity."
+          },
+          {
+            "length": 317,
+            "score": 100,
+            "text": "The aporia thus leaves two questions standing, and they set this paper's two registers: *how* the return is secured -- an empirical question about the operation of the network -- and what such securing lets an inscription carry -- a transcendental question about the conditions of meaning for those who encounter it."
+          },
+          {
+            "length": 281,
+            "score": 100,
+            "text": "The two meet in the internet's own case: the empirical activity of the network, its distributed recursivity, realizes the conditions under which a material inscription can function as a *cybernetic inscription* -- structuring the field of what can appear as meaningful through it."
+          },
+          {
+            "length": 418,
+            "score": 100,
+            "text": "\n\nThis wager has a philosophical home. Bernard Stiegler's three-volume *Technics and Time* (Stiegler \\[1994\\] 1998, \\[1996\\] 2009, \\[2001\\] 2011) develops an account of technology as organized inorganic matter functioning as externalized memory -- an exteriorization without a preceding interior: there is no memory first held inwardly and then set down; the interior is constituted in the movement of exteriorization."
+          },
+          {
+            "length": 212,
+            "score": 100,
+            "text": "Writing is paradigmatic of such memory not because it depicts the past, but because it ensures the capacity to *return to the same* across ever-new contexts -- the same-through-difference that iterability names."
+          },
+          {
+            "length": 167,
+            "score": 100,
+            "text": "What an inscription can hold returnable thus bounds what an experience can make intelligible; the question of meaning and the question of experience meet in the mark."
+          },
+          {
+            "length": 280,
+            "score": 100,
+            "text": "\n\nThe framework is accordingly empirico-transcendental in structure: the conditions of experience are transcendental in what they condition, yet realized in empirical, historical organizations of inorganic matter -- a doubling that is itself a problem of method, one \u00a72 confronts."
+          },
+          {
+            "length": 244,
+            "score": 100,
+            "text": "It follows that the internet cannot be grasped through concepts adequate to the organizations that preceded it: where the organization of the supports differs, what can be returned to differs, and with it what experience can make intelligible."
+          },
+          {
+            "length": 209,
+            "score": 100,
+            "text": "\n\nWhat such a grasping yields is the aporia's productivity: it is precisely the interplay of inert marks and the active organization that holds them that generates the new forms of meaning the wager announced."
+          },
+          {
+            "length": 226,
+            "score": 100,
+            "text": "The return is secured, but no longer by the inertness of the mark alone: the mark stays inert, while the experience sedimented into it is sustained and reactivated through the network's distributed recursive activity upon it."
+          },
+          {
+            "length": 193,
+            "score": 100,
+            "text": "And what is so sustained is a text of a new kind: de-centered, adaptively recomposable at every level, from the syntax that orders and links its parts down to the very marks that compose them."
+          },
+          {
+            "length": 99,
+            "score": 100,
+            "text": "The internet thus reorganizes memory by instituting new dynamics of inscription and composability."
+          },
+          {
+            "length": 230,
+            "score": 100,
+            "text": "And what makes all of this possible is a single structure: whatever consciousness meets on the network arrives already iterated by the system -- an iterating of what has already been iterated, an iterability of the second degree."
+          },
+          {
+            "length": 196,
+            "score": 100,
+            "text": "\n\nThe paper's five sections develop the empirical and transcendental registers of this reorganization in their mutual dependence -- a reorganization of the rememberable, not of remembering itself."
+          },
+          {
+            "length": 129,
+            "score": 100,
+            "text": "\u00a71 makes a first pass at the object from each side -- lived from within, then as built -- running each description to its limit."
+          },
+          {
+            "length": 258,
+            "score": 100,
+            "text": "\u00a72 develops the framework in which the wager found its philosophical home: epiphylogenetic inscription and tertiary retention, the two links binding memory's supports to remembering, and the methodological problem of their empirico-transcendental structure."
+          },
+          {
+            "length": 114,
+            "score": 100,
+            "text": "\u00a73 grounds the internet's coherence through Simondon's theory of concretion and develops distributed recursivity."
+          },
+          {
+            "length": 87,
+            "score": 100,
+            "text": "\u00a74 develops hyper-textuality, the second-degree iterability this operation conditions."
+          },
+          {
+            "length": 137,
+            "score": 100,
+            "text": "\u00a75 draws the consequences for the text and for the we that reads it -- what interpretation becomes when its object no longer sits still."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 26.17,
+        "credits_used": 1374,
+        "credits_remaining": 479748,
+        "version": "4.17",
+        "language": "en"
+      }
+    }
+  ]
+}

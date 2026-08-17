@@ -62,9 +62,40 @@
 \usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
 
 
+% Gap before the closing word-count statement, emitted by generate_draft.py in
+% place of a bare \vfill. The statement drops to the foot of the page, but no
+% further than \wcgapmax below the last line: when the final section ends high,
+% a plain \vfill strands it at the bottom of a mostly empty page. Glue cannot
+% express "stretch, but only this far" — infinite stretch always takes whatever
+% is left — so the remaining space is measured and the branch chosen. The
+% \baselineskip allowance keeps the statement off a page of its own when the
+% space left is only just over the cap.
+\newlength{\wcgapmax}
+\setlength{\wcgapmax}{3cm}
+\newcommand{\wordcountgap}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax>\wcgapmax
+    \vspace{\wcgapmax}%
+  \else
+    \vfill
+  \fi}
+
+
 \title{$title$}
 \author{$author$}
 \date{$date$}
+
+$if(titlepage)$
+% Official KU Leuven / Institute of Philosophy title page (recreation of
+% templatetitlepageresearchpaper.docx). Enabled by generate_draft.py's
+% --titlepage / --final flags, which set the `titlepage` variable.
+\input{templates/titlepage-kuleuven.tex}
+\renewcommand{\kutitle}{$title$}
+\renewcommand{\kusubtitle}{$if(subtitle)$$subtitle$$endif$}
+\renewcommand{\kuauthor}{$author$}
+$if(supervisor)$\renewcommand{\kusupervisor}{$supervisor$}$endif$
+$if(placeyear)$\renewcommand{\kuplaceyear}{$placeyear$}$endif$
+$endif$
 
 
 \definecolor{mediumgray}{gray}{0.6}
@@ -74,7 +105,11 @@
     \fancyhf{} % clear all header and footer fields
     \fancyfoot[R]{\thepage}
     \fancyhead[R]{\theauthor}
+$if(final)$
+    % --final: the draft timestamps are build scaffolding, omitted for submission
+$else$
     \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
+$endif$
 }
 
 \pagestyle{plain}
@@ -203,6 +238,9 @@ $endif$
 
 \begin{document}
 
+$if(titlepage)$
+\kuleuventitlepage
+$else$
 
 \begin{tikzpicture}[remember picture,overlay]
 
@@ -261,6 +299,8 @@ $endif$
 }
 
 \clearpage
+$endif$
+
 $if(abstract)$
 \begin{spacing}{1.15}
 $abstract$

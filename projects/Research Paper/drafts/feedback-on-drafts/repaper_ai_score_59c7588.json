@@ -1,0 +1,2572 @@
+{
+  "summary": {
+    "average_human_score_percentage": 98.05,
+    "total_words_scanned": 12906,
+    "chunks_processed": 11
+  },
+  "section_results": [
+    {
+      "section_title": "## \u00a70 Introduction",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 887,
+      "response": {
+        "status": 200,
+        "length": 5939,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 104,
+            "score": 100,
+            "text": "Sitting in a busy caf\u00e9, you overhear someone saying: \"the internet opens\nup *a* world of its own to us.\""
+          },
+          {
+            "length": 194,
+            "score": 100,
+            "text": "A seemingly unremarkable statement. We\nhave all, I assume, experienced how easily one can lose oneself in\ncyberspace, browsing this apparently endless digital *counterpart* to\nour \"real\" world."
+          },
+          {
+            "length": 131,
+            "score": 100,
+            "text": "These two realities -- one cybernetic, one physical --\nappear irreducibly separate, yet in our daily lives they prove\ninseparable."
+          },
+          {
+            "length": 107,
+            "score": 100,
+            "text": "The indefinite article is, paradoxically, an overstatement:\nthe internet opens up *the* world in new ways."
+          },
+          {
+            "length": 153,
+            "score": 100,
+            "text": "The map app on our\nsmartphones renders the unfamiliar city transparent, updates us live on\ntraffic and roadworks, makes space present to us in new ways."
+          },
+          {
+            "length": 82,
+            "score": 100,
+            "text": "The\ninternet doesn't sit alongside the world; it inflects how the world is\ngiven."
+          },
+          {
+            "length": 175,
+            "score": 100,
+            "text": "\n\nThis world-conditioning character is not unique to the internet. It is a\nfeature of technology as such -- and of technique conceived as skillful\nactivity in a broader sense."
+          },
+          {
+            "length": 174,
+            "score": 100,
+            "text": "The hammer reorganizes the workshop around\nthe tasks it makes available; the car renders distant landscapes\ntraversable and, in doing so, alters what counts as near and far."
+          },
+          {
+            "length": 151,
+            "score": 100,
+            "text": "Our\naccess to the world is, at every turn, technologically inflected. But\nthe caf\u00e9 guest's statement implies something distinctive about the\ninternet."
+          },
+          {
+            "length": 269,
+            "score": 100,
+            "text": "My wager is this: the material network of cables, routers, and\nbase stations that constitutes the internet organizes experience in a\nway that requires its own conceptual apparatus -- one capable of\narticulating the material conditions through which it carries meaning."
+          },
+          {
+            "length": 222,
+            "score": 100,
+            "text": "\nThis wager is not that the internet constitutes a separate reality, nor\nthat it mediates between a consciousness and world already given, nor,\nfinally, that it is merely a new domain of symbolic content to be\ninterpreted."
+          },
+          {
+            "length": 145,
+            "score": 100,
+            "text": "It is the bet that the internet's material operation shapes\nthe field within which anything can appear as meaningful for those who\nencounter it."
+          },
+          {
+            "length": 134,
+            "score": 100,
+            "text": "Such a bet requires a framework in which technology's\nmateriality is not an outside to questions of meaning but constitutive\nof them."
+          },
+          {
+            "length": 286,
+            "score": 100,
+            "text": "[^1]\n\nThe internet conditions experience by functioning as a form of memory.\nBernard Stiegler's three-volume *Technics and Time* (Stiegler \\[1994\\]\n1998, \\[1996\\] 2009, \\[2001\\] 2011) develops an account of technology as\norganized inorganic matter that functions as externalized memory."
+          },
+          {
+            "length": 237,
+            "score": 100,
+            "text": "\nThrough the Derridean logic of *diff\u00e9rance*, the\nconsciousness--technology relation becomes both empirical and\ntranscendental: the conditions of experience are realized in each case\nthrough the specific organization of inorganic matter."
+          },
+          {
+            "length": 147,
+            "score": 100,
+            "text": "The internet must\naccordingly be grasped through its own concrete operation, not through\nconcepts adequate to the configurations that preceded it."
+          },
+          {
+            "length": 159,
+            "score": 100,
+            "text": "\n\nWriting provides a natural comparison to the internet. Like the book,\nthe internet encodes symbolic content into material inscriptions for\nmass distribution."
+          },
+          {
+            "length": 190,
+            "score": 100,
+            "text": "In its most basic form, the internet appears as a\ndigital encyclopedia. Like ink on paper, the electromagnetic impulses\nstored on a server's hard drive have the capacity to signify meaning."
+          },
+          {
+            "length": 133,
+            "score": 100,
+            "text": "\nBut whereas print remains static on the bound pages, the internet\nconstitutes itself through the continuous exchange of information."
+          },
+          {
+            "length": 82,
+            "score": 100,
+            "text": "As a\nglobal computational system, it reprocesses the data that passes through\nit."
+          },
+          {
+            "length": 290,
+            "score": 100,
+            "text": "This capacity, which \u00a71 develops as *distributed recursivity* --\ndistributed across the network's nodes rather than centrally governed,\nrecursive in that the system's output continuously becomes its own input\n-- makes the internet a system of inscription that continuously rewrites\nitself."
+          },
+          {
+            "length": 112,
+            "score": 100,
+            "text": "\n\nThe internet's distributed recursivity poses a problem for any attempt\nat analyzing it as externalized memory."
+          },
+          {
+            "length": 88,
+            "score": 100,
+            "text": "Writing is paradigmatic memory\nbecause it ensures the capacity to *return to the same*."
+          },
+          {
+            "length": 311,
+            "score": 100,
+            "text": "I write in my\ndiary so that I might one day can return to the memory. Derrida captures\nthis capacity of the written sign in his concept of *iterability*: the\ncapacity to produce difference in repetition (Derrida \\[1972\\] 1988, 7,\n12). [^2] The internet, in its recursive operation, produces its own\ndifference."
+          },
+          {
+            "length": 111,
+            "score": 100,
+            "text": "The challenge is whether this difference effaces the\npossibility of ever repeating the cybernetic inscription."
+          },
+          {
+            "length": 134,
+            "score": 100,
+            "text": "Stiegler\nemphasizes the *in*organic nature of technical matter: inert, altering\nnothing of itself, it can be returned to as the same."
+          },
+          {
+            "length": 104,
+            "score": 100,
+            "text": "The internet is\ninorganic matter constantly acting back upon itself, rendering it\nseemingly *unstable*."
+          },
+          {
+            "length": 281,
+            "score": 100,
+            "text": "We appear to have hit an aporia. *Either* that\ninertness is what memory requires -- in which case the internet, whose\ninscriptions are continually rewritten, is no memory in any rigorous\nsense -- *or* it is not, and the return can be secured by something\nother than an inert mark."
+          },
+          {
+            "length": 259,
+            "score": 100,
+            "text": "This paper pursues the second.\n\nThe internet functions as memory because it exhibits a second-degree\niterability -- the condition in which what consciousness encounters has\nalready been iterated by the system itself -- what \u00a74 develops as\n*hyper-textuality*."
+          },
+          {
+            "length": 209,
+            "score": 100,
+            "text": "Together with distributed recursivity, these are two\nfaces of a single operation: the empirical dynamics through which the\ninternet processes itself, and the transcendental synthesis these\ndynamics condition."
+          },
+          {
+            "length": 146,
+            "score": 100,
+            "text": "\n\nThis paper argues that the internet can function as memory despite its\ndistributed recursivity -- and that, as memory, it conditions\nexperience."
+          },
+          {
+            "length": 115,
+            "score": 100,
+            "text": "Its five sections develop the empirical and transcendental\nregisters of this operation in their mutual dependence."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "\n\n\u00a71 delimits the internet phenomenologically and architecturally. \u00a72\ndevelops the Stieglerian framework -- epiphylogenetic inscription and\ntertiary retention -- and the methodological problem of their\nempirico-transcendental structure."
+          },
+          {
+            "length": 114,
+            "score": 81.62,
+            "text": "\u00a73 grounds the internet's coherence\nthrough Simondon's theory of concretion and develops distributed\nrecursivity."
+          },
+          {
+            "length": 154,
+            "score": 88.88,
+            "text": "\u00a74 develops hyper-textuality, the second-degree iterability\nthis operation conditions. \u00a75 draws the consequences for cybernetic\nexperience and concludes."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 23.86,
+        "credits_used": 876,
+        "credits_remaining": 501133,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a71.1 Cyber-Experience -- a phenomenological account",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 572,
+      "response": {
+        "status": 200,
+        "length": 3518,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 85,
+            "score": 100,
+            "text": "One hand on the brick wall, I stretch, then press a button on the device\non my wrist."
+          },
+          {
+            "length": 407,
+            "score": 100,
+            "text": "A beep is heard, and I set off. I am going for a run. A\nmultitude of phenomena help me orient myself in this activity: modern\nscience has much to tell me about the health benefits of cardio-vascular\nexercise, from a social perspective it gives me a sense of community and\nan arena for competition, and from a phenomenal perspective it allows me\nto experience my body and the world in a particular modality."
+          },
+          {
+            "length": 209,
+            "score": 100,
+            "text": "These\nperspectives congeal into what running *means* for me -- its *sens* (in\nboth senses of the French word): at once the significance running holds\nand the direction in which it orients me within its world."
+          },
+          {
+            "length": 137,
+            "score": 100,
+            "text": "Common to the\nphenomena that lend running its sense is that little device on my wrist,\nwhose beep signals that my run has *truly* begun."
+          },
+          {
+            "length": 98,
+            "score": 100,
+            "text": "\n\nThroughout my run, the device translates my exertion into data: heart\nrate, location, pace, etc."
+          },
+          {
+            "length": 92,
+            "score": 100,
+            "text": "This data feeds back to me at once -- my own\nmovement returned as the numbers on my screen."
+          },
+          {
+            "length": 286,
+            "score": 100,
+            "text": "But it does not stay\nbetween me and my device: it is transmitted through the internet to\nremote servers, where it is joined with what the system already holds\nabout me -- yesterday's run, months of recovery patterns -- and\nprocessed alongside models built from countless other runners."
+          },
+          {
+            "length": 191,
+            "score": 100,
+            "text": "From\nthere it returns as something shared -- before long, my solo effort\nsurfaces as a notification on a friend's phone.\n\nThe internet has transformed how running comes to mean what it does."
+          },
+          {
+            "length": 89,
+            "score": 100,
+            "text": "It\nreorients the social sense of the activity: what was solitary becomes a\nshared event."
+          },
+          {
+            "length": 143,
+            "score": 100,
+            "text": "And it reorients the phenomenal sense: I interpret what I\nfeel through data that is not only my own but drawn from others across\nthe network ."
+          },
+          {
+            "length": 235,
+            "score": 100,
+            "text": "This distributed mediation is most explicit in the\naggregate metrics such devices enable -- the \"training readiness\" score\ncomputed by running my physiological history through population-level\nmodels, my own data feeding back in turn."
+          },
+          {
+            "length": 133,
+            "score": 100,
+            "text": "Such predictive metrics\nexemplify the internet's *distributed recursivity* -- the network\nfolding its outputs back in as new inputs."
+          },
+          {
+            "length": 99,
+            "score": 100,
+            "text": "\n\nAs I stand at the wall, this predictive metric affects my self-relation.\nI feel ready for my run."
+          },
+          {
+            "length": 85,
+            "score": 100,
+            "text": "Specifically, I feel more ready than usual,\nthat is what my readiness has predicted."
+          },
+          {
+            "length": 158,
+            "score": 100,
+            "text": "My sense of readiness is not\noverridden by this prediction but inflected: it alters not *what* my\ninner sense reveals but the *sens* in which it is revealed."
+          },
+          {
+            "length": 137,
+            "score": 100,
+            "text": "This is the\n*hyper-textual* consequence of the internet's recursive operation on the\ndigital representations of my physiological state ."
+          },
+          {
+            "length": 107,
+            "score": 100,
+            "text": "Hyper-textuality\ndescribes the synthesis of the experiential manifold made possible\nthrough this activity."
+          },
+          {
+            "length": 195,
+            "score": 100,
+            "text": "\n\nThe *distributed recursivity* through which the internet operates and\nthe *hyper-textuality* this operation transcendentally conditions are\ntwo faces of a single material-computational circuit."
+          },
+          {
+            "length": 216,
+            "score": 100,
+            "text": "Your experience of\nrunning need not be mediated by internet-connected sensors; what the\nexample describes are possibilities of experience the internet has\nenabled, reaching even into your own embodied self-relation."
+          },
+          {
+            "length": 188,
+            "score": 100,
+            "text": "My aim is\nnot to account for their differential realization across social,\npolitical, or techno-national contexts, but to analyze the material\nconditions such differentiation presupposes."
+          },
+          {
+            "length": 228,
+            "score": 100,
+            "text": "A first step is to turn to\nthe protocol architecture through which data is routed across the\nnetwork -- the robust packet routing of the TCP/IP stack. Such a\ndescription remains abstract, but it is the necessary starting point."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 39.94,
+        "credits_used": 563,
+        "credits_remaining": 500570,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a71.2 Cyber-architectonics: protocols and the singular network",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 925,
+      "response": {
+        "status": 200,
+        "length": 6126,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 213,
+            "score": 100,
+            "text": "The account of the internet developed here is deliberately abstract: it\naims to grasp the basic principles by which the internet operates,\ndeferring a more concrete treatment to the discussion of Simondon to\ncome."
+          },
+          {
+            "length": 186,
+            "score": 100,
+            "text": "These principles are codified in its *protocols*. A computer\nprotocol, like a diplomatic or legal one, is a standard which\nstandardizes behaviour so as to facilitate a form of activity."
+          },
+          {
+            "length": 155,
+            "score": 100,
+            "text": "\n\nThe modern internet is made possible by breakthroughs in\n*packet*-routing technology in American defense industry laboratories\nmade in the 1960s and 70s."
+          },
+          {
+            "length": 266,
+            "score": 92.64,
+            "text": "Previous telecommunication technologies had\nrelied on direct point-to-point connections: when transcontinental\ntelephone service was inaugurated in 1915, the signal ran through a\nsingle circuit of roughly 5500 km between New York and San Francisco\n(John 2010, 281)."
+          },
+          {
+            "length": 241,
+            "score": 100,
+            "text": "Packet routing, by contrast, divides data into chunks\ntransmitted independently -- as Tanenbaum describes it, \"analogous to\nsending a series of letters using the postal system: each one travels\nindependently of the others\" (Tanenbaum et al."
+          },
+          {
+            "length": 183,
+            "score": 100,
+            "text": "2021, 151--52). Because\nthese packets can be routed individually, they take different routes\nthrough the network, arrive at different times, and are reassembled at\nthe receiver node."
+          },
+          {
+            "length": 143,
+            "score": 100,
+            "text": "These packets can also carry *arbitrary data*: the\nsame network transmits anything that can be digitized, indifferent to\nwhat the bits encode."
+          },
+          {
+            "length": 156,
+            "score": 100,
+            "text": "\n\nThese networks were consolidated into a single standard in 1983, when\nARPANET adopted the TCP/IP protocol stack still in use today (Abbate\n1999, 137--38)."
+          },
+          {
+            "length": 145,
+            "score": 100,
+            "text": "Three features of networks built on the TCP/IP protocol\nstack are central: addressability, decentralization, and\ncontent-agnostic packet design."
+          },
+          {
+            "length": 173,
+            "score": 100,
+            "text": "These are the features that enabled the\n*inter*linking of existing telecommunication networks into a single\nglobe-spanning *inter*-network -- what we call *the* *inter*net."
+          },
+          {
+            "length": 162,
+            "score": 100,
+            "text": "\n\nThe TCP/IP stack, then, governs how electrical impulses can be organized\nso as to transmit digital data from sender to receiver through a\ndecentralized network."
+          },
+          {
+            "length": 183,
+            "score": 100,
+            "text": "Simply recounting these protocols would not yield\nan adequate account of the internet -- no less than reading the laws of\na society would give you an adequate account of the society."
+          },
+          {
+            "length": 162,
+            "score": 100,
+            "text": "[^3] It\ndoes, however, give us a preliminary view of the internet's structure --\nits static, distributed architecture, not yet its recursive\nself-temporalization."
+          },
+          {
+            "length": 235,
+            "score": 100,
+            "text": "These three features let us describe the internet\nas a space in its own right: the *addressable* space the protocol\nestablishes, the mechanics of movement through it, and the matter that\nmoves -- a mechanistic physics of cyber*space*."
+          },
+          {
+            "length": 107,
+            "score": 100,
+            "text": "[^4]\n\nThe *internet protocol* establishes a space of alphanumeric addresses\nand governs their distribution."
+          },
+          {
+            "length": 160,
+            "score": 100,
+            "text": "So that data can be routed globally\nacross disparate hardware, these addresses are organized hierarchically\n: \"an IP address does not actually refer to a host."
+          },
+          {
+            "length": 166,
+            "score": 100,
+            "text": "It really refers to\na network interface\" (Tanenbaum et al. 2021, 449). An address, in other\nwords, names a point of attachment to the network, not a person or\nplace."
+          },
+          {
+            "length": 247,
+            "score": 100,
+            "text": "The ranges themselves are allocated top-down -- from\ninternational bodies down through national and institutional levels --\nyielding addressable points that correlate with geographic, social, and\npolitical borders without being reducible to them."
+          },
+          {
+            "length": 134,
+            "score": 100,
+            "text": "Because those points\ntrack the network's own topology rather than any border, the data moving\nthrough the space is not bound by them."
+          },
+          {
+            "length": 100,
+            "score": 100,
+            "text": "\n\nA decentralized, trust-based routing system moves the packets through\nthis addressable cyberspace."
+          },
+          {
+            "length": 171,
+            "score": 100,
+            "text": "Any node can transmit packets to any other\nnode, no node holds a master-map, and each is entrusted to route packets\nefficiently toward their destination (Tanenbaum et al."
+          },
+          {
+            "length": 139,
+            "score": 100,
+            "text": "2021, 378--80).\nThere is nothing stopping an intermediary node from reading the raw\ncontent of a packet or rerouting it of its own accord."
+          },
+          {
+            "length": 120,
+            "score": 90.08,
+            "text": "The addressable\nspace is made completely accessible through the large-scale cooperation\nof the devices at each address."
+          },
+          {
+            "length": 257,
+            "score": 100,
+            "text": "It is through this trust-based system\nthat the addressable space defies geographic and institutional borders:\na smartphone broadcast is picked up by a local tower, relayed through\ncables and fibre-optics, and arrives as a notification on another\ncontinent."
+          },
+          {
+            "length": 137,
+            "score": 84.99,
+            "text": "This near-instant traversability is what makes the\naddressable space a single *cyberspace* rather than a patchwork of\nseparate networks."
+          },
+          {
+            "length": 127,
+            "score": 100,
+            "text": "\n\nThe matter which travels through this cyberspace is data-packets . Their\nagnostic design has made the internet so successful."
+          },
+          {
+            "length": 520,
+            "score": 100,
+            "text": "Contrary to\ntelephone networks, which employ aggressive compression and frequency\nmodulation techniques to optimize their signals for carrying human\nvoices, the TCP/IP standard has been optimized for reliable transmission\nof *any* digital data -- a content-indifference built in from the start:\nas Cerf articulated the design principle, the Internet Protocol \"has\nbeen designed around the premise that few assumptions can be made about\nthe type of service available from any given network\" (quoted in Abbate\n1999, 130)."
+          },
+          {
+            "length": 133,
+            "score": 100,
+            "text": "\n\nThese three features -- addressable, decentralized, content-agnostic --\nmake cyberspace more than a space through which data moves."
+          },
+          {
+            "length": 254,
+            "score": 100,
+            "text": "The fabric\nnever operates on what it carries; indifferent to content, it leaves the\nendpoints free to perform any operation on the data[^5] -- in our\nexample, to retain the past run, recompose it with aggregate data, and\nreturn it as a readiness score ."
+          },
+          {
+            "length": 267,
+            "score": 100,
+            "text": "This is a *host-to-host* design (Cerf\nand Kahn 1974): every operation falls to the endpoints where connections\nterminate -- and those endpoints are not users of a finished\narchitecture but constitutive of it, the points at which, and only at\nwhich, the network acts."
+          },
+          {
+            "length": 248,
+            "score": 100,
+            "text": "This is the *architectural* face of\n*distributed recursivity*: an inscription system whose indifferent\nfabric lets it rewrite itself at every address -- the static condition\nthat makes such rewriting possible, not yet the temporal process itself\n."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "Our question has now become: how does this continuous self-rewriting\n-- carried through an addressable, decentralized, content-agnostic space\n-- nonetheless yield a determinate memory, something consciousness can\nreturn to as the same?"
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 30.34,
+        "credits_used": 918,
+        "credits_remaining": 499652,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a72 Technics as memory",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 760,
+      "response": {
+        "status": 200,
+        "length": 5083,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 160,
+            "score": 100,
+            "text": "Our question demands that we carry out a transcendental analysis of our\ntechnical object which does not merely reduce the object to structures\nof consciousness."
+          },
+          {
+            "length": 91,
+            "score": 100,
+            "text": "Rather, we must locate these very structures in the\npersisting object, in its materiality."
+          },
+          {
+            "length": 137,
+            "score": 100,
+            "text": "But in avoiding such a\ntranscendental collapse of the object, we must equally avoid the\ncollapse of consciousness into this materiality."
+          },
+          {
+            "length": 179,
+            "score": 100,
+            "text": "That is, we must\nequally avoid the temptation to explain away the material existence of\ntechnics through experience and the reverse, to explain away\nconsciousness through matter."
+          },
+          {
+            "length": 100,
+            "score": 100,
+            "text": "This dual risk is the\nempirico-transcendental conundrum at the heart of any philosophy of\ntechnics."
+          },
+          {
+            "length": 319,
+            "score": 100,
+            "text": "The runner's smartwatch from \u00a71.1 already pressed this\nconundrum on us: any adequate analysis must hold its stubborn material\npresence on her wrist together with its inflection of her running,\nrefusing both the dissolution of the device into her self-experience and\nthe reduction of that experience to its data stream."
+          },
+          {
+            "length": 261,
+            "score": 100,
+            "text": "\n\nBernard Stiegler disarms the conundrum by recasting what it poses as two\ncollapsable poles into the two faces of a single co-constitutive\nmovement: the *who* (consciousness) and the *what* (its technical\nobjects), each coming to itself only through the other."
+          },
+          {
+            "length": 99,
+            "score": 100,
+            "text": "As he writes:\n\"The *who* and the *what* are constituted as the *twin faces of the same\nphenomenon."
+          },
+          {
+            "length": 173,
+            "score": 100,
+            "text": "*\" (Stiegler \\[1994\\] 1998, 178) But the twin-faces\nformulation is not a reduction to a third identity; it names a movement\nof *diff\u00e9rance* in which the two are intertwined."
+          },
+          {
+            "length": 157,
+            "score": 100,
+            "text": "The who,\nconsciousness, defers its meaning through the what, its technical\nobjects, which is the spacing out or differing of consciousness itself\nin matter."
+          },
+          {
+            "length": 155,
+            "score": 100,
+            "text": "This movement of deferring and differing is the \"phenomenon\"\nof *epiphylogenesis*: the genetic process of diff\u00e9rance by which human\nconsciousness becomes."
+          },
+          {
+            "length": 181,
+            "score": 100,
+            "text": "Stiegler's resolution is therefore\nanthropogenetic: there is no human standing prior to its technical\nobjects, nor any technical object standing prior to the human who takes\nit up."
+          },
+          {
+            "length": 109,
+            "score": 100,
+            "text": "There is only the historical co-becoming of the two as they defer\nand differ themselves through one another."
+          },
+          {
+            "length": 237,
+            "score": 100,
+            "text": "\n\nYet to historicise the dual relation in this way -- to grasp\nconsciousness and technics as moments of a single anthropogenetic\nmovement -- courts a new risk: the two poles being subsumed into the\nvery movement meant to articulate them."
+          },
+          {
+            "length": 143,
+            "score": 100,
+            "text": "This third movement must itself\nbe explained through its concrete instantiation in consciousness and\ntechnics, not through some general logic."
+          },
+          {
+            "length": 150,
+            "score": 100,
+            "text": "The inventor is already a\nresult of the process of technical constitution. Epiphylogenesis traces\nthis deferred self-relation's historical unfolding."
+          },
+          {
+            "length": 110,
+            "score": 100,
+            "text": "But this historical\ngenesis remains unintelligible without the local genesis constituting\nthis very movement."
+          },
+          {
+            "length": 304,
+            "score": 100,
+            "text": "\n\nWe can therefore reconstruct Stiegler's framework as two geneses across\nthree concepts: *epiphylogenesis* (historical) and *tertiary retention*\n(transcendental) -- the two moments of a single genesis of consciousness\n-- and *concretion* (material), the genesis of the technical object on\nits own terms."
+          },
+          {
+            "length": 295,
+            "score": 100,
+            "text": "The labels mark registers, not natures: each names the\nregister at which the same matter is grasped, not a kind of genesis\nexclusive of the others -- epiphylogenesis is itself \"a transcendental\nconcept\" (as \u00a72.1 will show), tertiary retention is no less material,\nconcretion no less historical."
+          },
+          {
+            "length": 122,
+            "score": 100,
+            "text": "Each takes up organized inorganic matter\nas the common terrain on which the empirico-transcendental relation is\nrealized."
+          },
+          {
+            "length": 98,
+            "score": 100,
+            "text": "Epiphylogenesis grasps this matter as memory in its\nanthropogenetic, species-historical register."
+          },
+          {
+            "length": 133,
+            "score": 100,
+            "text": "Historicised, the relation\nbecomes a dynamic of differing and deferring in which the two poles are\nproduced rather than presupposed."
+          },
+          {
+            "length": 223,
+            "score": 100,
+            "text": "Stiegler then carves out a space for\ntechnical matter within transcendental philosophy with the Husserlian\nconcept of *tertiary retention*: technics grasped as memory in the\nsynchronic register of individual consciousness."
+          },
+          {
+            "length": 149,
+            "score": 100,
+            "text": "Finally, he\nreappropriates Simondon's theory of technical *concretion* to grasp the\ntechnical object not as memory but in its own material becoming."
+          },
+          {
+            "length": 214,
+            "score": 100,
+            "text": "The\ntriad is therefore flat in that each leg addresses organized inorganic\nmatter, but asymmetric in that two of its legs grasp this matter as\nmemory while the third grasps it as technical matter on its own terms."
+          },
+          {
+            "length": 98,
+            "score": 100,
+            "text": "\nOnly a non-reductive development of this triad can resolve our\nempirico-transcendental conundrum."
+          },
+          {
+            "length": 407,
+            "score": 100,
+            "text": "\n\nThe internet is a relatively recent inflection of this twofold genesis.\nTo analyze it as memory, we must show how the internet as *concretized*\nmatter operates as tertiary retention for a consciousness already\nconstituted by the historical process of epiphylogenesis -- and how,\nthrough this operation, cyberspace allows consciousness to space itself\nout and project a determinate horizon of anticipation."
+          },
+          {
+            "length": 279,
+            "score": 100,
+            "text": "Before we can\nanalyze the consequences of the internet's material dynamics, we must\ntherefore first develop the two parallel conceptions of memory --\nepiphylogenetic memory and tertiary retention -- and address the\nmethodological conditions of empirical analysis they establish."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 19.6,
+        "credits_used": 754,
+        "credits_remaining": 498898,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a72.1 Inscription beyond the bearer: epiphylogenesis and tertiary retention",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 1304,
+      "response": {
+        "status": 200,
+        "length": 8565,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 120,
+            "score": 100,
+            "text": "Memory is what allows consciousness to return to the same: the\njust-passed is retained, yesterday's event is remembered."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "Consciousness\nis dependent upon its capacity to return to its past experience in a\nmanner that can be generative of new experience."
+          },
+          {
+            "length": 105,
+            "score": 100,
+            "text": "Any genetic account of\nconsciousness must address this capacity.\n\nWhat enables this capacity for return?"
+          },
+          {
+            "length": 157,
+            "score": 100,
+            "text": "Stiegler poses the question\npointedly: \"If \\[living memory\\] did not need to be reactivated by dead\nmemory, what intentional confidence could I have in it?\""
+          },
+          {
+            "length": 169,
+            "score": 100,
+            "text": "(Stiegler\n\\[1996\\] 2009, 222). We write down what we cannot afford to forget. The\nwritten sign allows consciousness to return to the same while generating\na difference."
+          },
+          {
+            "length": 187,
+            "score": 100,
+            "text": "Derrida names this capacity *iterability*: \"a writing that\nis not structurally readable -- iterable -- beyond the death of the\naddressee would not be writing\" (Derrida \\[1972\\] 1988, 7)."
+          },
+          {
+            "length": 174,
+            "score": 100,
+            "text": "\n\nStiegler extends this logic to material technics as such: consciousness\nbecomes possible to the extent that organic nature organizes inorganic\nmatter into iterable objects."
+          },
+          {
+            "length": 282,
+            "score": 100,
+            "text": "Memory survives its bearer only when\ninscribed outside the body. This development takes the form of a\n*sedimentation* of nature into genetic, epigenetic, and epiphylogenetic\nmemory, reactivated in each encounter where consciousness meets the\ntechnical object as tertiary retention."
+          },
+          {
+            "length": 156,
+            "score": 100,
+            "text": "\n\nGenetic memory is the memory of bare life, the first diff\u00e9rance of\nnature (phusis): \"phusis as life was already diff\u00e9rance\" (Stiegler\n\\[1994\\] 1998, 139)."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "The organism is constituted by its relation to its\npast and future in the drive toward survival -- the first form of\n*iterability*."
+          },
+          {
+            "length": 142,
+            "score": 100,
+            "text": "What is iterated, however, is only the species-form: the\ngenetic line cannot encode what an organism has lived (Stiegler \\[1994\\]\n1998, 140)."
+          },
+          {
+            "length": 149,
+            "score": 100,
+            "text": "Through the central nervous system, the organism gains a\nsecond register -- epigenetic memory, individual experience added upon\n(*epi*) the genetic."
+          },
+          {
+            "length": 304,
+            "score": 100,
+            "text": "Yet for all non-technical life \"all summation of\nepigenetic events is lost for specific memory with the loss of the\nindividual who was their support\" (Stiegler \\[1994\\] 1998, 177):\nexperience opens up from the arche-writing of nature, but without\ninscription beyond the body it dies with the individual."
+          },
+          {
+            "length": 91,
+            "score": 100,
+            "text": "It remains\ntrapped within its own world.\n\nThe inventive animal breaks free from its world."
+          },
+          {
+            "length": 99,
+            "score": 100,
+            "text": "When early hominids\ninvented their tools, they shaped inorganic matter to aid in their\nendeavours."
+          },
+          {
+            "length": 139,
+            "score": 100,
+            "text": "Remembering that their flint spear did not properly\npenetrate their prey, an early hominid might have knapped it to have a\nnarrower point."
+          },
+          {
+            "length": 293,
+            "score": 100,
+            "text": "\n\n> \"The vector of epiphylogenetics, at the dawn of hominization, is\n> flint. The process of corticalization is achieved as a process of\n> reflection upon this conservation of experience, upon this\n> constitution of the past that the flint is *qua* the registering of\n> what has come to pass.\""
+          },
+          {
+            "length": 118,
+            "score": 100,
+            "text": "(Stiegler \\[1994\\] 1998, 175)\n\nExperience is externalized into the technical object by *organizing\ninorganic matter*."
+          },
+          {
+            "length": 143,
+            "score": 100,
+            "text": "[^6] What now becomes iterable is no longer only the\nconditions of experience but experience itself, inscribed into organized\ninorganic matter."
+          },
+          {
+            "length": 140,
+            "score": 100,
+            "text": "The capacity of consciousness to return to the same\nfinds its condition here: past experience inscribed in matter that\nsurvives its bearer."
+          },
+          {
+            "length": 186,
+            "score": 100,
+            "text": "As such, the technical object is not tied to the\norganic unity of the individual, and can be freely repeated in a new\ncontext, and in its repetition produce difference; it is itterable."
+          },
+          {
+            "length": 108,
+            "score": 100,
+            "text": "[^7]\nThe technical object can be exchanged and prove its utility in new tasks\nat a different place and time."
+          },
+          {
+            "length": 80,
+            "score": 100,
+            "text": "The spear maker shapes the tip and its\nhandle to be well balanced in its hands."
+          },
+          {
+            "length": 166,
+            "score": 100,
+            "text": "Although the spear might bear\nthe idiosyncratic marks of its creator, it is primarily an augmentation\nof the life of the individual as encoded in its genetic memory."
+          },
+          {
+            "length": 203,
+            "score": 100,
+            "text": "That is,\nof the life of the individual as an instantiation of its species. If\nthey so desired, the archeologists could put down their notebooks,\nfashion a stick, fasten the flint-tip, and go for a hunt."
+          },
+          {
+            "length": 181,
+            "score": 100,
+            "text": "Thus, the\ntechnical object is a differing and deferral of the original diff\u00e9rance\nof nature in genetic memory; it is the diff\u00e9rance of diff\u00e9rance\n(Stiegler \\[1994\\] 1998, 177--78)."
+          },
+          {
+            "length": 178,
+            "score": 100,
+            "text": "Such a re-inscription is the capacity\nfor the individual to enter the memory of its species, and in it\nre-articulate the meaningfulness of the species as genetically\ndetermined."
+          },
+          {
+            "length": 100,
+            "score": 100,
+            "text": "\n\nOnce inscription has crossed the threshold of the body, it does not\nstart over with each new tool."
+          },
+          {
+            "length": 163,
+            "score": 100,
+            "text": "The flint-tipped spear refines the work\nof the sharpened stick; writing and broadcast articulate a life already\narticulated through prior technical sedimentation."
+          },
+          {
+            "length": 261,
+            "score": 100,
+            "text": "What is inscribable\nwidens with each technology: the spear preserves practical know-how tied\nto bodily activity, writing and broadcast carry symbolic content that\nfloats free of any particular embodied use, and the internet, in turn,\nre-inflects this widening."
+          },
+          {
+            "length": 182,
+            "score": 100,
+            "text": "Epiphylogenesis is iterative -- each new\niteration of inscription operates on a terrain already iterated,\naccumulated, and conserved by the prior ones (Stiegler \\[1994\\] 1998,\n144)."
+          },
+          {
+            "length": 221,
+            "score": 100,
+            "text": "\n\nThis empirical history of inscription is at the same time the\ntranscendental condition of any present encounter -- what Stiegler means\nby calling epiphylogenesis \"a transcendental concept\" (Stiegler \\[1994\\]\n1998, 243)."
+          },
+          {
+            "length": 140,
+            "score": 100,
+            "text": "As such, it cannot become an object of the experience it\nconditions: sedimentation makes experience possible without being\navailable to it."
+          },
+          {
+            "length": 140,
+            "score": 100,
+            "text": "The moment of *reactivation* in which an individual\nconsciousness meets a technical object thus calls for a different\nregister of analysis."
+          },
+          {
+            "length": 214,
+            "score": 100,
+            "text": "[^8]\n\nTurn now from the species' history to the moment of encounter. The same\noperation epiphylogenesis traces across hominization is what an\nindividual consciousness meets here and now in its own retentional flow."
+          },
+          {
+            "length": 81,
+            "score": 100,
+            "text": "\nTo describe this reactivation, Stiegler extends Husserl's retentional\napparatus."
+          },
+          {
+            "length": 190,
+            "score": 100,
+            "text": "\n\nHusserl distinguishes two forms of retention. *Primary retention* holds\nthe just-passed moment in present perception: the second of three notes\nin a melody, retained as the third is heard."
+          },
+          {
+            "length": 133,
+            "score": 100,
+            "text": "*Secondary retention* is\nthe past consciously recalled: yesterday's melody brought back through\nmemory (Husserl \\[1966\\] 1991, secs."
+          },
+          {
+            "length": 258,
+            "score": 100,
+            "text": "11--16). Stiegler argues this\napparatus is incomplete: both presuppose a third memory consciousness\ninherits from outside itself -- *tertiary retention*, the technical\nobject in which past experience is already inscribed before any\nindividual encounters it."
+          },
+          {
+            "length": 124,
+            "score": 100,
+            "text": "As he puts it, \"secondary retentions inhabit\nthe process of primary retention in advance\" (Stiegler \\[2001\\] 2011,\n19--20)."
+          },
+          {
+            "length": 168,
+            "score": 100,
+            "text": "What lets the listener retain the second note as a\nmelody-passing is the already-iterable structure that prior recording,\nlistening, or transcription has put in place."
+          },
+          {
+            "length": 140,
+            "score": 100,
+            "text": "\n\nThis is epiphylogenesis, met now at the register where it can be\nanalysed: from inside an individual encounter with the sedimented\nobject."
+          },
+          {
+            "length": 339,
+            "score": 100,
+            "text": "*Tertiary retention is the iterability of secondary retention*,\njust as epiphylogenesis is the iterability of epigenetic memory: one\noperation across two moments -- the diachronic *sedimentation* of a\nspecies-history and its synchronic *reactivation* in an individual\npresent -- the first conditioning the individuation it makes possible."
+          },
+          {
+            "length": 149,
+            "score": 100,
+            "text": "\n[^9] The mark -- the inert inscribed trace -- rests unchanged between\nreadings; the interval that separates inscription from reactivation lies\nidle."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "What the technical object conditions is not consciousness's act of\nsynthesis but the field within which that synthesis can operate."
+          },
+          {
+            "length": 148,
+            "score": 100,
+            "text": "[^10]\nThe phonograph does not remember for me; it makes available, as an\nalready-iterable structure, the kind of retentional unity I can\nsynthesize."
+          },
+          {
+            "length": 83,
+            "score": 100,
+            "text": "The gramm\u00e8 permits this structure; tertiary retention is its\nmaterial realization."
+          },
+          {
+            "length": 264,
+            "score": 100,
+            "text": "\n\nTo analyse sedimentation or reactivation is to be already within them.\nSedimentation places the conditions of experience among the existents\nthey condition: the inscriptional history the analysis would survey is\nthe very history that makes the analysis possible."
+          },
+          {
+            "length": 121,
+            "score": 100,
+            "text": "Conditions can\ntherefore be recovered only *apr\u00e8s-coup* -- after the fact, from within\nthe configuration they condition."
+          },
+          {
+            "length": 190,
+            "score": 100,
+            "text": "Reactivation binds the who and the\nwhat together in mutual orientation: neither pole is what it is apart\nfrom the other, and an analysis of the one must equally be an analysis\nof the other."
+          },
+          {
+            "length": 290,
+            "score": 100,
+            "text": "This mutual drawing-beyond is *transductivity*. Both\nconstraints derive from the same inscription seen across its two moments\n-- sedimentation and reactivation -- and together they pose the question\n\u00a72.2 must answer: how can an analysis proceed from within conditions it\ncannot get behind?"
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 30.13,
+        "credits_used": 1290,
+        "credits_remaining": 497608,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a72.2 The method of epiphylogenetic analysis",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 1683,
+      "response": {
+        "status": 200,
+        "length": 10747,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 162,
+            "score": 100,
+            "text": "The two constraints that close \u00a72.1 --- apr\u00e8s-coup and transductivity\n--- are not obstacles to be overcome but features of the object the\nanalysis must answer to."
+          },
+          {
+            "length": 122,
+            "score": 100,
+            "text": "Yet answering to them means accepting that the\nconditions of experience cannot be read off the existents that house\nthem."
+          },
+          {
+            "length": 119,
+            "score": 100,
+            "text": "Sedimentation and reactivation, from which the constraints derive,\nare for Husserl the immanent life of consciousness."
+          },
+          {
+            "length": 141,
+            "score": 100,
+            "text": "To find them at work\nin flint and phonograph is to invert that account: the exterior material\ninscription now conditions that immanent life."
+          },
+          {
+            "length": 167,
+            "score": 100,
+            "text": "The inversion places\nwithin the world what Husserl's reduction kept off-stage --- the\nconditions of experience are now to be found among the existents they\ncondition."
+          },
+          {
+            "length": 103,
+            "score": 100,
+            "text": "Although this renders the technical conditions of experience\nvisible, it does not render them legible."
+          },
+          {
+            "length": 110,
+            "score": 100,
+            "text": "Constituted transductively,\nthey appear only apr\u00e8s-coup --- recovered from within, never surveyed\nfrom above."
+          },
+          {
+            "length": 93,
+            "score": 100,
+            "text": "A method is therefore required --- and it must survive the\nobjection this inversion invites."
+          },
+          {
+            "length": 233,
+            "score": 100,
+            "text": "\n\nThe objection this inversion invites is Derrida's, posed directly to\nStiegler: technics \"does not belong, by definition, by virtue of its\nsituation, to the field of what it makes possible\" (Derrida and Stiegler\n\\[1996\\] 2002, 108)."
+          },
+          {
+            "length": 195,
+            "score": 100,
+            "text": "[^11] A condition of appearing cannot itself be one\nmore appearance among those it conditions: the trace is what makes\ninscription possible, and so can never be simply an inscription that\nexists."
+          },
+          {
+            "length": 90,
+            "score": 100,
+            "text": "It is, as Gasch\u00e9 puts it, present \"in no region of beings\nwhatsoever\" (Gasch\u00e9 1986, 149)."
+          },
+          {
+            "length": 88,
+            "score": 100,
+            "text": "\n\nAny particular technical system, the internet included, *is* such a\nregional existent."
+          },
+          {
+            "length": 153,
+            "score": 100,
+            "text": "Stiegler can grant the objection its form while\nrefusing what it assumes: that the condition, in order to condition,\nmust stand outside all materiality."
+          },
+          {
+            "length": 147,
+            "score": 100,
+            "text": "Read materially, diff\u00e9rance has no\nexistence apart from the system of differentiations -- genetic, graphic,\ncybernetic -- in which it is realized."
+          },
+          {
+            "length": 178,
+            "score": 100,
+            "text": "[^12] On this reading the internet\ndoes house conditions of appearing -- not the trace itself, but one\ndifferentiation within it: a participant in the system, not its\nproprietor."
+          },
+          {
+            "length": 248,
+            "score": 100,
+            "text": "\n\nIf the trace is nothing but its differentiations, then these\ndifferentiations run together without a joint from the genetic through\nthe graphic to the cybernetic, and nothing in the series marks where one\ndifferentiation ends and the next begins."
+          },
+          {
+            "length": 310,
+            "score": 100,
+            "text": "The concession thus costs more\nthan it first appears: answered in its metaphysical form, Derrida's\nobjection returns in a regional one -- no longer whether conditions of\nappearing can belong to a determinate region, but how a region could be\ndelimited within a system that exceeds every region carved from it."
+          },
+          {
+            "length": 115,
+            "score": 100,
+            "text": "That\nthe conditions are really inscribed in the configuration does not make\nthe line drawn around it equally real."
+          },
+          {
+            "length": 174,
+            "score": 100,
+            "text": "How the analysis, from within the\nsystem it analyzes, can legitimately bracket the configuration we call\n\"the internet\" is the question the rest of this section must answer."
+          },
+          {
+            "length": 130,
+            "score": 100,
+            "text": "\n\nThe method must be generated from the two constraints because they are\nnot rules brought to the object but features found in it."
+          },
+          {
+            "length": 227,
+            "score": 100,
+            "text": "The analysis\nmust be trans-*duct*ive in how the who and the what *draw*-*beyond*\ntheir division to orient the other: \"The who is nothing without the\nwhat, since they are in a transductive relation\" (Stiegler \\[1996\\]\n2009, 6)."
+          },
+          {
+            "length": 125,
+            "score": 100,
+            "text": "As method, transductivity demands a bilateral analysis:\nneither pole can be investigated without the other coming into view."
+          },
+          {
+            "length": 111,
+            "score": 100,
+            "text": "The\nanalysis must equally proceed apr\u00e8s-coup, and the delay this names is\nconstitutive before it is epistemic."
+          },
+          {
+            "length": 293,
+            "score": 100,
+            "text": "\"Being only gives itself in the\ndelay of an apr\u00e8s-coup\" (Stiegler \\[1994\\] 1998, 239): the conditions\nunder which experience is constituted are not given in advance as facts\nto be read off but, constituted transductively, give themselves only\nafter the fact --- recovered, never simply found."
+          },
+          {
+            "length": 175,
+            "score": 100,
+            "text": "Since the means of\naccess to them are themselves technically constituted (Stiegler \\[1994\\]\n1998, 241), there is no prior standpoint from which they might have been\nsurveyed."
+          },
+          {
+            "length": 304,
+            "score": 100,
+            "text": "The situatedness of the analysis follows by transductivity: if\nthe who is nothing apart from the what, an object whose conditions are\nconstituted only in relation constitutes, with them, the consciousness\nthat would analyze it --- which meets those conditions only from within,\nnever in advance of them."
+          },
+          {
+            "length": 181,
+            "score": 100,
+            "text": "As method, apr\u00e8s-coup demands an analysis that\ndoes not read its conditions off as antecedent facts but recovers them\nretroactively, from within the configuration that yields them."
+          },
+          {
+            "length": 82,
+            "score": 100,
+            "text": "\n\nTaken together, however, the two demands appear to make the analysis\nimpossible."
+          },
+          {
+            "length": 122,
+            "score": 100,
+            "text": "Transductivity dissolves the standalone object: apart from\nthe consciousness it orients, there is no internet to delimit."
+          },
+          {
+            "length": 117,
+            "score": 100,
+            "text": "Any\ndescription of its what -- pages, traffic, requests -- already invokes\nthe who reading, posting, and requesting."
+          },
+          {
+            "length": 243,
+            "score": 100,
+            "text": "Apr\u00e8s-coup dissolves the\nexternal standpoint: the conditions give themselves only after the fact,\nnever as antecedent facts to be surveyed, and the who that would draw\nthe line is constituted in the same relation as the what it would\ndelimit."
+          },
+          {
+            "length": 93,
+            "score": 100,
+            "text": "There is thus no vantage outside the field, prior to it, from\nwhich the line could be drawn."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "An analysis that can neither isolate its\nobject nor leave the field it analyzes seems unable ever to reach the\nconditions it seeks."
+          },
+          {
+            "length": 294,
+            "score": 100,
+            "text": "\n\nYet the impasse itself points to the operation that resolves it. An\nanalysis that cannot leave its field can still hold back within it:\nrather than taking its object as given, it can delimit a configuration\nby a deliberate act, drawing a boundary where no pre-existing border\npresents itself."
+          },
+          {
+            "length": 240,
+            "score": 100,
+            "text": "Phenomenology has a name for this holding-back -- the\n*epoch\u00e9* -- and the name carries both halves of the need: the Greek\n*epoch\u0113* names a suspension; from the same word, as the fixed point from\nwhich time is reckoned, derives the *epoch*."
+          },
+          {
+            "length": 176,
+            "score": 100,
+            "text": "[^13] The epoch\u00e9 does not\ndiscover a ready-made epoch; it institutes one for the analysis --\nposits a bounded field so that the conditions housed within it can be\ninterrogated."
+          },
+          {
+            "length": 396,
+            "score": 100,
+            "text": "The suspension itself is a general operation -- it\nbrackets flint, writing, and broadcast just as it brackets the internet\n-- but what it isolates is in each case wholly singular: every epoch is\n\"characterized by the technical conditions of actual access to the\nalready-there \\[...\\] that harbor its particular possibilities of\n'differantiation' and individuation\" (Stiegler \\[1994\\] 1998, 237)."
+          },
+          {
+            "length": 272,
+            "score": 100,
+            "text": "The\nepoch\u00e9 thus answers both horns of the impasse: against the dissolution\nof the object, it posits a determinate configuration; against the\ndissolution of the standpoint, it proceeds from within the conditions it\ninterrogates, without claiming a vantage apart from them."
+          },
+          {
+            "length": 496,
+            "score": 100,
+            "text": "\n\nThis institution is licensed by Stiegler's own account of how epochs\nform. The *doubly epokhal redoubling* fuses *epoch* and the Husserlian\n*epokh\u0113* into a single concept: an epochal boundary is never a found\nfact but a retroactive accomplishment, begun as a suspension of the\nalready-there and consolidated only in a second, appropriative synthesis\n-- \"Historiality can only be initiated as the epokhal redoubling of the\nalready-there's techno-logical suspension\" (Stiegler \\[1996\\] 2009,\n60)."
+          },
+          {
+            "length": 196,
+            "score": 100,
+            "text": "[^14] The methodological epoch\u00e9 re-enacts the redoubling through\nwhich the epoch it brackets constituted itself; its as-if rests on the\nfact that no epoch was ever given otherwise than apr\u00e8s-coup."
+          },
+          {
+            "length": 345,
+            "score": 100,
+            "text": "\n\nThis is the methodological standing of everything that follows. When the\nremainder of this paper speaks of the epoch of the internet, it does not\nreport a discovery about where one epoch ends and another begins; it\nmarks a bracketing the analysis performs because the technical object's\ndouble standing -- existent and condition -- compels it."
+          },
+          {
+            "length": 129,
+            "score": 100,
+            "text": "We proceed *as\nif* the internet were a bounded epochal configuration, in order to grasp\nfrom within it the conditions it houses."
+          },
+          {
+            "length": 203,
+            "score": 100,
+            "text": "The question of demarcation --\nwhy \"the internet\" rather than digital computing or electrification --\nthereby changes status: it asks not where the natural joint lies but\nwhich bracketing is productive."
+          },
+          {
+            "length": 145,
+            "score": 100,
+            "text": "The edge of an epoch cannot be found as\na fact, for conditions that give themselves only after the fact leave no\nantecedent joint to be located."
+          },
+          {
+            "length": 150,
+            "score": 100,
+            "text": "The edge is therefore not discovered but\ninstituted -- and instituted *apr\u00e8s-coup*, drawn from within a\nconfiguration the analysis cannot get behind."
+          },
+          {
+            "length": 303,
+            "score": 100,
+            "text": "A bracketing then proves\nitself not by where it falls but by what it renders analyzable, and the\ninternet is bracketed at the grain where inscription begins to rewrite\nitself -- where the aporia of an unstable memory arises, and where the\nprotocol architecture constitutes, by design, a single network."
+          },
+          {
+            "length": 80,
+            "score": 100,
+            "text": "[^15] To\nthis question the preceding analysis has thus already given its answer."
+          },
+          {
+            "length": 225,
+            "score": 100,
+            "text": "\nWhat the bracketing does not suspend is the materiality of what it\nbrackets: the conditions under analysis are really inscribed in the\nconfiguration the epoch\u00e9 isolates; the as-if concerns the boundary,\nnever the conditions."
+          },
+          {
+            "length": 182,
+            "score": 100,
+            "text": "\n\nThe apparatus is now in place: a bilateral analysis (transductivity),\nmounted from within its own conditioning (apr\u00e8s-coup), of a\nmethodologically bracketed configuration (epoch\u00e9)."
+          },
+          {
+            "length": 267,
+            "score": 100,
+            "text": "One presupposition\nremains undeveloped: to bracket the internet as a singular configuration\npresupposes that there is a configuration there to bracket -- that the\ninternet possesses a material consistency of its own rather than a unity\nour analysis projects onto it."
+          },
+          {
+            "length": 94,
+            "score": 100,
+            "text": "This consistency question is distinct\nfrom the delimitation question the epoch\u00e9 has answered."
+          },
+          {
+            "length": 116,
+            "score": 100,
+            "text": "The epoch\u00e9 is\nnecessitated by the technical object's double standing as both existent\nand transcendental condition."
+          },
+          {
+            "length": 217,
+            "score": 100,
+            "text": "Diff\u00e9rance -- the logic of deferral and\ndiffering without a center -- forecloses the closure of the system into\na bounded whole: the system runs without a joint from the genetic\nthrough the graphic to the cybernetic."
+          },
+          {
+            "length": 134,
+            "score": 100,
+            "text": "The epoch\u00e9 responds to this\nforeclosure by instituting a boundary. But delimiting a region does not\nestablish its internal coherence."
+          },
+          {
+            "length": 265,
+            "score": 100,
+            "text": "A configuration that holds itself\ntogether through its own material becoming, yet nowhere marks where it\nends -- coherence without a natural boundary -- is precisely what a\nconcretized configuration embedded in a jointless system of\ndifferentiations would exhibit."
+          },
+          {
+            "length": 218,
+            "score": 100,
+            "text": "Thus, the limit of epiphylogenesis and\ntertiary retention is the delimitation of a domain of analysis:\nconsciousness is so embedded in the technical system that no section of\nit can be delimited as a region of memory."
+          },
+          {
+            "length": 321,
+            "score": 100,
+            "text": "We must instead turn to a\ngenesis of another order: the material genesis. Through the concept of\nconcretion, Simondon provides a theory of technical individuation\nimmanent to the technical domain -- the object becomes what it is\nthrough its own functional integration, not through consciousness\nprojecting unity onto it."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 30.7,
+        "credits_used": 1660,
+        "credits_remaining": 495948,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a73 Distributed recursivity: from concretion to the self-temporalizing system",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 188,
+      "response": {
+        "status": 200,
+        "length": 1181,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 91,
+            "score": 100,
+            "text": "Our question concerning the internet as memory requires an account of\nits material genesis."
+          },
+          {
+            "length": 154,
+            "score": 100,
+            "text": "This is the task \u00a72.2 left unsettled: the epoch\u00e9\npresupposes a configuration that coheres through its own becoming, and\nconcretion supplies that account."
+          },
+          {
+            "length": 234,
+            "score": 100,
+            "text": "Iterability has always been able to\nfunction without a who, but what the internet does is make that capacity\nrun as a *material operation*, a reconfiguration of the\ninscription-series, not the arrival of a new structural possibility."
+          },
+          {
+            "length": 131,
+            "score": 100,
+            "text": "The\naporia of \u00a70 -- how a system that rewrites itself can operate as memory\n-- is thus resolved in the convergence of two geneses."
+          },
+          {
+            "length": 268,
+            "score": 100,
+            "text": "The mnemonic\ngenesis, iterability, which had so far waited on a who, turns\n*self-operative*; the material genesis, concretion, which in Simondon\nhad nothing to do with consciousness or its remembering, turns\n*mnemonic* by operating on the internet's symbolic content."
+          },
+          {
+            "length": 91,
+            "score": 100,
+            "text": "Both halves\nof this convergence are \u00a73's work, but concretion's logic must be given\nfirst."
+          },
+          {
+            "length": 212,
+            "score": 100,
+            "text": "\u00a73.1 develops it, beginning from Simondon and the two questions\nStiegler draws from him; \u00a73.2 then shows what concretion does to the\nmarks it operates on -- and in doing so, how iterability turns\nself-operative."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 30.95,
+        "credits_used": 188,
+        "credits_remaining": 495760,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a73.1 Concretion: the technical object in its own becoming",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 1623,
+      "response": {
+        "status": 200,
+        "length": 10145,
+        "score": 99.57,
+        "sentences": [
+          {
+            "length": 270,
+            "score": 100,
+            "text": "The \u00a72.2 bracket can hold only something that holds itself together.\nWere the internet's unity merely projected by the analysis, the epoch\u00e9\nwould isolate nothing real; the configuration must cohere of itself, and\nconcretion is the account of how a technical object does."
+          },
+          {
+            "length": 260,
+            "score": 100,
+            "text": "For Simondon a\ntechnical object is not a finished thing present before us but a\nbecoming, defined by its genesis: \"the individual technical object is\nnot this or that thing given *hic et nunc*, but that of which there is\ngenesis\" (Simondon \\[1958\\] 2017, 26)."
+          },
+          {
+            "length": 199,
+            "score": 100,
+            "text": "Reading Simondon, Stiegler draws\ntwo questions for the contemporary technical system: \"could not the\ncontemporary technical system itself be apprehended as an object,\ntending toward concretization?\""
+          },
+          {
+            "length": 102,
+            "score": 100,
+            "text": "and \"what is the third milieu engendered\nby contemporary technics?\" (Stiegler \\[1994\\] 1998, 82--83)."
+          },
+          {
+            "length": 175,
+            "score": 100,
+            "text": "The first\nasks whether the internet can be grasped as a technical *individual*;\nthe second, what new milieu it engenders -- a milieu whose temporal\nstructure is \u00a74's concern."
+          },
+          {
+            "length": 215,
+            "score": 100,
+            "text": "This section answers the first; the second is\n\u00a74's. Answering it turns on Simondon's criterion for when a technical\nobject individuates at all -- and on *recurrent causality*, the\nprinciple that criterion rests on."
+          },
+          {
+            "length": 113,
+            "score": 100,
+            "text": "\n\nA technical object individuates itself, on Simondon's account, through\nthe functional integration of its parts."
+          },
+          {
+            "length": 425,
+            "score": 100,
+            "text": "Technical objects develop from\nthe abstract to the concrete: an abstract design assigns a separate part\nto each function, where in a concrete one the functions converge, each\ncomponent serving several at once and determining the others -- a\ndeveloped motor lets a single cast component at once enclose the\ncylinder and shed its heat -- until each part \"cannot be anything other\nthan what it is\" (Simondon \\[1958\\] 2017, 26)."
+          },
+          {
+            "length": 280,
+            "score": 100,
+            "text": "This convergence is what\nSimondon names *concretization* -- in Stiegler's gloss, a becoming\nproper to \"organized inorganic matter\" (Stiegler \\[1994\\] 1998, 68) --\nand within the object it is already a mutual conditioning: the parts\nreciprocally determine one another's operation."
+          },
+          {
+            "length": 94,
+            "score": 100,
+            "text": "It is the general\ntendency of technical matter as such, not anything specifically\nindustrial."
+          },
+          {
+            "length": 202,
+            "score": 100,
+            "text": "\n\nThat dynamic does not stop at the object's edge. With the industrial\nindividual the same mutual conditioning reaches past the object's body\nand into its surroundings, producing an *associated milieu*."
+          },
+          {
+            "length": 365,
+            "score": 100,
+            "text": "Simondon's\nparadigm is the Guimbal turbine, sunk into the very pipeline whose water\nit converts: the same water both drives it and carries off the heat of\nthe oil that lubricates and cools its generator, so the flow is not an\nenvironment the turbine merely sits in but a working part of its\noperation -- the turbine engenders the milieu that in turn conditions\nit."
+          },
+          {
+            "length": 253,
+            "score": 100,
+            "text": "When the mutual conditioning closes a loop through a milieu the\nobject itself engenders, Simondon calls it *recurrent causality*, and\n\"this phenomenon of self-conditioning defines the principle\" of the\ntechnical individual (Simondon \\[1958\\] 2017, 59)."
+          },
+          {
+            "length": 381,
+            "score": 100,
+            "text": "Recurrent causality\nis thus not a new mechanism but the reach this mutual conditioning\nattains when it acts outward -- so what the industrial machine changes\nis not whether the object concretizes but how far its concretizing\nreaches: now out past the object's own body, into the surroundings it\norganizes into a milieu, and with that the *site* at which individuation\ntakes place."
+          },
+          {
+            "length": 347,
+            "score": 100,
+            "text": "\n\nNot every technical object reaches that far, and the criterion that\nseparates an individual from a mere ensemble turns on exactly this\nreach: \"we shall speak of a technical individual whenever the associated\nmilieu exists as a condition of functioning *sine qua non*, whereas it\nis an ensemble in the contrary case\" (Simondon \\[1958\\] 2017, 63)."
+          },
+          {
+            "length": 207,
+            "score": 100,
+            "text": "It\nsorts three levels: technical *elements*, components with no milieu of\ntheir own, are integrated into *individuals*, and individuals are in\nturn coordinated into *ensembles* (Stiegler \\[1994\\] 1998, 68)."
+          },
+          {
+            "length": 395,
+            "score": 100,
+            "text": "The\nensemble is where this mutual conditioning stops short. It engenders no\nassociated milieu of its own; what holds it together is looser -- it\ndraws on \"only the results of \\[its objects'\\] functioning, without\nallowing any interaction with their conditioning\" (Simondon \\[1958\\]\n2017, 66--67), combining the outputs its individuals deliver without any\nof them bearing on how the others work."
+          },
+          {
+            "length": 169,
+            "score": 100,
+            "text": "Each individual closes its own\nloop with its own milieu; what the ensemble lacks is a milieu of the\nhigher order that would let those individuals condition one another."
+          },
+          {
+            "length": 204,
+            "score": 100,
+            "text": "The\nrecurrence that binds an individual to its milieu thus never extends\nacross the ensemble: it is a coordination through results, not through\nconditioning, and its parts remain external to one another."
+          },
+          {
+            "length": 132,
+            "score": 100,
+            "text": "\n\nThe internet is built as exactly such an ensemble -- a network of\nnetworks, coordinating machines that each function on their own."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "What it\ndoes not remain is a *mere* ensemble. Telecommunication annuls the\ndistance and delay on which the ensemble's externality depended: the\nslack that let its parts exchange results without ever touching one\nanother's conditioning."
+          },
+          {
+            "length": 364,
+            "score": 100,
+            "text": "When components exchange at the speed of light\nthat slack closes, the parts begin to condition one another, and\ncoordination tightens toward the mutual determination that defines an\nindividual -- concretization must then, in Stiegler's words, \"no longer\nbe thought on the scale of the object, but also not on the scale of the\nsystem\" (Stiegler \\[1994\\] 1998, 80)."
+          },
+          {
+            "length": 348,
+            "score": 100,
+            "text": "What binds them is a single\nassociated milieu of the higher order the ensemble had lacked: the\nTCP/IP stack, one sine-qua-non condition through which every node\nfunctions and through which the network conditions itself -- routing\ntables adjust to traffic, caches form where requests concentrate, each\nnode conditioning and conditioned by the rest."
+          },
+          {
+            "length": 218,
+            "score": 100,
+            "text": "This is what a set of\nindividuals merely interacting would not have: not each tending its own\nseparate milieu and trading results, but all of them bound through one\nshared milieu that makes them condition one another."
+          },
+          {
+            "length": 240,
+            "score": 100,
+            "text": "\n\nYet the network does not for that become simply one more individual. The\nparts it binds are not reduced to elements -- each machine and subnet\ngoes on functioning as the individual it is -- and the whole keeps no\ndiscrete body of its own."
+          },
+          {
+            "length": 194,
+            "score": 100,
+            "text": "So the internet is neither a discrete\nindividual, whose parts would be mere elements bound into the whole, nor\na mere ensemble, whose individuals trade results without conditioning\none another."
+          },
+          {
+            "length": 152,
+            "score": 100,
+            "text": "It coordinates individuals that remain individuals -- the\ncomposition of an ensemble -- while binding them in the recurrent\ncausality of an individual."
+          },
+          {
+            "length": 225,
+            "score": 100,
+            "text": "That coincidence is the one Simondon's\ntypology rules out: the internet does not take a place within it as one\nmore object but satisfies the individual-criterion *as* an ensemble, and\nin doing so breaks the distinction open."
+          },
+          {
+            "length": 285,
+            "score": 100,
+            "text": "It is a *quasi*-object in that\nexact sense, and the break is the finding, not a failure of it -- the\ntendency was not glimpsed at the margin of the typology but inscribed in\nthe genesis it describes, telecommunication a stage of concretization\nand the internet that stage run to term."
+          },
+          {
+            "length": 312,
+            "score": 100,
+            "text": "\n\nSimondon anticipated the scale but left it untheorized: technical\nensembles \"take on a network structure\" that \"dominates and frames the\naction of the individual\" (Simondon \\[1958\\] 2017, 227--30), and\ntheorizing this reticulation is \"the task that befalls philosophical\nthought\" (Simondon \\[1958\\] 2017, 229)."
+          },
+          {
+            "length": 241,
+            "score": 100,
+            "text": "Hui takes up the task but\nassigns the roles the wrong way round, making each digital object the\ntechnical individual and the network its associated milieu (Hui 2016,\n53, 57) -- reinstating Simondon's industrial schema on the digital\ndomain."
+          },
+          {
+            "length": 177,
+            "score": 100,
+            "text": "But his own analysis undoes it: he concedes that \"there is no\nsuch reciprocal causal mechanism inside the digital object that allows\nfor its self-stabilization\" (Hui 2016, 56)."
+          },
+          {
+            "length": 411,
+            "score": 100,
+            "text": "To keep the object an\nindividual he redescribes the associated milieu as a logical-relational\ninfrastructure of schemas, standards, and databases -- yet Simondon's\ncriterion is causal through and through: the associated milieu is a\ncondition of functioning *sine qua non* (Simondon \\[1958\\] 2017, 63),\nnot a logical frame, and an object without one is no individual but an\nelement (Simondon \\[1958\\] 2017, 66)."
+          },
+          {
+            "length": 118,
+            "score": 100,
+            "text": "Individuation belongs to the\nnetwork, not the digital object nested within it; Stiegler's first\nquestion is answered."
+          },
+          {
+            "length": 280,
+            "score": 100,
+            "text": "\n\nBut the concession says more than the typology can record. A thing with\nno reciprocal causal mechanism has no identity that holds of itself --\nnothing in its substrate makes it the object it is, for the same content\nre-encoded, relocated, or replicated remains the same content."
+          },
+          {
+            "length": 121,
+            "score": 100,
+            "text": "Its\nidentity is positional: an address, a structure, a place in the\nnetwork's recomposition, not anything it is made of."
+          },
+          {
+            "length": 93,
+            "score": 100,
+            "text": "And what the\nnetwork does with it is not use it as a working part but move and\nrecompose it."
+          },
+          {
+            "length": 135,
+            "score": 100,
+            "text": "A determinacy that is positional rather than substantial\nis the determinacy of a *mark*, not an object -- an inscription, not a\nthing."
+          },
+          {
+            "length": 114,
+            "score": 100,
+            "text": "So Hui's mistake is not a misranking within the typology; it is\nthe point at which the object-register gives out."
+          },
+          {
+            "length": 220,
+            "score": 100,
+            "text": "What he took for a\ndigital object is a *determinate symbolic mark*. The individual is the\nnetwork; what it operates on, at the level of its content, are such\nmarks -- and that is the level the analysis must now move to."
+          },
+          {
+            "length": 237,
+            "score": 100,
+            "text": "\n\nThis is concretion by a route Simondon did not describe: no longer the\nintegration of an object's physical functions within a discrete body,\nbut recurrent causality running across a content-agnostic network,\nworking now on those marks."
+          },
+          {
+            "length": 204,
+            "score": 100,
+            "text": "The marks the network carries are\naddressable, and so determinate enough to be returned to; yet they never\nsettle into self-identity, continuously recomposed by the recurrent\ncausality that carries them."
+          },
+          {
+            "length": 180,
+            "score": 100,
+            "text": "To integrate the operations by which\ninscriptions are recomposed *is* concretion at the register of signs:\nthe material genesis turning mnemonic, exactly as the \u00a73 intro promised."
+          },
+          {
+            "length": 169,
+            "score": 100,
+            "text": "\nWhether marks worked over in this way can still be returned to as the\nsame -- whether they are iterable *signs*, and what follows if they are\n-- is what \u00a73.2 must show."
+          },
+          {
+            "length": 83,
+            "score": 100,
+            "text": "Stiegler's second question, the third milieu\nengendered by this technics, is \u00a74's."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 32.34,
+        "credits_used": 1603,
+        "credits_remaining": 494157,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "### \u00a73.2 Distributed recursivity: the self-rewriting network",
+      "section_level": 3,
+      "chunk_index": 1,
+      "word_count": 1729,
+      "response": {
+        "status": 200,
+        "length": 10479,
+        "score": 99.19,
+        "sentences": [
+          {
+            "length": 187,
+            "score": 100,
+            "text": "\u00a73.1 left the internet as a *quasi*-object: an ensemble that satisfies\nSimondon's criterion for an individual because its recurrent causality\noperates on the determinate marks it carries."
+          },
+          {
+            "length": 120,
+            "score": 100,
+            "text": "What that operation does\nto those marks is what this section must settle. Consider how a mark\nordinarily serves memory."
+          },
+          {
+            "length": 225,
+            "score": 100,
+            "text": "A written word, a stored packet on a disk lies\nstill between the moment it is laid down and the moment a consciousness\nreturns to it -- call that span the *interval* -- and across it the\ninscription alters nothing of itself."
+          },
+          {
+            "length": 155,
+            "score": 100,
+            "text": "This stillness is not incidental:\nit is what lets the mark be returned to as the same, and so, for\nStiegler, what lets inscription serve as memory at all."
+          },
+          {
+            "length": 104,
+            "score": 100,
+            "text": "The interval is\ndead, and the return finds the mark as it was left.\n\nThe digital sign breaks with this."
+          },
+          {
+            "length": 141,
+            "score": 100,
+            "text": "The mark is still inert -- inert\nmeans only that it does nothing *of itself*; it is a passive thing, and\nwhat is passive can be worked upon."
+          },
+          {
+            "length": 148,
+            "score": 100,
+            "text": "Its interval is no longer dead but\nworked over by the system that holds it -- the mark relocated,\nrecomposed, even rewritten while no one reads it."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "The mark does not act;\nit is acted upon. That a stored mark can be reworked in its interval\nholds of digital inscription as such; what is proper to the *internet*\nis that the system reworking it is a distributed network with no centre."
+          },
+          {
+            "length": 191,
+            "score": 100,
+            "text": "\nThis distributed live interval is what I call *distributed recursivity*\n-- and what its distribution adds, beyond the bare fact of a who-less\nrecomposition, is what the next steps must show."
+          },
+          {
+            "length": 163,
+            "score": 100,
+            "text": "The printed sign's\nreturnability rested on an interval in which nothing happened; the\ninternet's interval is the network's own activity bearing on what it\nstores."
+          },
+          {
+            "length": 116,
+            "score": 100,
+            "text": "The aporia of \u00a70 thus returns sharpened -- can a mark worked\nover in the interval still be returned to as the same?"
+          },
+          {
+            "length": 145,
+            "score": 100,
+            "text": "\n\nTake the who-lessness first -- the bare fact that the recomposition runs\nwithout a who, the feature it shares with digital inscription as such."
+          },
+          {
+            "length": 128,
+            "score": 100,
+            "text": "\nIt does something iterability has always allowed: it exercises the\ncapacity of a mark to function without being actively meant."
+          },
+          {
+            "length": 221,
+            "score": 100,
+            "text": "Derrida\nmakes the point through mathematical notation -- symbols can be\nmanipulated 'without animating them, in an active and actual manner,\nwith the attention and intention of signification' (Derrida \\[1972\\]\n1988, 10)."
+          },
+          {
+            "length": 246,
+            "score": 100,
+            "text": "The mark functions even when no one means it. The internet\nturns this structural possibility into a running operation: protocol and\nalgorithm repeat and recompose marks without \"reading\" them, without\nwaiting for a consciousness to take them up."
+          },
+          {
+            "length": 88,
+            "score": 100,
+            "text": "Here the capacity is\nexercised by the inscriptional system itself rather than by a who."
+          },
+          {
+            "length": 218,
+            "score": 100,
+            "text": "This\nalready diffuses the worry that a machine cannot 'read': iteration never\nrequired reading, only the structural possibility of functioning without\nanimating intention -- and that possibility belongs to every mark."
+          },
+          {
+            "length": 147,
+            "score": 100,
+            "text": "\n\nDoes a who-less iteration not then break free from the transductive\nconstraint -- the demand that the who and the what be analysed only\ntogether?"
+          },
+          {
+            "length": 169,
+            "score": 100,
+            "text": "Marks recomposing marks in the live interval look like a\n*what* cut loose from any *who*, as though the transductive relation had\nbeen traded for an autonomous machine."
+          },
+          {
+            "length": 205,
+            "score": 100,
+            "text": "But the objection mistakes what\nthe relation binds. Transductivity is not the demand that a who and a\nwhat be co-present at every moment; it is the claim that neither comes\nto be except through the other."
+          },
+          {
+            "length": 190,
+            "score": 100,
+            "text": "What it binds is a genesis, not an\ninstant -- and a genesis can run through stretches in which the who does\nno work, so long as what happens there stays constituted by the who at\nits edges."
+          },
+          {
+            "length": 113,
+            "score": 100,
+            "text": "The who-less interval is such a stretch: a phase internal to\nthe transductive relation, not a defection from it."
+          },
+          {
+            "length": 81,
+            "score": 100,
+            "text": "The who has not been\ndeleted -- it has been restructured to the circuit's edges."
+          },
+          {
+            "length": 137,
+            "score": 100,
+            "text": "At one edge\nstands inscription: the data entering the recursion is data *of*\nexperience -- runs, posts, requests, a heartbeat at a wall."
+          },
+          {
+            "length": 205,
+            "score": 100,
+            "text": "At the other\nstands reactivation: the recomposition's outputs exist *for* uptake -- a\nfeed, a ranking, a readiness score are what they are only as oriented\ntoward a consciousness that will encounter them."
+          },
+          {
+            "length": 264,
+            "score": 100,
+            "text": "Between the edges the\ninterval is machinic. As in Simondon's industrial displacement, where\nthe human ceases to be one technical element among others and becomes\nthe organizer of their relations, the who is here not absent from the\ncircuit but displaced along it."
+          },
+          {
+            "length": 201,
+            "score": 100,
+            "text": "[^16] The absence of a who in the\ninterval is thus not the loss of memory's subject but its redistribution\nto the edges; iterability, which never required a who, absorbs this\nfirst lack without strain."
+          },
+          {
+            "length": 353,
+            "score": 100,
+            "text": "\n\nA second lack is less easily absorbed. What recomposes the marks is not\na machine in the singular but the network in its distribution: routing\ntables adjust to traffic, caches form where requests concentrate,\nranking models retrain on aggregate behaviour -- each node conditioning\nand conditioned by the others, none holding a master-map of the whole."
+          },
+          {
+            "length": 113,
+            "score": 100,
+            "text": "\nThis is the recurrent causality of \u00a73.1, now running on determinate\nsymbolic marks rather than on turbine-water."
+          },
+          {
+            "length": 383,
+            "score": 100,
+            "text": "It is *concretion at the\nregister of signs*. Where Simondon's technical object concretizes by\nintegrating its physical functions until each part conditions the rest,\nthe network concretizes by integrating the operations through which its\ninscriptions are recomposed -- a second concretion, of signs rather than\nof matter, and it is this that makes the interval live on the\ninternet."
+          },
+          {
+            "length": 308,
+            "score": 100,
+            "text": "[^17]\n\nBut distribution sharpens the aporia rather than settling it. Grant that\nmachinic recomposition is genuine iteration, exercised at the edges by a\ndisplaced who: in a distributed system there is still no point at which\nthe iteration is performed -- no central locus that holds a mark and\nreturns to it."
+          },
+          {
+            "length": 236,
+            "score": 100,
+            "text": "There is no stable iterator anchoring the same across its\nrecompositions. The marks are continuously recombined by the very\ncausality that carries them, determinate enough to be addressed yet\nnever settling into self-identical objects."
+          },
+          {
+            "length": 262,
+            "score": 100,
+            "text": "The readiness score is\nrecomposed from the runs of a population of strangers while the runner\nsleeps; the cached page is replicated across continents because requests\nfor it have densified; routing reconverges around a severed cable with\nno one attending to it."
+          },
+          {
+            "length": 112,
+            "score": 100,
+            "text": "In each case something returns -- yet nothing\nrests, and nothing stands over the process to perform the return."
+          },
+          {
+            "length": 247,
+            "score": 100,
+            "text": "The\nfirst lack was of a *who*; this second is of an *iterator*. If the\ndeadness of the mark once secured the return to the same, what secures\nit now, when the mark is determinate but unstable, iterated by a system\nwith no stable point of its own?"
+          },
+          {
+            "length": 165,
+            "score": 100,
+            "text": "\n\nThree features of the protocol architecture, isolated in \u00a71.2, give the\ninternet's space its physics: it is *addressable*, *decentralized*, and\n*content-agnostic*."
+          },
+          {
+            "length": 185,
+            "score": 100,
+            "text": "\u00a71.2 gave that physics at rest; its dynamics it left\nfor here -- the recurrent causality of the last paragraph, by which the\nspace concretizes its own signs and so temporalizes itself."
+          },
+          {
+            "length": 173,
+            "score": 100,
+            "text": "The same\nthree features that fix the space at rest are what let this dynamic\nanswer the lack of an iterator: return to the same with no central locus\nto perform the return."
+          },
+          {
+            "length": 148,
+            "score": 100,
+            "text": "*Addressability* gives a fixed reference -- but a\nreference to nodes, not marks: an address refers to a network interface\n(\u00a71.2), not to a content."
+          },
+          {
+            "length": 205,
+            "score": 100,
+            "text": "So what it supplies is not a stored identical\nmark but a stable reference to return *to*, keeping a recomposed\ninscription recognizable across its differences rather than preserving a\nself-identical unit."
+          },
+          {
+            "length": 287,
+            "score": 100,
+            "text": "[^18] *Decentralization* supplies synthesis without\na synthesizer: no node holds a master-map, and the recomposition of a\nmark is the cooperative effect of nodes each operating only on what\npasses through them -- the return is performed by the distribution\nitself, at no point within it."
+          },
+          {
+            "length": 298,
+            "score": 100,
+            "text": "*Content-agnosticism* supplies the\nindifference that lets the recursion run on the conditions under which\nmarks appear rather than on their sense: routing decides the path a mark\ntakes, ranking its order of arrival, recomposition what it arrives\nbeside, none of which requires the mark to be read."
+          },
+          {
+            "length": 250,
+            "score": 100,
+            "text": "Nothing forbids the\nnetwork from touching content -- transcoding, moderation, summarization\nalready do -- but what persists across recomposition is not this or that\ncontent preserved intact; it is the mark kept recognizable for a who's\nreactivation."
+          },
+          {
+            "length": 150,
+            "score": 100,
+            "text": "A post arrives already joined to the poster's history, the\nreceiver's habits, and models trained on populations: a mark recomposed\nbefore it is read."
+          },
+          {
+            "length": 220,
+            "score": 100,
+            "text": "\n\nWhat the three secure together is not a stored identity but a\n*metastable fixing*: the mark held returnable not once and deposited but\ncontinually, by the operation that carries it -- never settled, always\nre-achieved."
+          },
+          {
+            "length": 88,
+            "score": 100,
+            "text": "So a system with no stable point of its own can nonetheless\niterate its marks reliably."
+          },
+          {
+            "length": 289,
+            "score": 100,
+            "text": "[^19] And this is what is proper to the\n*internet* rather than to digital memory as such: any computer\nrecomposes marks without a who, but only a distributed network does so\nwithout an iterator -- which is what gives its concretion of signs the\nspecific dynamic the next sections draw out."
+          },
+          {
+            "length": 117,
+            "score": 100,
+            "text": "\n\nThat settles *how* a centreless system returns to the same; what it does\nto the idea of memory is the deeper point."
+          },
+          {
+            "length": 194,
+            "score": 100,
+            "text": "Stiegler grounded retentional\nreliability in the deadness of the interval: between inscription and\nreactivation nothing happens, the mark is left undisturbed, and the\nreturn finds it as it was."
+          },
+          {
+            "length": 111,
+            "score": 100,
+            "text": "The internet's interval is not dead, so\nreliability cannot rest there -- there is no undisturbed mark to find."
+          },
+          {
+            "length": 126,
+            "score": 100,
+            "text": "\nYet the return holds, and this shows that it never required the interval\nto be dead, only that identity be secured across it."
+          },
+          {
+            "length": 237,
+            "score": 100,
+            "text": "A dead interval\nsecures it by default, by letting nothing happen; a live,\nrecurrent-causal interval secures it actively, re-achieving the same\nacross the very recompositions -- relocations, re-rankings, rewritings\n-- the mark undergoes."
+          },
+          {
+            "length": 199,
+            "score": 100,
+            "text": "The internet is memory by this second means. This\nis *process-stability*: not the stability of a thing at rest but of an\noperation in motion, identity held *through* change rather than\n*against* it."
+          },
+          {
+            "length": 110,
+            "score": 100,
+            "text": "And that stability is immanent -- owed to no point above\nor outside the network, to no central specification."
+          },
+          {
+            "length": 200,
+            "score": 100,
+            "text": "[^20] Such immanence\nis the signature of the mode the name *distributed recursivity* marks:\nan inscriptional re-entry that widens rather than closes the play of\ndiff\u00e9rance (Derrida \\[1967\\] 2016, 90)."
+          },
+          {
+            "length": 169,
+            "score": 100,
+            "text": "What such an operation\nconditions -- not which meanings appear, but the mode in which whatever\nappears is given, always already iterated -- is the question \u00a74 takes\nup."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 39.22,
+        "credits_used": 1709,
+        "credits_remaining": 492448,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a74 Hyper-Textuality: distributed temporal synthesis",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 832,
+      "response": {
+        "status": 200,
+        "length": 5305,
+        "score": 100,
+        "sentences": [
+          {
+            "length": 104,
+            "score": 100,
+            "text": "Distributed recursivity describes *how* a centreless computational\nsystem can return to the same (\u00a73.2)."
+          },
+          {
+            "length": 123,
+            "score": 100,
+            "text": "That activity is carried out\nthrough the recurrent causality of the network's nodes -- its servers,\nrouters, and the like."
+          },
+          {
+            "length": 243,
+            "score": 100,
+            "text": "The cybernetic sign is not itself a node in this\ncausality but the matter worked over by it: having no reciprocal\nmechanism of its own (\u00a73.1), it does nothing of itself, and is held\nstable only from outside by the network's process-stability."
+          },
+          {
+            "length": 149,
+            "score": 100,
+            "text": "The\noperation runs without a who in the interval, binding the who instead at\nits edges: data *of* experience entering, outputs *for* uptake leaving."
+          },
+          {
+            "length": 332,
+            "score": 100,
+            "text": "\n\nTo describe the operation is not yet to describe what it conditions. At\nthe reactivation edge, a consciousness meets a sign the network has\nalready worked over -- never a mark at rest, returned to as it was left,\nbut one already in motion, arriving recomposed. This section works out\nthe consequences for how such a sign is given."
+          },
+          {
+            "length": 125,
+            "score": 100,
+            "text": "\n\nThe same operation engenders a milieu -- Stiegler's second question\n(Stiegler \\[1994\\] 1998, 82--83), which \u00a73.1 left open."
+          },
+          {
+            "length": 161,
+            "score": 100,
+            "text": "That milieu is\nwhat made the internet an individual rather than a mere ensemble: the\nhigher-order associated milieu through which the network conditions\nitself."
+          },
+          {
+            "length": 151,
+            "score": 100,
+            "text": "What counted there as the principle of the network's\nindividuation is, seen now, the milieu a consciousness inhabits -- what\n\u00a71 described from within."
+          },
+          {
+            "length": 173,
+            "score": 100,
+            "text": "\n\nIt is a milieu in which the line between *phusis* and *tekhne* \"fades,\nas if the industrial technical object had engendered a *third milieu*\"\n(Stiegler \\[1994\\] 1998, 77)."
+          },
+          {
+            "length": 352,
+            "score": 100,
+            "text": "The fading is not a matter of reach. A\nmilieu mixes *phusis* and *tekhne* as the Guimbal turbine's water is at\nonce river and working part; here what is taken up is the life of\nwhoever inhabits the milieu -- the runner's, for instance: her exertion,\nher physiology, her felt readiness, which the network converts to data\nand returns to her recomposed."
+          },
+          {
+            "length": 354,
+            "score": 100,
+            "text": "The natural is given through the\ntechnical. *Hyper-textuality* names the structure of givenness proper to\nthis mixed milieu -- one whose signs are not merely inscribed but\ncontinuously recomposed by the network that carries them: not a property\nthe internet possesses but a *how* of cybernetic memory, the manner in\nwhich whatever appears here is given."
+          },
+          {
+            "length": 189,
+            "score": 100,
+            "text": "The runner does not stand over\nagainst the internet as against an instrument; she orients herself\nwithin the milieu it engenders, and its iterability-structure conditions\nthat orientation."
+          },
+          {
+            "length": 167,
+            "score": 100,
+            "text": "\n\nThis modality is *second-degree iterability*. First-degree iterability\nis the capacity of a mark to be repeated, with difference, by a\nconsciousness returning to it."
+          },
+          {
+            "length": 171,
+            "score": 100,
+            "text": "Second-degree iterability is that\ncapacity itself continuously exercised by the inscriptional system, so\nthat what offers itself for repetition is *already* a repetition."
+          },
+          {
+            "length": 184,
+            "score": 100,
+            "text": "The\ndifference is one of kind, not degree: first-degree gives a mark at\nrest, returned to as it was left; second-degree gives a mark already in\nmotion, a sign that arrives recomposed."
+          },
+          {
+            "length": 125,
+            "score": 100,
+            "text": "\n\nWhat second-degree iterability conditions is not consciousness's act of\nsynthesis but the field on which that act operates."
+          },
+          {
+            "length": 254,
+            "score": 100,
+            "text": "The network's\nrecomposition gathers a manifold, but composes at no single point where\nthat manifold is held together; what is distributed is therefore not the\nnoetic act, which remains in each case mine, but the composition of the\nfield my act takes up."
+          },
+          {
+            "length": 325,
+            "score": 100,
+            "text": "That field arrives already worked over. It is\n*pre-composed* -- bound into a manifold before any consciousness gathers\nit -- and *pre-addressed* -- its outputs existing for uptake, fitted in\nadvance to the one who will meet them: a feed, a ranking, a readiness\nscore are what they are only as oriented toward a reactivation."
+          },
+          {
+            "length": 129,
+            "score": 100,
+            "text": "The\ncomputed field thus pre-empts the synthesis that would take it up --\nwhat Hui names a tertiary *protention* (Hui 2019, 211)."
+          },
+          {
+            "length": 234,
+            "score": 100,
+            "text": "Yet it is\nreturnable without being self-identical, the same re-achieved across\nrecomposition rather than found at rest; and no pre-emption saturates\nthe iterability of the marks themselves, which exceeds any field\ncomposed from them."
+          },
+          {
+            "length": 203,
+            "score": 100,
+            "text": "This modality even reaches the runner's own\nself-relation. Her felt readiness -- what seems most her own, owing\nnothing to inscription -- is given to her through a sign the network has\nalready iterated."
+          },
+          {
+            "length": 152,
+            "score": 100,
+            "text": "Hyper-textuality conditions not which contents appear\nbut the mode in which whatever appears -- including oneself -- is given:\nalways already iterated."
+          },
+          {
+            "length": 88,
+            "score": 100,
+            "text": "[^21]\n\nSecond-degree iterability is specified by contrast with first-degree\niterability."
+          },
+          {
+            "length": 112,
+            "score": 100,
+            "text": "Writing iterated its texts, but through readers and\ncopyists -- the iterations spaced by *whos* taking them up."
+          },
+          {
+            "length": 147,
+            "score": 100,
+            "text": "The\nphonograph tightened the relation, making available as an\nalready-iterable structure the retentional unity a consciousness\nsynthesizes (\u00a72.1)."
+          },
+          {
+            "length": 123,
+            "score": 100,
+            "text": "The internet adds one turn: that already-iterable\nstructure is now itself already-iterated, machinically, in the interval."
+          },
+          {
+            "length": 435,
+            "score": 100,
+            "text": "\nDerrida's gramm\u00e8 already reaches \"the constitution of electronic files\nand reading machines\" as a moment that \"enlarges differance and the\npossibility of putting in reserve\" (Derrida \\[1967\\] 2016, 90); the\ninternet inaugurates no new epoch of the gramm\u00e8 but makes empirically\noperative what it always structurally permitted: self-iteration without\na who, now running on its own in the interval rather than awaiting one\nto perform it."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 32.14,
+        "credits_used": 822,
+        "credits_remaining": 491626,
+        "version": "4.16",
+        "language": "en"
+      }
+    },
+    {
+      "section_title": "## \u00a75 Conclusion",
+      "section_level": 2,
+      "chunk_index": 1,
+      "word_count": 2403,
+      "response": {
+        "status": 200,
+        "length": 18036,
+        "score": 79.79,
+        "sentences": [
+          {
+            "length": 100,
+            "score": 53.42,
+            "text": "**\u00a75 -- statement of intent (to be developed):** I have yet to fully\ndevelop the concluding section."
+          },
+          {
+            "length": 231,
+            "score": 72.17,
+            "text": "My intention is to draw out the\nphilosophical consequences of the hyper-textuality claim, centring the\nreflection on the internet as a new kind of text -- one rendered\nunstable, kept in constant motion, by distributed recursivity."
+          },
+          {
+            "length": 155,
+            "score": 68.69,
+            "text": "The\nguiding question is then what conditions of interpretability such a text\nestablishes -- a framing I hope to develop through two interconnected\npoints."
+          },
+          {
+            "length": 147,
+            "score": 89.34,
+            "text": "First, the internet becomes a plural text: it generates,\nalgorithmically, a plurality of interpretive frames, and with them a\nplurality of *we*'s."
+          },
+          {
+            "length": 170,
+            "score": 96.59,
+            "text": "Second, this plurality is at bottom temporal -- a\ncrumpled temporality, a decentralized and fractured synchrony that\ndisperses the shared 'now' into a manifold of times."
+          },
+          {
+            "length": 195,
+            "score": 97.36,
+            "text": "These are, of\ncourse, large topics in their own right, but even in outline they can, I\nthink, provide a forward-pointing conclusion: one that motivates the\naccount by showing what it opens onto."
+          },
+          {
+            "length": 143,
+            "score": 30.07,
+            "text": "\n\n:::::::::::::::::::::::::::::::::: {#refs .references .csl-bib-body .hanging-indent}\n::: {#ref-abbate1999inventing .csl-entry}\nAbbate, Janet."
+          },
+          {
+            "length": 126,
+            "score": 30.05,
+            "text": "1999. *Inventing the Internet*. MIT Press.\n:::\n\n::: {#ref-beardsworthThinkingTechnicity1998 .csl-entry}\nBeardsworth, Richard."
+          },
+          {
+            "length": 107,
+            "score": 30.15,
+            "text": "1998. \"Thinking Technicity.\" *Cultural Values* 2\n(1): 70--86. <https://doi.org/10.1080/14797589809359288>."
+          },
+          {
+            "length": 113,
+            "score": 30.05,
+            "text": "\n:::\n\n::: {#ref-bratton2015stack .csl-entry}\nBratton, Benjamin H. 2015. *The Stack: On Software and Sovereignty*."
+          },
+          {
+            "length": 86,
+            "score": 34.67,
+            "text": "MIT\npress.\n:::\n\n::: {#ref-cerf1974protocol .csl-entry}\nCerf, Vinton, and Robert Kahn."
+          },
+          {
+            "length": 113,
+            "score": 34.68,
+            "text": "1974. \"A Protocol for Packet Network\nIntercommunication.\" *IEEE Transactions on Communications* 22 (5):\n637--48."
+          },
+          {
+            "length": 111,
+            "score": 34.67,
+            "text": "<https://doi.org/10.1109/TCOM.1974.1092259>.\n:::\n\n::: {#ref-clark1992crystal .csl-entry}\nClark, David D. 1992."
+          },
+          {
+            "length": 221,
+            "score": 58.65,
+            "text": "*A Cloudy Crystal Ball: Visions of the Future*.\nPlenary presentation at the 24th meeting of the Internet Engineering\nTask Force, Cambridge, MA, 13--17 July 1992.\n:::\n\n::: {#ref-derridaspeech .csl-entry}\nDerrida, Jacques."
+          },
+          {
+            "length": 84,
+            "score": 29.98,
+            "text": "(1967) 1973. *Speech and Phenomena, and Other Essays\non Husserl's Theory of Signs*."
+          },
+          {
+            "length": 116,
+            "score": 29.98,
+            "text": "Translated by David B. Allison.\nNorthwestern University Press.\n:::\n\n::: {#ref-derridalimited .csl-entry}\n---------."
+          },
+          {
+            "length": 106,
+            "score": 29.98,
+            "text": "(1972) 1988. \"Signature Event Context.\" In *Limited Inc*,\ntranslated by Samuel Weber and Jeffrey Mehlman."
+          },
+          {
+            "length": 170,
+            "score": 29.98,
+            "text": "Northwestern University\nPress.\n:::\n\n::: {#ref-derridaEdmundHusserlsOrigin1989 .csl-entry}\n---------. (1962) 1989. *Edmund Husserl's Origin of Geometry: An\nIntroduction*."
+          },
+          {
+            "length": 114,
+            "score": 31.52,
+            "text": "Translated by John P. Leavey Jr. University of Nebraska\nPress.\n:::\n\n::: {#ref-derridagramm .csl-entry}\n---------."
+          },
+          {
+            "length": 104,
+            "score": 31.52,
+            "text": "(1967) 2016. *Of Grammatology*. Translated by Gayatri\nChakravorty Spivak. Fortieth-Anniversary Edition."
+          },
+          {
+            "length": 123,
+            "score": 31.52,
+            "text": "Johns Hopkins\nUniversity Press.\n:::\n\n::: {#ref-derrida2002echographies .csl-entry}\nDerrida, Jacques, and Bernard Stiegler."
+          },
+          {
+            "length": 171,
+            "score": 31.52,
+            "text": "(1996) 2002. *Echographies of\nTelevision: Filmed Interviews*. Translated by Jennifer Bajorek. Polity\nPress.\n:::\n\n::: {#ref-floridi2014fourth .csl-entry}\nFloridi, Luciano."
+          },
+          {
+            "length": 90,
+            "score": 33.06,
+            "text": "2014. *The Fourth Revolution: How the Infosphere Is\nReshaping Human Reality*. OUP Oxford."
+          },
+          {
+            "length": 132,
+            "score": 30,
+            "text": "\n:::\n\n::: {#ref-galloway2004protocol .csl-entry}\nGalloway, Alexander R. 2004. *Protocol: How Control Exists After\nDecentralization*."
+          },
+          {
+            "length": 145,
+            "score": 30,
+            "text": "MIT press.\n:::\n\n::: {#ref-gasche1986tain .csl-entry}\nGasch\u00e9, Rodolphe. 1986. *The Tain of the Mirror: Derrida and the\nPhilosophy of Reflection*."
+          },
+          {
+            "length": 94,
+            "score": 30.08,
+            "text": "Harvard University Press.\n:::\n\n::: {#ref-huiExistenceDigitalObjects2016 .csl-entry}\nHui, Yuk."
+          },
+          {
+            "length": 102,
+            "score": 32.12,
+            "text": "2016. *On the Existence of Digital Objects*. Electronic\nMediations 48. University of Minnesota press."
+          },
+          {
+            "length": 105,
+            "score": 32.12,
+            "text": "\n:::\n\n::: {#ref-huiRecursivityContingency2019 .csl-entry}\n---------. 2019. *Recursivity and Contingency*."
+          },
+          {
+            "length": 132,
+            "score": 32.12,
+            "text": "Media Philosophy. Rowman\n& Littlefield International, Ltd.\n:::\n\n::: {#ref-husserl1991timeconsciousness .csl-entry}\nHusserl, Edmund."
+          },
+          {
+            "length": 123,
+            "score": 32.92,
+            "text": "(1966) 1991. *On the Phenomenology of the Consciousness\nof Internal Time (1893--1917)*. Translated by John Barnett Brough."
+          },
+          {
+            "length": 110,
+            "score": 29.96,
+            "text": "Vol.\n4. Collected Works. Kluwer Academic Publishers.\n:::\n\n::: {#ref-ihde1990technology .csl-entry}\nIhde, Don."
+          },
+          {
+            "length": 86,
+            "score": 30.36,
+            "text": "1990. *Technology and the Lifeworld: From Garden to Earth*.\nIndiana University Press."
+          },
+          {
+            "length": 81,
+            "score": 29.96,
+            "text": "\n:::\n\n::: {#ref-johnNetworkNationInventing2010 .csl-entry}\nJohn, Richard R. 2010."
+          },
+          {
+            "length": 214,
+            "score": 30.06,
+            "text": "*Network Nation: Inventing American\nTelecommunications*. Belknap Press.\n:::\n\n::: {#ref-russell2006rough .csl-entry}\nRussell, Andrew L. 2006. \"'Rough Consensus and Running Code' and the\nInternet-OSI Standards War.\""
+          },
+          {
+            "length": 98,
+            "score": 30.39,
+            "text": "*IEEE Annals of the History of Computing*\n28 (3): 48--61. <https://doi.org/10.1109/MAHC.2006.42>."
+          },
+          {
+            "length": 92,
+            "score": 29.92,
+            "text": "\n:::\n\n::: {#ref-saltzer1984endtoend .csl-entry}\nSaltzer, J. H., D. P. Reed, and D. D. Clark."
+          },
+          {
+            "length": 102,
+            "score": 29.92,
+            "text": "1984. \"End-to-End Arguments\nin System Design.\" *ACM Transactions on Computer Systems* 2 (4):\n277--88."
+          },
+          {
+            "length": 158,
+            "score": 29.92,
+            "text": "<https://doi.org/10.1145/357401.357402>.\n:::\n\n::: {#ref-simondon .csl-entry}\nSimondon, Gilbert. (1958) 2017. *On the Mode of Existence of Technical\nObjects*."
+          },
+          {
+            "length": 119,
+            "score": 29.92,
+            "text": "Translated by C\u00e9cile Malaspina and John Rogove. Univocal\nPublishing.\n:::\n\n::: {#ref-tt1 .csl-entry}\nStiegler, Bernard."
+          },
+          {
+            "length": 116,
+            "score": 29.92,
+            "text": "(1994) 1998. *Technics and Time, 1: The Fault of\nEpimetheus*. Translated by Richard Beardsworth and George Collins."
+          },
+          {
+            "length": 82,
+            "score": 29.92,
+            "text": "\nStanford University Press.\n:::\n\n::: {#ref-tt2 .csl-entry}\n---------. (1996) 2009."
+          },
+          {
+            "length": 139,
+            "score": 29.92,
+            "text": "*Technics and Time, 2: Disorientation*.\nTranslated by Stephen Barker. Stanford University Press.\n:::\n\n::: {#ref-tt3 .csl-entry}\n---------."
+          },
+          {
+            "length": 81,
+            "score": 31.53,
+            "text": "(2001) 2011. *Technics and Time, 3: Cinematic Time and the\nQuestion of Malaise*."
+          },
+          {
+            "length": 117,
+            "score": 29.92,
+            "text": "Translated by Stephen Barker. Stanford University\nPress.\n:::\n\n::: {#ref-stiegler2014symbolic1 .csl-entry}\n---------."
+          },
+          {
+            "length": 142,
+            "score": 29.92,
+            "text": "2014. *Symbolic Misery, Volume 1: The Hyperindustrial Epoch*.\nPolity Press.\n:::\n\n::: {#ref-stiegler2018neganthropocene .csl-entry}\n---------."
+          },
+          {
+            "length": 80,
+            "score": 34.19,
+            "text": "2018. *The Neganthropocene*. Translated by Daniel Ross.\nCritical Climate Chaos."
+          },
+          {
+            "length": 81,
+            "score": 29.92,
+            "text": "Open Humanities Press.\n:::\n\n::: {#ref-stiegler2020nanjing .csl-entry}\n---------."
+          },
+          {
+            "length": 170,
+            "score": 29.98,
+            "text": "2020. *Nanjing Lectures (2016-2019)*. Open Humanites Press.\n:::\n\n::: {#ref-tanenbaum2021networks .csl-entry}\nTanenbaum, Andrew S., Nick Feamster, and David J. Wetherall."
+          },
+          {
+            "length": 124,
+            "score": 29.98,
+            "text": "2021.\n*Computer Networks: Global Edition*. 6th ed. Pearson.\n:::\n\n::: {#ref-verbeek2005what .csl-entry}\nVerbeek, Peter-Paul."
+          },
+          {
+            "length": 85,
+            "score": 41.73,
+            "text": "2005. *What Things Do: Philosophical Reflections on\nTechnology, Agency, and Design*."
+          },
+          {
+            "length": 104,
+            "score": 30.05,
+            "text": "Penn State University Press.\n:::\n\n::: {#ref-wolffTechnologyCriticalSocial2016 .csl-entry}\nWolff, Ernst."
+          },
+          {
+            "length": 123,
+            "score": 42.11,
+            "text": "2016. \"\\\"Technology\\\" as the Critical Social Theory of\nHuman Technicity.\" *Journal of Philosophical Research* 41: 333--69."
+          },
+          {
+            "length": 106,
+            "score": 41.38,
+            "text": "\n<https://doi.org/10.5840/jpr20168484>.\n:::\n\n::: {#ref-wolffDailyRoutineViolent2021 .csl-entry}\n---------."
+          },
+          {
+            "length": 90,
+            "score": 66.23,
+            "text": "2021. *Between Daily Routine and Violent Protest:\nInterpreting the Technicity of Action*."
+          },
+          {
+            "length": 378,
+            "score": 60.26,
+            "text": "De Gruyter.\n<https://doi.org/10.1515/9783110725049>.\n:::\n::::::::::::::::::::::::::::::::::\n\n[^1]: My analysis is therefore distinguished from approaches that locate\n    technicity on the side of human subjectivity -- in its phenomenal\n    experience or its skillful activity -- rather than in the\n    externalized material object with which that subject is\n    co-constituted."
+          },
+          {
+            "length": 303,
+            "score": 97.37,
+            "text": "Post-phenomenology takes the artifact to mediate a\n    subject's perception and action (Ihde 1990; Verbeek 2005),\n    presupposing the subject--object--technology triad rather than\n    accounting for the genesis of that relation (its restriction to the\n    appearance of mediation is taken up in \u00a73.2)."
+          },
+          {
+            "length": 178,
+            "score": 67.57,
+            "text": "Ernst Wolff locates\n    technicity rather in action itself: all action carries an embodied,\n    skillful dimension (Wolff 2021; Wolff 2016, 345--49 on *primary\n    technicity*)."
+          },
+          {
+            "length": 281,
+            "score": 97.37,
+            "text": "The skilled, embodied subject Wolff describes is not\n    reducible to the material artefact -- his analysis stands -- yet\n    neither is it complete without it: the who and the what are\n    *co-constituted*, neither derivable from the other (the\n    epiphylogenetic thesis of \u00a72)."
+          },
+          {
+            "length": 200,
+            "score": 83.7,
+            "text": "The present analysis is therefore\n    *compatible* with Wolff; it brackets his pole not to dissolve it\n    into matter but to isolate the material co-constituent without which\n    it remains partial."
+          },
+          {
+            "length": 182,
+            "score": 97.37,
+            "text": "Differences with approaches that share the\n    present framework -- Hui on the scale of individuation, the late\n    Stiegler on the diagnostic register -- are taken up in \u00a73 and \u00a74."
+          },
+          {
+            "length": 322,
+            "score": 97.35,
+            "text": "\n\n[^2]: The capacity to return to the same is a defining feature of\n    phenomenological accounts of memory and the source of Derrida's\n    notion of iterability -- developed most explicitly in Husserl's\n    analysis of the inscription of sedimented sense in *The Origin of\n    Geometry* (Derrida \\[1962\\] 1989, appendix)."
+          },
+          {
+            "length": 380,
+            "score": 83.68,
+            "text": "\n\n[^3]: The primacy of concrete implementation over formal description is\n    illustrated by the fate of the OSI model: the *de jure*\n    international standard, government-endorsed and fully specified\n    (Russell 2006, 48, 52), lost to the *de facto* TCP/IP stack, whose\n    \"status as standards depended on broad consensus and widespread\n    implementation\" (Russell 2006, 51)."
+          },
+          {
+            "length": 274,
+            "score": 97.33,
+            "text": "Today the OSI model survives\n    only as a pedagogical heuristic; the internet's packet routing has\n    remained implemented, and governed, at the concrete code and\n    hardware level -- in the IETF's working credo of \"rough consensus\n    and running code\" (Clark 1992; cf."
+          },
+          {
+            "length": 261,
+            "score": 83.36,
+            "text": "Russell 2006, 55--56).\n\n[^4]: The mechanistic-physics framing pursued here is not a rival to the\n    established analyses of the internet at the registers of control\n    (Galloway 2004), planetary-scale computation (Bratton 2015),\n    legal-political code (cf."
+          },
+          {
+            "length": 137,
+            "score": 97.05,
+            "text": "Stiegler 2018, 254, on Lessig), or\n    information (Floridi 2014), but an account of the dynamics of the\n    very space they presuppose."
+          },
+          {
+            "length": 303,
+            "score": 97.35,
+            "text": "Such an account is needed for the\n    present project because the internet's work as memory -- its\n    inscription and continual rewriting -- is realized in and through\n    this space: to show how it inflects experience, one must first grasp\n    the material space in which that inflection takes place."
+          },
+          {
+            "length": 320,
+            "score": 97.33,
+            "text": "\n\n[^5]: This division of labour is codified in network engineering as the\n    *end-to-end argument*: functions that concern the content of a\n    communication can be completely and correctly implemented only at\n    the endpoints, and should therefore not be built into the\n    communication fabric itself (Saltzer et al."
+          },
+          {
+            "length": 302,
+            "score": 97.33,
+            "text": "1984). That this has\n    become part of the internet's basic architectural model is reflected\n    even in the standard textbooks, which treat \"the end-to-end\n    connectivity model of the Internet\" -- on which any host can send a\n    packet to any other host -- as a matter of course (Tanenbaum et al."
+          },
+          {
+            "length": 214,
+            "score": 76.36,
+            "text": "\n    2021, 460).\n\n[^6]: Inorganic, that is, dead and unchanging: the matter *alters\n    nothing of itself*, does not grow or decay, and so remains\n    indifferent to the individual whose experience it externalizes."
+          },
+          {
+            "length": 228,
+            "score": 97.37,
+            "text": "It\n    is this self-inertness that makes inscription reliable memory. Thus,\n    altought bone and wood was an important source of materials for\n    early technology, they were employed in virtue of being dead oranic\n    matter."
+          },
+          {
+            "length": 346,
+            "score": 97.36,
+            "text": "\n\n[^7]: As Derrida puts it: \"Every sign, linguistic or nonlinguistic,\n    spoken or written \\[...\\], in a small or large unit, can be cited,\n    put between quotation marks; in so doing it can break with every\n    given context, engendering an infinity of new contexts in a manner\n    which is absolutely illimitable\" (Derrida \\[1972\\] 1988, 12)."
+          },
+          {
+            "length": 90,
+            "score": 84.51,
+            "text": "\n\n[^8]: Sedimentation and reactivation are Husserl's terms, deployed at\n    two registers."
+          },
+          {
+            "length": 222,
+            "score": 90.85,
+            "text": "In the appendix to *The Origin of Geometry* they name\n    the inscriptional register: geometrical sense is deposited into\n    written inscription and made available to later consciousness\n    through that inscription (cf."
+          },
+          {
+            "length": 191,
+            "score": 69.33,
+            "text": "Derrida \\[1962\\] 1989, appendix).\n    Stiegler couples the terms explicitly: \"the technical\n    sedimentability that alone makes reactivatability possible\"\n    (Stiegler \\[1996\\] 2009, 237)."
+          },
+          {
+            "length": 207,
+            "score": 96.92,
+            "text": "\n\n[^9]: Stiegler states the identity directly: \"The totality of tertiary\n    retentions constitutes the field of what I have referred to in\n    *Technics and Time* as 'epiphylogenesis'\" (Stiegler 2020, 217)."
+          },
+          {
+            "length": 188,
+            "score": 97.37,
+            "text": "On\n    the conditioning claim: \"tertiary memory always already inhabits my\n    secondary memories as well as my primary memories and my present\n    'itself'\" (Stiegler \\[1996\\] 2009, 42)."
+          },
+          {
+            "length": 208,
+            "score": 96.32,
+            "text": "\n\n[^10]: Stiegler states the identity directly: \"The totality of tertiary\n    retentions constitutes the field of what I have referred to in\n    *Technics and Time* as 'epiphylogenesis'\" (Stiegler 2020, 217)."
+          },
+          {
+            "length": 188,
+            "score": 97.27,
+            "text": "On\n    the conditioning claim: \"tertiary memory always already inhabits my\n    secondary memories as well as my primary memories and my present\n    'itself'\" (Stiegler \\[1996\\] 2009, 42)."
+          },
+          {
+            "length": 256,
+            "score": 85.24,
+            "text": "\n\n[^11]: The remark comes in Derrida's exchange with Stiegler in\n    *Echographies of Television* (\\[1996\\] 2002), cautioning that the\n    quasi-transcendental condition cannot be identified with any of the\n    empirical teletechnologies it makes possible."
+          },
+          {
+            "length": 122,
+            "score": 89.74,
+            "text": "\n\n[^12]: That diff\u00e9rance is \"nothing but its differentiations\" is\n    Beardsworth's reconstruction (Beardsworth 1998, 79)."
+          },
+          {
+            "length": 356,
+            "score": 97.12,
+            "text": "Materiality is\n    then no added premise but what iterability already demands: a\n    differentiation conditions experience only by persisting beyond its\n    bearers, and only inscription secures such persistence; and only as\n    material does the condition stay distinct from what it conditions,\n    preserving the mutual alterity of the who and the what."
+          },
+          {
+            "length": 198,
+            "score": 96.96,
+            "text": "\n\n[^13]: On orthography: *epoch\u00e9* names the methodological suspension,\n    *epoch* the technical age; *epokh\u0113* and *epokhal* follow Stiegler's\n    transliteration in the *doubly epokhal redoubling*."
+          },
+          {
+            "length": 98,
+            "score": 86.49,
+            "text": "\n\n[^14]: Developed in \"Selection as Double Epokhal Redoubling\" (Stiegler\n    \\[1996\\] 2009, 72ff)."
+          },
+          {
+            "length": 313,
+            "score": 56.84,
+            "text": "Stiegler's own examples mark the operation's\n    generality: orthographic writing suspending the ethnic programs of\n    classical Greece (Stiegler \\[1996\\] 2009, 60), the thermodynamic\n    revolution overturning the accommodation between bodily rhythms and\n    technical development (Stiegler \\[1996\\] 2009, 73)."
+          },
+          {
+            "length": 93,
+            "score": 85.3,
+            "text": "\n\n[^15]: A general account of what makes an epoch\u00e9 productive exceeds this\n    paper's scope."
+          },
+          {
+            "length": 454,
+            "score": 97.32,
+            "text": "The non-circular criterion for this bracketing is in\n    the prior structure: \u00a71.2 gives the suspension moment (the TCP/IP\n    stack superseding prior routing to constitute a singular network)\n    and \u00a71.1 the appropriation moment (consciousness orienting itself\n    through the internet as its milieu) -- together tracing the doubly\n    epokhal redoubling (Stiegler \\[1996\\] 2009, 72ff) through which a\n    configuration constitutes itself as an epoch."
+          },
+          {
+            "length": 90,
+            "score": 95,
+            "text": "The institution is\n    thus not arbitrary, though the edge remains instituted, not found."
+          },
+          {
+            "length": 260,
+            "score": 97.35,
+            "text": "\n\n[^16]: Post-phenomenology's mediation theory analyzes artifacts as\n    transformers of perception and action (Verbeek 2005, 130--31), but\n    it operates, by Verbeek's own stipulation, at the level of short\n    human--artifact chains (Verbeek 2005, 165--66)."
+          },
+          {
+            "length": 298,
+            "score": 97.37,
+            "text": "The restructured\n    transductive relation -- where the who is displaced to the edges of\n    a self-iterating network -- exceeds that framework: there is no\n    primary perceiving subject at the site of mediation, only a machine\n    interval recomposing marks between inscription and reactivation."
+          },
+          {
+            "length": 83,
+            "score": 82.54,
+            "text": "\n    Distributed recursivity begins where post-phenomenology reaches its\n    limit."
+          },
+          {
+            "length": 281,
+            "score": 96.29,
+            "text": "\n\n[^17]: The Simondonian individual persists by continuously\n    re-individuating through a milieu it re-engenders -- identity\n    *through* difference; the iterable mark returns as the same through\n    the differing contexts the network recomposes -- identity *in*\n    difference."
+          },
+          {
+            "length": 204,
+            "score": 80.11,
+            "text": "Recurrent causality is the material form iterability\n    takes once the interval goes live: both operate through identity\n    produced across difference, and neither pole enjoys simple\n    self-presence."
+          },
+          {
+            "length": 227,
+            "score": 81.9,
+            "text": "The network produces the conditions of its own\n    functioning without a for-itself, much as the noetic act is itself a\n    synthesis divided by retention rather than a simple self-presence\n    (Derrida \\[1967\\] 1973, 61, 66)."
+          },
+          {
+            "length": 208,
+            "score": 97.1,
+            "text": "\n\n[^18]: Addressability keeps the recomposed mark recognizable as a mark\n    returned to by providing a formal fixed reference -- identity across\n    difference, not the preservation of a self-identical unit."
+          },
+          {
+            "length": 270,
+            "score": 97.25,
+            "text": "\n\n[^19]: It might be objected that much of the internet does not rewrite\n    itself -- the Internet Archive, version-controlled repositories,\n    DOI-registered publications are inscriptions of exemplary stability,\n    seemingly just the stable point the account denies."
+          },
+          {
+            "length": 157,
+            "score": 97.29,
+            "text": "But storage\n    stability fixes only what is stored, not how it is returned:\n    recomposition is the network's mode of *access*, not merely of\n    storage."
+          },
+          {
+            "length": 179,
+            "score": 67.48,
+            "text": "The archived page is reached through a ranking computed\n    now, the repository cloned through caches arranged by current\n    traffic, the cited paper arrives embedded in a feed."
+          },
+          {
+            "length": 233,
+            "score": 97.36,
+            "text": "Even the\n    stablest inscription is thus given only as recomposed -- which is\n    not a claim about the infrastructure that routes it but about the\n    manner in which it is returned to a reactivation, the modality \u00a74\n    takes up."
+          },
+          {
+            "length": 93,
+            "score": 89.09,
+            "text": "\n\n[^20]: One might still demand a proof that the operation does reliably\n    return the same."
+          },
+          {
+            "length": 312,
+            "score": 97.34,
+            "text": "But to demand that is to demand a proof that the\n    internet works as memory -- an immensely complex empirical matter,\n    and not one a transcendental analysis undertakes: it takes the\n    working configuration as its given actuality and asks after its\n    conditions, not after a derivation of the actuality."
+          },
+          {
+            "length": 147,
+            "score": 97.21,
+            "text": "Nor, in a\n    system with no centre, could such reliability be read off a central\n    specification; that it is achieved without one is the point."
+          },
+          {
+            "length": 238,
+            "score": 96.45,
+            "text": "The\n    protocols' own history shows as much -- the fully specified OSI\n    model gave way to the concretely implemented TCP/IP, whose\n    reliability rests on \"rough consensus and running code\" rather than\n    formal description (\u00a71.2)."
+          },
+          {
+            "length": 334,
+            "score": 97.17,
+            "text": "\n\n[^21]: Where Stiegler reads the internet's *hypertext* as the\n    formalization of the reader, a diagnostic decline (Stiegler 2014,\n    70--71), second-degree iterability is the structural condition under\n    which both that formalization and its excess arise. Control names\n    one realization of hyper-textuality, not its concept."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 46.52,
+        "credits_used": 2344,
+        "credits_remaining": 489282,
+        "version": "4.16",
+        "language": "en"
+      }
+    }
+  ]
+}

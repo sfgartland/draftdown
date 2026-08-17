@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "average_human_score_percentage": 0.39,
+    "total_words_scanned": 315,
+    "chunks_processed": 1
+  },
+  "section_results": [
+    {
+      "section_title": "Root",
+      "section_level": 0,
+      "chunk_index": 1,
+      "word_count": 315,
+      "response": {
+        "status": 200,
+        "length": 2190,
+        "score": 0.39,
+        "sentences": [
+          {
+            "length": 149,
+            "score": 2.9,
+            "text": "The internet has become one of the central repositories of human memory: through it we archive our lives and access records first produced elsewhere."
+          },
+          {
+            "length": 133,
+            "score": 2.96,
+            "text": "What is put there sediments as material inscription, and to remember through the internet is to reactivate what has thus sedimented."
+          },
+          {
+            "length": 113,
+            "score": 2.69,
+            "text": "Like writing, it preserves past experience in signs that can be returned to and composed into meaningful wholes."
+          },
+          {
+            "length": 230,
+            "score": 2.6,
+            "text": "The analogy reaches its limit in the interval between inscription and return: the mark still does nothing of itself, but the network that holds it can select, relocate, and recompose it before a consciousness encounters it again."
+          },
+          {
+            "length": 248,
+            "score": 2.74,
+            "text": "This paper asks what becomes of the inscription's capacity to carry meaning once composition passes into the technical system itself; I call the material difference rendered determinate and operable by that organization a *cybernetic inscription*."
+          },
+          {
+            "length": 253,
+            "score": 2.86,
+            "text": "Drawing on Derrida's iterability and Stiegler's account of technical memory, I analyse TCP/IP's protocol architecture and end-to-end division of labour through Simondon's recurrent causality, which explains the distributed network's material coherence."
+          },
+          {
+            "length": 244,
+            "score": 2.63,
+            "text": "At the level of network operation, *distributed recursivity* names how prior circulation can become part of operations governing later availability and composition across the network, without any single locus containing the process as a whole."
+          },
+          {
+            "length": 92,
+            "score": 2.33,
+            "text": "These operations also condition the field in which inscriptions appear and are reactivated."
+          },
+          {
+            "length": 191,
+            "score": 2.39,
+            "text": "They institute *second-degree iterability*: the historically specific, standing possibility that already-iterable marks are selected and recomposed within the system before conscious uptake."
+          },
+          {
+            "length": 299,
+            "score": 2.57,
+            "text": "That possibility need not be exercised. An unchanged PDF and a dynamically assembled page both belong to this field: the first remains unchanged as a stored file while the second is assembled anew at each access yet remains recognizable, and the network delivers both as addressable and composable."
+          },
+          {
+            "length": 238,
+            "score": 2.46,
+            "text": "By composing the field before consciousness encounters it, the network alters the conditions of meaningful return and reorganizes the rememberable\u2014the field available for human reactivation. Remembering remains the work of consciousness."
+          }
+        ],
+        "input": "text",
+        "attack_detected": {
+          "zero_width_space": false,
+          "homoglyph_attack": false
+        },
+        "readability_score": 10.87,
+        "credits_used": 317,
+        "credits_remaining": 450501,
+        "version": "4.18",
+        "language": "en"
+      }
+    }
+  ]
+}

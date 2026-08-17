@@ -1,0 +1,18 @@
+% Standalone check of titlepage-kuleuven.tex.
+% Compile from this directory:  latexmk -pdf titlepage-kuleuven-demo.tex
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=25.4mm,right=25.4mm,top=25.4mm,bottom=25.4mm]{geometry}
+
+\input{titlepage-kuleuven.tex}
+\renewcommand{\kuassetpath}{}   % assets sit next to this file
+
+% Fill these in (the defaults reproduce the docx placeholders verbatim):
+% \renewcommand{\kutitle}{The Internet as Memory}
+% \renewcommand{\kusubtitle}{Tertiary Retention and the Composed Field}
+% \renewcommand{\kusupervisor}{Prof.\ dr.\ Name of Supervisor}
+% \renewcommand{\kuauthor}{Severin Gartland}
+% \renewcommand{\kuplaceyear}{Leuven, 2026}
+
+\begin{document}
+\kuleuventitlepage
+\end{document}

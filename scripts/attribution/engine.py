@@ -50,7 +50,7 @@ class OriginEngine:
             if cached is not None:
                 return cached
 
-        events = LedgerReader(self.ledger).events()
+        events = LedgerReader(self.ledger).events(tip=key.ledger_tip)
         result = self._replay(events, key.ledger_tip)
         self.store.replace(key, result)
         return result

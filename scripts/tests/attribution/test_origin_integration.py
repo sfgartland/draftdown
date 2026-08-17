@@ -245,7 +245,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
         for path in expected_audit_exits
     } == source_bytes
 
-    events = LedgerReader(ledger).events()
+    events = LedgerReader(ledger).events(tip=ledger_tip[0])
     same_event = next(event for event in events if event.commit == same_event_commit)
     assert [file.path for file in same_event.files] == sorted(
         (
@@ -261,7 +261,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
         else event
         for event in events
     )
-    monkeypatch.setattr(LedgerReader, "events", lambda self: reversed_events)
+    monkeypatch.setattr(LedgerReader, "events", lambda self, *, tip: reversed_events)
     cache_path.unlink()
     reversed_result = analyze(cfg, ledger, cache_path)
     assert reversed_result.to_json().encode("utf-8") == incremental_json

@@ -66,7 +66,7 @@ def test_reader_replays_real_ledger_in_commit_order(monkeypatch, tmp_vault):
     set_commit_date(monkeypatch, "2026-08-17T09:04:00+00:00")
     catchup = ledger.catchup(cfg)
 
-    assert LedgerReader(ledger).events() == (
+    assert LedgerReader(ledger).events(tip=ledger.tip()[0]) == (
         RevisionEvent(
             commit=baseline,
             parent=ledger._git("rev-parse", f"{baseline}^").stdout.strip(),
@@ -138,7 +138,7 @@ def test_reader_rejects_content_commit_without_agent_trailer(tmp_vault):
     )
 
     with pytest.raises(LedgerFormatError, match=malformed):
-        LedgerReader(ledger).events()
+        LedgerReader(ledger).events(tip=ledger.tip()[0])
 
 
 def test_reader_rejects_agent_not_declared_in_configuration(tmp_vault):
@@ -158,7 +158,7 @@ def test_reader_rejects_agent_not_declared_in_configuration(tmp_vault):
     )
 
     with pytest.raises(LedgerFormatError, match=malformed):
-        LedgerReader(ledger).events()
+        LedgerReader(ledger).events(tip=ledger.tip()[0])
 
 
 def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
@@ -172,14 +172,14 @@ def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
     )
 
     with pytest.raises(LedgerFormatError, match=f"{bad_baseline}: baseline must be unknown"):
-        LedgerReader(ledger).events()
+        LedgerReader(ledger).events(tip=ledger.tip()[0])
 
 
 def test_reader_omits_only_empty_administrative_init(tmp_vault):
     ledger = Ledger(tmp_vault)
     ledger.init()
 
-    assert LedgerReader(ledger).events() == ()
+    assert LedgerReader(ledger).events(tip=ledger.tip()[0]) == ()
 
 
 def test_reader_filters_out_of_scope_ledger_paths(tmp_vault):
@@ -197,7 +197,7 @@ def test_reader_filters_out_of_scope_ledger_paths(tmp_vault):
         paths=("drafts/included.md", "outside.md"),
     )
 
-    events = LedgerReader(ledger).events()
+    events = LedgerReader(ledger).events(tip=ledger.tip()[0])
     assert events[0].files == (FileSnapshot("drafts/included.md", None, "included\n"),)
 
 
@@ -210,5 +210,40 @@ def test_reader_replays_unicode_scoped_path_without_git_quoting(tmp_vault):
     path.write_text("bonjour\n", encoding="utf-8")
     ledger.snapshot(cfg, "drafts/café.md", "human", cfg.agents["human"], "hook")
 
-    events = LedgerReader(ledger).events()
+    events = LedgerReader(ledger).events(tip=ledger.tip()[0])
     assert events[-1].files == (FileSnapshot("drafts/café.md", None, "bonjour\n"),)
+
+
+def test_reader_replays_only_the_prefix_ending_at_the_requested_tip(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+    path = tmp_vault / "drafts" / "frozen.md"
+    path.write_text("frozen main\n", encoding="utf-8")
+    frozen_tip = ledger.snapshot(
+        cfg,
+        "drafts/frozen.md",
+        "human",
+        cfg.agents["human"],
+        "hook",
+    )
+    assert frozen_tip is not None
+
+    path.write_text("advanced main\n", encoding="utf-8")
+    advanced_tip = ledger.snapshot(
+        cfg,
+        "drafts/frozen.md",
+        "claude",
+        cfg.agents["claude"],
+        "hook",
+    )
+    assert advanced_tip is not None
+
+    events = LedgerReader(ledger).events(tip=frozen_tip)
+
+    assert events[-1].commit == frozen_tip
+    assert advanced_tip not in {event.commit for event in events}
+    assert events[-1].files == (
+        FileSnapshot("drafts/frozen.md", None, "frozen main\n"),
+    )

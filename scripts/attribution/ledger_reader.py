@@ -136,8 +136,8 @@ class LedgerReader:
             files.append(FileSnapshot(path, previous, content))
         return tuple(sorted(files, key=lambda snapshot: snapshot.path)), bool(changed)
 
-    def events(self) -> tuple[RevisionEvent, ...]:
-        history = self._git("rev-list", "--reverse", "--parents", "main").decode("ascii")
+    def events(self, *, tip: str) -> tuple[RevisionEvent, ...]:
+        history = self._git("rev-list", "--reverse", "--parents", tip).decode("ascii")
         events: list[RevisionEvent] = []
         for line in history.splitlines():
             commit = line.split()[0]

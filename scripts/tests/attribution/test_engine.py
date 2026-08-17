@@ -5,6 +5,7 @@ import pytest
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
+from attribution.ledger_reader import LedgerReader
 from attribution.models import AnalysisResult, CaptureCaveat, SourceRef
 from attribution.store import GraphStore, build_cache_key
 from attribution.tokenizer import tokenize as real_tokenize
@@ -743,3 +744,41 @@ def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):
         store.clear()
         rebuilt = engine.analyze()
         assert rebuilt.to_json() == first.to_json()
+
+
+def test_analysis_replays_and_caches_the_tip_captured_before_main_advances(
+    monkeypatch,
+    tmp_vault,
+):
+    cfg, ledger, _ = initialize(tmp_vault)
+    frozen_tip = snapshot(
+        cfg, ledger, "drafts/race.md", "Content at the frozen tip.", "human"
+    )
+    frozen_key = build_cache_key(cfg, ledger)
+    real_events = LedgerReader.events
+    advanced_tips = []
+
+    def advance_main_then_replay(reader, *args, **kwargs):
+        if not advanced_tips:
+            advanced_tips.append(
+                snapshot(
+                    cfg,
+                    ledger,
+                    "drafts/race.md",
+                    "Content committed after key capture.",
+                    "claude",
+                )
+            )
+        return real_events(reader, *args, **kwargs)
+
+    monkeypatch.setattr(LedgerReader, "events", advance_main_then_replay)
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    with GraphStore(cache_path) as store:
+        result = OriginEngine(cfg, ledger, store).analyze()
+        cached = store.load(frozen_key)
+
+    assert advanced_tips and advanced_tips[0] != frozen_tip
+    assert result.ledger_tip == frozen_tip
+    assert result.commits[-1].commit == frozen_tip
+    assert analyzed_file(result, "drafts/race.md").commit == frozen_tip
+    assert cached == result

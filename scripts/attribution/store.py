@@ -167,16 +167,9 @@ class GraphStore:
         return self._connection
 
     def replace(self, key: CacheKey, result: AnalysisResult) -> None:
-        """Atomically replace the cache entry for *key* with *result*."""
+        """Atomically replace the sole complete cached graph with *result*."""
         with self.connection:
-            self.connection.execute(
-                """
-                DELETE FROM cache_meta
-                WHERE ledger_tip = ? AND engine_version = ?
-                  AND tokenizer_hash = ? AND config_hash = ?
-                """,
-                _key_values(key),
-            )
+            self.connection.execute("DELETE FROM cache_meta")
             cursor = self.connection.execute(
                 """
                 INSERT INTO cache_meta (

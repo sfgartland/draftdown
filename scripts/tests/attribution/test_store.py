@@ -122,6 +122,47 @@ def test_store_requires_an_exact_cache_key(tmp_path):
             assert store.load(changed) is None
 
 
+def test_replacing_a_different_key_keeps_only_one_complete_graph(tmp_path):
+    path = tmp_path / "graph.sqlite"
+    old_key = key()
+    new_key = replace(old_key, ledger_tip="c3")
+    new_result = replace(sample_result(), ledger_tip="c3")
+
+    with GraphStore(path) as store:
+        store.replace(old_key, sample_result())
+        store.replace(new_key, new_result)
+
+        row_counts = {
+            table: store.connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[
+                0
+            ]
+            for table in (
+                "cache_meta",
+                "commits",
+                "caveats",
+                "files",
+                "snapshots",
+                "tokens",
+                "units",
+            )
+        }
+        old_loaded = store.load(old_key)
+        new_loaded = store.load(new_key)
+
+    assert row_counts == {
+        "cache_meta": 1,
+        "commits": 3,
+        "caveats": 1,
+        "files": 1,
+        "snapshots": 1,
+        "tokens": 3,
+        "units": 2,
+    }
+    assert old_loaded is None
+    assert new_loaded is not None
+    assert new_loaded.to_json() == new_result.to_json()
+
+
 def test_clear_removes_only_cached_rows(tmp_vault):
     path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
     ledger = Ledger(tmp_vault)

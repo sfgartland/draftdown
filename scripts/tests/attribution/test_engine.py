@@ -1,5 +1,7 @@
 from dataclasses import replace
 
+import pytest
+
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
@@ -427,6 +429,78 @@ def test_partial_conflict_becomes_unknown_without_overwriting_local_inheritance(
     assert copied[0].origin.candidates == (
         SourceRef("claude", claude, "drafts/claude.md", 2),
         SourceRef("human", human_first, "drafts/human.md", 2),
+    )
+
+
+@pytest.mark.parametrize(
+    ("longer_agent", "shorter_agent"),
+    (("human", "claude"), ("claude", "human")),
+)
+def test_overlapping_partial_histories_conflict_only_on_their_shared_tokens(
+    tmp_vault,
+    longer_agent,
+    shorter_agent,
+):
+    cfg, ledger, _ = initialize(tmp_vault)
+    longer_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/longer.md",
+        f"Long source: borderleft {PHRASE} borderright; tail.",
+        longer_agent,
+    )
+    first_eleven = " ".join(PHRASE_WORDS[:11])
+    shorter_first = snapshot(
+        cfg,
+        ledger,
+        "drafts/shorter.md",
+        f"Short source: {first_eleven}; tail.",
+        shorter_agent,
+    )
+    shorter_twelfth = snapshot(
+        cfg,
+        ledger,
+        "drafts/shorter.md",
+        f"Short source: {PHRASE}; tail.",
+        shorter_agent,
+    )
+    destination_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/destination.md",
+        f"Destination opening: borderleft {PHRASE} borderright; different.",
+        "codex",
+    )
+
+    destination = analyzed_file(run_engine(cfg, ledger), "drafts/destination.md")
+    shared = [token for token in destination.tokens if token.token.text in PHRASE_WORDS]
+    longer_only = [
+        token
+        for token in destination.tokens
+        if token.token.text in {"borderleft", "borderright"}
+    ]
+
+    assert [token.origin.agent for token in shared] == ["unknown"] * 12
+    assert all(token.origin.commit == destination_commit for token in shared)
+    assert [token.origin.agent for token in longer_only] == [longer_agent] * 2
+    assert all(token.origin.commit == longer_commit for token in longer_only)
+    assert shared[0].origin.candidates == tuple(
+        sorted(
+            (
+                SourceRef(longer_agent, longer_commit, "drafts/longer.md", 4),
+                SourceRef(shorter_agent, shorter_first, "drafts/shorter.md", 3),
+            ),
+            key=lambda ref: (ref.agent, ref.commit, ref.path, ref.token_index),
+        )
+    )
+    assert shared[-1].origin.candidates == tuple(
+        sorted(
+            (
+                SourceRef(longer_agent, longer_commit, "drafts/longer.md", 15),
+                SourceRef(shorter_agent, shorter_twelfth, "drafts/shorter.md", 14),
+            ),
+            key=lambda ref: (ref.agent, ref.commit, ref.path, ref.token_index),
+        )
     )
 
 

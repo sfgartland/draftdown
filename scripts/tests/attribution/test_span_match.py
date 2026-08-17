@@ -1,5 +1,7 @@
-from attribution.models import AttributedToken, OriginRef, TokenSequence
+import pytest
+
 from attribution import span_match
+from attribution.models import AttributedToken, OriginRef, TokenSequence
 from attribution.span_match import SpanIndex
 from attribution.tokenizer import tokenize
 
@@ -95,12 +97,38 @@ def test_anchor_extends_to_maximal_equal_span():
     assert len(match[0].candidates) == 1
 
 
-def test_longest_overlapping_match_wins_deterministically():
+@pytest.mark.parametrize(
+    ("longer_agent", "shorter_agent"),
+    (("human", "claude"), ("claude", "human")),
+)
+def test_overlapping_qualifying_histories_are_partitioned_without_suppression(
+    longer_agent,
+    shorter_agent,
+):
     index = SpanIndex(min_lexical_tokens=12)
-    index.add(attributed(" ".join(WORDS), path="drafts/long.md"), commit_order=0)
     index.add(
-        attributed(" ".join(WORDS[1:13]), path="drafts/short.md"),
+        attributed(
+            " ".join(WORDS),
+            agent=longer_agent,
+            path="drafts/long.md",
+        ),
+        commit_order=0,
+    )
+    index.add(
+        attributed(
+            " ".join(WORDS[1:13]),
+            agent=shorter_agent,
+            path="drafts/short.md",
+        ),
         commit_order=1,
+    )
+    index.add(
+        attributed(
+            " ".join(WORDS[2:13]),
+            agent="codex",
+            path="drafts/too-short.md",
+        ),
+        commit_order=2,
     )
 
     destination = attributed(
@@ -111,8 +139,23 @@ def test_longest_overlapping_match_wins_deterministically():
     )
 
     match = index.matches(destination)
-    assert [(item.dest_start, item.dest_end) for item in match] == [(0, 14)]
-    assert match[0].candidates[0].origins[0].path == "drafts/long.md"
+    assert [(item.dest_start, item.dest_end) for item in match] == [
+        (1, 13),
+        (0, 1),
+        (13, 14),
+    ]
+    assert [
+        {candidate.origins[0].agent for candidate in item.candidates} for item in match
+    ] == [
+        {longer_agent, shorter_agent},
+        {longer_agent},
+        {longer_agent},
+    ]
+    assert all(
+        candidate.origins[0].agent != "codex"
+        for item in match
+        for candidate in item.candidates
+    )
 
 
 def test_hash_hits_are_verified_against_the_normalized_token_sequence(monkeypatch):

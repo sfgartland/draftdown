@@ -19,7 +19,7 @@ class SpanCandidate:
 
 @dataclass(frozen=True)
 class SpanMatch:
-    """A maximal destination span and all prior candidates for that span."""
+    """A destination partition and every qualifying candidate covering it."""
 
     dest_start: int
     dest_end: int
@@ -158,22 +158,43 @@ class SpanIndex:
             SpanMatch(start, end, tuple(sorted(candidates, key=_candidate_key)))
             for (start, end), candidates in grouped.items()
         )
-        ordered = sorted(
-            proposals,
-            key=lambda match: (
-                -(match.dest_end - match.dest_start),
-                match.dest_start,
-                match.dest_end,
-                tuple(_candidate_key(candidate) for candidate in match.candidates),
-            ),
-        )
-        occupied = [False] * len(destination)
-        accepted: list[SpanMatch] = []
-        for match in ordered:
-            if any(occupied[match.dest_start : match.dest_end]):
-                continue
-            occupied[match.dest_start : match.dest_end] = [True] * (
-                match.dest_end - match.dest_start
+        starts: dict[int, set[int]] = {}
+        ends: dict[int, set[int]] = {}
+        for index, proposal in enumerate(proposals):
+            starts.setdefault(proposal.dest_start, set()).add(index)
+            ends.setdefault(proposal.dest_end, set()).add(index)
+        boundaries = sorted(starts.keys() | ends.keys())
+        active: set[int] = set()
+        partitioned: list[SpanMatch] = []
+        for start, end in zip(boundaries, boundaries[1:]):
+            active.difference_update(ends.get(start, ()))
+            active.update(starts.get(start, ()))
+            candidates: set[SpanCandidate] = set()
+            for proposal_index in active:
+                proposal = proposals[proposal_index]
+                relative_start = start - proposal.dest_start
+                relative_end = end - proposal.dest_start
+                for candidate in proposal.candidates:
+                    candidates.add(
+                        SpanCandidate(
+                            candidate.commit_order,
+                            candidate.source_start + relative_start,
+                            candidate.origins[relative_start:relative_end],
+                        )
+                    )
+            if candidates:
+                partitioned.append(
+                    SpanMatch(start, end, tuple(sorted(candidates, key=_candidate_key)))
+                )
+
+        return tuple(
+            sorted(
+                partitioned,
+                key=lambda match: (
+                    -(match.dest_end - match.dest_start),
+                    match.dest_start,
+                    match.dest_end,
+                    tuple(_candidate_key(candidate) for candidate in match.candidates),
+                ),
             )
-            accepted.append(match)
-        return tuple(accepted)
+        )

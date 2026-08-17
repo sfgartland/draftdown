@@ -13,12 +13,20 @@ def history(led):
          "--format=%an|%(trailers:key=Attribution-Capture,valueonly)"],
         capture_output=True, text=True, check=True,
     ).stdout
-    return [tuple(l.split("|")) for l in out.splitlines() if l and "|" in l]
+    return [
+        tuple(line.split("|"))
+        for line in out.splitlines()
+        if line and "|" in line
+    ]
 
 
 def test_full_session_story(tmp_vault):
     cfg = Config.load(tmp_vault)
     f = tmp_vault / "drafts" / "paper.md"
+
+    led = Ledger(tmp_vault)
+    led.init()
+    led.baseline(cfg)
 
     # 1. Agent writes a paragraph (hook fires)
     f.write_text("The soul is the first actuality of a natural body.\n")
@@ -26,7 +34,6 @@ def test_full_session_story(tmp_vault):
                        "tool_input": {"file_path": str(f)}}, tmp_vault)
 
     # 2. Watcher sees the same change on disk — must NOT double-capture
-    led = Ledger(tmp_vault)
     core = WatcherCore(cfg, led, Claims(tmp_vault))
     core.on_change("drafts/paper.md", now=0.0)
     core.flush_due(now=DEBOUNCE + 0.1)
@@ -43,6 +50,7 @@ def test_full_session_story(tmp_vault):
     authors = history(led)
     assert authors == [
         ("Palimpsest", ""),           # ledger init
+        ("Unknown", "baseline"),      # pre-existing prose boundary
         ("Claude", "hook"),           # step 1 — and nothing from step 2
         ("Severin", "watcher"),       # step 3
         ("Severin", "catchup"),       # step 4

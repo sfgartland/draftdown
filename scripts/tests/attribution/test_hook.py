@@ -3,6 +3,7 @@ import subprocess
 
 from attribution import hook_snapshot
 from attribution.claims import Claims, content_hash
+from attribution.config import Config
 from attribution.ledger import Ledger
 
 
@@ -11,7 +12,15 @@ def payload_for(path, session="sess-1", tool="Edit"):
             "tool_input": {"file_path": str(path)}}
 
 
+def baseline(tmp_vault):
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(Config.load(tmp_vault))
+    return ledger
+
+
 def test_in_scope_edit_writes_claim_and_ledger_commit(tmp_vault):
+    baseline(tmp_vault)
     f = tmp_vault / "drafts" / "a.md"
     f.write_text("agent wrote this\n")
     assert hook_snapshot.run(payload_for(f), tmp_vault) == 0
@@ -25,6 +34,19 @@ def test_in_scope_edit_writes_claim_and_ledger_commit(tmp_vault):
     assert "Attribution-Session: sess-1" in log
     # claim left for the watcher to consume
     assert Claims(tmp_vault).consume(content_hash(f.read_bytes())) is not None
+
+
+def test_in_scope_edit_without_baseline_beacons_and_does_not_commit(tmp_vault):
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    f = tmp_vault / "drafts" / "a.md"
+    f.write_text("unclassified\n", encoding="utf-8")
+    assert hook_snapshot.run(payload_for(f), tmp_vault) == 0
+    assert not ledger.has_baseline()
+    assert Claims(tmp_vault).pending_count() == 0
+    assert "unknown baseline" in (
+        tmp_vault / ".attribution" / "hook-failures.log"
+    ).read_text(encoding="utf-8")
 
 
 def test_out_of_scope_edit_is_ignored(tmp_vault):

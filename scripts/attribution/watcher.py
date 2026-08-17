@@ -22,28 +22,49 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from attribution.claims import Claims
 from attribution.config import Config
 from attribution.ledger import Ledger
+from attribution.runtime_lock import WatcherLock
 from attribution.watcher_core import WatcherCore
 
 TICK = 0.5
 GC_EVERY = 300.0
 
 
-def _covered_roots(cfg: Config) -> list[Path]:
-    """Return existing scope roots, expanding directory globs before ``**``."""
-    candidates: list[Path] = []
-    for scope in cfg.scope:
-        if "**" in scope:
-            prefix = scope.split("**", 1)[0].rstrip("/") or "."
-        else:
-            prefix = str(Path(scope).parent)
-        candidates.extend(path.resolve() for path in cfg.vault.glob(prefix)
-                          if path.is_dir())
+class WatchRootManager:
+    """Watch projects shallowly and allowed immediate children recursively."""
 
-    roots: list[Path] = []
-    for path in sorted(set(candidates), key=lambda p: (len(p.parts), str(p))):
-        if not any(path.is_relative_to(root) for root in roots):
-            roots.append(path)
-    return roots
+    def __init__(self, observer, handler, cfg: Config):
+        self.observer = observer
+        self.handler = handler
+        self.cfg = cfg
+        self.projects = (cfg.vault / "projects").resolve()
+        self._child_watches: dict[Path, object] = {}
+
+    def start(self) -> None:
+        if not self.projects.is_dir():
+            return
+        self.observer.schedule(
+            self.handler, str(self.projects), recursive=False
+        )
+        for path in sorted(self.projects.iterdir(), key=lambda item: item.name):
+            self.on_top_level_created(path)
+
+    def on_top_level_created(self, path: Path) -> None:
+        resolved = path.resolve()
+        if (
+            resolved.parent != self.projects
+            or not resolved.is_dir()
+            or self.cfg.excludes_subtree(resolved)
+            or resolved in self._child_watches
+        ):
+            return
+        self._child_watches[resolved] = self.observer.schedule(
+            self.handler, str(resolved), recursive=True
+        )
+
+    def on_top_level_removed(self, path: Path) -> None:
+        watch = self._child_watches.pop(path.resolve(), None)
+        if watch is not None:
+            self.observer.unschedule(watch)
 
 
 def sd_notify(msg: str) -> None:
@@ -64,6 +85,7 @@ def sd_notify(msg: str) -> None:
 class _Handler(FileSystemEventHandler):
     def __init__(self, cfg: Config, core: WatcherCore, lock: threading.Lock):
         self.cfg, self.core, self.lock = cfg, core, lock
+        self.roots: WatchRootManager | None = None
 
     def _note(self, raw_path: str) -> None:
         path = Path(raw_path)
@@ -73,17 +95,31 @@ class _Handler(FileSystemEventHandler):
             self.core.on_change(self.cfg.rel(path), time.monotonic())
 
     def on_modified(self, event: FileSystemEvent) -> None:
-        self._note(event.src_path)
+        if not event.is_directory:
+            self._note(event.src_path)
 
     def on_created(self, event: FileSystemEvent) -> None:
-        self._note(event.src_path)
+        if event.is_directory:
+            if self.roots is not None:
+                self.roots.on_top_level_created(Path(event.src_path))
+        else:
+            self._note(event.src_path)
 
     def on_deleted(self, event: FileSystemEvent) -> None:
-        self._note(event.src_path)
+        if event.is_directory:
+            if self.roots is not None:
+                self.roots.on_top_level_removed(Path(event.src_path))
+        else:
+            self._note(event.src_path)
 
     def on_moved(self, event: FileSystemEvent) -> None:
-        self._note(event.src_path)
-        self._note(event.dest_path)
+        if event.is_directory:
+            if self.roots is not None:
+                self.roots.on_top_level_removed(Path(event.src_path))
+                self.roots.on_top_level_created(Path(event.dest_path))
+        else:
+            self._note(event.src_path)
+            self._note(event.dest_path)
 
 
 def inotify_works(vault: Path, timeout: float = 2.0) -> bool:
@@ -110,44 +146,51 @@ def main() -> int:
     vault = Path(sys.argv[1]) if len(sys.argv) > 1 \
         else Path(__file__).resolve().parents[2]
     cfg = Config.load(vault)
-    ledger = Ledger(vault)
-    ledger.init()
-    if ledger.catchup(cfg):
-        print("watcher: catch-up snapshot committed", flush=True)
+    with WatcherLock(vault):
+        ledger = Ledger(vault)
+        ledger.init()
+        if not ledger.has_baseline():
+            raise RuntimeError("ledger has no unknown baseline")
+        if ledger.catchup(cfg):
+            print("watcher: catch-up snapshot committed", flush=True)
 
-    claims = Claims(vault)
-    core = WatcherCore(cfg, ledger, claims)
-    lock = threading.Lock()
+        claims = Claims(vault)
+        core = WatcherCore(cfg, ledger, claims)
+        capture_lock = threading.Lock()
 
-    if inotify_works(vault):
-        observer = Observer()
-        print("watcher: inotify mode", flush=True)
-    else:
-        observer = PollingObserver(timeout=2)
-        print("watcher: polling mode (inotify self-test failed)", flush=True)
-    handler = _Handler(cfg, core, lock)
-    for root in _covered_roots(cfg):
-        observer.schedule(handler, str(root), recursive=True)
-    observer.start()
-    sd_notify("READY=1")
+        if inotify_works(vault):
+            observer = Observer()
+            print("watcher: inotify mode", flush=True)
+        else:
+            observer = PollingObserver(timeout=2)
+            print("watcher: polling mode (inotify self-test failed)", flush=True)
+        handler = _Handler(cfg, core, capture_lock)
+        roots = WatchRootManager(observer, handler, cfg)
+        handler.roots = roots
+        started = False
+        try:
+            roots.start()
+            observer.start()
+            started = True
+            sd_notify("READY=1")
 
-    heartbeat = vault / ".attribution" / "watcher.heartbeat"
-    last_gc = 0.0
-    try:
-        while True:
-            time.sleep(TICK)
-            now = time.monotonic()
-            with lock:
-                for rel in core.flush_due(now):
-                    print(f"watcher: captured {rel}", flush=True)
-            heartbeat.touch()
-            sd_notify("WATCHDOG=1")
-            if now - last_gc > GC_EVERY:
-                claims.gc()
-                last_gc = now
-    finally:
-        observer.stop()
-        observer.join()
+            heartbeat = vault / ".attribution" / "watcher.heartbeat"
+            last_gc = 0.0
+            while True:
+                time.sleep(TICK)
+                now = time.monotonic()
+                with capture_lock:
+                    for rel in core.flush_due(now):
+                        print(f"watcher: captured {rel}", flush=True)
+                heartbeat.touch()
+                sd_notify("WATCHDOG=1")
+                if now - last_gc > GC_EVERY:
+                    claims.gc()
+                    last_gc = now
+        finally:
+            if started:
+                observer.stop()
+                observer.join()
     return 0
 
 

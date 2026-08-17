@@ -3,68 +3,78 @@ from pathlib import Path
 import pytest
 
 from attribution import watcher
-
-
-class _StopWatcher(Exception):
-    pass
+from attribution.config import Config
+from attribution.ledger import Ledger
+from attribution.runtime_lock import WatcherActiveError, WatcherLock
 
 
 class _CapturingObserver:
-    scheduled: list[tuple[Path, bool]] = []
+    def __init__(self):
+        self.scheduled: list[tuple[Path, bool]] = []
+        self.unscheduled: list[object] = []
 
-    def schedule(self, handler, path: str, recursive: bool) -> None:
-        self.scheduled.append((Path(path), recursive))
+    def schedule(self, handler, path: str, recursive: bool):
+        record = (Path(path), recursive)
+        self.scheduled.append(record)
+        return record
 
-    def start(self) -> None:
-        raise _StopWatcher
-
-
-class _Ledger:
-    def __init__(self, vault: Path):
-        pass
-
-    def init(self) -> None:
-        pass
-
-    def catchup(self, cfg) -> None:
-        return None
+    def unschedule(self, watch) -> None:
+        self.unscheduled.append(watch)
 
 
-def test_main_schedules_only_expanded_covered_roots(tmp_path, monkeypatch):
-    """Avoid recursively registering the vault's unrelated directory tree."""
-    vault = tmp_path
-    (vault / ".attribution").mkdir()
-    (vault / ".attribution" / "config.toml").write_text('''\
-[scope]
-paths = [
-  "covered/**/*.md",
-  "covered/nested/**/*.md",
-  "wild/*/drafts/**/*.md",
-]
-[agents]
-human = "Human <human@example.test>"
-claude = "Claude <claude@example.test>"
-codex = "Codex <codex@example.test>"
-''')
-    for directory in (
-        vault / "covered" / "nested",
-        vault / "wild" / "one" / "drafts",
-        vault / "wild" / "two" / "drafts",
-        vault / "unrelated" / "large-tree",
-    ):
-        directory.mkdir(parents=True)
+def test_root_manager_schedules_projects_without_archive(tmp_vault):
+    for name in ("Course A", "Course B", "_Archive"):
+        (tmp_vault / "projects" / name).mkdir(parents=True)
+    cfg = Config.load(tmp_vault)
+    observer = _CapturingObserver()
 
-    _CapturingObserver.scheduled = []
-    monkeypatch.setattr(watcher, "Observer", _CapturingObserver)
-    monkeypatch.setattr(watcher, "Ledger", _Ledger)
-    monkeypatch.setattr(watcher, "inotify_works", lambda vault: True)
-    monkeypatch.setattr(watcher.sys, "argv", ["watcher.py", str(vault)])
+    manager = watcher.WatchRootManager(observer, object(), cfg)
+    manager.start()
 
-    with pytest.raises(_StopWatcher):
+    assert observer.scheduled == [
+        (tmp_vault / "projects", False),
+        (tmp_vault / "projects" / "Course A", True),
+        (tmp_vault / "projects" / "Course B", True),
+    ]
+
+
+def test_root_manager_adds_and_removes_new_top_level_project(tmp_vault):
+    projects = tmp_vault / "projects"
+    projects.mkdir()
+    cfg = Config.load(tmp_vault)
+    observer = _CapturingObserver()
+    manager = watcher.WatchRootManager(observer, object(), cfg)
+    manager.start()
+    new_project = projects / "Course C"
+    new_project.mkdir()
+
+    manager.on_top_level_created(new_project)
+    manager.on_top_level_created(projects / "_Archive")
+    manager.on_top_level_removed(new_project)
+
+    assert (new_project, True) in observer.scheduled
+    assert all(path.name != "_Archive" for path, _ in observer.scheduled)
+    assert observer.unscheduled == [(new_project, True)]
+
+
+def test_main_refuses_ledger_without_unknown_baseline(tmp_vault, monkeypatch):
+    Ledger(tmp_vault).init()
+    monkeypatch.setattr(watcher.sys, "argv", ["watcher.py", str(tmp_vault)])
+    with pytest.raises(RuntimeError, match="unknown baseline"):
         watcher.main()
 
-    assert _CapturingObserver.scheduled == [
-        (vault / "covered", True),
-        (vault / "wild" / "one" / "drafts", True),
-        (vault / "wild" / "two" / "drafts", True),
-    ]
+
+def test_main_refuses_second_process_while_lock_is_held(tmp_vault, monkeypatch):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+    monkeypatch.setattr(watcher.sys, "argv", ["watcher.py", str(tmp_vault)])
+    monkeypatch.setattr(
+        watcher,
+        "inotify_works",
+        lambda vault: (_ for _ in ()).throw(AssertionError("lock was bypassed")),
+    )
+    with WatcherLock(tmp_vault):
+        with pytest.raises(WatcherActiveError, match="watcher is active"):
+            watcher.main()

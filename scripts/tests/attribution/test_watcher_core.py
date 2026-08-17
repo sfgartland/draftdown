@@ -10,6 +10,7 @@ def make_core(tmp_vault):
     cfg = Config.load(tmp_vault)
     led = Ledger(tmp_vault)
     led.init()
+    led.baseline(cfg)
     return WatcherCore(cfg, led, Claims(tmp_vault)), led
 
 
@@ -36,7 +37,13 @@ def test_claimed_content_is_not_recaptured_as_human(tmp_vault):
     f = tmp_vault / "drafts" / "a.md"
     f.write_text("agent content\n")
     Claims(tmp_vault).write("drafts/a.md", content_hash(f.read_bytes()), "claude", None)
-    led.snapshot("drafts/a.md", "claude", core.cfg.agents["claude"], "hook")
+    led.snapshot(
+        core.cfg,
+        "drafts/a.md",
+        "claude",
+        core.cfg.agents["claude"],
+        "hook",
+    )
     core.on_change("drafts/a.md", now=0.0)
     core.flush_due(now=DEBOUNCE + 0.1)
     assert last_author(led) == "Claude <claude@attribution>"

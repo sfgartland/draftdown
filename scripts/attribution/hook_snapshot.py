@@ -48,9 +48,10 @@ def run(payload: dict, vault: Path) -> int:
         session = payload.get("session_id")
         digest = content_hash(path.read_bytes())
         ledger = Ledger(vault)
-        ledger.init()
+        if not ledger.has_baseline():
+            raise RuntimeError("ledger has no unknown baseline")
         Claims(vault).write(rel, digest, AGENT, session)
-        ledger.snapshot(rel, AGENT, cfg.agents[AGENT], "hook", session)
+        ledger.snapshot(cfg, rel, AGENT, cfg.agents[AGENT], "hook", session)
         return 0
     except Exception as exc:  # noqa: BLE001 — never break the session
         _beacon(vault, payload, exc)

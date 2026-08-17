@@ -39,5 +39,6 @@ class WatcherCore:
             agent = "codex"
         else:
             agent = "human"
-        return self.ledger.snapshot(rel, agent, self.cfg.agents[agent],
-                                    "watcher") is not None
+        return self.ledger.snapshot(
+            self.cfg, rel, agent, self.cfg.agents[agent], "watcher"
+        ) is not None

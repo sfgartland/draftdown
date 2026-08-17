@@ -286,6 +286,8 @@ Only the **Einleitung** German PDF is local (`Readings/Schelling_2004_Einleitung
 - **"operates absolutely by assimilation…"** spans **SW III [117–18]** (Peterson p. 54).
 - **Theater of dynamical construction** = FO section "The Theater of the Dynamic Organization of the Universe," **SW III [265]–[270]** (Peterson pp. 186–91); draft's "pp. 187–89" replaced.
 - Magnetism~sensibility [74] ✓; pure identity SW III [288] (Peterson p. 204) ✓; "cease to be its own object" Peterson p. 118 ✓; epigenesis/preformation **FO p. 37n (SW III [104]n)** ✓ (also pp. 47–48).
+- **"lose itself in itself" — VERIFIED (2026-08-17, Peterson PDF):** full line "In this equilibrium all organic activity would dissolve, the organism would cease to be its own object, would lose itself in itself." (Peterson p. 118). Both §3a P2 quotes now banked.
+- **"no organic nature, no anorganic. No anorganic, no organic" — VERIFIED (2026-08-17, Peterson PDF), locator clarified:** main-text passage at **Peterson p. 69** (near SW III [133]), full sentence "Therefore: no organic nature, no anorganic. No anorganic, no organic." NOT the same passage as the [69] whole-priority survey line (Peterson p. 6, SW III [69]) — the two "69"s are page vs marginal of different passages. Pin the exact marginal in the Stage D fidelity sweep.
 
 ## Extra locator corrections found this pass (execute in Task R)
 

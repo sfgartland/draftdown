@@ -364,6 +364,56 @@ same round demanded. §2 debt ≈ +103. Stage D debt: §0 +130, §1 +25,
 §2 +103 ≈ **+258 total**. Round-2 verdict: FIX-MINOR (bookkeeping only,
 this correction); §2 cycle closed 2026-08-17.
 
+**2026-08-17 — §3a CYCLE EXECUTED (ruling 4 + sub-ruling; §3c collapsed).**
+Per section-3a-brief.md: §3c deleted as a section — definition, chemical
+restriction ([159–60], stated in the paper's voice), gravity-ground
+([159] corrected), and common-product cancellation (p. 173, verified)
+absorbed as §3a P3 with `[^indifference]` re-anchored there; cut prose
+preserved in cut-material-3.md (including the Grant shared-premise
+fragment flagged as a merge-cycle asset, and three open user comments
+parked verbatim). P1 opens from §2's handoff; P2 resequenced (no
+premature finite/universal opposition; the species-individual/Aristotle
+comment kept OPEN in place, with a note that its first half is
+addressed); P5 carries the restored double hedge on the FO p. 117
+sensibility conditional, the fixed terms, the Q4 sub-ruling's earning
+sentence (whole/part reciprocity conceded to the finite organism; §3b
+supplies correspondence, not vital organization — this also removes the
+old P4's over-claim that §3b supplies the reciprocity), and the Berger
+common-ground + gravity-binds concession; P6 handoff clarified. Deleted
+comments: organic_1/_2 naming question (answered NO — internal notation
+stays internal, standing constraint), the sensibility-scope comment
+(resolved by Schelling's own hedge), the setup/clarity comments executed
+by the restructure. **Word outcome (draftdown counter):** §3a incl.
+absorbed case = 849 vs the brief's ~700–750 band (+~100 residual);
+**draft total 6,703 → 6,156 (−547)** — the first structural absorption
+realized. Remaining to 4,500: ≈ −1,656, expected from the §4/§5 merge
+(−400..−600 ruled), §3b (~neutral, +60–80 gravity), and an aggressive
+Stage D (debts ≈ +258 + residuals).
+**§3a adversary round 1 (FIX-MAJOR) outcomes, all repairs applied:** F1 —
+P3's opening no longer names intussusception as the organism's act (the
+organic generalization ruling 4 forbids); F2 — P5's "recurs at every
+level" narrowed to "recurs below the organism as well" (the every-level
+claim is cut §3c material; NOTE FOR MERGE CYCLE: §4 P4's "operative at
+every potency (§3a)" dependency must be renegotiated against the
+narrowed sentence); F3 — [^indifference] retargeted at the rebuilt
+architecture (chemical cancellation as sub-organic taking-within), cite
+widened to pp. 70, 90, §0-third-voice pointer added (closing the F8b
+promise); F4 — cut-material-3.md comment renderings replaced with the
+user's VERBATIM texts (typos intact) and the missing "I should expand on
+what I mean here!" comment added — this entry's earlier "parked
+verbatim" claim was false until now; F5 — "lose itself in itself"
+verified against Peterson p. 118 and banked; F6 — adversary's locator
+finding was itself a conflation: the "no organic, no anorganic" passage
+is Peterson p. 69 main text (near [133]), distinct from the [69] survey
+line at Peterson p. 6 — "(FO p. 69)" stands per the draft's
+Peterson-page convention, marginal pinning deferred to Stage D; F7 —
+Berger "binds" quoted alone, "to the whole" unquoted (span unestablished
+beyond "binds"); F8a — the "two quites" comment restored verbatim in P2
+(its requested setup discussion remains un-executed — OPEN); F8c —
+"Also, is" restored in the kept comment; F9 — §3 scaffold reversal
+wording aligned to the merge clarification; F10 — "sub-organic level"
+replaces "lowest level" (gravity lies deeper), antithesis trimmed.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

@@ -172,7 +172,7 @@ class SpanIndex:
         boundaries = sorted(starts.keys() | ends.keys())
         active: set[int] = set()
         partitioned: list[SpanMatch] = []
-        for start, end in zip(boundaries, boundaries[1:]):
+        for start, end in zip(boundaries, boundaries[1:], strict=False):
             active.difference_update(ends.get(start, ()))
             active.update(starts.get(start, ()))
             candidates: set[SpanCandidate] = set()

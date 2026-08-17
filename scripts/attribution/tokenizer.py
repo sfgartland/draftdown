@@ -16,7 +16,12 @@ _TOKEN_RE = re.compile(
 )
 _LINE_BREAK = r"(?:\r\n|\r|\n)"
 _BLANK_LINE_RE = re.compile(_LINE_BREAK + r"[ \t]*" + _LINE_BREAK)
-_ABBREVIATION_RE = re.compile(r"(?:\b(?:cf|p|ff)\.|\be\.g\.|\b\d+[a-z]\d+\.)$", re.I)
+# `pp` must precede `p`, which cannot match it: there is no word boundary
+# between the two letters.  `no.` is deliberately absent -- the English word ends
+# sentences far more often here than the number abbreviation appears.
+_ABBREVIATION_RE = re.compile(
+    r"(?:\b(?:cf|pp|p|ff|ibid|esp|vol)\.|\b(?:e\.g|i\.e)\.|\b\d+[a-z]\d+\.)$", re.I
+)
 _INLINE_DRAFTNOTE_PREFIX_RE = re.compile(r"(?<!`)`draftnote(?=\s)", re.I)
 
 
@@ -25,7 +30,7 @@ def _hash_unit(tokens: tuple[Token, ...], start: int, end: int) -> str:
     return hashlib.blake2b(normalized.encode("utf-8"), digest_size=16).hexdigest()
 
 
-def _token_bucket(text: str, start: int, end: int, buckets: list[str]) -> str:
+def _token_bucket(start: int, end: int, buckets: list[str]) -> str:
     counts: dict[str, int] = {}
     for bucket in buckets[start:end]:
         counts[bucket] = counts.get(bucket, 0) + 1
@@ -65,9 +70,11 @@ def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
     if token.text != ".":
         return True
     fragment = text[sentence_start : token.end].rstrip()
-    # The first period in e.g. is internal even before the whole abbreviation
-    # is visible to the left-hand guard.
+    # The first period in e.g./i.e. is internal even before the whole
+    # abbreviation is visible to the left-hand guard.
     if text[token.start : token.start + 3].casefold() == ".g.":
+        return False
+    if text[max(token.start - 1, 0) : token.start + 3].casefold() == "i.e.":
         return False
     if _ABBREVIATION_RE.search(fragment):
         return False
@@ -151,7 +158,7 @@ def tokenize(text: str) -> TokenizedDocument:
                 start=match.start(),
                 end=match.end(),
                 line=text.count("\n", 0, match.start()) + 1,
-                bucket=_token_bucket(text, match.start(), match.end(), buckets),
+                bucket=_token_bucket(match.start(), match.end(), buckets),
                 lexical=lexical,
             )
         )

@@ -95,9 +95,33 @@ def test_sentence_hash_is_reflow_invariant():
     assert single_line.tokens[-2].line == 1
 
 
-@pytest.mark.parametrize("guard", ("e.g.", "Cf.", "p.", "ff.", "417a20."))
+@pytest.mark.parametrize(
+    "guard",
+    (
+        "e.g.",
+        "Cf.",
+        "p.",
+        "ff.",
+        "417a20.",
+        "i.e.",
+        "pp.",
+        "ibid.",
+        "esp.",
+        "vol.",
+    ),
+)
 def test_abbreviations_and_bekker_numbers_do_not_split_sentences(guard):
     doc = tokenize(f"See {guard} Aristotle argues. Next sentence.")
+    assert len(doc.sentences) == 2
+
+
+def test_an_ordinary_sentence_ending_in_no_still_splits():
+    """`no.` stays unguarded on purpose.
+
+    The English word ends sentences far more often in these drafts than the
+    number abbreviation appears, and both directions cost only unit granularity.
+    """
+    doc = tokenize("The answer is no. Next sentence.")
     assert len(doc.sentences) == 2
 
 

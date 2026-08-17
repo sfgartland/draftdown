@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -13,6 +14,9 @@ from attribution.models import (
     Unit,
 )
 from attribution.reports import agent_report, audit, blame, stats, worklist
+
+
+HOOKED_AGENTS = ("claude", "codex")
 
 
 def result_for(entries, *, path="drafts/a.md", caveats=()):
@@ -61,7 +65,9 @@ def test_audit_fails_only_for_known_agent_tokens_and_warns_for_unknown():
         *(("claude", "claude", "body", "claude"),) * 3,
         *(("codex", "codex", "body", "codex"),) * 2,
     ]
-    report = audit(result_for(entries), ("drafts/a.md",), False)
+    report = audit(
+        result_for(entries), ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS
+    )
 
     assert report.exit_code == 1
     assert report.known_agent_tokens == 5
@@ -72,13 +78,23 @@ def test_audit_fails_only_for_known_agent_tokens_and_warns_for_unknown():
     )
     assert "GUARANTEE SCOPE:" in report.text
 
-    no_known = audit(result_for(entries[:12]), ("drafts/a.md",), False)
+    no_known = audit(
+        result_for(entries[:12]),
+        ("drafts/a.md",),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+    )
     assert no_known.exit_code == 0
     assert no_known.text.startswith(
         "WARNING: 7 unknown tokens; pre-baseline prose is inconclusive"
     )
 
-    human_only = audit(result_for(entries[:5]), ("drafts/a.md",), False)
+    human_only = audit(
+        result_for(entries[:5]),
+        ("drafts/a.md",),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+    )
     assert human_only.exit_code == 0
     assert not human_only.text.startswith("WARNING:")
 
@@ -92,7 +108,9 @@ def test_submitted_only_includes_body_and_proper_footnotes_only():
         ("inline", "claude", "inline_footnote", "claude"),
         ("code", "claude", "apparatus", "claude"),
     ]
-    report = audit(result_for(entries), ("drafts/a.md",), True)
+    report = audit(
+        result_for(entries), ("drafts/a.md",), True, hooked_agents=HOOKED_AGENTS
+    )
 
     assert report.known_agent_tokens == 2
     assert report.by_bucket == {"body": 1, "proper_footnote": 1}
@@ -143,7 +161,7 @@ def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown()
         (),
     )
 
-    report = worklist(result, (path_a, path_b), False)
+    report = worklist(result, (path_a, path_b), False, hooked_agents=HOOKED_AGENTS)
     assert [(item.path, item.start, item.status) for item in report.items] == [
         (path_a, 0, "mixed"),
         (path_b, 0, "unknown"),
@@ -183,10 +201,67 @@ def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
     assert stats(result, since="claude").counts == {"claude": 1, "human": 1}
     assert stats(result, since="2026-03-01").counts == {"human": 1}
     assert "status" in agent_report(
-        result, "drafts/a.md", by="sentence", only_flagged=True, output="tsv"
+        result,
+        "drafts/a.md",
+        by="sentence",
+        only_flagged=True,
+        output="tsv",
+        hooked_agents=HOOKED_AGENTS,
     )
     lines = agent_report(
-        result, "drafts/a.md", by="sentence", only_flagged=True, output="jsonl"
+        result,
+        "drafts/a.md",
+        by="sentence",
+        only_flagged=True,
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
     ).splitlines()
     assert len(lines) == 2
     assert all("origin_refs" in json.loads(line) for line in lines)
+
+
+def test_audit_json_explicitly_marks_unknown_as_inconclusive():
+    unknown = result_for([("unknown", "unknown", "body", "baseline")])
+
+    report = audit(unknown, ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS)
+    assert report.to_dict()["warning"] == (
+        "1 unknown tokens; pre-baseline prose is inconclusive"
+    )
+
+    human_only = audit(
+        result_for([("human", "human", "body", "human")]),
+        ("drafts/a.md",),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+    )
+    assert "warning" not in human_only.to_dict()
+
+
+def test_stats_date_since_compares_each_origin_date_not_ledger_position():
+    result = replace(
+        result_for(
+            [
+                ("march", "claude", "body", "march"),
+                ("january", "human", "body", "january"),
+            ]
+        ),
+        commits=(
+            CommitInfo("march", "2026-03-01T00:00:00Z", "claude", "hook"),
+            CommitInfo("january", "2026-01-01T00:00:00Z", "human", "watcher"),
+        ),
+    )
+
+    assert stats(result, since="2026-02-01").counts == {"claude": 1}
+
+
+def test_reports_require_explicit_configured_agent_keys():
+    human_only = result_for([("human", "human", "body", "human")])
+
+    with pytest.raises(TypeError):
+        audit(human_only, ("drafts/a.md",), False)
+
+    configured = audit(human_only, ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS)
+    assert configured.to_dict()["guarantee_scope"]["hooked_agents"] == [
+        "claude",
+        "codex",
+    ]

@@ -121,6 +121,16 @@ def _hooked_agents(cfg: Config) -> tuple[str, ...]:
     )
 
 
+def _validate_derived_paths(result, paths: tuple[str, ...]) -> bool:
+    current = {file.path for file in result.files}
+    missing = tuple(path for path in paths if path not in current)
+    if not missing:
+        return True
+    for path in missing:
+        print(f"error: {path} is not in the current derived analysis", file=sys.stderr)
+    return False
+
+
 def cmd_audit(
     cfg: Config,
     ledger: Ledger,
@@ -133,8 +143,11 @@ def cmd_audit(
     if paths is None:
         return 2
     try:
+        result = _result(cfg, ledger)
+        if not all_paths and not _validate_derived_paths(result, paths):
+            return 2
         report = audit(
-            _result(cfg, ledger),
+            result,
             None if all_paths else paths,
             submitted_only,
             hooked_agents=_hooked_agents(cfg),
@@ -158,8 +171,11 @@ def cmd_worklist(
     if paths is None:
         return 2
     try:
+        result = _result(cfg, ledger)
+        if not all_paths and not _validate_derived_paths(result, paths):
+            return 2
         report = worklist(
-            _result(cfg, ledger),
+            result,
             None if all_paths else paths,
             submitted_only,
             hooked_agents=_hooked_agents(cfg),
@@ -176,7 +192,10 @@ def cmd_blame(cfg: Config, ledger: Ledger, path: str, as_json: bool) -> int:
     if resolved is None:
         return 2
     try:
-        report = blame(_result(cfg, ledger), resolved)
+        result = _result(cfg, ledger)
+        if not _validate_derived_paths(result, (resolved,)):
+            return 2
+        report = blame(result, resolved)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -201,9 +220,12 @@ def cmd_agent_report(
     if resolved is None:
         return 2
     try:
+        result = _result(cfg, ledger)
+        if not _validate_derived_paths(result, (resolved,)):
+            return 2
         print(
             agent_report(
-                _result(cfg, ledger),
+                result,
                 resolved,
                 by=by,
                 only_flagged=only_flagged,

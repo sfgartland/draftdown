@@ -26,21 +26,9 @@ def _selected_paths(
     return tuple(sorted(available & requested))
 
 
-def _known_agents(
-    result: AnalysisResult, hooked_agents: Iterable[str] | None
-) -> tuple[str, ...]:
-    if hooked_agents is not None:
-        return tuple(sorted(set(hooked_agents) - _RESERVED_STATES))
-    return tuple(
-        sorted(
-            {
-                attributed.origin.agent
-                for file in result.files
-                for attributed in file.tokens
-                if attributed.origin.agent not in _RESERVED_STATES
-            }
-        )
-    )
+def _known_agents(hooked_agents: Iterable[str]) -> tuple[str, ...]:
+    """Return configured agent keys without inspecting surviving token states."""
+    return tuple(sorted(set(hooked_agents) - _RESERVED_STATES))
 
 
 def _included(attributed: AttributedToken, submitted_only: bool) -> bool:
@@ -103,7 +91,7 @@ class AuditReport:
         return 1 if self.known_agent_tokens else 0
 
     def to_dict(self) -> dict[str, object]:
-        return {
+        data: dict[str, object] = {
             "by_bucket": self.by_bucket,
             "caveats": list(self.caveats),
             "exit_code": self.exit_code,
@@ -117,6 +105,12 @@ class AuditReport:
             "totals": self.totals,
             "unknown_tokens": self.unknown_tokens,
         }
+        if self.unknown_tokens:
+            data["warning"] = (
+                f"{self.unknown_tokens} unknown tokens; "
+                "pre-baseline prose is inconclusive"
+            )
+        return data
 
     def to_json(self) -> str:
         return _compact_json(self.to_dict())
@@ -162,11 +156,11 @@ def audit(
     paths: Iterable[str] | None = None,
     submitted_only: bool = False,
     *,
-    hooked_agents: Iterable[str] | None = None,
+    hooked_agents: Iterable[str],
 ) -> AuditReport:
     """Summarise surviving token states for the selected current files."""
     selected = _selected_paths(result, paths)
-    known = _known_agents(result, hooked_agents)
+    known = _known_agents(hooked_agents)
     counts: Counter[str] = Counter()
     buckets: Counter[str] = Counter()
     for file in result.files:
@@ -293,11 +287,11 @@ def worklist(
     paths: Iterable[str] | None = None,
     submitted_only: bool = False,
     *,
-    hooked_agents: Iterable[str] | None = None,
+    hooked_agents: Iterable[str],
 ) -> WorklistReport:
     """Group adjacent flagged tokens within current sentence boundaries."""
     selected = _selected_paths(result, paths)
-    known = frozenset(_known_agents(result, hooked_agents))
+    known = frozenset(_known_agents(hooked_agents))
     items: list[WorkItem] = []
     for file in sorted(result.files, key=lambda item: item.path):
         if file.path not in selected:
@@ -394,9 +388,7 @@ class StatsReport:
         )
 
 
-def _since_index(result: AnalysisResult, since: str | None) -> int | None:
-    if since is None:
-        return None
+def _since_index(result: AnalysisResult, since: str) -> int | None:
     exact = [
         index for index, commit in enumerate(result.commits) if commit.commit == since
     ]
@@ -409,16 +401,7 @@ def _since_index(result: AnalysisResult, since: str | None) -> int | None:
     ]
     if len(prefixes) == 1:
         return prefixes[0]
-    try:
-        boundary = _iso_datetime(since)
-    except ValueError as exc:
-        raise ValueError(f"unknown --since value: {since}") from exc
-    matching = [
-        index
-        for index, commit in enumerate(result.commits)
-        if _iso_datetime(commit.authored_at) >= boundary
-    ]
-    return matching[0] if matching else len(result.commits)
+    return None
 
 
 def _iso_datetime(value: str) -> datetime:
@@ -428,12 +411,32 @@ def _iso_datetime(value: str) -> datetime:
 
 def stats(result: AnalysisResult, since: str | None = None) -> StatsReport:
     """Current surviving-token totals, optionally filtered by origin revision."""
-    start = _since_index(result, since)
+    start = _since_index(result, since) if since is not None else None
     positions = {commit.commit: index for index, commit in enumerate(result.commits)}
+    boundary: datetime | None = None
+    if since is not None and start is None:
+        try:
+            boundary = _iso_datetime(since)
+        except ValueError as exc:
+            raise ValueError(f"unknown --since value: {since}") from exc
+    authored_at = {
+        commit.commit: _iso_datetime(commit.authored_at) for commit in result.commits
+    }
     counts: Counter[str] = Counter()
     for file in result.files:
         for attributed in file.tokens:
-            if start is None or positions.get(attributed.origin.commit, -1) >= start:
+            included = (
+                since is None
+                or start is not None
+                and positions.get(attributed.origin.commit, -1) >= start
+                or boundary is not None
+                and authored_at.get(
+                    attributed.origin.commit,
+                    datetime.min.replace(tzinfo=timezone.utc),
+                )
+                >= boundary
+            )
+            if included:
                 counts[attributed.origin.agent] += 1
     ordered = dict(sorted(counts.items()))
     total = sum(ordered.values())
@@ -449,12 +452,12 @@ def _unit_rows(
     path: str,
     by: Literal["sentence", "paragraph"],
     only_flagged: bool,
-    hooked_agents: Iterable[str] | None,
+    hooked_agents: Iterable[str],
 ) -> tuple[dict[str, object], ...]:
     file = next((item for item in result.files if item.path == path), None)
     if file is None:
         return ()
-    known = frozenset(_known_agents(result, hooked_agents))
+    known = frozenset(_known_agents(hooked_agents))
     units = file.sentences if by == "sentence" else file.paragraphs
     rows: list[dict[str, object]] = []
     for index, unit in enumerate(units, start=1):
@@ -515,7 +518,7 @@ def agent_report(
     by: Literal["sentence", "paragraph"] = "paragraph",
     only_flagged: bool = False,
     output: Literal["tsv", "jsonl"] = "tsv",
-    hooked_agents: Iterable[str] | None = None,
+    hooked_agents: Iterable[str],
 ) -> str:
     """Emit terse per-unit provenance data without recomputing attribution."""
     rows = _unit_rows(result, path, by, only_flagged, hooked_agents)

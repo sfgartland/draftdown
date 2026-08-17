@@ -94,3 +94,14 @@ def test_origin_report_commands_use_derived_analysis_and_validate_scope(
     )
     assert main(["audit", "outside.md"], vault=tmp_vault) == 2
     assert "not in scope" in capsys.readouterr().err
+
+
+def test_origin_report_commands_reject_missing_in_scope_current_paths(
+    tmp_vault, capsys
+):
+    baseline(tmp_vault)
+
+    assert main(["audit", "drafts/missing.md"], vault=tmp_vault) == 2
+    assert "not in the current derived analysis" in capsys.readouterr().err
+    assert main(["report", "drafts/missing.md"], vault=tmp_vault) == 2
+    assert "not in the current derived analysis" in capsys.readouterr().err

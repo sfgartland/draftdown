@@ -29,7 +29,7 @@ ENGINE_VERSION = "origin-v2"
 class CacheKey:
     ledger_tip: str
     engine_version: str
-    tokenizer_hash: str
+    source_hash: str
     config_hash: str
 
 
@@ -41,13 +41,32 @@ def _payload_digest(result: AnalysisResult) -> str:
     return hashlib.sha256(result.to_json().encode("utf-8")).hexdigest()
 
 
-def _tokenizer_hash() -> str:
-    scripts = Path(__file__).resolve().parents[1]
-    sources = sorted(
-        (scripts / "draftdown.py", scripts / "attribution" / "tokenizer.py")
+def _hashed_sources() -> tuple[Path, ...]:
+    """Every module whose content decides what the analysis produces.
+
+    `ENGINE_VERSION` marks deliberate semantic generations; this digest is what
+    makes an *undeclared* change to the matching rules invalidate the cache on
+    its own.  `_cache_matches_events` cannot cover the gap — it validates
+    commits, paths, tokens and units, never origins, which is the only thing an
+    engine edit alters.
+    """
+    package = Path(__file__).resolve().parent
+    return tuple(
+        sorted(
+            (
+                package.parent / "draftdown.py",
+                package / "engine.py",
+                package / "models.py",
+                package / "span_match.py",
+                package / "tokenizer.py",
+            )
+        )
     )
+
+
+def _source_hash() -> str:
     digest = hashlib.sha256()
-    for source in sources:
+    for source in _hashed_sources():
         digest.update(source.read_bytes())
     return digest.hexdigest()
 
@@ -69,7 +88,7 @@ def build_cache_key(config: Config, ledger: Ledger) -> CacheKey:
     return CacheKey(
         ledger_tip=tip[0],
         engine_version=ENGINE_VERSION,
-        tokenizer_hash=_tokenizer_hash(),
+        source_hash=_source_hash(),
         config_hash=hashlib.sha256(config_json.encode("utf-8")).hexdigest(),
     )
 
@@ -79,10 +98,10 @@ CREATE TABLE IF NOT EXISTS cache_meta (
     id INTEGER PRIMARY KEY,
     ledger_tip TEXT NOT NULL,
     engine_version TEXT NOT NULL,
-    tokenizer_hash TEXT NOT NULL,
+    source_hash TEXT NOT NULL,
     config_hash TEXT NOT NULL,
     result_ledger_tip TEXT NOT NULL,
-    UNIQUE (ledger_tip, engine_version, tokenizer_hash, config_hash)
+    UNIQUE (ledger_tip, engine_version, source_hash, config_hash)
 );
 CREATE TABLE IF NOT EXISTS cache_integrity (
     cache_id INTEGER PRIMARY KEY REFERENCES cache_meta(id) ON DELETE CASCADE,
@@ -151,6 +170,27 @@ CREATE TABLE IF NOT EXISTS units (
 );
 """
 
+_CACHE_TABLES = (
+    "units",
+    "tokens",
+    "snapshots",
+    "files",
+    "caveats",
+    "commits",
+    "cache_integrity",
+    "cache_meta",
+)
+_CACHE_META_COLUMNS = frozenset(
+    (
+        "id",
+        "ledger_tip",
+        "engine_version",
+        "source_hash",
+        "config_hash",
+        "result_ledger_tip",
+    )
+)
+
 
 class GraphStore:
     """A disposable, key-addressed cache for complete analysis results."""
@@ -163,8 +203,25 @@ class GraphStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._connection = sqlite3.connect(self.path)
         self._connection.execute("PRAGMA foreign_keys = ON")
+        self._discard_incompatible_schema()
         self._connection.executescript(_SCHEMA)
         return self
+
+    def _discard_incompatible_schema(self) -> None:
+        """Drop a graph written under an older schema so a miss can evict it.
+
+        The cache is disposable derived data, so discarding it is free; leaving
+        it in place would make `replace()` fail against columns that no longer
+        exist and take the whole report path down with it.
+        """
+        columns = {
+            row[1] for row in self.connection.execute("PRAGMA table_info(cache_meta)")
+        }
+        if not columns or columns == _CACHE_META_COLUMNS:
+            return
+        with self.connection:
+            for table in _CACHE_TABLES:
+                self.connection.execute(f"DROP TABLE IF EXISTS {table}")
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:
         if self._connection is not None:
@@ -184,7 +241,7 @@ class GraphStore:
             cursor = self.connection.execute(
                 """
                 INSERT INTO cache_meta (
-                    ledger_tip, engine_version, tokenizer_hash, config_hash, result_ledger_tip
+                    ledger_tip, engine_version, source_hash, config_hash, result_ledger_tip
                 ) VALUES (?, ?, ?, ?, ?)
                 """,
                 (*_key_values(key), result.ledger_tip),
@@ -346,7 +403,7 @@ class GraphStore:
             """
             SELECT id, result_ledger_tip FROM cache_meta
             WHERE ledger_tip = ? AND engine_version = ?
-              AND tokenizer_hash = ? AND config_hash = ?
+              AND source_hash = ? AND config_hash = ?
             ORDER BY id
             """,
             _key_values(key),
@@ -461,4 +518,4 @@ class GraphStore:
 
 
 def _key_values(key: CacheKey) -> tuple[str, str, str, str]:
-    return key.ledger_tip, key.engine_version, key.tokenizer_hash, key.config_hash
+    return key.ledger_tip, key.engine_version, key.source_hash, key.config_hash

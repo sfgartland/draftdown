@@ -18,6 +18,7 @@ from attribution.models import (
     Token,
     Unit,
 )
+from attribution import store as store_module
 from attribution.store import CacheKey, GraphStore, build_cache_key
 
 
@@ -191,7 +192,7 @@ def test_store_requires_an_exact_cache_key(tmp_path):
         for changed in (
             replace(base, ledger_tip="other-tip"),
             replace(base, engine_version="origin-v2"),
-            replace(base, tokenizer_hash="other-tokenizer"),
+            replace(base, source_hash="other-source"),
             replace(base, config_hash="other-config"),
         ):
             assert store.load(changed) is None
@@ -372,3 +373,61 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
         replace(cfg, matching={"copy_min_tokens": 99}),
     ):
         assert build_cache_key(changed, ledger).config_hash != original.config_hash
+
+
+def test_source_hash_covers_every_module_that_decides_attribution():
+    """A semantic engine edit must invalidate the cache without a manual bump."""
+    assert {path.name for path in store_module._hashed_sources()} == {
+        "draftdown.py",
+        "engine.py",
+        "models.py",
+        "span_match.py",
+        "tokenizer.py",
+    }
+
+
+def test_source_hash_changes_when_any_hashed_source_changes(tmp_path, monkeypatch):
+    first = tmp_path / "a.py"
+    second = tmp_path / "b.py"
+    first.write_text("one\n")
+    second.write_text("two\n")
+    monkeypatch.setattr(store_module, "_hashed_sources", lambda: (first, second))
+    original = store_module._source_hash()
+
+    second.write_text("two changed\n")
+
+    assert store_module._source_hash() != original
+    assert store_module._source_hash() == store_module._source_hash()
+
+
+@pytest.mark.parametrize(
+    "legacy_columns",
+    (
+        # The pre-release preview schema, before the frozen result tip.
+        "id INTEGER PRIMARY KEY, ledger_tip TEXT, engine_version TEXT,"
+        " tokenizer_hash TEXT, config_hash TEXT",
+        # The live origin-v1 schema, keyed on the tokenizer-only digest.
+        "id INTEGER PRIMARY KEY, ledger_tip TEXT, engine_version TEXT,"
+        " tokenizer_hash TEXT, config_hash TEXT, result_ledger_tip TEXT",
+    ),
+)
+def test_store_evicts_a_cache_written_under_an_incompatible_schema(
+    tmp_path, legacy_columns
+):
+    """A legacy graph must miss and be replaced, never crash the report path."""
+    path = tmp_path / "graph.sqlite"
+    with sqlite3.connect(path) as connection:
+        connection.execute(f"CREATE TABLE cache_meta ({legacy_columns})")
+        connection.execute(
+            "INSERT INTO cache_meta (ledger_tip, engine_version, tokenizer_hash,"
+            " config_hash) VALUES ('c2', 'origin-v1', 'stale', 'config-digest')"
+        )
+
+    result = sample_result()
+    with GraphStore(path) as store_under_test:
+        assert store_under_test.load(key()) is None
+        store_under_test.replace(key(), result)
+        loaded = store_under_test.load(key())
+
+    assert loaded is not None
+    assert loaded.to_json() == result.to_json()

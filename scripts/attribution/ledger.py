@@ -28,9 +28,8 @@ class Ledger:
         if (self.git_dir / "HEAD").exists():
             return
         self.git_dir.parent.mkdir(parents=True, exist_ok=True)
-        env = {**os.environ, "LC_ALL": "C"}
-        subprocess.run(["git", "init", "--bare", "-b", "main", str(self.git_dir)],
-                       capture_output=True, check=True, env=env)
+        self._git("init", "-b", "main")
+        self._git("config", "core.bare", "true")
         self._git("config", "core.worktree", str(self.vault))
         self._git("commit", "--allow-empty", "--author=Palimpsest <ledger@attribution>",
                   "-m", "ledger init")
@@ -63,7 +62,9 @@ class Ledger:
 
     def catchup(self, cfg: Config, capture: str = "catchup") -> str | None:
         for pathspec in self._scope_pathspecs(cfg):
-            self._git("add", "-A", "--", pathspec, check=False)
+            add = self._git("add", "-A", "--", pathspec, check=False)
+            if add.returncode != 0 and "did not match any files" not in add.stderr:
+                raise RuntimeError(f"ledger add failed: {add.stderr.strip()}")
         if self._git("diff", "--cached", "--quiet", check=False).returncode == 0:
             return None
         msg = self._message("catchup: scope drift", "human", capture, None)

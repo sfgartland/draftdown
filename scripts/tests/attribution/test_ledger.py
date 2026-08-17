@@ -71,3 +71,17 @@ def test_catchup_captures_scope_only_and_reports_drift(tmp_vault):
     assert "Attribution-Capture: catchup" in log_last(led)
     assert led.dirty_paths(cfg) == []
     assert led.catchup(cfg) is None
+
+
+def test_catchup_surfaces_index_failure(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    led = Ledger(tmp_vault)
+    led.init()
+    (tmp_vault / "drafts" / "a.md").write_text("in scope\n")
+    (led.git_dir / "index.lock").write_text("")
+    try:
+        led.catchup(cfg)
+    except RuntimeError as exc:
+        assert "index.lock" in str(exc)
+    else:
+        raise AssertionError("catchup should surface git add failure")

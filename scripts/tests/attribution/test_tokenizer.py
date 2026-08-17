@@ -178,6 +178,40 @@ def test_note_syntax_inside_ordinary_fence_remains_apparatus():
     ]
 
 
+@pytest.mark.parametrize(
+    "metadata",
+    (
+        "key: ^[inline metadata words]",
+        "[^n]: reference metadata words",
+        "key: `? draft metadata words`",
+        "key: ::: draftnote div metadata words :::",
+        "note: |\n  ```draftnote\n  fenced metadata words\n  ```",
+    ),
+    ids=(
+        "inline-footnote",
+        "reference-footnote",
+        "inline-draftnote",
+        "div-draftnote",
+        "fenced-draftnote",
+    ),
+)
+def test_note_syntax_inside_frontmatter_remains_apparatus(metadata):
+    text = f"---\n{metadata}\n---\nBody words.\n"
+    doc = tokenize(text)
+    body_start = text.index("Body words.")
+
+    frontmatter_tokens = [
+        token for token in doc.tokens if token.lexical and token.start < body_start
+    ]
+    assert frontmatter_tokens
+    assert {token.bucket for token in frontmatter_tokens} == {"apparatus"}
+    assert [
+        (token.text, token.bucket)
+        for token in doc.tokens
+        if token.lexical and token.start >= body_start
+    ] == [("Body", "body"), ("words", "body")]
+
+
 def test_shorter_fence_inside_note_is_lexical_note_content():
     doc = tokenize(
         "````draftnote\n"

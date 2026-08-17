@@ -847,11 +847,13 @@ def classify_prose_spans(text: str) -> Tuple[ProseSpan, ...]:
     # Broad syntax and non-prose regions are apparatus. Note prose is restored
     # below, before nested code/math is marked as apparatus one final time.
     lines = text.splitlines(keepends=True)
+    frontmatter_end = 0
     if lines and lines[0].rstrip(' \t\r\n') == '---':
         offset = len(lines[0])
         for line in lines[1:]:
             offset += len(line)
             if line.rstrip(' \t\r\n') in ('---', '...'):
+                frontmatter_end = offset
                 _assign_bucket(buckets, 0, offset, 'apparatus')
                 break
 
@@ -908,6 +910,8 @@ def classify_prose_spans(text: str) -> Tuple[ProseSpan, ...]:
         _assign_bucket(buckets, *match.span(1), 'apparatus')
     for start, end in code_spans:
         _assign_bucket(buckets, start, end, 'apparatus')
+    if frontmatter_end:
+        _assign_bucket(buckets, 0, frontmatter_end, 'apparatus')
 
     spans: List[ProseSpan] = []
     start = 0

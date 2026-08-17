@@ -19,7 +19,7 @@
 - Partial global inheritance requires at least `matching.copy_min_tokens = 12` lexical tokens in one contiguous normalized token sequence.
 - Candidate histories that disagree on any matched token's provenance state resolve that destination token to `unknown`.
 - Unmatched tokens receive the current snapshot's `Attribution-Agent` value.
-- Markdown reflow does not change token identity; source byte offsets and line numbers remain reportable.
+- Markdown reflow does not change token identity; source code-point offsets and line numbers remain reportable.
 - Every prose bucket is analyzed. `--submitted-only` means body plus proper-footnote tokens; default reports all buckets.
 - `attr audit` exits 1 only for surviving known-agent tokens, exits 0 for human/unknown-only content, and prints a prominent unknown/inconclusive warning when unknown tokens survive.
 - `attr worklist` includes known-agent and unknown spans; known-agent spans rank first.

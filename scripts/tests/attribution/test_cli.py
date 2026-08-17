@@ -1,6 +1,11 @@
+import json
+
 from attribution.config import Config
 from attribution.cli import main
 from attribution.ledger import Ledger
+from attribution.ledger_reader import LedgerReader
+from attribution.models import AnalysisResult, CommitInfo
+from attribution.store import GraphStore, build_cache_key
 
 
 def baseline(tmp_vault):
@@ -35,7 +40,7 @@ def test_status_reports_drift_and_no_watcher(tmp_vault, capsys):
     (tmp_vault / "drafts" / "b.md").write_text("new, uncaptured\n")
     assert main(["status"], vault=tmp_vault) == 0
     out = capsys.readouterr().out
-    assert "drafts/b.md" in out           # drift listed
+    assert "drafts/b.md" in out  # drift listed
     assert "watcher: not running" in out  # no heartbeat file
 
 
@@ -63,3 +68,150 @@ def test_rebuild_requires_yes_and_creates_unknown_baseline(tmp_vault, capsys):
     output = capsys.readouterr().out
     assert "baseline:" in output
     assert Ledger(tmp_vault).has_baseline()
+
+
+def test_origin_report_commands_use_derived_analysis_and_validate_scope(
+    tmp_vault, capsys
+):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "a.md"
+    path.write_text("Claude words.\n", encoding="utf-8")
+    agent_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert agent_commit is not None
+
+    assert main(["audit", "drafts/a.md"], vault=tmp_vault) == 1
+    assert "GUARANTEE SCOPE:" in capsys.readouterr().out
+    assert main(["audit", "drafts/a.md", "--json"], vault=tmp_vault) == 1
+    assert '"known_agent_tokens"' in capsys.readouterr().out
+    assert main(["worklist", "--all", "--json"], vault=tmp_vault) == 0
+    assert '"items"' in capsys.readouterr().out
+    assert main(["blame", "drafts/a.md"], vault=tmp_vault) == 0
+    assert main(["stats", "--since", agent_commit], vault=tmp_vault) == 0
+    assert (
+        main(
+            ["report", "drafts/a.md", "--by", "sentence", "--only-flagged"],
+            vault=tmp_vault,
+        )
+        == 0
+    )
+    assert main(["audit", "outside.md"], vault=tmp_vault) == 2
+    assert "not in scope" in capsys.readouterr().err
+
+
+def test_origin_report_commands_reject_missing_in_scope_current_paths(
+    tmp_vault, capsys
+):
+    baseline(tmp_vault)
+
+    assert main(["audit", "drafts/missing.md"], vault=tmp_vault) == 2
+    assert "not in the current derived analysis" in capsys.readouterr().err
+    assert main(["report", "drafts/missing.md"], vault=tmp_vault) == 2
+    assert "not in the current derived analysis" in capsys.readouterr().err
+
+
+def test_audit_refuses_admin_only_ledger_with_covered_prose(tmp_vault, capsys):
+    (tmp_vault / "drafts" / "uncaptured.md").write_text("Uncaptured prose.\n")
+    Ledger(tmp_vault).init()
+
+    assert main(["audit", "--all", "--json"], vault=tmp_vault) == 2
+    assert "unknown baseline" in capsys.readouterr().err
+
+
+def test_audit_refuses_a_clean_verdict_over_uncaptured_covered_prose(
+    tmp_vault, capsys
+):
+    """An empty baseline plus never-captured prose is undeterminable, not clean."""
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "paper.md").write_text("Uncaptured prose.\n")
+    assert Ledger(tmp_vault).dirty_paths(Config.load(tmp_vault)) == ["drafts/paper.md"]
+
+    exit_code = main(["audit", "--all", "--json"], vault=tmp_vault)
+    report = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 2
+    assert report["drift_paths"] == ["drafts/paper.md"]
+    assert report["exit_code"] == 2
+    assert report["ledger_tip"] == Ledger(tmp_vault).tip()[0]
+
+
+def test_audit_refuses_a_clean_verdict_over_a_stale_captured_file(tmp_vault, capsys):
+    """A captured file edited on disk must not be audited from its stale version."""
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "paper.md"
+    path.write_text("Captured prose.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/paper.md", "human", cfg.agents["human"], "hook")
+
+    assert main(["audit", "drafts/paper.md"], vault=tmp_vault) == 0
+    clean = capsys.readouterr().out
+    assert f"ledger tip={ledger.tip()[0]}" in clean
+    assert "DRIFT:" not in clean
+
+    path.write_text("Captured prose.\nPasted while the watcher was down.\n")
+
+    exit_code = main(["audit", "drafts/paper.md"], vault=tmp_vault)
+    output = capsys.readouterr().out
+
+    assert exit_code == 2
+    assert output.startswith("DRIFT: uncaptured working-tree changes in drafts/paper.md")
+
+
+def test_audit_of_one_path_ignores_drift_in_a_different_file(tmp_vault, capsys):
+    """The drift gate is scoped to the audited path, not the whole vault."""
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "audited.md").write_text("Captured prose.\n")
+    assert ledger.snapshot(
+        cfg, "drafts/audited.md", "human", cfg.agents["human"], "hook"
+    )
+    (tmp_vault / "drafts" / "elsewhere.md").write_text("Uncaptured elsewhere.\n")
+
+    assert main(["audit", "drafts/audited.md"], vault=tmp_vault) == 0
+    assert "DRIFT:" not in capsys.readouterr().out
+    assert main(["audit", "--all"], vault=tmp_vault) == 2
+    assert "drafts/elsewhere.md" in capsys.readouterr().out
+
+
+def test_audit_rebuilds_same_key_baseline_shaped_false_clean_cache(
+    tmp_vault,
+    capsys,
+):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "claude.md"
+    path.write_text("Claude-authored prose.\n", encoding="utf-8")
+    claude_commit = ledger.snapshot(
+        cfg, "drafts/claude.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert claude_commit is not None
+    key = build_cache_key(cfg, ledger)
+    events = LedgerReader(ledger).events(tip=key.ledger_tip)
+    assert [event.agent for event in events] == ["unknown", "claude"]
+    baseline_event = events[0]
+    forged = AnalysisResult(
+        key.ledger_tip,
+        (),
+        (
+            CommitInfo(
+                baseline_event.commit,
+                baseline_event.authored_at,
+                baseline_event.agent,
+                baseline_event.capture,
+            ),
+        ),
+        (),
+    )
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    with GraphStore(cache_path) as store:
+        store.replace(key, forged)
+        assert store.load(key) == forged
+
+    exit_code = main(["audit", "--all", "--json"], vault=tmp_vault)
+    report = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 1
+    assert report["known_agent_tokens"] > 0
+    assert report["totals"]["claude"] > 0

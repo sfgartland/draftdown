@@ -183,6 +183,31 @@ def test_catchup_discovers_new_ignored_markdown(tmp_vault):
     ).stdout.splitlines()
 
 
+def test_dirty_paths_round_trips_non_ascii_filename(tmp_vault):
+    cfg, led = initialized_ledger(tmp_vault)
+    path = tmp_vault / "drafts" / "førsteutkast.md"
+    path.write_text("et utkast\n", encoding="utf-8")
+
+    assert "drafts/førsteutkast.md" in led.dirty_paths(cfg)
+    assert led.catchup(cfg)
+    assert "drafts/førsteutkast.md" not in led.dirty_paths(cfg)
+
+
+def test_dirty_paths_reports_staged_rename_once(tmp_vault):
+    cfg, led = initialized_ledger(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text(
+        "some content\nfor rename detection\nacross a few lines\n"
+    )
+    led.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+    (tmp_vault / "drafts" / "a.md").rename(tmp_vault / "drafts" / "b.md")
+    led._git("add", "-A", "--", "drafts")
+
+    dirty = led.dirty_paths(cfg)
+    assert dirty == ["drafts/b.md"]
+    assert "drafts/a.md" not in dirty
+    assert "drafts/a.md -> drafts/b.md" not in dirty
+
+
 def test_catchup_surfaces_index_failure(tmp_vault):
     cfg, led = initialized_ledger(tmp_vault)
     (tmp_vault / "drafts" / "a.md").write_text("in scope\n")

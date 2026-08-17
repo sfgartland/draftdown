@@ -1,0 +1,167 @@
+"""Offset-preserving tokenizer for the DraftDown attribution dialect."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+
+from attribution.models import Token, TokenizedDocument, Unit
+from draftdown import _WORD_RE, _fenced_regions, classify_prose_spans
+
+_TOKEN_RE = re.compile(
+    r"\[\[[^\]\n]+\]\]|\[\^[^\]\n]+\]|@[\w./:–—-]*[\w/:–—-]|"
+    + _WORD_RE.pattern
+    + r"|[^\w\s]",
+    re.UNICODE,
+)
+_LINE_BREAK = r"(?:\r\n|\r|\n)"
+_BLANK_LINE_RE = re.compile(_LINE_BREAK + r"[ \t]*" + _LINE_BREAK)
+# `pp` must precede `p`, which cannot match it: there is no word boundary
+# between the two letters.  `no.` is deliberately absent -- the English word ends
+# sentences far more often here than the number abbreviation appears.
+_ABBREVIATION_RE = re.compile(
+    r"(?:\b(?:cf|pp|p|ff|ibid|esp|vol)\.|\b(?:e\.g|i\.e)\.|\b\d+[a-z]\d+\.)$", re.I
+)
+_INLINE_DRAFTNOTE_PREFIX_RE = re.compile(r"(?<!`)`draftnote(?=\s)", re.I)
+
+
+def _hash_unit(tokens: tuple[Token, ...], start: int, end: int) -> str:
+    normalized = "\x1f".join(token.norm for token in tokens[start:end])
+    return hashlib.blake2b(normalized.encode("utf-8"), digest_size=16).hexdigest()
+
+
+def _token_bucket(start: int, end: int, buckets: list[str]) -> str:
+    counts: dict[str, int] = {}
+    for bucket in buckets[start:end]:
+        counts[bucket] = counts.get(bucket, 0) + 1
+    prose = {key: value for key, value in counts.items() if key != "apparatus"}
+    selected = prose or counts
+    return min(selected, key=lambda key: (-selected[key], key))
+
+
+def _functional_word_spans(text: str) -> set[tuple[int, int]]:
+    """Return syntax words which must not count as lexical prose."""
+    spans: set[tuple[int, int]] = set()
+    fenced = _fenced_regions(text)
+    for outer_start, outer_end, body_start, body_end, _ in fenced:
+        spans.update(
+            match.span() for match in _WORD_RE.finditer(text, outer_start, body_start)
+        )
+        spans.update(
+            match.span() for match in _WORD_RE.finditer(text, body_end, outer_end)
+        )
+
+    ordinary_fences = [
+        (outer_start, outer_end)
+        for outer_start, outer_end, _, _, language in fenced
+        if language not in ("draftnote", "keepnote")
+    ]
+    spans.update(
+        (match.start() + 1, match.end())
+        for match in _INLINE_DRAFTNOTE_PREFIX_RE.finditer(text)
+        if not any(start <= match.start() < end for start, end in ordinary_fences)
+    )
+    return spans
+
+
+def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
+    if token.text not in (".", "?", "!"):
+        return False
+    if token.text != ".":
+        return True
+    fragment = text[sentence_start : token.end].rstrip()
+    # The first period in e.g./i.e. is internal even before the whole
+    # abbreviation is visible to the left-hand guard.
+    if text[token.start : token.start + 3].casefold() == ".g.":
+        return False
+    if text[max(token.start - 1, 0) : token.start + 3].casefold() == "i.e.":
+        return False
+    if _ABBREVIATION_RE.search(fragment):
+        return False
+    return True
+
+
+def _units(
+    text: str, tokens: tuple[Token, ...]
+) -> tuple[tuple[Unit, ...], tuple[Unit, ...]]:
+    if not tokens:
+        return (), ()
+    paragraph_ranges: list[tuple[int, int]] = []
+    start = 0
+    for index in range(1, len(tokens)):
+        previous = tokens[index - 1]
+        current = tokens[index]
+        if previous.bucket != current.bucket or _BLANK_LINE_RE.search(
+            text[previous.end : current.start]
+        ):
+            paragraph_ranges.append((start, index))
+            start = index
+    paragraph_ranges.append((start, len(tokens)))
+
+    paragraphs = tuple(
+        Unit("paragraph", begin, end, _hash_unit(tokens, begin, end))
+        for begin, end in paragraph_ranges
+    )
+    sentences: list[Unit] = []
+    for paragraph_start, paragraph_end in paragraph_ranges:
+        sentence_start = paragraph_start
+        source_start = tokens[sentence_start].start
+        for index in range(paragraph_start, paragraph_end):
+            if _ends_sentence(text, tokens[index], source_start):
+                end = index + 1
+                sentences.append(
+                    Unit(
+                        "sentence",
+                        sentence_start,
+                        end,
+                        _hash_unit(tokens, sentence_start, end),
+                    )
+                )
+                sentence_start = end
+                if sentence_start < paragraph_end:
+                    source_start = tokens[sentence_start].start
+        if sentence_start < paragraph_end:
+            sentences.append(
+                Unit(
+                    "sentence",
+                    sentence_start,
+                    paragraph_end,
+                    _hash_unit(tokens, sentence_start, paragraph_end),
+                )
+            )
+    return tuple(sentences), paragraphs
+
+
+def tokenize(text: str) -> TokenizedDocument:
+    """Tokenize `text` into a `TokenizedDocument`.
+
+    Each returned `Token.start`/`end` is a zero-based, end-exclusive Python
+    Unicode code-point index into `text` (i.e. `text[token.start:token.end]
+    == token.text`) — not a UTF-8 byte offset.
+    """
+    spans = classify_prose_spans(text)
+    buckets = ["body"] * len(text)
+    for span in spans:
+        buckets[span.start : span.end] = [span.bucket] * (span.end - span.start)
+
+    functional_words = _functional_word_spans(text)
+    token_records: list[Token] = []
+    for match in _TOKEN_RE.finditer(text):
+        token_text = match.group(0)
+        lexical = bool(_WORD_RE.fullmatch(token_text)) and (
+            match.span() not in functional_words
+        )
+        token_records.append(
+            Token(
+                text=token_text,
+                norm=token_text.casefold() if lexical else token_text,
+                start=match.start(),
+                end=match.end(),
+                line=text.count("\n", 0, match.start()) + 1,
+                bucket=_token_bucket(match.start(), match.end(), buckets),
+                lexical=lexical,
+            )
+        )
+    tokens = tuple(token_records)
+    sentences, paragraphs = _units(text, tokens)
+    return TokenizedDocument(text, tokens, sentences, paragraphs)

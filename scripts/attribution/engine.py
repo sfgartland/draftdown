@@ -1,0 +1,292 @@
+"""Deterministic replay of exact global and same-file token origins."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+
+from attribution.config import Config
+from attribution.ledger import Ledger
+from attribution.ledger_reader import LedgerReader, RevisionEvent
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AttributedToken,
+    CaptureCaveat,
+    CommitInfo,
+    OriginRef,
+    SourceRef,
+    TokenizedDocument,
+    Unit,
+)
+from attribution.store import GraphStore, build_cache_key
+from attribution.tokenizer import tokenize
+
+
+@dataclass(frozen=True)
+class _ExactCandidate:
+    norms: tuple[str, ...]
+    origins: tuple[OriginRef, ...]
+
+
+_ExactIndex = dict[tuple[str, str], list[_ExactCandidate]]
+
+
+class OriginEngine:
+    """Replay the shadow ledger into current token-origin state."""
+
+    def __init__(self, cfg: Config, ledger: Ledger, store: GraphStore):
+        self.cfg = cfg
+        self.ledger = ledger
+        self.store = store
+
+    def analyze(self, force: bool = False) -> AnalysisResult:
+        """Return the exact cached result, or deterministically replay the ledger."""
+        key = build_cache_key(self.cfg, self.ledger)
+        if not force:
+            cached = self.store.load(key)
+            if cached is not None:
+                return cached
+
+        events = LedgerReader(self.ledger).events()
+        result = self._replay(events, key.ledger_tip)
+        self.store.replace(key, result)
+        return result
+
+    def _replay(
+        self, events: tuple[RevisionEvent, ...], ledger_tip: str
+    ) -> AnalysisResult:
+        exact_index: _ExactIndex = {}
+        current: dict[str, AnalyzedFile] = {}
+        commits = tuple(
+            CommitInfo(event.commit, event.authored_at, event.agent, event.capture)
+            for event in events
+        )
+        commit_order = {event.commit: index for index, event in enumerate(events)}
+        caveats: list[CaptureCaveat] = []
+
+        for event in events:
+            if event.capture == "catchup" or (
+                event.agent == "codex" and event.capture == "watcher"
+            ):
+                caveats.append(
+                    CaptureCaveat(
+                        event.commit,
+                        event.capture,
+                        event.agent,
+                        tuple(sorted(snapshot.path for snapshot in event.files)),
+                    )
+                )
+
+            self._apply_renames(current, event)
+            completed: list[AnalyzedFile] = []
+            for snapshot in sorted(event.files, key=lambda item: item.path):
+                if snapshot.content is None:
+                    current.pop(snapshot.path, None)
+                    continue
+                previous = current.get(snapshot.path)
+                file = self._analyze_file(
+                    event,
+                    snapshot.path,
+                    snapshot.content,
+                    previous,
+                    exact_index,
+                    commit_order,
+                )
+                current[snapshot.path] = file
+                completed.append(file)
+
+            # Publish only after every path in this event has used the same
+            # strictly-earlier view of the global index.
+            for file in completed:
+                self._publish(file, exact_index)
+
+        return AnalysisResult(
+            ledger_tip,
+            tuple(sorted(current.values(), key=lambda item: item.path)),
+            commits,
+            tuple(caveats),
+        )
+
+    @staticmethod
+    def _apply_renames(current: dict[str, AnalyzedFile], event: RevisionEvent) -> None:
+        renames = tuple(
+            snapshot for snapshot in event.files if snapshot.previous_path is not None
+        )
+        if not renames:
+            return
+        before = current.copy()
+        for snapshot in renames:
+            current.pop(snapshot.previous_path, None)
+            current.pop(snapshot.path, None)
+        for snapshot in renames:
+            previous = before.get(snapshot.previous_path)
+            if previous is not None:
+                current[snapshot.path] = previous
+
+    def _analyze_file(
+        self,
+        event: RevisionEvent,
+        path: str,
+        content: str,
+        previous: AnalyzedFile | None,
+        exact_index: _ExactIndex,
+        commit_order: dict[str, int],
+    ) -> AnalyzedFile:
+        document = tokenize(content)
+        assigned: list[OriginRef | None] = [None] * len(document.tokens)
+
+        if event.capture == "baseline":
+            assigned = [
+                OriginRef("unknown", event.commit, path, index)
+                for index in range(len(document.tokens))
+            ]
+        else:
+            self._inherit_units(
+                document,
+                document.paragraphs,
+                assigned,
+                exact_index,
+                event,
+                path,
+                commit_order,
+            )
+            self._inherit_units(
+                document,
+                document.sentences,
+                assigned,
+                exact_index,
+                event,
+                path,
+                commit_order,
+            )
+            self._inherit_local(document, previous, assigned)
+            for index, origin in enumerate(assigned):
+                if origin is None:
+                    assigned[index] = OriginRef(event.agent, event.commit, path, index)
+
+        return AnalyzedFile(
+            path,
+            event.commit,
+            tuple(
+                AttributedToken(token, assigned[index])
+                for index, token in enumerate(document.tokens)
+            ),
+            document.sentences,
+            document.paragraphs,
+        )
+
+    def _inherit_units(
+        self,
+        document: TokenizedDocument,
+        units: tuple[Unit, ...],
+        assigned: list[OriginRef | None],
+        exact_index: _ExactIndex,
+        event: RevisionEvent,
+        path: str,
+        commit_order: dict[str, int],
+    ) -> None:
+        for unit in units:
+            indices = range(unit.start_token, unit.end_token)
+            if any(assigned[index] is not None for index in indices):
+                continue
+            norms = tuple(
+                token.norm
+                for token in document.tokens[unit.start_token : unit.end_token]
+            )
+            candidates = tuple(
+                candidate
+                for candidate in exact_index.get((unit.kind, unit.norm_hash), ())
+                if candidate.norms == norms
+            )
+            if not candidates:
+                continue
+            for offset, index in enumerate(indices):
+                origins = tuple(candidate.origins[offset] for candidate in candidates)
+                if len({origin.agent for origin in origins}) == 1:
+                    assigned[index] = min(
+                        origins,
+                        key=lambda origin: self._origin_sort_key(origin, commit_order),
+                    )
+                else:
+                    assigned[index] = OriginRef(
+                        "unknown",
+                        event.commit,
+                        path,
+                        index,
+                        self._candidate_refs(origins),
+                    )
+
+    @staticmethod
+    def _origin_sort_key(
+        origin: OriginRef, commit_order: dict[str, int]
+    ) -> tuple[int, str, int, str, str]:
+        return (
+            commit_order.get(origin.commit, len(commit_order)),
+            origin.path,
+            origin.token_index,
+            origin.agent,
+            origin.commit,
+        )
+
+    @staticmethod
+    def _candidate_refs(origins: tuple[OriginRef, ...]) -> tuple[SourceRef, ...]:
+        refs: set[SourceRef] = set()
+        for origin in origins:
+            if origin.candidates:
+                refs.update(origin.candidates)
+            else:
+                refs.add(
+                    SourceRef(
+                        origin.agent,
+                        origin.commit,
+                        origin.path,
+                        origin.token_index,
+                    )
+                )
+        return tuple(
+            sorted(
+                refs,
+                key=lambda ref: (
+                    ref.agent,
+                    ref.commit,
+                    ref.path,
+                    ref.token_index,
+                ),
+            )
+        )
+
+    @staticmethod
+    def _inherit_local(
+        document: TokenizedDocument,
+        previous: AnalyzedFile | None,
+        assigned: list[OriginRef | None],
+    ) -> None:
+        if previous is None:
+            return
+        matcher = SequenceMatcher(
+            a=[token.token.norm for token in previous.tokens],
+            b=[token.norm for token in document.tokens],
+            autojunk=False,
+        )
+        for tag, old_start, old_end, new_start, new_end in matcher.get_opcodes():
+            if tag != "equal":
+                continue
+            for old_index, new_index in zip(
+                range(old_start, old_end), range(new_start, new_end), strict=True
+            ):
+                if assigned[new_index] is None:
+                    assigned[new_index] = previous.tokens[old_index].origin
+
+    @staticmethod
+    def _publish(file: AnalyzedFile, exact_index: _ExactIndex) -> None:
+        norms = tuple(token.token.norm for token in file.tokens)
+        origins = tuple(token.origin for token in file.tokens)
+        for units in (file.paragraphs, file.sentences):
+            for unit in units:
+                exact_index.setdefault((unit.kind, unit.norm_hash), []).append(
+                    _ExactCandidate(
+                        norms[unit.start_token : unit.end_token],
+                        origins[unit.start_token : unit.end_token],
+                    )
+                )

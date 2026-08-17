@@ -8,7 +8,7 @@ from typing import cast
 
 from attribution.config import Config
 from attribution.ledger import Ledger
-from attribution.ledger_reader import LedgerReader, RevisionEvent
+from attribution.ledger_reader import LedgerFormatError, LedgerReader, RevisionEvent
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
@@ -47,13 +47,21 @@ class OriginEngine:
         key = build_cache_key(self.cfg, self.ledger)
         if not force:
             cached = self.store.load(key)
-            if cached is not None:
+            if cached is not None and self._has_unknown_baseline(cached.commits):
                 return cached
 
         events = LedgerReader(self.ledger).events(tip=key.ledger_tip)
+        if not self._has_unknown_baseline(events):
+            raise LedgerFormatError("ledger has no unknown baseline")
         result = self._replay(events, key.ledger_tip)
         self.store.replace(key, result)
         return result
+
+    @staticmethod
+    def _has_unknown_baseline(events: tuple[RevisionEvent | CommitInfo, ...]) -> bool:
+        return any(
+            event.agent == "unknown" and event.capture == "baseline" for event in events
+        )
 
     def _replay(
         self, events: tuple[RevisionEvent, ...], ledger_tip: str

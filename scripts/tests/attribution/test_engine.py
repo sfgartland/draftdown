@@ -5,7 +5,12 @@ import pytest
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
-from attribution.ledger_reader import FileSnapshot, LedgerReader, RevisionEvent
+from attribution.ledger_reader import (
+    FileSnapshot,
+    LedgerFormatError,
+    LedgerReader,
+    RevisionEvent,
+)
 from attribution.models import AnalysisResult, CaptureCaveat, SourceRef
 from attribution.reports import audit
 from attribution.store import GraphStore, build_cache_key
@@ -84,6 +89,21 @@ def run_engine(cfg, ledger, *, force=False):
     path = cfg.vault / ".attribution" / "cache" / "graph.sqlite"
     with GraphStore(path) as store:
         return OriginEngine(cfg, ledger, store).analyze(force=force)
+
+
+def test_engine_refuses_admin_only_ledger_and_invalid_empty_cache(tmp_vault):
+    path = tmp_vault / "drafts" / "uncaptured.md"
+    path.write_text("Covered prose without a baseline.\n", encoding="utf-8")
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    key = build_cache_key(cfg, ledger)
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+
+    with GraphStore(cache_path) as store:
+        store.replace(key, AnalysisResult(key.ledger_tip, (), (), ()))
+        with pytest.raises(LedgerFormatError, match="unknown baseline"):
+            OriginEngine(cfg, ledger, store).analyze()
 
 
 def analyzed_file(result, path):
@@ -829,7 +849,7 @@ def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):
         first = engine.analyze()
         sentinel = AnalysisResult(first.ledger_tip, (), (), ())
         store.replace(build_cache_key(cfg, ledger), sentinel)
-        assert engine.analyze() == sentinel
+        assert engine.analyze() == first
 
         forced = engine.analyze(force=True)
         assert forced.to_json() == first.to_json()

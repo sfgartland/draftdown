@@ -105,3 +105,11 @@ def test_origin_report_commands_reject_missing_in_scope_current_paths(
     assert "not in the current derived analysis" in capsys.readouterr().err
     assert main(["report", "drafts/missing.md"], vault=tmp_vault) == 2
     assert "not in the current derived analysis" in capsys.readouterr().err
+
+
+def test_audit_refuses_admin_only_ledger_with_covered_prose(tmp_vault, capsys):
+    (tmp_vault / "drafts" / "uncaptured.md").write_text("Uncaptured prose.\n")
+    Ledger(tmp_vault).init()
+
+    assert main(["audit", "--all", "--json"], vault=tmp_vault) == 2
+    assert "unknown baseline" in capsys.readouterr().err

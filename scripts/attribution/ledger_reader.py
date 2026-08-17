@@ -206,11 +206,14 @@ class LedgerReader:
                 saw_baseline = True
             elif capture == "baseline":
                 raise LedgerFormatError(f"{metadata.commit}: baseline must be first")
-            if has_changes:
-                if metadata.author != self.cfg.agents[agent]:
-                    raise LedgerFormatError(
-                        f"{metadata.commit}: author does not match Attribution-Agent {agent!r}"
-                    )
+            elif agent == "unknown":
+                raise LedgerFormatError(
+                    f"{metadata.commit}: unknown agent is reserved for baseline"
+                )
+            if metadata.author != self.cfg.agents[agent]:
+                raise LedgerFormatError(
+                    f"{metadata.commit}: author does not match Attribution-Agent {agent!r}"
+                )
             events.append(
                 RevisionEvent(
                     metadata.commit,

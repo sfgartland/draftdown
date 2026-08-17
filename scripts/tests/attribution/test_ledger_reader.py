@@ -188,6 +188,20 @@ def test_reader_rejects_declared_agent_with_forged_author(tmp_vault):
         LedgerReader(ledger).events(tip=forged)
 
 
+def test_reader_rejects_empty_baseline_with_forged_author(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    forged = commit(
+        ledger,
+        "baseline: forged\n\nAttribution-Agent: unknown\nAttribution-Capture: baseline",
+        author=cfg.agents["human"],
+    )
+
+    with pytest.raises(LedgerFormatError, match=f"{forged}: author does not match"):
+        LedgerReader(ledger).events(tip=forged)
+
+
 def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
     cfg = Config.load(tmp_vault)
     ledger = Ledger(tmp_vault)
@@ -224,6 +238,27 @@ def test_reader_rejects_later_unknown_baseline(tmp_vault):
         LedgerFormatError, match=f"{later_baseline}: baseline must be first"
     ):
         LedgerReader(ledger).events(tip=later_baseline)
+
+
+@pytest.mark.parametrize("paths", [(), ("drafts/later-unknown.md",)])
+def test_reader_rejects_later_unknown_nonbaseline_event(tmp_vault, paths):
+    cfg = Config.load(tmp_vault)
+    initial = tmp_vault / "drafts" / "initial.md"
+    initial.write_text("initial\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+    if paths:
+        (tmp_vault / paths[0]).write_text("later\n", encoding="utf-8")
+    later_unknown = commit(
+        ledger,
+        "later unknown\n\nAttribution-Agent: unknown\nAttribution-Capture: hook",
+        author=cfg.agents["unknown"],
+        paths=paths,
+    )
+
+    with pytest.raises(LedgerFormatError, match=f"{later_unknown}: unknown agent"):
+        LedgerReader(ledger).events(tip=later_unknown)
 
 
 def test_reader_requires_unknown_baseline_as_first_content_event(tmp_vault):

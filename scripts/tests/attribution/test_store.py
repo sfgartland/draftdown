@@ -1,6 +1,7 @@
 import hashlib
 import sqlite3
 from dataclasses import replace
+from threading import Event, Thread
 
 import pytest
 
@@ -149,9 +150,12 @@ def test_store_misses_when_cached_payload_rows_are_tampered(tmp_path):
         store.connection.execute(
             "UPDATE tokens SET text = 'Tampered' WHERE token_index = 2"
         )
+        assert store.connection.in_transaction
         loaded = store.load(key())
+        transaction_still_owned_by_caller = store.connection.in_transaction
 
     assert loaded is None
+    assert transaction_still_owned_by_caller
 
 
 def test_opening_legacy_cache_schema_adds_integrity_and_misses_old_payload(tmp_path):
@@ -191,6 +195,66 @@ def test_store_requires_an_exact_cache_key(tmp_path):
             replace(base, config_hash="other-config"),
         ):
             assert store.load(changed) is None
+
+
+def test_load_uses_one_snapshot_during_concurrent_replacement(tmp_path):
+    path = tmp_path / "graph.sqlite"
+    old_key = key()
+    new_key = replace(old_key, config_hash="other-config")
+    old_result = sample_result()
+    new_result = replace(old_result, caveats=())
+    before_integrity = Event()
+    resume_reader = Event()
+    reader_timed_out = Event()
+    loaded: list[AnalysisResult | None] = []
+    reader_errors: list[Exception] = []
+
+    def read_while_replacing() -> None:
+        try:
+            with GraphStore(path) as reader:
+
+                def pause_after_metadata(statement: str) -> None:
+                    if "SELECT payload_sha256 FROM cache_integrity" in statement:
+                        before_integrity.set()
+                        if not resume_reader.wait(timeout=5):
+                            reader_timed_out.set()
+
+                reader.connection.set_trace_callback(pause_after_metadata)
+                loaded.append(reader.load(old_key))
+        except Exception as error:
+            reader_errors.append(error)
+
+    with GraphStore(path) as writer:
+        journal_mode = writer.connection.execute(
+            "PRAGMA journal_mode = WAL"
+        ).fetchone()[0]
+        writer.replace(old_key, old_result)
+        old_cache_id = writer.connection.execute(
+            "SELECT id FROM cache_meta"
+        ).fetchone()[0]
+        reader_thread = Thread(target=read_while_replacing)
+        reader_thread.start()
+        try:
+            assert before_integrity.wait(timeout=5)
+            writer.replace(new_key, new_result)
+            new_cache_id = writer.connection.execute(
+                "SELECT id FROM cache_meta"
+            ).fetchone()[0]
+        finally:
+            resume_reader.set()
+        reader_thread.join(timeout=5)
+
+        old_after_replace = writer.load(old_key)
+        new_after_replace = writer.load(new_key)
+
+    assert journal_mode == "wal"
+    assert old_cache_id == new_cache_id == 1
+    assert not reader_thread.is_alive()
+    assert not reader_timed_out.is_set()
+    assert reader_errors == []
+    assert loaded == [old_result]
+    assert old_after_replace is None
+    assert new_after_replace == new_result
 
 
 def test_current_engine_key_rejects_and_replaces_same_input_origin_v1_cache(

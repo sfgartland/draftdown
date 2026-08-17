@@ -322,7 +322,10 @@ class GraphStore:
 
     def load(self, key: CacheKey) -> AnalysisResult | None:
         """Load an intact analysis result for exactly *key*, or miss safely."""
+        owns_snapshot = not self.connection.in_transaction
         try:
+            if owns_snapshot:
+                self.connection.execute("BEGIN")
             return self._load_verified(key)
         except (
             json.JSONDecodeError,
@@ -332,6 +335,11 @@ class GraphStore:
             sqlite3.DatabaseError,
         ):
             return None
+        finally:
+            # A read-only rollback releases our snapshot without changing a
+            # transaction that the caller already owned.
+            if owns_snapshot and self.connection.in_transaction:
+                self.connection.rollback()
 
     def _load_verified(self, key: CacheKey) -> AnalysisResult | None:
         meta = self.connection.execute(

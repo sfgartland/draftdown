@@ -120,6 +120,61 @@ def test_audit_refuses_admin_only_ledger_with_covered_prose(tmp_vault, capsys):
     assert "unknown baseline" in capsys.readouterr().err
 
 
+def test_audit_refuses_a_clean_verdict_over_uncaptured_covered_prose(
+    tmp_vault, capsys
+):
+    """An empty baseline plus never-captured prose is undeterminable, not clean."""
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "paper.md").write_text("Uncaptured prose.\n")
+    assert Ledger(tmp_vault).dirty_paths(Config.load(tmp_vault)) == ["drafts/paper.md"]
+
+    exit_code = main(["audit", "--all", "--json"], vault=tmp_vault)
+    report = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 2
+    assert report["drift_paths"] == ["drafts/paper.md"]
+    assert report["exit_code"] == 2
+    assert report["ledger_tip"] == Ledger(tmp_vault).tip()[0]
+
+
+def test_audit_refuses_a_clean_verdict_over_a_stale_captured_file(tmp_vault, capsys):
+    """A captured file edited on disk must not be audited from its stale version."""
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "paper.md"
+    path.write_text("Captured prose.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/paper.md", "human", cfg.agents["human"], "hook")
+
+    assert main(["audit", "drafts/paper.md"], vault=tmp_vault) == 0
+    clean = capsys.readouterr().out
+    assert f"ledger tip={ledger.tip()[0]}" in clean
+    assert "DRIFT:" not in clean
+
+    path.write_text("Captured prose.\nPasted while the watcher was down.\n")
+
+    exit_code = main(["audit", "drafts/paper.md"], vault=tmp_vault)
+    output = capsys.readouterr().out
+
+    assert exit_code == 2
+    assert output.startswith("DRIFT: uncaptured working-tree changes in drafts/paper.md")
+
+
+def test_audit_of_one_path_ignores_drift_in_a_different_file(tmp_vault, capsys):
+    """The drift gate is scoped to the audited path, not the whole vault."""
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "audited.md").write_text("Captured prose.\n")
+    assert ledger.snapshot(
+        cfg, "drafts/audited.md", "human", cfg.agents["human"], "hook"
+    )
+    (tmp_vault / "drafts" / "elsewhere.md").write_text("Uncaptured elsewhere.\n")
+
+    assert main(["audit", "drafts/audited.md"], vault=tmp_vault) == 0
+    assert "DRIFT:" not in capsys.readouterr().out
+    assert main(["audit", "--all"], vault=tmp_vault) == 2
+    assert "drafts/elsewhere.md" in capsys.readouterr().out
+
+
 def test_audit_rebuilds_same_key_baseline_shaped_false_clean_cache(
     tmp_vault,
     capsys,

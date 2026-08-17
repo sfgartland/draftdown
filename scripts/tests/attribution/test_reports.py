@@ -119,6 +119,54 @@ def test_submitted_only_includes_body_and_proper_footnotes_only():
     assert report.by_bucket == {"body": 1, "proper_footnote": 1}
 
 
+def test_default_audit_reports_both_totals_and_the_analysed_ledger_tip():
+    """Spec §5.1: the default audit shows all buckets *and* the submitted subset."""
+    entries = [
+        ("body", "claude", "body", "claude"),
+        ("footnote", "codex", "proper_footnote", "codex"),
+        ("draft", "claude", "draftnote", "claude"),
+        ("inline", "unknown", "inline_footnote", "baseline"),
+        ("kept", "unknown", "body", "baseline"),
+    ]
+    report = audit(
+        result_for(entries), ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS
+    )
+
+    assert report.known_agent_tokens == 3
+    assert report.submitted_known_agent_tokens == 2
+    assert report.unknown_tokens == 2
+    assert report.submitted_unknown_tokens == 1
+    assert (
+        "SUBMITTED (body + proper footnotes): 2 known-agent tokens, 1 unknown tokens."
+        in report.text
+    )
+    assert "ledger tip=tip" in report.text
+    assert json.loads(report.to_json())["ledger_tip"] == "tip"
+
+
+def test_audit_drift_outranks_a_clean_or_failing_verdict():
+    """Uncaptured content means the verdict is undeterminable, not clean."""
+    clean = audit(
+        result_for([("body", "human", "body", "human")]),
+        ("drafts/a.md",),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        drift_paths=("drafts/a.md",),
+    )
+    tainted = audit(
+        result_for([("body", "claude", "body", "claude")]),
+        ("drafts/a.md",),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        drift_paths=("drafts/a.md",),
+    )
+
+    assert clean.exit_code == 2
+    assert tainted.exit_code == 2
+    assert clean.text.startswith("DRIFT: uncaptured working-tree changes in drafts/a.md")
+    assert json.loads(clean.to_json())["drift_paths"] == ["drafts/a.md"]
+
+
 def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown():
     path_a = "drafts/a.md"
     path_b = "drafts/b.md"

@@ -79,10 +79,19 @@ class AuditReport:
     caveats: tuple[dict[str, object], ...]
     baseline_unknown_tokens: int
     conflict_unknown_tokens: int
+    ledger_tip: str
+    drift_paths: tuple[str, ...] = ()
+    submitted_totals: dict[str, int] | None = None
+    submitted_unknown_tokens: int = 0
 
     @property
     def known_agent_tokens(self) -> int:
         return sum(self.totals.get(agent, 0) for agent in self.hooked_agents)
+
+    @property
+    def submitted_known_agent_tokens(self) -> int:
+        totals = self.submitted_totals or {}
+        return sum(totals.get(agent, 0) for agent in self.hooked_agents)
 
     @property
     def unknown_tokens(self) -> int:
@@ -97,7 +106,20 @@ class AuditReport:
         )
 
     @property
+    def drift(self) -> str:
+        return (
+            "uncaptured working-tree changes in "
+            f"{', '.join(self.drift_paths)}; the ledger does not describe the "
+            "files on disk, so origin cannot be determined — capture with "
+            "`attr snap` and re-audit."
+        )
+
+    @property
     def exit_code(self) -> int:
+        # Drift outranks a violation: the analysed content is not the content on
+        # disk, so neither a clean nor a failing verdict is supportable.
+        if self.drift_paths:
+            return 2
         return 1 if self.known_agent_tokens else 0
 
     def to_dict(self) -> dict[str, object]:
@@ -106,17 +128,24 @@ class AuditReport:
             "by_bucket": self.by_bucket,
             "caveats": list(self.caveats),
             "conflict_unknown_tokens": self.conflict_unknown_tokens,
+            "drift_paths": list(self.drift_paths),
             "exit_code": self.exit_code,
             "guarantee_scope": {
                 "covered_paths": list(self.paths),
                 "hooked_agents": list(self.hooked_agents),
                 "history": "post-baseline only",
+                "ledger_tip": self.ledger_tip,
             },
             "known_agent_tokens": self.known_agent_tokens,
+            "ledger_tip": self.ledger_tip,
+            "submitted_known_agent_tokens": self.submitted_known_agent_tokens,
             "submitted_only": self.submitted_only,
+            "submitted_unknown_tokens": self.submitted_unknown_tokens,
             "totals": self.totals,
             "unknown_tokens": self.unknown_tokens,
         }
+        if self.drift_paths:
+            data["drift"] = self.drift
         if self.unknown_tokens:
             data["warning"] = self.warning
         return data
@@ -127,10 +156,12 @@ class AuditReport:
     @property
     def text(self) -> str:
         lines: list[str] = []
+        if self.drift_paths:
+            lines.append(f"DRIFT: {self.drift}")
         if self.unknown_tokens:
             lines.append(f"WARNING: {self.warning}")
         lines.append(
-            "GUARANTEE SCOPE: covered paths="
+            f"GUARANTEE SCOPE: ledger tip={self.ledger_tip}; covered paths="
             f"{', '.join(self.paths) or '(none)'}; hooked agents="
             f"{', '.join(self.hooked_agents) or '(none)'}; post-baseline history only."
         )
@@ -151,6 +182,14 @@ class AuditReport:
             f"{self.known_agent_tokens} known-agent tokens, "
             f"{self.unknown_tokens} unknown tokens."
         )
+        if not self.submitted_only:
+            # Spec §5.1: the default audit shows both totals, so a failure says
+            # whether the offending tokens reach the submitted paper.
+            lines.append(
+                "SUBMITTED (body + proper footnotes): "
+                f"{self.submitted_known_agent_tokens} known-agent tokens, "
+                f"{self.submitted_unknown_tokens} unknown tokens."
+            )
         for agent in self.hooked_agents:
             if self.totals.get(agent, 0):
                 lines.append(f"{agent}: {self.totals[agent]}")
@@ -163,27 +202,35 @@ def audit(
     submitted_only: bool = False,
     *,
     hooked_agents: Iterable[str],
+    drift_paths: Iterable[str] = (),
 ) -> AuditReport:
     """Summarise surviving token states for the selected current files."""
     selected = _selected_paths(result, paths)
     known = _known_agents(hooked_agents)
     counts: Counter[str] = Counter()
     buckets: Counter[str] = Counter()
+    submitted_counts: Counter[str] = Counter()
     baseline_unknown_tokens = 0
     conflict_unknown_tokens = 0
+    submitted_unknown_tokens = 0
     for file in result.files:
         if file.path not in selected:
             continue
         for attributed in file.tokens:
             if not _included(attributed, submitted_only):
                 continue
+            submitted = attributed.token.bucket in _SUBMITTED_BUCKETS
             counts[attributed.origin.agent] += 1
             buckets[attributed.token.bucket] += 1
+            if submitted:
+                submitted_counts[attributed.origin.agent] += 1
             if attributed.origin.agent == "unknown":
                 if attributed.origin.candidates:
                     conflict_unknown_tokens += 1
                 else:
                     baseline_unknown_tokens += 1
+                if submitted:
+                    submitted_unknown_tokens += 1
     return AuditReport(
         selected,
         submitted_only,
@@ -193,6 +240,10 @@ def audit(
         _caveat_dicts(result, selected),
         baseline_unknown_tokens,
         conflict_unknown_tokens,
+        result.ledger_tip,
+        tuple(sorted(drift_paths)),
+        dict(sorted(submitted_counts.items())),
+        submitted_unknown_tokens,
     )
 
 

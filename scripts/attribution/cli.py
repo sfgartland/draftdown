@@ -16,7 +16,7 @@ from attribution.ledger import Ledger
 from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, stats, worklist
 from attribution.runtime_lock import WatcherActiveError
-from attribution.store import GraphStore, build_cache_key
+from attribution.store import GraphStore
 
 HEARTBEAT_STALE = 10.0  # seconds; watcher touches every TICK=0.5s
 
@@ -82,12 +82,20 @@ def _result(cfg: Config, ledger: Ledger):
     """Open the disposable derived cache and return the current graph result."""
     try:
         with GraphStore(cfg.vault / ".attribution" / "cache" / "graph.sqlite") as store:
-            # The key is the cache contract for this report invocation.  The
-            # engine uses the same key to either load or deterministically replay.
-            build_cache_key(cfg, ledger)
             return OriginEngine(cfg, ledger, store).analyze()
     except RuntimeError as exc:
         raise ValueError(str(exc)) from exc
+
+
+def _drift(cfg: Config, ledger: Ledger, paths: tuple[str, ...]) -> tuple[str, ...]:
+    """Uncaptured working-tree paths the analysis provably has not seen.
+
+    Analysis is a pure function of the ledger, so anything not captured is
+    invisible to it.  Reporting on stale content as if it were the file on disk
+    is the one failure this system exists to prevent.
+    """
+    dirty = ledger.dirty_paths(cfg)
+    return tuple(sorted(dirty if not paths else set(dirty) & set(paths)))
 
 
 def _report_path(cfg: Config, path: str) -> str | None:
@@ -151,8 +159,11 @@ def cmd_audit(
             None if all_paths else paths,
             submitted_only,
             hooked_agents=_hooked_agents(cfg),
+            drift_paths=_drift(cfg, ledger, paths),
         )
-    except ValueError as exc:
+    except (RuntimeError, ValueError) as exc:
+        # An audit that cannot be computed reports "cannot determine", never
+        # a verdict.
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(report.to_json() if as_json else report.text)

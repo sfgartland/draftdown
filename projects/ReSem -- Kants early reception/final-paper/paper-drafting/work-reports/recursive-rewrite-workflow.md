@@ -477,6 +477,67 @@ the ¶2 explicit sentence was cut; (c) [^homology]'s "universality claim
 runs by entailment" holds but barely — watch at the merge. Round 2
 pending.
 
+**2026-08-17 — MERGE CYCLE EXECUTED** per merge-brief.md. Old §4 ¶1+¶3
+core → §3b P6 (operative/transparent as the construction's payoff, with
+the same-phrase pair and [180]; potency framing attributed); ¶2+¶3's
+Grant material+¶4 → conclusion P1 (two senses; slide; substantive-use
+closure; the cut-material-3 shared-premise asset CASHED; downstream
+disavowal folded); ¶6 → P2 (mode-collapse; axes; dateless construction
+now referencing §3b's frame-of-succession; Barton topical per §0); ¶7 →
+P3 (capstone, guiding-thread form: "to treat a condition of determinacy
+as one determinate item among others"); ¶8 → [^origination]; ¶5 CUT
+wholesale to cut-material-4.md with its three comments verbatim + the
+free-standing gravity comment (first half executed at documented
+strength, proto-self-consciousness half parked as thesis material). Old
+§5 → conclusion P4–P6: P4 carries the RATIFIED BRIDGING SENTENCE ("The
+dependency-reading runs through the IO's own standard, and the step is
+this paper's to own..."), the [141]n gloss fixed per the parse-defense
+note ("from activities unified in intuition" replacing "the proof that
+they are forms"), the Gardner-period comment resolved (verified this
+session), the space/time-identification hesitations resolved at the
+floor; P6 clarified (non-load-bearing status of both open questions
+explicit). Section renumbered: the paper is now §0–§4 (§4 =
+"Conclusion: the reversal and the two sciences"). Verifications: [172–73]
+"not an actual being but rather a continual being-reproduced (through
+itself)" VERIFIED (distinct passage from [83]n); Gardner 2015 "double
+identity" sentence VERIFIED (item 9 closes).
+**Merge adversary round 1 (FIX-MAJOR) outcomes, all repairs applied:**
+F1 — the old ¶6 tie-back comment had vanished without disposition;
+restored verbatim to cut-material-4.md with its disposition (substantive
+anchoring added to §3b P6: "as a condition of determinacy in §1's
+substantive sense"); F2 — the reversal's anti-Grant cash-out restored in
+conclusion P1 ("That direction §3b's payoff settles: the very structure
+by which Grant defines the I is the structure Schelling predicates of
+nature as such -- what Grant means to regionalize, Schelling's account
+distributes through nature"); F3 — [^potency] and the P5 marker
+de-staled ("this section's final paragraph"); F4 — §0 roadmap emended to
+match the executed split (§3 prepares, the conclusion completes); F5 —
+all four bank gaps closed with PDF verifications: Grant's fuller
+I-definition string (pp. 161–62) ✓, Gardner 2019 p. 288 "reflexive
+reality" ✓, Gardner 2015 p. 16 "double identity" ✓ (item 9), IO [322]
+verbatim ✓ (item 5) — [^origination] now quotes instead of
+paraphrasing; F6 — P6's individuation clause rested on the same-phrase
+pair ("in Schelling's own words on both sides"); F7 — census corrected:
+old §5 carried SEVEN comments (not eight); "I like this distinction"
+kept at P4's end (omitted from the brief's kept-list); "Ooh, I like this
+idea" kept WHOLE in P5 — its further-development ask (discursive-
+intellect grounding as stronger framing) is hereby parked as thesis/
+Stage-D material; pre-merge total measures 6,477 (net −239); §3b P6 =
+243; F8 — P1's closing antithesis de-stacked, "documented" thinned from
+the paper's voice (5× → 2×, the P4 formula kept), the Potenz quotation
+given its locator in place.
+**Budget outcome (honest, post-repair recount per round-2): total 6,272
+(merge net ≈ −205 from 6,477); §3b P6 = 251.** ¶1/¶3 were absorbed, not
+cut; P4 gained the ratified sentence; the round-1 repairs added ~+34.
+**Stage D task ≈ −1,772 against the 4,500 target (~28% cut). USER
+DECISION QUEUED at the Stage D gate: is 4,500 hard, or is a higher count
+acceptable? A −1,772 compression cannot avoid cutting surviving
+argument.** Round 1: FIX-MAJOR, repaired; round 2: PASS (2026-08-17).
+STRUCTURAL REVISION COMPLETE — the paper stands at §0–§4 in the ruled
+architecture; every quotation traces to a verified bank entry; all five
+rulings and the user's directives executed; two adversary rounds per
+cycle throughout.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

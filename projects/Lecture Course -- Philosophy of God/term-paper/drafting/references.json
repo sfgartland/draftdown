@@ -173,15 +173,29 @@
   "issued": {
    "date-parts": [
     [
-     2022
+     2013
     ]
    ]
   },
   "language": "en-US",
+  "note": "Pagination follows the 2013 Fordham print edition; the DOI resolves to the 2022 De Gruyter ebook (ISBN 978-0-8232-9290-5). Origdate = French original, \"La banalit\u00e9 de la saturation,\" in \"Le visible et le r\u00e9v\u00e9l\u00e9\" (Paris: Cerf, 2005); first English appearance, trans. Jeffrey L. Kosky, in Kevin Hart (ed.), \"Counter-Experiences: Reading Jean-Luc Marion\" (Notre Dame, 2007), 383\u2013418.",
+  "original-date": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  },
   "page": "135-155",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
   "title": "The banality of saturation",
+  "translator": [
+   {
+    "family": "Kosky",
+    "given": "Jeffrey L."
+   }
+  ],
   "type": "chapter"
  },
  {
@@ -270,7 +284,7 @@
   "issued": {
    "date-parts": [
     [
-     1991
+     1992
     ]
    ]
   },

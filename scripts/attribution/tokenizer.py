@@ -1,14 +1,15 @@
 """Offset-preserving tokenizer for the DraftDown attribution dialect."""
+
 from __future__ import annotations
 
 import hashlib
 import re
 
 from attribution.models import Token, TokenizedDocument, Unit
-from draftdown import _WORD_RE, classify_prose_spans
+from draftdown import _WORD_RE, _fenced_regions, classify_prose_spans
 
 _TOKEN_RE = re.compile(
-    r"\[\[[^\]\n]+\]\]|\[\^[^\]\n]+\]|@[\w./:–—-]+|"
+    r"\[\[[^\]\n]+\]\]|\[\^[^\]\n]+\]|@[\w./:–—-]*[\w/:–—-]|"
     + _WORD_RE.pattern
     + r"|[^\w\s]",
     re.UNICODE,
@@ -16,7 +17,6 @@ _TOKEN_RE = re.compile(
 _LINE_BREAK = r"(?:\r\n|\r|\n)"
 _BLANK_LINE_RE = re.compile(_LINE_BREAK + r"[ \t]*" + _LINE_BREAK)
 _ABBREVIATION_RE = re.compile(r"(?:\b(?:cf|p|ff)\.|\be\.g\.|\b\d+[a-z]\d+\.)$", re.I)
-_FENCE_INFO_LINE_RE = re.compile(r"(?m)^[ \t]*(?:`{3,}|~{3,})[^\r\n]*")
 _INLINE_DRAFTNOTE_PREFIX_RE = re.compile(r"(?<!`)`draftnote(?=\s)", re.I)
 
 
@@ -37,23 +37,26 @@ def _token_bucket(text: str, start: int, end: int, buckets: list[str]) -> str:
 def _functional_word_spans(text: str) -> set[tuple[int, int]]:
     """Return syntax words which must not count as lexical prose."""
     spans: set[tuple[int, int]] = set()
-    for line_match in _FENCE_INFO_LINE_RE.finditer(text):
+    fenced = _fenced_regions(text)
+    for outer_start, outer_end, body_start, body_end, _ in fenced:
         spans.update(
-            (line_match.start() + match.start(), line_match.start() + match.end())
-            for match in _WORD_RE.finditer(line_match.group())
+            match.span() for match in _WORD_RE.finditer(text, outer_start, body_start)
         )
+        spans.update(
+            match.span() for match in _WORD_RE.finditer(text, body_end, outer_end)
+        )
+
+    ordinary_fences = [
+        (outer_start, outer_end)
+        for outer_start, outer_end, _, _, language in fenced
+        if language not in ("draftnote", "keepnote")
+    ]
     spans.update(
         (match.start() + 1, match.end())
         for match in _INLINE_DRAFTNOTE_PREFIX_RE.finditer(text)
+        if not any(start <= match.start() < end for start, end in ordinary_fences)
     )
     return spans
-
-
-def _next_nonspace(text: str, start: int) -> str:
-    for character in text[start:]:
-        if not character.isspace():
-            return character
-    return ""
 
 
 def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
@@ -61,14 +64,13 @@ def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
         return False
     if token.text != ".":
         return True
-    fragment = text[sentence_start:token.end].rstrip()
+    fragment = text[sentence_start : token.end].rstrip()
     # The first period in e.g. is internal even before the whole abbreviation
     # is visible to the left-hand guard.
-    if text[token.start:token.start + 3].casefold() == ".g.":
+    if text[token.start : token.start + 3].casefold() == ".g.":
         return False
     if _ABBREVIATION_RE.search(fragment):
-        following = _next_nonspace(text, token.end)
-        return bool(following and following.isupper())
+        return False
     return True
 
 
@@ -83,7 +85,7 @@ def _units(
         previous = tokens[index - 1]
         current = tokens[index]
         if previous.bucket != current.bucket or _BLANK_LINE_RE.search(
-            text[previous.end:current.start]
+            text[previous.end : current.start]
         ):
             paragraph_ranges.append((start, index))
             start = index
@@ -127,7 +129,7 @@ def tokenize(text: str) -> TokenizedDocument:
     spans = classify_prose_spans(text)
     buckets = ["body"] * len(text)
     for span in spans:
-        buckets[span.start:span.end] = [span.bucket] * (span.end - span.start)
+        buckets[span.start : span.end] = [span.bucket] * (span.end - span.start)
 
     functional_words = _functional_word_spans(text)
     token_records: list[Token] = []
@@ -143,9 +145,7 @@ def tokenize(text: str) -> TokenizedDocument:
                 start=match.start(),
                 end=match.end(),
                 line=text.count("\n", 0, match.start()) + 1,
-                bucket=_token_bucket(
-                    text, match.start(), match.end(), buckets
-                ),
+                bucket=_token_bucket(text, match.start(), match.end(), buckets),
                 lexical=lexical,
             )
         )

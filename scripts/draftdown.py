@@ -890,6 +890,9 @@ def classify_prose_spans(text: str) -> Tuple[ProseSpan, ...]:
     for _, _, body_start, body_end, language in fenced:
         if language in ('draftnote', 'keepnote'):
             _assign_bucket(buckets, body_start, body_end, language)
+    for outer_start, outer_end, _, _, language in fenced:
+        if language not in ('draftnote', 'keepnote'):
+            _assign_bucket(buckets, outer_start, outer_end, 'apparatus')
 
     # Nested non-prose always wins over restored note prose.
     for pattern in (

@@ -1,3 +1,18 @@
+from dataclasses import FrozenInstanceError
+
+import pytest
+
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AttributedToken,
+    CaptureCaveat,
+    CommitInfo,
+    OriginRef,
+    SourceRef,
+    Token,
+    Unit,
+)
 from attribution.tokenizer import tokenize
 from draftdown import classify_prose_spans
 
@@ -46,12 +61,15 @@ keep words
         ("math", "apparatus"),
         ("hidden", "apparatus"),
     ]
-    assert all(text[token.start:token.end] == token.text for token in doc.tokens)
+    assert all(text[token.start : token.end] == token.text for token in doc.tokens)
 
     spans = classify_prose_spans(text)
     assert spans[0].start == 0
     assert spans[-1].end == len(text)
     assert all(left.end == right.start for left, right in zip(spans, spans[1:]))
+    assert all(left.bucket != right.bucket for left, right in zip(spans, spans[1:]))
+    with pytest.raises(FrozenInstanceError):
+        spans[0].bucket = "body"
 
 
 def test_sentence_hash_is_reflow_invariant():
@@ -66,11 +84,9 @@ def test_sentence_hash_is_reflow_invariant():
     assert single_line.tokens[-2].line == 1
 
 
-def test_abbreviations_and_bekker_numbers_do_not_split_sentences():
-    doc = tokenize(
-        "Cf. the text, e.g. an example on p. 4 ff. before 417a20. "
-        "The conclusion follows."
-    )
+@pytest.mark.parametrize("guard", ("e.g.", "Cf.", "p.", "ff.", "417a20."))
+def test_abbreviations_and_bekker_numbers_do_not_split_sentences(guard):
+    doc = tokenize(f"See {guard} Aristotle argues. Next sentence.")
     assert len(doc.sentences) == 2
 
 
@@ -83,11 +99,25 @@ def test_citations_footnotes_and_wikilinks_are_single_tokens():
     ]
 
 
+def test_terminal_citation_period_remains_a_sentence_boundary():
+    doc = tokenize("See @author-2020. Next.")
+    assert [token.text for token in doc.tokens] == [
+        "See",
+        "@author-2020",
+        ".",
+        "Next",
+        ".",
+    ]
+    assert len(doc.sentences) == 2
+
+
 def test_units_stop_at_bucket_and_blank_line_boundaries():
     doc = tokenize("Body ^[note words] tail.\n\nSecond paragraph.")
 
     for unit in (*doc.sentences, *doc.paragraphs):
-        buckets = {token.bucket for token in doc.tokens[unit.start_token:unit.end_token]}
+        buckets = {
+            token.bucket for token in doc.tokens[unit.start_token : unit.end_token]
+        }
         assert len(buckets) == 1
     assert len([unit for unit in doc.paragraphs if unit.kind == "paragraph"]) == 6
 
@@ -99,10 +129,7 @@ def test_bare_cr_blank_line_starts_a_new_paragraph():
 
 def test_code_and_math_nested_in_notes_remain_apparatus():
     doc = tokenize(
-        "^[note `code` and $math$]\n"
-        "```draftnote\n"
-        "draft ``nested ` code`` words\n"
-        "```\n"
+        "^[note `code` and $math$]\n```draftnote\ndraft ``nested ` code`` words\n```\n"
     )
     actual = [(token.text, token.bucket) for token in doc.tokens if token.lexical]
     assert actual == [
@@ -125,3 +152,159 @@ def test_inline_note_opener_inside_code_does_not_capture_later_body():
         ("note", "body"),
         ("tail", "body"),
     ]
+
+
+def test_note_syntax_inside_ordinary_fence_remains_apparatus():
+    doc = tokenize(
+        "```python\n"
+        "[^n]: reference words\n"
+        "^[inline words]\n"
+        "`? draft words`\n"
+        "::: draftnote\n"
+        "div words\n"
+        ":::\n"
+        "```\n"
+    )
+    assert [(token.text, token.bucket) for token in doc.tokens if token.lexical] == [
+        ("reference", "apparatus"),
+        ("words", "apparatus"),
+        ("inline", "apparatus"),
+        ("words", "apparatus"),
+        ("draft", "apparatus"),
+        ("words", "apparatus"),
+        ("draftnote", "apparatus"),
+        ("div", "apparatus"),
+        ("words", "apparatus"),
+    ]
+
+
+def test_shorter_fence_inside_note_is_lexical_note_content():
+    doc = tokenize(
+        "````draftnote\n"
+        "outer words\n"
+        "``` literal shorter fence words\n"
+        "tail words\n"
+        "````\n"
+    )
+    assert [(token.text, token.bucket) for token in doc.tokens if token.lexical] == [
+        ("outer", "draftnote"),
+        ("words", "draftnote"),
+        ("literal", "draftnote"),
+        ("shorter", "draftnote"),
+        ("fence", "draftnote"),
+        ("words", "draftnote"),
+        ("tail", "draftnote"),
+        ("words", "draftnote"),
+    ]
+
+
+def test_analysis_result_serialization_is_canonical():
+    token = Token("Word", "word", 0, 4, 1, "body", True)
+    unit = Unit("sentence", 0, 1, "hash")
+    result = AnalysisResult(
+        ledger_tip="tip",
+        files=(
+            AnalyzedFile(
+                path="paper.md",
+                commit="c1",
+                tokens=(
+                    AttributedToken(
+                        token,
+                        OriginRef(
+                            "human",
+                            "c1",
+                            "paper.md",
+                            0,
+                            (SourceRef("claude", "c0", "source.md", 2),),
+                        ),
+                    ),
+                ),
+                sentences=(unit,),
+                paragraphs=(Unit("paragraph", 0, 1, "hash"),),
+            ),
+        ),
+        commits=(CommitInfo("c1", "2026-08-17T12:00:00Z", "human", "watcher"),),
+        caveats=(CaptureCaveat("c1", "watcher", "human", ("paper.md",)),),
+    )
+    assert result.to_dict() == {
+        "ledger_tip": "tip",
+        "files": (
+            {
+                "path": "paper.md",
+                "commit": "c1",
+                "tokens": (
+                    {
+                        "token": {
+                            "text": "Word",
+                            "norm": "word",
+                            "start": 0,
+                            "end": 4,
+                            "line": 1,
+                            "bucket": "body",
+                            "lexical": True,
+                        },
+                        "origin": {
+                            "agent": "human",
+                            "commit": "c1",
+                            "path": "paper.md",
+                            "token_index": 0,
+                            "candidates": (
+                                {
+                                    "agent": "claude",
+                                    "commit": "c0",
+                                    "path": "source.md",
+                                    "token_index": 2,
+                                },
+                            ),
+                        },
+                    },
+                ),
+                "sentences": (
+                    {
+                        "kind": "sentence",
+                        "start_token": 0,
+                        "end_token": 1,
+                        "norm_hash": "hash",
+                    },
+                ),
+                "paragraphs": (
+                    {
+                        "kind": "paragraph",
+                        "start_token": 0,
+                        "end_token": 1,
+                        "norm_hash": "hash",
+                    },
+                ),
+            },
+        ),
+        "commits": (
+            {
+                "commit": "c1",
+                "authored_at": "2026-08-17T12:00:00Z",
+                "agent": "human",
+                "capture": "watcher",
+            },
+        ),
+        "caveats": (
+            {
+                "commit": "c1",
+                "capture": "watcher",
+                "agent": "human",
+                "paths": ("paper.md",),
+            },
+        ),
+    }
+    assert result.to_json() == (
+        '{"caveats":[{"agent":"human","capture":"watcher","commit":"c1",'
+        '"paths":["paper.md"]}],"commits":[{"agent":"human",'
+        '"authored_at":"2026-08-17T12:00:00Z","capture":"watcher",'
+        '"commit":"c1"}],"files":[{"commit":"c1","paragraphs":'
+        '[{"end_token":1,"kind":"paragraph","norm_hash":"hash",'
+        '"start_token":0}],"path":"paper.md","sentences":[{"end_token":1,'
+        '"kind":"sentence","norm_hash":"hash","start_token":0}],"tokens":'
+        '[{"origin":{"agent":"human","candidates":[{"agent":"claude",'
+        '"commit":"c0","path":"source.md","token_index":2}],"commit":"c1",'
+        '"path":"paper.md","token_index":0},"token":{"bucket":"body",'
+        '"end":4,"lexical":true,"line":1,"norm":"word","start":0,'
+        '"text":"Word"}}]}],"ledger_tip":"tip"}'
+    )

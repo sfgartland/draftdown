@@ -1,0 +1,550 @@
+"""Read-only renderers for the deterministic token-origin graph."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Iterable, Literal
+
+from attribution.models import AnalysisResult, AnalyzedFile, AttributedToken, OriginRef
+
+_SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
+_RESERVED_STATES = frozenset(("human", "unknown"))
+
+
+def _compact_json(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def _selected_paths(
+    result: AnalysisResult, paths: Iterable[str] | None
+) -> tuple[str, ...]:
+    available = {file.path for file in result.files}
+    requested = available if paths is None else set(paths)
+    return tuple(sorted(available & requested))
+
+
+def _known_agents(
+    result: AnalysisResult, hooked_agents: Iterable[str] | None
+) -> tuple[str, ...]:
+    if hooked_agents is not None:
+        return tuple(sorted(set(hooked_agents) - _RESERVED_STATES))
+    return tuple(
+        sorted(
+            {
+                attributed.origin.agent
+                for file in result.files
+                for attributed in file.tokens
+                if attributed.origin.agent not in _RESERVED_STATES
+            }
+        )
+    )
+
+
+def _included(attributed: AttributedToken, submitted_only: bool) -> bool:
+    return not submitted_only or attributed.token.bucket in _SUBMITTED_BUCKETS
+
+
+def _origin_ref_dict(origin: OriginRef) -> tuple[dict[str, object], ...]:
+    refs = origin.candidates or (
+        # Attribution is reported from the token's source reference, never a
+        # ledger commit author.  Candidates already encode divergent sources.
+        origin,
+    )
+    unique = {(ref.agent, ref.commit, ref.path, ref.token_index) for ref in refs}
+    return tuple(
+        {
+            "agent": agent,
+            "commit": commit,
+            "path": path,
+            "token_index": token_index,
+        }
+        for agent, commit, path, token_index in sorted(unique)
+    )
+
+
+def _caveat_dicts(
+    result: AnalysisResult, paths: tuple[str, ...]
+) -> tuple[dict[str, object], ...]:
+    selected = set(paths)
+    return tuple(
+        {
+            "agent": caveat.agent,
+            "capture": caveat.capture,
+            "commit": caveat.commit,
+            "paths": list(caveat.paths),
+        }
+        for caveat in result.caveats
+        if selected.intersection(caveat.paths)
+    )
+
+
+@dataclass(frozen=True)
+class AuditReport:
+    paths: tuple[str, ...]
+    submitted_only: bool
+    hooked_agents: tuple[str, ...]
+    totals: dict[str, int]
+    by_bucket: dict[str, int]
+    caveats: tuple[dict[str, object], ...]
+
+    @property
+    def known_agent_tokens(self) -> int:
+        return sum(self.totals.get(agent, 0) for agent in self.hooked_agents)
+
+    @property
+    def unknown_tokens(self) -> int:
+        return self.totals.get("unknown", 0)
+
+    @property
+    def exit_code(self) -> int:
+        return 1 if self.known_agent_tokens else 0
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "by_bucket": self.by_bucket,
+            "caveats": list(self.caveats),
+            "exit_code": self.exit_code,
+            "guarantee_scope": {
+                "covered_paths": list(self.paths),
+                "hooked_agents": list(self.hooked_agents),
+                "history": "post-baseline only",
+            },
+            "known_agent_tokens": self.known_agent_tokens,
+            "submitted_only": self.submitted_only,
+            "totals": self.totals,
+            "unknown_tokens": self.unknown_tokens,
+        }
+
+    def to_json(self) -> str:
+        return _compact_json(self.to_dict())
+
+    @property
+    def text(self) -> str:
+        lines: list[str] = []
+        if self.unknown_tokens:
+            lines.append(
+                "WARNING: "
+                f"{self.unknown_tokens} unknown tokens; pre-baseline prose is inconclusive"
+            )
+        lines.append(
+            "GUARANTEE SCOPE: covered paths="
+            f"{', '.join(self.paths) or '(none)'}; hooked agents="
+            f"{', '.join(self.hooked_agents) or '(none)'}; post-baseline history only."
+        )
+        for caveat in self.caveats:
+            paths = ", ".join(caveat["paths"])
+            if caveat["capture"] == "catchup":
+                lines.append(
+                    f"CAVEAT: catchup commit {caveat['commit']} covers {paths}; "
+                    "capture confidence is reduced."
+                )
+            elif caveat["agent"] == "codex" and caveat["capture"] == "watcher":
+                lines.append(
+                    f"CAVEAT: marker-mode Codex watcher commit {caveat['commit']} covers "
+                    f"{paths}; concurrent human saves could be misattributed."
+                )
+        lines.append(
+            "AUDIT: "
+            f"{self.known_agent_tokens} known-agent tokens, "
+            f"{self.unknown_tokens} unknown tokens."
+        )
+        for agent in self.hooked_agents:
+            if self.totals.get(agent, 0):
+                lines.append(f"{agent}: {self.totals[agent]}")
+        return "\n".join(lines)
+
+
+def audit(
+    result: AnalysisResult,
+    paths: Iterable[str] | None = None,
+    submitted_only: bool = False,
+    *,
+    hooked_agents: Iterable[str] | None = None,
+) -> AuditReport:
+    """Summarise surviving token states for the selected current files."""
+    selected = _selected_paths(result, paths)
+    known = _known_agents(result, hooked_agents)
+    counts: Counter[str] = Counter()
+    buckets: Counter[str] = Counter()
+    for file in result.files:
+        if file.path not in selected:
+            continue
+        for attributed in file.tokens:
+            if not _included(attributed, submitted_only):
+                continue
+            counts[attributed.origin.agent] += 1
+            buckets[attributed.token.bucket] += 1
+    return AuditReport(
+        selected,
+        submitted_only,
+        known,
+        dict(sorted(counts.items())),
+        dict(sorted(buckets.items())),
+        _caveat_dicts(result, selected),
+    )
+
+
+@dataclass(frozen=True)
+class WorkItem:
+    path: str
+    start: int
+    end: int
+    line_start: int
+    line_end: int
+    bucket: str
+    token_count: int
+    agent_tokens: int
+    unknown_tokens: int
+    status: str
+    origin_refs: tuple[dict[str, object], ...]
+    descent: None = None
+    max_signal: None = None
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "agent_tokens": self.agent_tokens,
+            "bucket": self.bucket,
+            "descent": self.descent,
+            "end": self.end,
+            "line_end": self.line_end,
+            "line_start": self.line_start,
+            "max_signal": self.max_signal,
+            "origin_refs": list(self.origin_refs),
+            "path": self.path,
+            "start": self.start,
+            "status": self.status,
+            "token_count": self.token_count,
+            "unknown_tokens": self.unknown_tokens,
+        }
+
+
+@dataclass(frozen=True)
+class WorklistReport:
+    items: tuple[WorkItem, ...]
+    submitted_only: bool
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "items": [item.to_dict() for item in self.items],
+            "submitted_only": self.submitted_only,
+        }
+
+    def to_json(self) -> str:
+        return _compact_json(self.to_dict())
+
+    @property
+    def text(self) -> str:
+        return "\n".join(
+            f"{item.path}:{item.line_start}-{item.line_end}\t{item.status}\t"
+            f"{item.agent_tokens}\t{item.unknown_tokens}\t{item.bucket}"
+            for item in self.items
+        )
+
+
+def _work_item(
+    file: AnalyzedFile, span: tuple[AttributedToken, ...], known: frozenset[str]
+) -> WorkItem:
+    agent_tokens = sum(token.origin.agent in known for token in span)
+    unknown_tokens = sum(token.origin.agent == "unknown" for token in span)
+    status = (
+        "mixed"
+        if agent_tokens and unknown_tokens
+        else "tainted"
+        if agent_tokens
+        else "unknown"
+    )
+    refs = tuple(
+        sorted(
+            {
+                (ref["agent"], ref["commit"], ref["path"], ref["token_index"])
+                for token in span
+                for ref in _origin_ref_dict(token.origin)
+            }
+        )
+    )
+    return WorkItem(
+        file.path,
+        span[0].token.start,
+        span[-1].token.end,
+        span[0].token.line,
+        span[-1].token.line,
+        span[0].token.bucket,
+        len(span),
+        agent_tokens,
+        unknown_tokens,
+        status,
+        tuple(
+            {
+                "agent": agent,
+                "commit": commit,
+                "path": path,
+                "token_index": token_index,
+            }
+            for agent, commit, path, token_index in refs
+        ),
+    )
+
+
+def worklist(
+    result: AnalysisResult,
+    paths: Iterable[str] | None = None,
+    submitted_only: bool = False,
+    *,
+    hooked_agents: Iterable[str] | None = None,
+) -> WorklistReport:
+    """Group adjacent flagged tokens within current sentence boundaries."""
+    selected = _selected_paths(result, paths)
+    known = frozenset(_known_agents(result, hooked_agents))
+    items: list[WorkItem] = []
+    for file in sorted(result.files, key=lambda item: item.path):
+        if file.path not in selected:
+            continue
+        for sentence in file.sentences:
+            group: list[AttributedToken] = []
+            for attributed in file.tokens[sentence.start_token : sentence.end_token]:
+                flagged = (
+                    attributed.origin.agent in known
+                    or attributed.origin.agent == "unknown"
+                )
+                contiguous = (
+                    not group or group[-1].token.bucket == attributed.token.bucket
+                )
+                if flagged and _included(attributed, submitted_only) and contiguous:
+                    group.append(attributed)
+                    continue
+                if group:
+                    items.append(_work_item(file, tuple(group), known))
+                    group = []
+                if flagged and _included(attributed, submitted_only):
+                    group.append(attributed)
+            if group:
+                items.append(_work_item(file, tuple(group), known))
+    items.sort(
+        key=lambda item: (
+            0 if item.agent_tokens else 1,
+            item.path,
+            item.start,
+            item.end,
+        )
+    )
+    return WorklistReport(tuple(items), submitted_only)
+
+
+@dataclass(frozen=True)
+class BlameReport:
+    lines: tuple[dict[str, object], ...]
+
+    def to_dict(self) -> dict[str, object]:
+        return {"lines": list(self.lines)}
+
+    def to_json(self) -> str:
+        return _compact_json(self.to_dict())
+
+    @property
+    def text(self) -> str:
+        return "\n".join(
+            f"{line['path']}:{line['line_start']}-{line['line_end']}\t"
+            f"{','.join(line['states'])}"
+            for line in self.lines
+        )
+
+
+def blame(result: AnalysisResult, path: str) -> BlameReport:
+    """Return one deterministic origin-state line per sentence."""
+    file = next((item for item in result.files if item.path == path), None)
+    if file is None:
+        return BlameReport(())
+    lines: list[dict[str, object]] = []
+    for sentence in file.sentences:
+        tokens = file.tokens[sentence.start_token : sentence.end_token]
+        if not tokens:
+            continue
+        states = tuple(dict.fromkeys(token.origin.agent for token in tokens))
+        lines.append(
+            {
+                "line_end": tokens[-1].token.line,
+                "line_start": tokens[0].token.line,
+                "path": file.path,
+                "states": list(states),
+            }
+        )
+    return BlameReport(tuple(lines))
+
+
+@dataclass(frozen=True)
+class StatsReport:
+    counts: dict[str, int]
+    shares: dict[str, float]
+    since: str | None
+
+    def to_dict(self) -> dict[str, object]:
+        return {"counts": self.counts, "shares": self.shares, "since": self.since}
+
+    def to_json(self) -> str:
+        return _compact_json(self.to_dict())
+
+    @property
+    def text(self) -> str:
+        return "\n".join(
+            f"{agent}\t{count}\t{self.shares[agent]:.3f}"
+            for agent, count in self.counts.items()
+        )
+
+
+def _since_index(result: AnalysisResult, since: str | None) -> int | None:
+    if since is None:
+        return None
+    exact = [
+        index for index, commit in enumerate(result.commits) if commit.commit == since
+    ]
+    if len(exact) == 1:
+        return exact[0]
+    prefixes = [
+        index
+        for index, commit in enumerate(result.commits)
+        if commit.commit.startswith(since)
+    ]
+    if len(prefixes) == 1:
+        return prefixes[0]
+    try:
+        boundary = _iso_datetime(since)
+    except ValueError as exc:
+        raise ValueError(f"unknown --since value: {since}") from exc
+    matching = [
+        index
+        for index, commit in enumerate(result.commits)
+        if _iso_datetime(commit.authored_at) >= boundary
+    ]
+    return matching[0] if matching else len(result.commits)
+
+
+def _iso_datetime(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
+
+
+def stats(result: AnalysisResult, since: str | None = None) -> StatsReport:
+    """Current surviving-token totals, optionally filtered by origin revision."""
+    start = _since_index(result, since)
+    positions = {commit.commit: index for index, commit in enumerate(result.commits)}
+    counts: Counter[str] = Counter()
+    for file in result.files:
+        for attributed in file.tokens:
+            if start is None or positions.get(attributed.origin.commit, -1) >= start:
+                counts[attributed.origin.agent] += 1
+    ordered = dict(sorted(counts.items()))
+    total = sum(ordered.values())
+    return StatsReport(
+        ordered,
+        {agent: count / total if total else 0.0 for agent, count in ordered.items()},
+        since,
+    )
+
+
+def _unit_rows(
+    result: AnalysisResult,
+    path: str,
+    by: Literal["sentence", "paragraph"],
+    only_flagged: bool,
+    hooked_agents: Iterable[str] | None,
+) -> tuple[dict[str, object], ...]:
+    file = next((item for item in result.files if item.path == path), None)
+    if file is None:
+        return ()
+    known = frozenset(_known_agents(result, hooked_agents))
+    units = file.sentences if by == "sentence" else file.paragraphs
+    rows: list[dict[str, object]] = []
+    for index, unit in enumerate(units, start=1):
+        tokens = file.tokens[unit.start_token : unit.end_token]
+        if not tokens:
+            continue
+        agent_tokens = sum(token.origin.agent in known for token in tokens)
+        unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
+        if only_flagged and not agent_tokens and not unknown_tokens:
+            continue
+        status = (
+            "mixed"
+            if agent_tokens and unknown_tokens
+            else "tainted"
+            if agent_tokens
+            else "unknown"
+            if unknown_tokens
+            else "human"
+        )
+        refs = tuple(
+            sorted(
+                {
+                    (ref["agent"], ref["commit"], ref["path"], ref["token_index"])
+                    for token in tokens
+                    for ref in _origin_ref_dict(token.origin)
+                }
+            )
+        )
+        rows.append(
+            {
+                "agent_tokens": agent_tokens,
+                "descent": None,
+                "line_end": tokens[-1].token.line,
+                "line_start": tokens[0].token.line,
+                "max_signal": None,
+                "origin_refs": [
+                    {
+                        "agent": agent,
+                        "commit": commit,
+                        "path": ref_path,
+                        "token_index": token_index,
+                    }
+                    for agent, commit, ref_path, token_index in refs
+                ],
+                "status": status,
+                "tokens": len(tokens),
+                "unit": index,
+                "unknown_tokens": unknown_tokens,
+            }
+        )
+    return tuple(rows)
+
+
+def agent_report(
+    result: AnalysisResult,
+    path: str,
+    *,
+    by: Literal["sentence", "paragraph"] = "paragraph",
+    only_flagged: bool = False,
+    output: Literal["tsv", "jsonl"] = "tsv",
+    hooked_agents: Iterable[str] | None = None,
+) -> str:
+    """Emit terse per-unit provenance data without recomputing attribution."""
+    rows = _unit_rows(result, path, by, only_flagged, hooked_agents)
+    if output == "jsonl":
+        return "\n".join(_compact_json(row) for row in rows)
+    columns = (
+        "unit",
+        "lines",
+        "tokens",
+        "agent_tokens",
+        "unknown_tokens",
+        "descent",
+        "max_signal",
+        "status",
+    )
+    lines = ["\t".join(columns)]
+    for row in rows:
+        lines.append(
+            "\t".join(
+                (
+                    str(row["unit"]),
+                    f"{row['line_start']}-{row['line_end']}",
+                    str(row["tokens"]),
+                    str(row["agent_tokens"]),
+                    str(row["unknown_tokens"]),
+                    "",
+                    "",
+                    str(row["status"]),
+                )
+            )
+        )
+    return "\n".join(lines)

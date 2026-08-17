@@ -1,4 +1,5 @@
 """attr — Palimpsest CLI. Phase 1: snap, status."""
+
 from __future__ import annotations
 
 import argparse
@@ -10,9 +11,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from attribution.claims import Claims
 from attribution.config import Config
+from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.rebuild import rebuild_unknown_baseline
+from attribution.reports import agent_report, audit, blame, stats, worklist
 from attribution.runtime_lock import WatcherActiveError
+from attribution.store import GraphStore, build_cache_key
 
 HEARTBEAT_STALE = 10.0  # seconds; watcher touches every TICK=0.5s
 
@@ -29,9 +33,7 @@ def cmd_snap(cfg: Config, ledger: Ledger, path: str | None) -> int:
     if not cfg.in_scope(target):
         print(f"error: {path} is not in scope", file=sys.stderr)
         return 2
-    sha = ledger.snapshot(
-        cfg, cfg.rel(target), "human", cfg.agents["human"], "manual"
-    )
+    sha = ledger.snapshot(cfg, cfg.rel(target), "human", cfg.agents["human"], "manual")
     print(f"snapshot: {sha or 'no content change'}")
     return 0
 
@@ -76,6 +78,145 @@ def cmd_rebuild(cfg: Config, confirmed: bool) -> int:
     return 0
 
 
+def _result(cfg: Config, ledger: Ledger):
+    """Open the disposable derived cache and return the current graph result."""
+    try:
+        with GraphStore(cfg.vault / ".attribution" / "cache" / "graph.sqlite") as store:
+            # The key is the cache contract for this report invocation.  The
+            # engine uses the same key to either load or deterministically replay.
+            build_cache_key(cfg, ledger)
+            return OriginEngine(cfg, ledger, store).analyze()
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from exc
+
+
+def _report_path(cfg: Config, path: str) -> str | None:
+    target = (cfg.vault / path).resolve()
+    if not cfg.in_scope(target):
+        print(f"error: {path} is not in scope", file=sys.stderr)
+        return None
+    return cfg.rel(target)
+
+
+def _paths_for_command(
+    cfg: Config, path: str | None, all_paths: bool
+) -> tuple[str, ...] | None:
+    if all_paths:
+        if path is not None:
+            print("error: specify a file or --all, not both", file=sys.stderr)
+            return None
+        # All report rows come from the immutable derived result, rather than
+        # re-scanning the working tree and risking a different view of scope.
+        return ()
+    if path is None:
+        print("error: specify a file or --all", file=sys.stderr)
+        return None
+    resolved = _report_path(cfg, path)
+    return (resolved,) if resolved is not None else None
+
+
+def _hooked_agents(cfg: Config) -> tuple[str, ...]:
+    return tuple(
+        sorted(agent for agent in cfg.agents if agent not in {"human", "unknown"})
+    )
+
+
+def cmd_audit(
+    cfg: Config,
+    ledger: Ledger,
+    path: str | None,
+    all_paths: bool,
+    submitted_only: bool,
+    as_json: bool,
+) -> int:
+    paths = _paths_for_command(cfg, path, all_paths)
+    if paths is None:
+        return 2
+    try:
+        report = audit(
+            _result(cfg, ledger),
+            None if all_paths else paths,
+            submitted_only,
+            hooked_agents=_hooked_agents(cfg),
+        )
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return report.exit_code
+
+
+def cmd_worklist(
+    cfg: Config,
+    ledger: Ledger,
+    path: str | None,
+    all_paths: bool,
+    submitted_only: bool,
+    as_json: bool,
+) -> int:
+    paths = _paths_for_command(cfg, path, all_paths)
+    if paths is None:
+        return 2
+    try:
+        report = worklist(
+            _result(cfg, ledger),
+            None if all_paths else paths,
+            submitted_only,
+            hooked_agents=_hooked_agents(cfg),
+        )
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return 0
+
+
+def cmd_blame(cfg: Config, ledger: Ledger, path: str, as_json: bool) -> int:
+    resolved = _report_path(cfg, path)
+    if resolved is None:
+        return 2
+    try:
+        report = blame(_result(cfg, ledger), resolved)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return 0
+
+
+def cmd_stats(cfg: Config, ledger: Ledger, since: str | None, as_json: bool) -> int:
+    try:
+        report = stats(_result(cfg, ledger), since)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return 0
+
+
+def cmd_agent_report(
+    cfg: Config, ledger: Ledger, path: str, by: str, only_flagged: bool, output: str
+) -> int:
+    resolved = _report_path(cfg, path)
+    if resolved is None:
+        return 2
+    try:
+        print(
+            agent_report(
+                _result(cfg, ledger),
+                resolved,
+                by=by,
+                only_flagged=only_flagged,
+                output=output,
+                hooked_agents=_hooked_agents(cfg),
+            )
+        )
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     parser = argparse.ArgumentParser(prog="attr", description="Palimpsest attribution")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -84,6 +225,25 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     sub.add_parser("status", help="capture-layer health")
     p_rebuild = sub.add_parser("rebuild", help="discard ledger and baseline unknown")
     p_rebuild.add_argument("--yes", action="store_true")
+    for name in ("audit", "worklist"):
+        report_parser = sub.add_parser(name, help=f"{name} current token origins")
+        report_parser.add_argument("path", nargs="?")
+        report_parser.add_argument("--all", action="store_true")
+        report_parser.add_argument("--submitted-only", action="store_true")
+        report_parser.add_argument("--json", action="store_true")
+    p_blame = sub.add_parser("blame", help="show sentence origin states")
+    p_blame.add_argument("path")
+    p_blame.add_argument("--json", action="store_true")
+    p_stats = sub.add_parser("stats", help="show surviving token contribution totals")
+    p_stats.add_argument("--since")
+    p_stats.add_argument("--json", action="store_true")
+    p_report = sub.add_parser("report", help="terse per-unit agent report")
+    p_report.add_argument("path")
+    p_report.add_argument(
+        "--by", choices=("sentence", "paragraph"), default="paragraph"
+    )
+    p_report.add_argument("--only-flagged", action="store_true")
+    p_report.add_argument("--format", choices=("tsv", "jsonl"), default="tsv")
     args = parser.parse_args(argv)
 
     vault = vault or Path(__file__).resolve().parents[2]
@@ -93,7 +253,23 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         return cmd_snap(cfg, ledger, args.path)
     if args.command == "status":
         return cmd_status(cfg, ledger)
-    return cmd_rebuild(cfg, args.yes)
+    if args.command == "rebuild":
+        return cmd_rebuild(cfg, args.yes)
+    if args.command == "audit":
+        return cmd_audit(
+            cfg, ledger, args.path, args.all, args.submitted_only, args.json
+        )
+    if args.command == "worklist":
+        return cmd_worklist(
+            cfg, ledger, args.path, args.all, args.submitted_only, args.json
+        )
+    if args.command == "blame":
+        return cmd_blame(cfg, ledger, args.path, args.json)
+    if args.command == "stats":
+        return cmd_stats(cfg, ledger, args.since, args.json)
+    return cmd_agent_report(
+        cfg, ledger, args.path, args.by, args.only_flagged, args.format
+    )
 
 
 if __name__ == "__main__":

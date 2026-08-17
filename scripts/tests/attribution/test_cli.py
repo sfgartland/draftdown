@@ -35,7 +35,7 @@ def test_status_reports_drift_and_no_watcher(tmp_vault, capsys):
     (tmp_vault / "drafts" / "b.md").write_text("new, uncaptured\n")
     assert main(["status"], vault=tmp_vault) == 0
     out = capsys.readouterr().out
-    assert "drafts/b.md" in out           # drift listed
+    assert "drafts/b.md" in out  # drift listed
     assert "watcher: not running" in out  # no heartbeat file
 
 
@@ -63,3 +63,34 @@ def test_rebuild_requires_yes_and_creates_unknown_baseline(tmp_vault, capsys):
     output = capsys.readouterr().out
     assert "baseline:" in output
     assert Ledger(tmp_vault).has_baseline()
+
+
+def test_origin_report_commands_use_derived_analysis_and_validate_scope(
+    tmp_vault, capsys
+):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "a.md"
+    path.write_text("Claude words.\n", encoding="utf-8")
+    agent_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert agent_commit is not None
+
+    assert main(["audit", "drafts/a.md"], vault=tmp_vault) == 1
+    assert "GUARANTEE SCOPE:" in capsys.readouterr().out
+    assert main(["audit", "drafts/a.md", "--json"], vault=tmp_vault) == 1
+    assert '"known_agent_tokens"' in capsys.readouterr().out
+    assert main(["worklist", "--all", "--json"], vault=tmp_vault) == 0
+    assert '"items"' in capsys.readouterr().out
+    assert main(["blame", "drafts/a.md"], vault=tmp_vault) == 0
+    assert main(["stats", "--since", agent_commit], vault=tmp_vault) == 0
+    assert (
+        main(
+            ["report", "drafts/a.md", "--by", "sentence", "--only-flagged"],
+            vault=tmp_vault,
+        )
+        == 0
+    )
+    assert main(["audit", "outside.md"], vault=tmp_vault) == 2
+    assert "not in scope" in capsys.readouterr().err

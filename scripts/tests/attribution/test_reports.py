@@ -1,0 +1,192 @@
+import json
+
+import pytest
+
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AttributedToken,
+    CaptureCaveat,
+    CommitInfo,
+    OriginRef,
+    Token,
+    Unit,
+)
+from attribution.reports import agent_report, audit, blame, stats, worklist
+
+
+def result_for(entries, *, path="drafts/a.md", caveats=()):
+    """Build one-token sentences with deliberately visible report coordinates."""
+    tokens = tuple(
+        AttributedToken(
+            Token(
+                text,
+                text.casefold(),
+                index * 10,
+                index * 10 + len(text),
+                index + 1,
+                bucket,
+                True,
+            ),
+            OriginRef(agent, commit, path, index),
+        )
+        for index, (text, agent, bucket, commit) in enumerate(entries)
+    )
+    sentences = tuple(Unit("sentence", i, i + 1, str(i)) for i in range(len(tokens)))
+    return AnalysisResult(
+        "tip",
+        (
+            AnalyzedFile(
+                path,
+                "tip",
+                tokens,
+                sentences,
+                (Unit("paragraph", 0, len(tokens), "p"),),
+            ),
+        ),
+        (
+            CommitInfo("baseline", "2026-01-01T00:00:00Z", "unknown", "baseline"),
+            CommitInfo("claude", "2026-02-01T00:00:00Z", "claude", "hook"),
+            CommitInfo("codex", "2026-03-01T00:00:00Z", "codex", "watcher"),
+            CommitInfo("human", "2026-04-01T00:00:00Z", "human", "watcher"),
+        ),
+        caveats,
+    )
+
+
+def test_audit_fails_only_for_known_agent_tokens_and_warns_for_unknown():
+    entries = [
+        *(("human", "human", "body", "human"),) * 5,
+        *(("unknown", "unknown", "body", "baseline"),) * 7,
+        *(("claude", "claude", "body", "claude"),) * 3,
+        *(("codex", "codex", "body", "codex"),) * 2,
+    ]
+    report = audit(result_for(entries), ("drafts/a.md",), False)
+
+    assert report.exit_code == 1
+    assert report.known_agent_tokens == 5
+    assert "claude: 3" in report.text
+    assert "codex: 2" in report.text
+    assert report.text.startswith(
+        "WARNING: 7 unknown tokens; pre-baseline prose is inconclusive"
+    )
+    assert "GUARANTEE SCOPE:" in report.text
+
+    no_known = audit(result_for(entries[:12]), ("drafts/a.md",), False)
+    assert no_known.exit_code == 0
+    assert no_known.text.startswith(
+        "WARNING: 7 unknown tokens; pre-baseline prose is inconclusive"
+    )
+
+    human_only = audit(result_for(entries[:5]), ("drafts/a.md",), False)
+    assert human_only.exit_code == 0
+    assert not human_only.text.startswith("WARNING:")
+
+
+def test_submitted_only_includes_body_and_proper_footnotes_only():
+    entries = [
+        ("body", "claude", "body", "claude"),
+        ("footnote", "codex", "proper_footnote", "codex"),
+        ("draft", "claude", "draftnote", "claude"),
+        ("keep", "claude", "keepnote", "claude"),
+        ("inline", "claude", "inline_footnote", "claude"),
+        ("code", "claude", "apparatus", "claude"),
+    ]
+    report = audit(result_for(entries), ("drafts/a.md",), True)
+
+    assert report.known_agent_tokens == 2
+    assert report.by_bucket == {"body": 1, "proper_footnote": 1}
+
+
+def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown():
+    path_a = "drafts/a.md"
+    path_b = "drafts/b.md"
+    file_a_tokens = (
+        AttributedToken(
+            Token("Claude", "claude", 0, 6, 1, "body", True),
+            OriginRef("claude", "c1", path_a, 0),
+        ),
+        AttributedToken(
+            Token("again", "again", 7, 12, 1, "body", True),
+            OriginRef("claude", "c1", path_a, 1),
+        ),
+        AttributedToken(
+            Token("unknown", "unknown", 13, 20, 1, "body", True),
+            OriginRef("unknown", "base", path_a, 2),
+        ),
+    )
+    file_b_tokens = (
+        AttributedToken(
+            Token("unknown", "unknown", 0, 7, 1, "body", True),
+            OriginRef("unknown", "base", path_b, 0),
+        ),
+    )
+    result = AnalysisResult(
+        "tip",
+        (
+            AnalyzedFile(
+                path_b,
+                "tip",
+                file_b_tokens,
+                (Unit("sentence", 0, 1, "b"),),
+                (Unit("paragraph", 0, 1, "b"),),
+            ),
+            AnalyzedFile(
+                path_a,
+                "tip",
+                file_a_tokens,
+                (Unit("sentence", 0, 3, "a"),),
+                (Unit("paragraph", 0, 3, "a"),),
+            ),
+        ),
+        (),
+        (),
+    )
+
+    report = worklist(result, (path_a, path_b), False)
+    assert [(item.path, item.start, item.status) for item in report.items] == [
+        (path_a, 0, "mixed"),
+        (path_b, 0, "unknown"),
+    ]
+    first = report.items[0]
+    assert (first.line_start, first.line_end, first.bucket, first.token_count) == (
+        1,
+        1,
+        "body",
+        3,
+    )
+    assert first.agent_tokens == 2
+    assert first.unknown_tokens == 1
+    assert {ref["commit"] for ref in first.origin_refs} == {"base", "c1"}
+    assert first.descent is None
+    assert first.max_signal is None
+    encoded = report.to_json()
+    assert encoded == json.dumps(
+        report.to_dict(), ensure_ascii=False, separators=(",", ":"), sort_keys=True
+    )
+
+
+def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
+    result = result_for(
+        [
+            ("human", "human", "body", "human"),
+            ("claude", "claude", "body", "claude"),
+            ("unknown", "unknown", "body", "baseline"),
+        ],
+        caveats=(CaptureCaveat("codex", "watcher", "codex", ("drafts/a.md",)),),
+    )
+
+    assert "human" in blame(result, "drafts/a.md").text
+    current = stats(result)
+    assert current.counts == {"claude": 1, "human": 1, "unknown": 1}
+    assert current.shares["claude"] == pytest.approx(1 / 3)
+    assert stats(result, since="claude").counts == {"claude": 1, "human": 1}
+    assert stats(result, since="2026-03-01").counts == {"human": 1}
+    assert "status" in agent_report(
+        result, "drafts/a.md", by="sentence", only_flagged=True, output="tsv"
+    )
+    lines = agent_report(
+        result, "drafts/a.md", by="sentence", only_flagged=True, output="jsonl"
+    ).splitlines()
+    assert len(lines) == 2
+    assert all("origin_refs" in json.loads(line) for line in lines)

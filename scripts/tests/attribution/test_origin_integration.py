@@ -24,9 +24,7 @@ COPY_WORDS = (
     "twelve",
 )
 COPY_PHRASE = " ".join(COPY_WORDS)
-CLAUDE_PARAGRAPH = (
-    f"Claude traced {COPY_PHRASE} through the complete revision history."
-)
+CLAUDE_PARAGRAPH = f"Claude traced {COPY_PHRASE} through the complete revision history."
 SAME_EVENT_PARAGRAPH = (
     "Quartz badgers calmly map violet rivers beyond seven quiet winter valleys."
 )
@@ -94,9 +92,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
 
     analyze(cfg, ledger, cache_path)
-    claude_commit = snapshot(
-        cfg, ledger, source_path, CLAUDE_PARAGRAPH, "claude"
-    )
+    claude_commit = snapshot(cfg, ledger, source_path, CLAUDE_PARAGRAPH, "claude")
     analyze(cfg, ledger, cache_path)
 
     (tmp_vault / full_copy_path).write_text(CLAUDE_PARAGRAPH, encoding="utf-8")
@@ -104,12 +100,8 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
         f"A later note copied [{COPY_PHRASE}] and added its own conclusion.",
         encoding="utf-8",
     )
-    (tmp_vault / same_event_a_path).write_text(
-        SAME_EVENT_PARAGRAPH, encoding="utf-8"
-    )
-    (tmp_vault / same_event_z_path).write_text(
-        SAME_EVENT_PARAGRAPH, encoding="utf-8"
-    )
+    (tmp_vault / same_event_a_path).write_text(SAME_EVENT_PARAGRAPH, encoding="utf-8")
+    (tmp_vault / same_event_z_path).write_text(SAME_EVENT_PARAGRAPH, encoding="utf-8")
     same_event_commit = ledger.catchup(cfg, capture="watcher")
     assert same_event_commit is not None
     analyze(cfg, ledger, cache_path)
@@ -214,13 +206,22 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
         capsys, tmp_vault, ["audit", baseline_path]
     )
     assert baseline_exit == 0
-    assert baseline_audit["warning"].endswith(
-        "pre-baseline prose is inconclusive"
+    assert baseline_audit["warning"] == (
+        "10 unknown tokens; origin is inconclusive "
+        "(10 pre-baseline, 0 conflicting-history)"
+    )
+    conflict_exit, conflict_audit = cli_json(
+        capsys, tmp_vault, ["audit", conflict_path]
+    )
+    assert conflict_exit == 0
+    assert conflict_audit["baseline_unknown_tokens"] == 0
+    assert conflict_audit["conflict_unknown_tokens"] == 12
+    assert conflict_audit["warning"] == (
+        "12 unknown tokens; origin is inconclusive "
+        "(0 pre-baseline, 12 conflicting-history)"
     )
 
-    worklist_exit, worklist_report = cli_json(
-        capsys, tmp_vault, ["worklist", "--all"]
-    )
+    worklist_exit, worklist_report = cli_json(capsys, tmp_vault, ["worklist", "--all"])
     assert worklist_exit == 0
     agent_counts = [item["agent_tokens"] for item in worklist_report["items"]]
     first_unknown = next(
@@ -232,8 +233,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     ledger_tip = ledger.tip()
     ledger_bytes = byte_manifest(ledger.git_dir)
     source_bytes = {
-        path: (tmp_vault / path).read_bytes()
-        for path in expected_audit_exits
+        path: (tmp_vault / path).read_bytes() for path in expected_audit_exits
     }
     cache_path.unlink()
     rebuilt = analyze(cfg, ledger, cache_path)
@@ -241,8 +241,7 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     assert ledger.tip() == ledger_tip
     assert byte_manifest(ledger.git_dir) == ledger_bytes
     assert {
-        path: (tmp_vault / path).read_bytes()
-        for path in expected_audit_exits
+        path: (tmp_vault / path).read_bytes() for path in expected_audit_exits
     } == source_bytes
 
     events = LedgerReader(ledger).events(tip=ledger_tip[0])
@@ -268,6 +267,5 @@ def test_complete_origin_story_is_deterministic_and_reported_end_to_end(
     assert ledger.tip() == ledger_tip
     assert byte_manifest(ledger.git_dir) == ledger_bytes
     assert {
-        path: (tmp_vault / path).read_bytes()
-        for path in expected_audit_exits
+        path: (tmp_vault / path).read_bytes() for path in expected_audit_exits
     } == source_bytes

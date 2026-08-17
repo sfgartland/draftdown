@@ -10,6 +10,7 @@ from attribution.models import (
     CaptureCaveat,
     CommitInfo,
     OriginRef,
+    SourceRef,
     Token,
     Unit,
 )
@@ -74,7 +75,8 @@ def test_audit_fails_only_for_known_agent_tokens_and_warns_for_unknown():
     assert "claude: 3" in report.text
     assert "codex: 2" in report.text
     assert report.text.startswith(
-        "WARNING: 7 unknown tokens; pre-baseline prose is inconclusive"
+        "WARNING: 7 unknown tokens; origin is inconclusive "
+        "(7 pre-baseline, 0 conflicting-history)"
     )
     assert "GUARANTEE SCOPE:" in report.text
 
@@ -86,7 +88,8 @@ def test_audit_fails_only_for_known_agent_tokens_and_warns_for_unknown():
     )
     assert no_known.exit_code == 0
     assert no_known.text.startswith(
-        "WARNING: 7 unknown tokens; pre-baseline prose is inconclusive"
+        "WARNING: 7 unknown tokens; origin is inconclusive "
+        "(7 pre-baseline, 0 conflicting-history)"
     )
 
     human_only = audit(
@@ -220,12 +223,55 @@ def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
     assert all("origin_refs" in json.loads(line) for line in lines)
 
 
-def test_audit_json_explicitly_marks_unknown_as_inconclusive():
+def test_audit_json_categories_unknown_origins_without_commit_authors():
     unknown = result_for([("unknown", "unknown", "body", "baseline")])
+    file = unknown.files[0]
+    conflict_origin = OriginRef(
+        "unknown",
+        "conflict",
+        "drafts/a.md",
+        1,
+        (
+            SourceRef("claude", "claude", "drafts/source.md", 0),
+            SourceRef("human", "human", "drafts/other.md", 0),
+        ),
+    )
+    conflict_token = AttributedToken(
+        Token("conflict", "conflict", 10, 18, 2, "body", True), conflict_origin
+    )
+    mixed = replace(
+        unknown,
+        files=(
+            replace(
+                file,
+                tokens=(*file.tokens, conflict_token),
+                sentences=(
+                    *file.sentences,
+                    Unit("sentence", 1, 2, "conflict"),
+                ),
+                paragraphs=(Unit("paragraph", 0, 2, "mixed"),),
+            ),
+        ),
+    )
 
     report = audit(unknown, ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS)
     assert report.to_dict()["warning"] == (
-        "1 unknown tokens; pre-baseline prose is inconclusive"
+        "1 unknown tokens; origin is inconclusive "
+        "(1 pre-baseline, 0 conflicting-history)"
+    )
+    assert report.baseline_unknown_tokens == 1
+    assert report.conflict_unknown_tokens == 0
+
+    mixed_report = audit(mixed, ("drafts/a.md",), False, hooked_agents=HOOKED_AGENTS)
+    assert mixed_report.exit_code == 0
+    assert mixed_report.unknown_tokens == 2
+    assert mixed_report.baseline_unknown_tokens == 1
+    assert mixed_report.conflict_unknown_tokens == 1
+    assert mixed_report.to_dict()["baseline_unknown_tokens"] == 1
+    assert mixed_report.to_dict()["conflict_unknown_tokens"] == 1
+    assert mixed_report.to_dict()["warning"] == (
+        "2 unknown tokens; origin is inconclusive "
+        "(1 pre-baseline, 1 conflicting-history)"
     )
 
     human_only = audit(

@@ -186,7 +186,7 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
     ledger.init()
     original = build_cache_key(cfg, ledger)
 
-    assert original.engine_version == "origin-v1"
+    assert original.engine_version == "origin-v2"
     assert original.ledger_tip == ledger.tip()[0]
     assert original == build_cache_key(cfg, ledger)
     for changed in (

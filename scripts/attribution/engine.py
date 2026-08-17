@@ -69,6 +69,7 @@ class OriginEngine:
         caveats: list[CaptureCaveat] = []
 
         for event in events:
+            self._propagate_caveats_through_renames(caveats, event)
             if event.capture == "catchup" or (
                 event.agent == "codex" and event.capture == "watcher"
             ):
@@ -112,6 +113,36 @@ class OriginEngine:
             commits,
             tuple(caveats),
         )
+
+    @staticmethod
+    def _propagate_caveats_through_renames(
+        caveats: list[CaptureCaveat], event: RevisionEvent
+    ) -> None:
+        """Extend historical caveats along in-scope rename lineage."""
+        renames = tuple(
+            (snapshot.previous_path, snapshot.path)
+            for snapshot in event.files
+            if snapshot.previous_path is not None
+        )
+        if not renames:
+            return
+        for index, caveat in enumerate(caveats):
+            paths = set(caveat.paths)
+            while True:
+                expanded = paths | {
+                    destination
+                    for previous, destination in renames
+                    if previous in paths
+                }
+                if expanded == paths:
+                    break
+                paths = expanded
+            caveats[index] = CaptureCaveat(
+                caveat.commit,
+                caveat.capture,
+                caveat.agent,
+                tuple(sorted(paths)),
+            )
 
     @staticmethod
     def _apply_renames(current: dict[str, AnalyzedFile], event: RevisionEvent) -> None:

@@ -202,7 +202,7 @@ break(s) ⟺ surv ≤ 0.20 ∧ editSim ≤ 0.50 ∧ vocab ≤ 0.50     (defaults
 | Command | Output |
 |---|---|
 | `attr worklist [file]` | Spans with surviving agent tokens, unbroken descent, or unknown origin. Known-agent spans rank first by risk, followed by unknown review/rewrite candidates; per span: location, counts, signals where applicable, and origin/taint-root snapshot ref |
-| `attr audit [file \| --all] [--submitted-only]` | Strict check; exits nonzero only when known-agent-origin tokens survive. Unknown tokens produce a prominent warning and an `inconclusive pre-baseline prose` summary but do not fail. Lists violations and reports catchup/marker-mode caveat windows plus the guarantee's covered-path, hooked-agent, and post-baseline scope. `--submitted-only` restricts to body + proper footnotes; default shows both totals |
+| `attr audit [file \| --all] [--submitted-only]` | Strict check; exits nonzero only when known-agent-origin tokens survive. Unknown tokens produce a prominent warning that their origin is inconclusive, with separate pre-baseline and conflicting-history counts, but do not fail. Lists violations and reports catchup/marker-mode caveat windows plus the guarantee's covered-path, hooked-agent, and post-baseline scope. `--submitted-only` restricts to body + proper footnotes; default shows both totals |
 | `attr lineage <file> <locator>` | A sentence's ancestry chain: each version, author, snapshot, signals — the revision archaeology view. Locator: a line number or a quoted substring unique in the file |
 | `attr blame <file>` | Terminal per-sentence origin coloring (WhoColor-style) |
 | `attr stats [--since]` | Contribution shares and survival curves per author |

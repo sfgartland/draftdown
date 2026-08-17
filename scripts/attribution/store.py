@@ -1,4 +1,5 @@
 """Deterministic SQLite persistence for derived attribution graphs."""
+
 from __future__ import annotations
 
 import hashlib
@@ -21,7 +22,7 @@ from attribution.models import (
     Unit,
 )
 
-ENGINE_VERSION = "origin-v1"
+ENGINE_VERSION = "origin-v2"
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,9 @@ def _compact_json(value: object) -> str:
 
 def _tokenizer_hash() -> str:
     scripts = Path(__file__).resolve().parents[1]
-    sources = sorted((scripts / "draftdown.py", scripts / "attribution" / "tokenizer.py"))
+    sources = sorted(
+        (scripts / "draftdown.py", scripts / "attribution" / "tokenizer.py")
+    )
     digest = hashlib.sha256()
     for source in sources:
         digest.update(source.read_bytes())
@@ -185,7 +188,14 @@ class GraphStore:
                 VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    (cache_id, index, item.commit, item.authored_at, item.agent, item.capture)
+                    (
+                        cache_id,
+                        index,
+                        item.commit,
+                        item.authored_at,
+                        item.agent,
+                        item.capture,
+                    )
                     for index, item in enumerate(result.commits)
                 ),
             )
@@ -206,7 +216,9 @@ class GraphStore:
                     for index, item in enumerate(result.caveats)
                 ),
             )
-            for file_index, file in enumerate(sorted(result.files, key=lambda item: item.path)):
+            for file_index, file in enumerate(
+                sorted(result.files, key=lambda item: item.path)
+            ):
                 self._insert_file(cache_id, file_index, file)
 
     def _insert_file(self, cache_id: int, file_index: int, file: AnalyzedFile) -> None:
@@ -270,7 +282,10 @@ class GraphStore:
                 for index, token in enumerate(file.tokens)
             ),
         )
-        for kind, units in (("sentence", file.sentences), ("paragraph", file.paragraphs)):
+        for kind, units in (
+            ("sentence", file.sentences),
+            ("paragraph", file.paragraphs),
+        ):
             self.connection.executemany(
                 """
                 INSERT INTO units (

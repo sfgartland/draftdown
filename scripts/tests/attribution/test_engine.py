@@ -7,6 +7,7 @@ from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.ledger_reader import LedgerReader
 from attribution.models import AnalysisResult, CaptureCaveat, SourceRef
+from attribution.reports import audit
 from attribution.store import GraphStore, build_cache_key
 from attribution.tokenizer import tokenize as real_tokenize
 
@@ -723,6 +724,40 @@ def test_catchup_and_codex_watcher_events_only_add_sorted_caveats(tmp_vault):
         )
         == "human"
     )
+
+
+def test_caveats_follow_renamed_file_lineage_in_engine_and_audit(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    first = "drafts/a.md"
+    second = "drafts/b.md"
+    third = "drafts/c.md"
+    unrelated = "drafts/unrelated.md"
+    (tmp_vault / first).write_text("Seed prose.", encoding="utf-8")
+    catchup = commit_paths(cfg, ledger, (first,), "human", "catchup")
+    marker = snapshot(cfg, ledger, first, "Seed prose codex.", "codex", "watcher")
+
+    (tmp_vault / first).rename(tmp_vault / second)
+    commit_paths(cfg, ledger, ("drafts",), "human")
+    (tmp_vault / second).rename(tmp_vault / third)
+    commit_paths(cfg, ledger, ("drafts",), "human")
+    snapshot(cfg, ledger, unrelated, "Separate prose.", "human", "watcher")
+
+    result = run_engine(cfg, ledger)
+    expected_paths = (first, second, third)
+    assert result.caveats == (
+        CaptureCaveat(catchup, "catchup", "human", expected_paths),
+        CaptureCaveat(marker, "watcher", "codex", expected_paths),
+    )
+
+    renamed = audit(result, (third,), False, hooked_agents=("claude", "codex"))
+    assert [caveat["commit"] for caveat in renamed.caveats] == [catchup, marker]
+    assert all(caveat["paths"] == list(expected_paths) for caveat in renamed.caveats)
+    assert renamed.to_dict()["caveats"] == list(renamed.caveats)
+    assert "CAVEAT: catchup" in renamed.text
+    assert "CAVEAT: marker-mode Codex watcher" in renamed.text
+
+    other = audit(result, (unrelated,), False, hooked_agents=("claude", "codex"))
+    assert other.caveats == ()
 
 
 def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):

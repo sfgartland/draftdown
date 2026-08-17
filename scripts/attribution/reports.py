@@ -77,6 +77,8 @@ class AuditReport:
     totals: dict[str, int]
     by_bucket: dict[str, int]
     caveats: tuple[dict[str, object], ...]
+    baseline_unknown_tokens: int
+    conflict_unknown_tokens: int
 
     @property
     def known_agent_tokens(self) -> int:
@@ -84,7 +86,15 @@ class AuditReport:
 
     @property
     def unknown_tokens(self) -> int:
-        return self.totals.get("unknown", 0)
+        return self.baseline_unknown_tokens + self.conflict_unknown_tokens
+
+    @property
+    def warning(self) -> str:
+        return (
+            f"{self.unknown_tokens} unknown tokens; origin is inconclusive "
+            f"({self.baseline_unknown_tokens} pre-baseline, "
+            f"{self.conflict_unknown_tokens} conflicting-history)"
+        )
 
     @property
     def exit_code(self) -> int:
@@ -92,8 +102,10 @@ class AuditReport:
 
     def to_dict(self) -> dict[str, object]:
         data: dict[str, object] = {
+            "baseline_unknown_tokens": self.baseline_unknown_tokens,
             "by_bucket": self.by_bucket,
             "caveats": list(self.caveats),
+            "conflict_unknown_tokens": self.conflict_unknown_tokens,
             "exit_code": self.exit_code,
             "guarantee_scope": {
                 "covered_paths": list(self.paths),
@@ -106,10 +118,7 @@ class AuditReport:
             "unknown_tokens": self.unknown_tokens,
         }
         if self.unknown_tokens:
-            data["warning"] = (
-                f"{self.unknown_tokens} unknown tokens; "
-                "pre-baseline prose is inconclusive"
-            )
+            data["warning"] = self.warning
         return data
 
     def to_json(self) -> str:
@@ -119,10 +128,7 @@ class AuditReport:
     def text(self) -> str:
         lines: list[str] = []
         if self.unknown_tokens:
-            lines.append(
-                "WARNING: "
-                f"{self.unknown_tokens} unknown tokens; pre-baseline prose is inconclusive"
-            )
+            lines.append(f"WARNING: {self.warning}")
         lines.append(
             "GUARANTEE SCOPE: covered paths="
             f"{', '.join(self.paths) or '(none)'}; hooked agents="
@@ -163,6 +169,8 @@ def audit(
     known = _known_agents(hooked_agents)
     counts: Counter[str] = Counter()
     buckets: Counter[str] = Counter()
+    baseline_unknown_tokens = 0
+    conflict_unknown_tokens = 0
     for file in result.files:
         if file.path not in selected:
             continue
@@ -171,6 +179,11 @@ def audit(
                 continue
             counts[attributed.origin.agent] += 1
             buckets[attributed.token.bucket] += 1
+            if attributed.origin.agent == "unknown":
+                if attributed.origin.candidates:
+                    conflict_unknown_tokens += 1
+                else:
+                    baseline_unknown_tokens += 1
     return AuditReport(
         selected,
         submitted_only,
@@ -178,6 +191,8 @@ def audit(
         dict(sorted(counts.items())),
         dict(sorted(buckets.items())),
         _caveat_dicts(result, selected),
+        baseline_unknown_tokens,
+        conflict_unknown_tokens,
     )
 
 

@@ -7,6 +7,9 @@ from dataclasses import asdict, dataclass
 
 @dataclass(frozen=True)
 class Token:
+    """`start`/`end` are zero-based, end-exclusive Python Unicode code-point
+    indices into `TokenizedDocument.text` — not UTF-8 byte offsets."""
+
     text: str
     norm: str
     start: int

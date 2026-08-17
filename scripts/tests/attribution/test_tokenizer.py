@@ -72,6 +72,17 @@ keep words
         spans[0].bucket = "body"
 
 
+def test_token_offsets_are_code_points_not_utf8_bytes():
+    text = "Möglichkeit bleibt offen."
+    doc = tokenize(text)
+
+    assert all(text[token.start : token.end] == token.text for token in doc.tokens)
+
+    token = next(token for token in doc.tokens if token.text == "bleibt")
+    byte_start = len(text[: token.start].encode("utf-8"))
+    assert byte_start != token.start
+
+
 def test_sentence_hash_is_reflow_invariant():
     wrapped = tokenize("A sentence wraps\nhere.")
     single_line = tokenize("A sentence wraps here.")

@@ -126,6 +126,12 @@ def _units(
 
 
 def tokenize(text: str) -> TokenizedDocument:
+    """Tokenize `text` into a `TokenizedDocument`.
+
+    Each returned `Token.start`/`end` is a zero-based, end-exclusive Python
+    Unicode code-point index into `text` (i.e. `text[token.start:token.end]
+    == token.text`) — not a UTF-8 byte offset.
+    """
     spans = classify_prose_spans(text)
     buckets = ["body"] * len(text)
     for span in spans:

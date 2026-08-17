@@ -181,10 +181,16 @@ potency upgrade). Supplementary decisions from the same session:
   repetition, not to shrink the reversal into a coda. The reversal keeps
   full argumentative weight, redistributed through §3 and the closing
   movement, via a thorough rewrite — no cut-and-paste assembly.
-- **Still open:** placement of the gravity thread (three real forces entering
-  an organic self-relation enabling the chiasm) — constrained by the
-  corrected FO [257] ground/appearance reading (gravity a subordinate cause
-  presupposing duplicity); a Stage B decision inside the §3b cycle.
+- **Gravity thread — RULED 2026-08-17 (user): BUILD IT IN (Option B of
+  section-3b-brief.md).** One added movement in §3b ¶5 on the FO [269]
+  anchor (gravity binds the individual to a determinate system, position
+  in the universe, occupation of space determinable through the form of
+  time), stated at correspondence strength, with the [269]/[141]n seam
+  presented together per the bank's standing rule; gravity itself remains
+  a real, non-organic force ([159] corrected — the ensouling belongs to
+  its ground), matching the user's own self-correction of the conference
+  script's "third organic force." Cost ~60–80 words, logged against the
+  Stage D debt.
 
 Next: the verification queue (decision-log point 8), then the Section 0
 brief.
@@ -316,6 +322,47 @@ stripped (body + footnotes) vs the ~800 target — the earlier ~990 figure
 in this entry was an overcount; §1's residual debt is ~+25, §0's ~+130,
 Stage D debt ≈ +155 against the global 4,500 plan. Round-2 verdict: PASS,
 all seven repairs verified, cycle closed 2026-08-17.
+
+**2026-08-17 — §2 CYCLE: executed per section-2-brief.md.** ¶2–¶3 merged
+on the user's own two-step skeleton (force argument → autonomy;
+whole-prior-to-parts direction toward the organism → possibility); Kant
+intuitive-intellect demoted to new footnote `[^intuitive]` per the user's
+comment; P1 rewordings applied ("process of production itself" replacing
+the "universal forms" assertion; the magnetism/electricity/chemistry
+ordering attributed to Schelling). Verifications: IO [277] "wavering"
+already fidelity-corrected (user's translation question: verified YES,
+Peterson); IO [307] continuation verified verbatim (item 13 closed);
+FO [81] and FO [69] banked. Eight §2 user comments resolved and deleted
+per the brief's dispositions (the log initially said seven — corrected
+per adversary F8). The brief's FO [69] reserve-for-§3a alternative was
+considered and declined, to keep §2's problem self-standing. **Parked
+comment-tails (thesis material, not paper claims):** (a) whether the
+productivity/product interplay is prior to the particular/universal
+distinction; (b) whether the magnetism/electricity/chemistry focus
+reflects in-principle intelligibility (nature governed by logos, finite
+consciousness unable to exhaust it in actuality) — including the
+comment's positive hypothesis that Schelling selects the triad as what is
+needed to understand the organism, so ourselves, "and in that way know
+how the knower can know" — rather than a known hierarchy. Both belong
+with the thesis's potency work, alongside the earlier-parked
+contraction/time idea.
+**§2 adversary round 1 (FIX-MAJOR) outcomes:** IO [307] now quoted in
+full (the truncation stranded "it" and dropped the cessation/restoration
+frame — full verbatim banked in quote-report); FO [69] quoted in full
+(the concessive "Individual products have been posited…" clause restored
+— it is §2's parts/whole tension); Kant 5:407 quoted straight (the
+"by way of" weld inverted Kant's structure); [^intuitive] reworded — the
+transposition puts the whole-prior-to-parts ORDER in nature, never the
+intuiting, owned as the paper's reading; [81] named as the self-inhibition
+locus (anaphora had pointed at [69]); "postulate" formula replaced by
+§0's "self-enclosed system"; ~3 negation-contrasts removed.
+**Budget outcome (F2; figures corrected per round-2 measurement with
+`draftdown.count_words()`):** the §2 target (~350) was missed —
+post-repair §2 = **453** (body + named footnote) vs HEAD's 454, net
+**−1**: the ~35-word prose re-cut was consumed by the fuller quotes the
+same round demanded. §2 debt ≈ +103. Stage D debt: §0 +130, §1 +25,
+§2 +103 ≈ **+258 total**. Round-2 verdict: FIX-MINOR (bookkeeping only,
+this correction); §2 cycle closed 2026-08-17.
 
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP

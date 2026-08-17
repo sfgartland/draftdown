@@ -1,6 +1,6 @@
 # Palimpsest — LLM Contribution Tracking for Tandem-Edited Drafts
 
-**Status:** design spec, awaiting review
+**Status:** approved design
 **Date:** 2026-08-17
 **Working name:** _Palimpsest_ (a manuscript whose earlier writing shows through beneath the current text). CLI name: `attr`. Both provisional.
 
@@ -11,17 +11,18 @@ The author tandem-edits paper drafts with LLM agents (Claude Code, Codex) in Hel
 Requirements, as agreed:
 
 - **R1 — Worklist.** For any draft, list the spans that still contain LLM-introduced text or descend from an LLM revision, ranked, so they can be rewritten.
-- **R2 — Audit.** An audit-grade check: assert (and be able to demonstrate from a tamper-evident record) that a draft contains zero surviving LLM-introduced tokens. Full-rigor capture on covered paths.
-- **R3 — Identity across revisions.** Attribution must survive text moving around the document, deletion-and-reintroduction, and incremental revision over many rounds. A revised passage remains identifiably "descended from an LLM version" until the descent identity **breaks** by an explicit, tunable rule.
+- **R2 — Audit.** An audit-grade check: fail when a draft contains known surviving LLM-introduced tokens and demonstrate that result from a tamper-evident record. Pre-existing text whose provenance cannot be established is explicitly `unknown`: it warns and makes the historical portion inconclusive, but is never guessed to be human or AI.
+- **R3 — Identity across revisions and files.** Attribution must survive text moving within or between covered documents, deletion-and-reintroduction, copying a substantial phrase into another file, and incremental revision over many rounds. A revised passage remains identifiably "descended from an LLM version" until the descent identity **breaks** by an explicit, tunable rule.
 - **R4 — No surface impositions.** No in-file markers, no CriticMarkup, no required formatting conventions (explicitly: no semantic line breaks). Files stay byte-for-byte as the author writes them.
 - **R5 — Main repo untouched.** The vault's real git history stays curated and user-triggered (standing rule: no commits unless the user says so). All capture happens out of band.
 - **R6 — Low token cost.** Attribution must not depend on agents self-reporting; capture is enforced by harness hooks and filesystem watching, costing zero prompt tokens.
+- **R7 — Honest baseline.** Every Markdown file already present in the covered corpus at rollout starts as `unknown`, because the existing prose is an inseparable mixture. Baseline content must not be inferred as human merely because Palimpsest first observed it outside an agent session.
 
 ### Non-goals and stated limitations
 
-- **Mechanical provenance only.** The system records which _process_ caused bytes to change. It cannot detect derivation: reading an LLM suggestion and retyping it verbatim registers as human. That boundary remains personal discipline; the tool's audit claim is correspondingly worded ("no agent-typed token survives"), not "no idea originated with an LLM."
+- **Mechanical provenance plus captured textual identity, not idea detection.** The system records which process caused bytes to change and recognizes exact normalized sentences, paragraphs, and conservative long token spans previously seen anywhere in the captured corpus. Thus a substantial copied or verbatim-retyped span can inherit its earlier provenance across files. It cannot recognize semantic derivation, short commonplace phrases, or paraphrases that fall outside the explicit descent rules. The audit claim is correspondingly about captured textual lineage, never idea origin.
 - **Not real-time collaboration.** Editing is strictly sequential (author or agent, never concurrently). No CRDT runtime; the CRDT literature contributes ideas (stable identity, span anchoring — Peritext), not machinery.
-- **Not the whole vault.** Covered paths are an explicit allowlist (§4.1). Lecture notes keep the existing provenance-blockquote convention; `nmeta.py` / `process_handnotes.py` / `zllm.py` writes outside covered paths are unaffected.
+- **Not the whole vault.** Coverage is every Markdown file under `projects/`, including tracked, untracked, and Git-ignored files, except everything under `projects/_Archive/` (§4.1). Notes and generated files elsewhere in the vault are unaffected.
 
 ## 2. Architecture Overview
 
@@ -48,15 +49,15 @@ REPORTS   attr worklist · attr audit · attr lineage · attr blame · attr stat
 A shadow git repository at `.attribution/ledger.git` with `core.worktree` set to the vault root. All operations use `git --git-dir=<vault>/.attribution/ledger.git --work-tree=<vault>`. It never touches the main repo's index, refs, or status. The main repo's `.gitignore` gains `.attribution/ledger.git/`, `.attribution/cache/`, and `.attribution/claims/` — state stays out of the main repo, while `.attribution/config.toml` and `.attribution/calibration/` are tracked (they are policy and judgment, not state).
 
 - **One commit per edit event**, staged by pathspec restricted to covered paths (never `git add -A` unscoped).
-- **Author encodes the actor:** `Severin <human@attribution>`, `Claude <claude@attribution>`, `Codex <codex@attribution>`. New agents are a config entry, not a schema change.
+- **Author encodes the actor or epistemic state:** `Unknown <unknown@attribution>`, `Severin <human@attribution>`, `Claude <claude@attribution>`, `Codex <codex@attribution>`. New agents are a config entry, not a schema change. `unknown` is not an agent and cannot be collapsed into `human` or any LLM identity.
 - **Commit message trailers** carry structured metadata:
-  - `Attribution-Agent: human|claude|codex`
-  - `Attribution-Capture: hook|watcher|catchup|manual`
+  - `Attribution-Agent: unknown|human|claude|codex`
+  - `Attribution-Capture: baseline|hook|watcher|catchup|manual`
   - `Attribution-Session: <session id>` when the capturing hook knows it
 - **Renames** are detected by git; the engine follows them so token identity survives file moves/renames.
-- `catchup` commits (§4.4) mark reduced-confidence windows; `attr audit` reports them.
+- `catchup` commits (§4.5) mark reduced-confidence windows; `attr audit` reports them.
 
-Retention: append-only, never rewritten. Size is a non-issue at this corpus scale (git delta compression; the WikiWho paper's own materialization results support this).
+At the approved rollout boundary, the current experimental ledger is deliberately discarded without backup and rebuilt from the working tree (§4.2). From the new unknown baseline onward, retention is append-only and history is never rewritten. Size is a non-issue at this corpus scale (git delta compression; the WikiWho paper's own materialization results support this).
 
 ## 4. Capture Layer
 
@@ -67,13 +68,13 @@ Retention: append-only, never rewritten. Size is a non-issue at this corpus scal
 ```toml
 [scope]
 paths = [
-  "projects/Research Paper/drafts/**/*.md",
-  "projects/*/term-paper/**/*.md",
-  "projects/*/final-paper/**/*.md",
-  "projects/*/final-exam/**/*.md",
+  "projects/**/*.md",
 ]
+exclude = ["projects/_Archive/**"]
+include_ignored = true
 
 [agents]      # git author identities
+unknown = "Unknown <unknown@attribution>"
 human  = "Severin <human@attribution>"
 claude = "Claude <claude@attribution>"
 codex  = "Codex <codex@attribution>"
@@ -82,11 +83,25 @@ codex  = "Codex <codex@attribution>"
 surv  = 0.20
 edit  = 0.50
 vocab = 0.50
+
+[matching]    # §5
+copy_min_tokens = 12
 ```
 
-Initial globs cover the active paper projects; extending scope later is a config edit plus (optionally) a rebuild — attribution before the extension exists only at main-repo commit granularity, and reports say so for those files.
+Inclusion is evaluated against the filesystem rather than the main repository's index: tracked, ordinary untracked, and ignored `.md` files are equally covered. The exclusion wins over every inclusion rule. Files beneath `projects/_Archive/` must never be staged into the ledger, watched, analyzed, or reported. New top-level project directories are picked up automatically. Every capture path—not only baseline creation—uses path-scoped force-add semantics when `include_ignored` is true. Catch-up enumerates the covered filesystem so a newly created ignored file cannot remain invisible to Git status.
 
-### 4.2 Agent capture — Claude Code (hook, exact)
+### 4.2 Destructive unknown-baseline rebuild
+
+The active watcher is stopped before rebuilding. The rebuild deletes `.attribution/ledger.git` without retaining a backup, invalidates derived caches and stale claims, initializes a fresh shadow repository, and creates exactly one content-bearing baseline commit:
+
+- title: `baseline: pre-existing project prose`
+- author and trailer: `Unknown <unknown@attribution>` / `Attribution-Agent: unknown`
+- capture trailer: `Attribution-Capture: baseline`
+- tree: every currently existing covered `.md` file, force-added where necessary so main-repo ignore rules cannot silently omit it
+
+The empty administrative `ledger init` commit may precede it but carries no text. The rebuild refuses to run while the watcher is active and requires an explicit destructive confirmation flag. The watcher refuses to classify an empty ledger's working-tree contents as human; if no baseline exists, it reports an initialization error instead of running catch-up. After the baseline is verified, the service restarts and subsequent edits use ordinary capture semantics.
+
+### 4.3 Agent capture — Claude Code (hook, exact)
 
 Project `.claude/settings.json` gains a `PostToolUse` hook matching `Edit|Write|MultiEdit|NotebookEdit`, running `scripts/attribution/hook_snapshot.py`. The hook:
 
@@ -94,9 +109,9 @@ Project `.claude/settings.json` gains a `PostToolUse` hook matching `Edit|Write|
 2. Writes a **claim**: `.attribution/claims/<blake2-of-content>.json` containing path, content hash, agent name, timestamp, session id.
 3. Commits the file to the ledger with the agent author and `Attribution-Capture: hook`.
 
-Hooks travel with the harness config: whenever Claude Code runs in this project, capture is active. This is what makes the audit presumption safe (§4.5).
+Hooks travel with the harness config: whenever Claude Code runs in this project, capture is active. This is what makes the audit presumption safe (§4.6).
 
-### 4.3 Agent capture — Codex (shim)
+### 4.4 Agent capture — Codex (shim)
 
 Codex CLI hook support varies by version; verify at implementation time. Two designs, in order of preference:
 
@@ -105,11 +120,11 @@ Codex CLI hook support varies by version; verify at implementation time. Two des
 
 `zllm.py` and other in-repo scripts: if any ever writes to covered paths, instrument it directly with the same claim-plus-commit call (it is first-party code); until then, nothing to do.
 
-### 4.4 Human capture — watcher
+### 4.5 Human capture — watcher
 
 A Python daemon (`scripts/attribution/watcher.py`, `watchdog` library) run as a systemd user service:
 
-- Watches covered paths; debounces 2 s of quiet per file.
+- Watches `projects/` itself non-recursively (for Markdown directly at that level and new child-directory events), plus each existing non-archive immediate child directory separately and recursively; debounces 2 s of quiet per file. When a new immediate child directory appears, the root manager schedules it recursively unless excluded; removing or moving a child removes or updates that watch. This avoids recursively registering `projects/_Archive/` and prevents the prior whole-vault startup traversal failure. Runtime filtering applies the same include/exclude rules before capture.
 - On a settled change: hash the content; if a claim with this hash exists and is fresh (≤ 60 s), the event is already captured by a hook — delete the claim, done. Otherwise commit as `human` with `Attribution-Capture: watcher`.
 - **Startup catch-up:** if the working tree differs from ledger HEAD (edits happened while the watcher was down), commit the delta as `human` with `Attribution-Capture: catchup`. Correct so long as no agent ran unhooked during the gap; the `catchup` trailer preserves the caveat.
 - Stale-claim GC on a timer.
@@ -118,18 +133,19 @@ A Python daemon (`scripts/attribution/watcher.py`, `watchdog` library) run as a 
 
 Manual escape hatches: `attr snap [path]` (force a snapshot, author=human) and `attr status` (watcher liveness, uncaptured drift, pending claims).
 
-### 4.5 The audit presumption
+### 4.6 The audit presumption
 
-“Any in-scope change not claimed by an agent hook is human.” This holds exactly when every agent that edits covered paths runs with capture active. Agent capture travels with harness config (hooks) or invocation discipline (shim); watcher outages only _coarsen_ human snapshots, never misattribute. Therefore the audit guarantee is scoped to: covered paths × hooked agents. `attr audit` states this scope in its output.
+“Any post-baseline in-scope change not claimed by an agent hook is human.” This holds exactly when every agent that edits covered paths runs with capture active. Agent capture travels with harness config (hooks) or invocation discipline (shim); watcher outages only _coarsen_ human snapshots, never misattribute. It makes no claim about baseline text, which remains unknown unless later replaced. Therefore the audit guarantee is scoped to: covered paths × hooked agents × post-baseline history. `attr audit` states this scope and the baseline limitation in its output.
 
 ## 5. Analysis Engine — Token-Origin Graph
 
 A faithful implementation of the WikiWho model (Flöck & Acosta, WWW 2014; 95% precision on Wikipedia gold standard; our per-save deltas are far finer than Wikipedia revisions, so accuracy should exceed theirs).
 
-**Deliberate decision — algorithm, not codebase:** we implement the paper's Algorithm 1 ourselves rather than depending on the reference `wikiwho` package or its Rust port. The reference is bound to MediaWiki dump inputs, wiki-markup tokenization, and Wikipedia vandalism filters; our tokenizer must be markdown-aware, and our additions (normalized hashing, rename following, incremental cache, descent overlay) sit on the graph's internals. The paper's worked example (Figs. 2–3) is our conformance fixture; a one-off differential test against the reference implementation on a synthetic revision sequence is an optional Phase-2 check if conformance doubt ever arises. Do not swap in the reference package. Per covered file lineage:
+**Deliberate decision — algorithm, not codebase:** we implement the paper's Algorithm 1 ourselves rather than depending on the reference `wikiwho` package or its Rust port. The reference is bound to MediaWiki dump inputs, wiki-markup tokenization, and Wikipedia vandalism filters; our tokenizer must be markdown-aware, and our additions (global normalized hashing, conservative span matching, rename following, incremental cache, descent overlay) sit on the graph's internals. The paper's worked example (Figs. 2–3) is our conformance fixture; a one-off differential test against the reference implementation on a synthetic revision sequence is an optional Phase-2 check if conformance doubt ever arises. Do not swap in the reference package. Across the complete covered corpus:
 
 - **k-partite graph:** snapshots → paragraphs → sentences → tokens, arcs = containment with position labels.
-- **Hash matching first:** paragraph and sentence nodes are keyed by a hash of their _normalized token sequence_ (whitespace collapsed — so reflowing/rewrapping lines is invisible; R4). A unit whose hash exists anywhere in the file's history is re-linked wholesale: moves keep origins with only a new position arc; reverts/reintroductions re-attach to the _original_ author. No diffing for matched units.
+- **Global hash matching first:** paragraph and sentence nodes are keyed by a hash of their _normalized token sequence_ (whitespace collapsed — so reflowing/rewrapping lines is invisible; R4). A unit whose hash exists in any earlier snapshot of any covered file is re-linked wholesale: moves and cross-file copies preserve the source token-origin vector; reverts/reintroductions re-attach to the original origins. Matching only consults ledger states strictly earlier than the current commit, so files captured together cannot create circular or order-dependent provenance.
+- **Conservative partial-copy matching:** unmatched material is searched for maximal contiguous normalized spans of at least 12 lexical tokens in the global prior-history index. The minimum is configurable and deliberately excludes short commonplace wording. A matched span inherits provenance token by token, including mixed-origin spans. If every candidate history agrees, that origin vector is reused; if candidate histories conflict for a token, that token becomes `unknown` rather than being guessed human or AI.
 - **Diff the rest:** unmatched sentences are diffed token-wise (`difflib`) against the previous snapshot's unmatched tokens. Tokens the diff marks new get origin Θ = current snapshot (and thereby its author).
 - **Determinism:** no ML, no randomness; rebuild is bit-identical (§2 invariant).
 
@@ -175,7 +191,7 @@ break(s) ⟺ surv ≤ 0.20 ∧ editSim ≤ 0.50 ∧ vocab ≤ 0.50     (defaults
 - **Multiple roots** (merges): evaluated per root; identity persists if any root holds it.
 - Thresholds live in the report layer only — changing them relabels lineage instantly, no rebuild.
 - **Optional fourth signal** (off by default, behind config flag): embedding cosine similarity to a₀ for semantic-paraphrase strictness; adds an ML dependency, so excluded from the core.
-- **Audit mode ignores all of this:** any surviving agent-origin token fails the audit, thresholds notwithstanding. Descent/break governs only lineage display and the worklist's "still descended" tier.
+- **Audit mode ignores all of this:** any surviving known-agent-origin token fails the audit, thresholds notwithstanding. Unknown tokens warn but do not fail. Descent/break governs only lineage display and the worklist's "still descended" tier.
 
 ### 6.4 Calibration
 
@@ -185,13 +201,13 @@ break(s) ⟺ surv ≤ 0.20 ∧ editSim ≤ 0.50 ∧ vocab ≤ 0.50     (defaults
 
 | Command | Output |
 |---|---|
-| `attr worklist [file]` | Spans with surviving agent tokens or unbroken descent, ranked by max signal; per span: location, counts, signals, taint-root snapshot ref |
-| `attr audit [file \| --all] [--submitted-only]` | Strict check; exit 0 only if zero agent-origin tokens survive; lists violations; reports catchup/marker-mode caveat windows and the guarantee's scope. `--submitted-only` restricts to body + proper footnotes (the wordcount_toc.py primary-count definition); default shows both totals |
+| `attr worklist [file]` | Spans with surviving agent tokens, unbroken descent, or unknown origin. Known-agent spans rank first by risk, followed by unknown review/rewrite candidates; per span: location, counts, signals where applicable, and origin/taint-root snapshot ref |
+| `attr audit [file \| --all] [--submitted-only]` | Strict check; exits nonzero only when known-agent-origin tokens survive. Unknown tokens produce a prominent warning and an `inconclusive pre-baseline prose` summary but do not fail. Lists violations and reports catchup/marker-mode caveat windows plus the guarantee's covered-path, hooked-agent, and post-baseline scope. `--submitted-only` restricts to body + proper footnotes; default shows both totals |
 | `attr lineage <file> <locator>` | A sentence's ancestry chain: each version, author, snapshot, signals — the revision archaeology view. Locator: a line number or a quoted substring unique in the file |
 | `attr blame <file>` | Terminal per-sentence origin coloring (WhoColor-style) |
 | `attr stats [--since]` | Contribution shares and survival curves per author |
 | `attr report <file>` | Agent-facing per-unit status (§7.2) |
-| `attr snap`, `attr status` | Capture utilities (§4.4) |
+| `attr snap`, `attr status` | Capture utilities (§4.5) |
 
 Output is plain text (Helix/terminal-friendly); `--json` on every command for scripting. Terminal rendering (blame tinting, worklist tables) uses **rich**; the viewer's HTML is generated from a **jinja2** template. Both live strictly in the report layer — engine output is unaffected by their versions.
 
@@ -199,7 +215,7 @@ Output is plain text (Helix/terminal-friendly); `--json` on every command for sc
 
 Terminal output is right for checks and worklists, wrong for _reading_ annotated prose. `attr view` renders a **static, self-contained HTML report** (inline CSS/JS, per-file data embedded as JSON, no server, no external requests) to `.attribution/report/` and prints the path (`--open` launches the browser). Ignored by the main repo alongside cache/claims.
 
-- **Reading pane:** the current draft as rendered prose. Spans with surviving agent-origin tokens get a strong highlight; sentences with unbroken descent get a softer tint scaled by their maximum signal; clean text stays plain. A legend keys highlight → meaning.
+- **Reading pane:** the current draft as rendered prose. Spans with surviving known-agent-origin tokens get a strong highlight; unknown spans get a distinct warning treatment; sentences with unbroken descent get a softer tint scaled by their maximum signal; known-human text stays plain. A legend keys every treatment to its meaning.
 - **Inspection:** clicking a sentence opens a detail panel: its three signals, author/snapshot of each surviving agent token, and the taint root a₀ side-by-side with the current version (word-level diff coloring), plus the full ancestry chain (the `lineage` view, visually).
 - **Modes:** toggle worklist (only flagged spans, ranked), audit (violations only, plus capture-caveat windows), and blame (every sentence tinted by origin author — WhoColor-style).
 - **Index page:** `attr view --all` also writes an index listing scoped files with surviving-token and open-descent counts.
@@ -214,7 +230,7 @@ LLM agents working in the vault query attribution state through the same CLI (th
 attr report <file> [--by sentence|paragraph] [--only flagged] [--format tsv|jsonl]
 ```
 
-Default output (`--by paragraph`, tsv): `unit  lines  tokens  agent_tokens  descent  max_signal  status` where `status ∈ clean|tainted|descended`. `--by sentence --only flagged` gives an agent the exact rewrite targets in a handful of lines. `--format jsonl` adds taint-root refs and per-signal values for when the agent needs depth on one unit.
+Default output (`--by paragraph`, tsv): `unit  lines  tokens  agent_tokens  unknown_tokens  descent  max_signal  status` where `status ∈ human|unknown|tainted|descended|mixed`. `--by sentence --only flagged` gives an agent the exact rewrite targets in a handful of lines. `--format jsonl` adds origin refs, taint-root refs, and per-signal values for when the agent needs depth on one unit.
 
 Intended uses: an agent orienting before an edit session ("which parts are the user's — don't touch"), checking its own footprint after edits, or drafting a rewrite worklist with the user. The command is read-only; agents never write to the ledger except through the capture layer (§4), which is not under their control.
 
@@ -225,21 +241,21 @@ A session-protocol note (CLAUDE.md, added at rollout): agents working on covered
 `pytest` in `scripts/`, alongside existing tests:
 
 - **Unit:** tokenizer (markdown cases: emphasis wrap, citekeys, footnotes); normalization (reflow-invariance); sentence splitting (abbreviation guards); edit-similarity (shift = one op); Jaccard.
-- **Graph:** the WikiWho paper's worked example (Fig. 2/3) as a fixture; move, revert, reintroduction, paragraph-split (sentence hashes survive), merge/split descent edges.
+- **Graph:** the WikiWho paper's worked example (Fig. 2/3) as a fixture; move, revert, reintroduction, paragraph-split (sentence hashes survive), merge/split descent edges; cross-file sentence/paragraph copy; 12-token partial copy; below-threshold non-match; mixed-origin span copying; conflicting histories resolving to unknown; and same-commit files remaining order-independent.
 - **Property:** determinism (rebuild ≡ incremental); reflow/reorder invariances; break-rule stickiness and monotonicity — implemented with **hypothesis**, generating random edit sequences (insert/delete/move/split/merge) and asserting the invariants hold across them.
-- **Integration:** scripted edit sequences against a temp vault — synthetic hook claims + watcher events, including the claim race, catch-up on watcher restart, and rename following.
+- **Integration:** scripted edit sequences against a temp vault — destructive unknown-baseline rebuild, tracked/untracked/ignored Markdown inclusion, archive exclusion, synthetic hook claims + watcher events, the claim race, catch-up on watcher restart, cross-file copies, rename following, and refusal to catch up an uninitialized ledger as human.
 - **End-to-end:** replay a slice of real RePaper history; assert audit and worklist outputs against hand-checked expectations.
 - **Viewer:** golden-file test — fixed engine JSON in, generated HTML compared against a checked-in expectation; plus an assertion that the HTML embeds no external resource references.
 
 ## 9. Rollout
 
-1. **Phase 1 — capture:** ledger + Claude Code hook + watcher (+ Codex shim decision after checking installed Codex hook support). Runs silently, accumulates ground truth. Verify with `attr status` for a few sessions.
+1. **Phase 1 — capture:** discard the experimental ledger, establish the unknown baseline across all non-archive project Markdown, then run the ledger + Claude Code hook + watcher (+ Codex shim decision after checking installed Codex hook support). Verify the rebuilt baseline manifest, archive exclusion, service health, and ordinary capture with `attr status`.
 2. **Phase 2 — origin engine:** graph + `attr audit`, `attr blame`, `attr stats` (token-origin only), plus `attr view` in blame/audit modes (origin highlighting, no descent data yet).
 3. **Phase 3 — descent:** overlay, break rule, `attr worklist`, `attr lineage`, viewer detail panels (signals, root comparison, ancestry chain) and worklist mode, then `attr calibrate` on replayed history.
 
 Phase 1 first is deliberate: capture gaps are the only unrecoverable loss (§2), so the ledger should start filling before analysis exists.
 
-**Risks:** inotify on the Windows mount (mitigated: polling fallback, §4.4); Codex hook uncertainty (mitigated: marker shim with documented hazard, §4.3); tokenization edge cases in heavy-markdown drafts (mitigated: single-module tokenizer, versioned, cache-invalidating, fixture-tested).
+**Risks:** inotify on the Windows mount (mitigated: polling fallback, §4.5); Codex hook uncertainty (mitigated: marker shim with documented hazard, §4.4); tokenization edge cases in heavy-markdown drafts (mitigated: single-module tokenizer, versioned, cache-invalidating, fixture-tested).
 
 ## 10. Research Anchors
 

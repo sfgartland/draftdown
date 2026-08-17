@@ -1,3 +1,4 @@
+import io
 import subprocess
 
 from attribution import hook_snapshot
@@ -42,3 +43,17 @@ def test_errors_never_raise_and_leave_beacon(tmp_vault):
     assert hook_snapshot.run(payload_for(f), tmp_vault) == 0
     beacon = tmp_vault / ".attribution" / "hook-failures.log"
     assert beacon.exists() and "ghost.md" in beacon.read_text()
+
+
+def test_main_beacons_and_returns_zero_for_invalid_or_empty_stdin(
+        tmp_vault, monkeypatch):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_vault))
+    for raw in ("{", ""):
+        monkeypatch.setattr(hook_snapshot.sys, "stdin", io.StringIO(raw))
+        assert hook_snapshot.main() == 0
+    assert (tmp_vault / ".attribution" / "hook-failures.log").exists()
+
+
+def test_non_mapping_payload_beacons_and_returns_zero(tmp_vault):
+    assert hook_snapshot.run([], tmp_vault) == 0
+    assert (tmp_vault / ".attribution" / "hook-failures.log").exists()

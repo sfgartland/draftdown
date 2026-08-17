@@ -23,6 +23,17 @@ from attribution.ledger import Ledger
 AGENT = "claude"
 
 
+def _beacon(vault: Path, payload: object, exc: Exception) -> None:
+    try:
+        beacon = vault / ".attribution" / "hook-failures.log"
+        beacon.parent.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.datetime.now().isoformat(timespec="seconds")
+        with beacon.open("a", encoding="utf-8") as fh:
+            fh.write(f"{stamp} {payload!r}: {exc!r}\n")
+    except Exception:
+        pass
+
+
 def run(payload: dict, vault: Path) -> int:
     try:
         tool_input = payload.get("tool_input") or {}
@@ -42,22 +53,18 @@ def run(payload: dict, vault: Path) -> int:
         ledger.snapshot(rel, AGENT, cfg.agents[AGENT], "hook", session)
         return 0
     except Exception as exc:  # noqa: BLE001 — never break the session
-        try:
-            beacon = vault / ".attribution" / "hook-failures.log"
-            beacon.parent.mkdir(parents=True, exist_ok=True)
-            stamp = datetime.datetime.now().isoformat(timespec="seconds")
-            with beacon.open("a", encoding="utf-8") as fh:
-                fh.write(f"{stamp} {payload.get('tool_input', {})!r}: {exc!r}\n")
-        except OSError:
-            pass
+        _beacon(vault, payload, exc)
         return 0
 
 
 def main() -> int:
-    payload = json.load(sys.stdin)
     vault = Path(os.environ.get("CLAUDE_PROJECT_DIR")
                  or Path(__file__).resolve().parents[2])
-    return run(payload, vault)
+    try:
+        return run(json.load(sys.stdin), vault)
+    except Exception as exc:  # noqa: BLE001 — never break the session
+        _beacon(vault, {}, exc)
+        return 0
 
 
 if __name__ == "__main__":

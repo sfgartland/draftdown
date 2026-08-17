@@ -125,3 +125,20 @@ direct-quote form is at aa35fdc.
 > succeed has itself been contested. Janicaud [-@janicaud, p. 65]
 > argues that pure givenness, in grounding itself, restores
 > _metaphysica specialis_ and its favourite trick, autofoundation.
+
+## From §4 (way-out close cut, 2026-08-17)
+
+The tail of the way-out paragraph: the necessity-demand sentence and
+the "must therefore be chosen" verdict (the chosen-motif pressed by
+three external passes; see eval-response-2026-08-05 item E). Cut at
+the author's call; the close now ends on the break-with-the-frame
+note, and the way-out and revelation paragraphs were merged into a
+single landing paragraph ("Even in the absence of such a widening"
+carries the stitch).
+
+> But such an expansion would have to show its necessity from within
+> Kant's own demonstration of the conditions of the possibility of
+> experience. The re-founding of phenomenality on givenness must
+> therefore be chosen; its warrant lies in Marion's phenomenological
+> analyses of reduction and reception, no longer in his negative
+> reading of Kant's Anticipations.

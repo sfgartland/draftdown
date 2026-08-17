@@ -100,7 +100,12 @@ class OriginEngine:
     def _current_sources(
         events: tuple[RevisionEvent, ...],
     ) -> dict[str, tuple[str, TokenizedDocument]]:
-        current: dict[str, tuple[str, TokenizedDocument]] = {}
+        """Tokenize once per *surviving* path, not once per historical snapshot.
+
+        Cache validation only compares the current files, so tokenizing every
+        superseded revision was pure waste on the hit path.
+        """
+        current: dict[str, tuple[str, str]] = {}
         for event in events:
             for snapshot in event.files:
                 if snapshot.previous_path is not None:
@@ -110,8 +115,11 @@ class OriginEngine:
                 if snapshot.content is None:
                     current.pop(snapshot.path, None)
                 else:
-                    current[snapshot.path] = (event.commit, tokenize(snapshot.content))
-        return current
+                    current[snapshot.path] = (event.commit, snapshot.content)
+        return {
+            path: (commit, tokenize(content))
+            for path, (commit, content) in current.items()
+        }
 
     def _replay(
         self, events: tuple[RevisionEvent, ...], ledger_tip: str

@@ -39,7 +39,26 @@ class _CommitMetadata:
     parents: tuple[str, ...]
     authored_at: str
     author: str
+    trailers: bytes
     message: bytes
+
+
+@dataclass(frozen=True)
+class _ScopedChange:
+    """One in-scope path movement, after scope filtering but before blob reads."""
+
+    path: str
+    previous_path: str | None
+    has_content: bool
+
+
+# `%(trailers:only,unfold)` is git's own trailer parser -- the same one
+# `interpret-trailers --parse` drives -- so batching costs no fidelity.  The
+# message stays last so that nothing after it can be mis-split.
+_RECORD = b"\x01"
+_LOG_FORMAT = (
+    "%x01%H%x00%P%x00%aI%x00%an <%ae>%x00%(trailers:only,unfold)%x00%B"
+)
 
 
 class LedgerReader:
@@ -57,30 +76,43 @@ class LedgerReader:
             env=env,
         ).stdout
 
-    def _metadata(self, commit: str) -> _CommitMetadata:
-        fields = self._git(
-            "show",
-            "-s",
-            "--format=%H%x00%P%x00%aI%x00%an <%ae>%x00%B",
-            commit,
-        ).split(b"\0", 4)
-        if len(fields) != 5:
-            raise LedgerFormatError(f"{commit}: malformed commit metadata")
-        sha, parents, authored_at, author, message = fields
-        if sha.decode("ascii") != commit:
-            raise LedgerFormatError(f"{commit}: metadata SHA mismatch")
-        return _CommitMetadata(
-            commit=commit,
-            parents=tuple(parents.decode("ascii").split()),
-            authored_at=authored_at.decode("ascii"),
-            author=author.decode("utf-8"),
-            message=message,
-        )
+    def _metadata(self, tip: str, order: tuple[str, ...]) -> tuple[_CommitMetadata, ...]:
+        """Read metadata and trailers for the whole history in one invocation.
 
-    def _trailers(self, commit: str, message: bytes) -> tuple[str, str, str | None]:
-        parsed = self._git("interpret-trailers", "--parse", input=message).decode(
-            "utf-8"
-        )
+        Per-commit `git show`/`interpret-trailers` calls made every report cost
+        three subprocesses per commit, so a session-start command grew without
+        bound as the ledger did.  Nothing about the validation changes here.
+        """
+        records = [
+            record
+            for record in self._git("log", "--reverse", f"--format={_LOG_FORMAT}", tip)
+            .split(_RECORD)
+            if record
+        ]
+        if len(records) != len(order):
+            raise LedgerFormatError(f"{tip}: malformed commit metadata")
+        commits: list[_CommitMetadata] = []
+        for commit, record in zip(order, records, strict=True):
+            fields = record.split(b"\0", 5)
+            if len(fields) != 6:
+                raise LedgerFormatError(f"{commit}: malformed commit metadata")
+            sha, parents, authored_at, author, trailers, message = fields
+            if sha.decode("ascii") != commit:
+                raise LedgerFormatError(f"{commit}: metadata SHA mismatch")
+            commits.append(
+                _CommitMetadata(
+                    commit=commit,
+                    parents=tuple(parents.decode("ascii").split()),
+                    authored_at=authored_at.decode("ascii"),
+                    author=author.decode("utf-8"),
+                    trailers=trailers,
+                    message=message,
+                )
+            )
+        return tuple(commits)
+
+    def _trailers(self, commit: str, block: bytes) -> tuple[str, str, str | None]:
+        parsed = block.decode("utf-8")
         trailers: dict[str, list[str]] = {}
         for line in parsed.splitlines():
             key, separator, value = line.partition(":")
@@ -131,75 +163,149 @@ class LedgerReader:
     def _in_scope(self, path: str) -> bool:
         return self.cfg.in_scope(Path(self.cfg.vault, path))
 
-    def _files(self, commit: str) -> tuple[tuple[FileSnapshot, ...], bool]:
-        changed = self._git(
+    def _changes(self, order: tuple[str, ...]) -> dict[str, tuple[_ScopedChange, ...]]:
+        """Read every commit's name-status in one `diff-tree --stdin` pass.
+
+        Commits with no changes at all are absent from git's output, which is
+        exactly the distinction the `ledger init` skip needs.
+        """
+        if not order:
+            return {}
+        raw = self._git(
             "diff-tree",
+            "--stdin",
             "--root",
-            "--no-commit-id",
             "--name-status",
             "-r",
             "-M",
             "-z",
-            commit,
+            input="\n".join(order).encode("ascii") + b"\n",
         )
-        files: list[FileSnapshot] = []
-        fields = changed.split(b"\0")
+        fields = raw.split(b"\0")
         if fields.pop() != b"":
-            raise LedgerFormatError(f"{commit}: malformed change status")
+            raise LedgerFormatError("malformed change status")
+        headers = {commit.encode("ascii"): commit for commit in order}
+        changes: dict[str, list[_ScopedChange]] = {}
+        commit: str | None = None
         index = 0
         while index < len(fields):
+            if fields[index] in headers:
+                commit = headers[fields[index]]
+                changes.setdefault(commit, [])
+                index += 1
+                continue
+            if commit is None:
+                raise LedgerFormatError("change status precedes any commit")
             status = fields[index].decode("ascii")
-            index += 1
-            if status.startswith("R") and index + 1 < len(fields):
-                previous_path = fields[index].decode("utf-8")
-                path = fields[index + 1].decode("utf-8")
-                index += 2
-                if not self._in_scope(path):
-                    # The destination left the covered corpus.  Record the
-                    # in-scope source as removed rather than dropping the
-                    # entry, or it survives in the derived current state.
-                    if self._in_scope(previous_path):
-                        files.append(FileSnapshot(previous_path, None, None))
-                    continue
-                previous = previous_path if self._in_scope(previous_path) else None
-                content = self._git("show", f"{commit}:{path}").decode("utf-8")
-            elif status in {"A", "M", "T"} and index < len(fields):
-                path = fields[index].decode("utf-8")
-                index += 1
-                if not self._in_scope(path):
-                    continue
-                previous = None
-                content = self._git("show", f"{commit}:{path}").decode("utf-8")
-            elif status == "D" and index < len(fields):
-                path = fields[index].decode("utf-8")
-                index += 1
-                if not self._in_scope(path):
-                    continue
-                previous, content = None, None
+            if status.startswith("R"):
+                wanted = 2
+            elif status in {"A", "M", "T", "D"}:
+                wanted = 1
             else:
                 raise LedgerFormatError(
                     f"{commit}: unsupported change status {status!r}"
                 )
-            files.append(FileSnapshot(path, previous, content))
-        return tuple(sorted(files, key=lambda snapshot: snapshot.path)), bool(changed)
+            if index + wanted >= len(fields):
+                raise LedgerFormatError(f"{commit}: malformed change status")
+            paths = [
+                field.decode("utf-8")
+                for field in fields[index + 1 : index + 1 + wanted]
+            ]
+            index += wanted + 1
+            scoped = self._scope_change(status, paths)
+            if scoped is not None:
+                changes[commit].append(scoped)
+        return {commit: tuple(items) for commit, items in changes.items()}
+
+    def _scope_change(self, status: str, paths: list[str]) -> _ScopedChange | None:
+        if status.startswith("R"):
+            previous_path, path = paths
+            if not self._in_scope(path):
+                # The destination left the covered corpus.  Record the in-scope
+                # source as removed rather than dropping the entry, or it
+                # survives in the derived current state.
+                if self._in_scope(previous_path):
+                    return _ScopedChange(previous_path, None, False)
+                return None
+            previous = previous_path if self._in_scope(previous_path) else None
+            return _ScopedChange(path, previous, True)
+        (path,) = paths
+        if not self._in_scope(path):
+            return None
+        return _ScopedChange(path, None, status != "D")
+
+    def _contents(self, wanted: tuple[tuple[str, str], ...]) -> dict[tuple[str, str], str]:
+        """Read every needed blob in one `cat-file --batch` pass."""
+        keys = tuple(dict.fromkeys(wanted))
+        if not keys:
+            return {}
+        raw = self._git(
+            "cat-file",
+            "--batch",
+            "-z",
+            input=b"".join(f"{commit}:{path}\0".encode("utf-8") for commit, path in keys),
+        )
+        blobs: dict[tuple[str, str], str] = {}
+        offset = 0
+        for commit, path in keys:
+            boundary = raw.find(b"\n", offset)
+            header = raw[offset:boundary].decode("utf-8") if boundary >= 0 else ""
+            parts = header.rsplit(" ", 2)
+            if len(parts) != 3 or parts[1] != "blob":
+                raise LedgerFormatError(f"{commit}: cannot read {path}")
+            start = boundary + 1
+            end = start + int(parts[2])
+            blobs[(commit, path)] = raw[start:end].decode("utf-8")
+            offset = end + 1
+        return blobs
+
+    def _files(
+        self,
+        commit: str,
+        changes: tuple[_ScopedChange, ...],
+        contents: dict[tuple[str, str], str],
+    ) -> tuple[FileSnapshot, ...]:
+        return tuple(
+            sorted(
+                (
+                    FileSnapshot(
+                        change.path,
+                        change.previous_path,
+                        contents[(commit, change.path)] if change.has_content else None,
+                    )
+                    for change in changes
+                ),
+                key=lambda snapshot: snapshot.path,
+            )
+        )
 
     def events(self, *, tip: str) -> tuple[RevisionEvent, ...]:
-        history = self._git("rev-list", "--reverse", "--parents", tip).decode("ascii")
-        commits = tuple(
-            self._metadata(line.split()[0]) for line in history.splitlines()
-        )
+        order = tuple(self._git("rev-list", "--reverse", tip).decode("ascii").split())
+        commits = self._metadata(tip, order)
         self._validate_history(commits)
+        changes = self._changes(order)
+        contents = self._contents(
+            tuple(
+                (commit, change.path)
+                for commit, items in changes.items()
+                for change in items
+                if change.has_content
+            )
+        )
         events: list[RevisionEvent] = []
         saw_baseline = False
         for metadata in commits:
-            files, has_changes = self._files(metadata.commit)
+            has_changes = metadata.commit in changes
             if (
                 not metadata.parents
                 and not has_changes
                 and metadata.message.strip() == b"ledger init"
             ):
                 continue
-            agent, capture, session = self._trailers(metadata.commit, metadata.message)
+            files = self._files(
+                metadata.commit, changes.get(metadata.commit, ()), contents
+            )
+            agent, capture, session = self._trailers(metadata.commit, metadata.trailers)
             if not saw_baseline:
                 if agent != "unknown" or capture != "baseline":
                     reason = (

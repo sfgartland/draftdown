@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from attribution import engine as engine_module
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
@@ -988,6 +989,65 @@ def test_caveats_do_not_alias_a_path_recreated_after_deletion(tmp_vault):
     assert (
         audit(result, (path,), False, hooked_agents=("claude", "codex")).caveats == ()
     )
+
+
+def test_warm_report_cost_does_not_grow_with_ledger_history(tmp_vault, monkeypatch):
+    """`attr report` runs at session start; a cache hit must not re-walk history.
+
+    The count is asserted rather than the wall clock: the defect was one git
+    subprocess per commit, so a constant call count is the invariant that
+    actually holds as the ledger grows for the life of a project.
+    """
+    cfg, ledger, _ = initialize(tmp_vault, {"drafts/a.md": "Baseline paragraph.\n"})
+    calls: list[tuple] = []
+    original = LedgerReader._git
+
+    def counting(reader, *args, **kwargs):
+        calls.append(args)
+        return original(reader, *args, **kwargs)
+
+    monkeypatch.setattr(LedgerReader, "_git", counting)
+
+    for step in range(4):
+        snapshot(cfg, ledger, "drafts/a.md", f"Paragraph revision {step}.\n", "human")
+    run_engine(cfg, ledger)
+    calls.clear()
+    short_history = run_engine(cfg, ledger)
+    short_calls = len(calls)
+
+    for step in range(4, 24):
+        snapshot(cfg, ledger, "drafts/a.md", f"Paragraph revision {step}.\n", "human")
+    run_engine(cfg, ledger)
+    calls.clear()
+    long_history = run_engine(cfg, ledger)
+    long_calls = len(calls)
+
+    assert len(long_history.commits) > 4 * len(short_history.commits)
+    assert short_calls == long_calls
+    assert long_calls <= 4
+
+
+def test_cache_validation_tokenizes_surviving_files_not_every_snapshot(
+    tmp_vault, monkeypatch
+):
+    cfg, ledger, _ = initialize(tmp_vault, {"drafts/a.md": "Baseline paragraph.\n"})
+    for step in range(6):
+        snapshot(cfg, ledger, "drafts/a.md", f"Paragraph revision {step}.\n", "human")
+    snapshot(cfg, ledger, "drafts/b.md", "A second surviving file.\n", "human")
+    run_engine(cfg, ledger)
+
+    tokenized: list[str] = []
+    real = engine_module.tokenize
+
+    def counting(text):
+        tokenized.append(text)
+        return real(text)
+
+    monkeypatch.setattr(engine_module, "tokenize", counting)
+    result = run_engine(cfg, ledger)
+
+    assert len(result.files) == 2
+    assert len(tokenized) == 2
 
 
 def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):

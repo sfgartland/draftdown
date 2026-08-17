@@ -83,3 +83,27 @@ paragraph was rebuilt around the misaimed-liberation argument; the
 > metaphysics reigns wherever appearing owes its right to a prior
 > instance -- a sufficient reason, a power of knowing
 > [@satphen, pp. 20-21].
+
+## From §4 (¶2 tail cut, 2026-08-16)
+
+The redefinition-of-the-condition paragraph. Cut on two grounds: it
+switches threads without signalling it (the preceding paragraph is on
+the transcendental/empirical sorting, this one returns to the
+metaphysics/prior-instance thread of §0), and it raises a question §0
+has already declared out of scope -- "exposing this conflation is not a
+positive argument against Marion's re-founding of phenomenality" --
+only to decline it. The metaphysics question posed at the head of §4 ¶2
+is answered without it, by the misaimed-liberation verdict and the
+"must therefore be chosen" close. The Janicaud footnote was rehomed to
+the end of that close and reworded as a pointer to a contested
+question. Carries the only use of [@beinggiven, pp. 235-236] (Marion's
+§24 concession) in the draft.
+
+> Marion has already made this choice, and redefined the condition of
+> possibility to match: no longer what delimits possibility a priori,
+> but what frees it, "destroying all prerequisite conditions for
+> phenomenality" [@beinggiven, pp. 235-236]. Whether a condition so
+> redefined still ranks appearing under a principle held in advance --
+> and so restores the prior instance this essay opened with -- I leave
+> open. That question belongs to the phenomenology of givenness rather
+> than to its Kantian derivation.

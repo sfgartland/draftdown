@@ -5,7 +5,7 @@ import pytest
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
-from attribution.ledger_reader import LedgerReader
+from attribution.ledger_reader import FileSnapshot, LedgerReader, RevisionEvent
 from attribution.models import AnalysisResult, CaptureCaveat, SourceRef
 from attribution.reports import audit
 from attribution.store import GraphStore, build_cache_key
@@ -743,7 +743,7 @@ def test_caveats_follow_renamed_file_lineage_in_engine_and_audit(tmp_vault):
     snapshot(cfg, ledger, unrelated, "Separate prose.", "human", "watcher")
 
     result = run_engine(cfg, ledger)
-    expected_paths = (first, second, third)
+    expected_paths = (third,)
     assert result.caveats == (
         CaptureCaveat(catchup, "catchup", "human", expected_paths),
         CaptureCaveat(marker, "watcher", "codex", expected_paths),
@@ -758,6 +758,65 @@ def test_caveats_follow_renamed_file_lineage_in_engine_and_audit(tmp_vault):
 
     other = audit(result, (unrelated,), False, hooked_agents=("claude", "codex"))
     assert other.caveats == ()
+
+
+def test_caveats_do_not_alias_a_recreated_path_after_rename(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    original = "drafts/a.md"
+    renamed = "drafts/b.md"
+    (tmp_vault / original).write_text("Original caveated prose.", encoding="utf-8")
+    catchup = commit_paths(cfg, ledger, (original,), "human", "catchup")
+
+    (tmp_vault / original).rename(tmp_vault / renamed)
+    commit_paths(cfg, ledger, ("drafts",), "human")
+    (tmp_vault / original).write_text(
+        "Independent replacement prose.", encoding="utf-8"
+    )
+    snapshot(
+        cfg, ledger, original, "Independent replacement prose.", "human", "watcher"
+    )
+
+    result = run_engine(cfg, ledger)
+    assert result.caveats == (CaptureCaveat(catchup, "catchup", "human", (renamed,)),)
+    retained = audit(result, (renamed,), False, hooked_agents=("claude", "codex"))
+    replacement = audit(result, (original,), False, hooked_agents=("claude", "codex"))
+    assert [caveat["commit"] for caveat in retained.caveats] == [catchup]
+    assert replacement.caveats == ()
+
+
+def test_caveat_path_update_handles_a_rename_and_reuse_in_one_event():
+    caveats = [CaptureCaveat("catchup", "catchup", "human", ("drafts/a.md",))]
+    event = RevisionEvent(
+        "rename-and-reuse",
+        "parent",
+        "2026-08-17T00:00:00Z",
+        "human",
+        "watcher",
+        None,
+        (
+            FileSnapshot("drafts/a.md", None, "Independent replacement prose."),
+            FileSnapshot("drafts/b.md", "drafts/a.md", "Original caveated prose."),
+        ),
+    )
+
+    OriginEngine._update_caveat_paths(caveats, event)
+
+    assert caveats == [CaptureCaveat("catchup", "catchup", "human", ("drafts/b.md",))]
+
+
+def test_caveats_do_not_alias_a_path_recreated_after_deletion(tmp_vault):
+    cfg, ledger, _ = initialize(tmp_vault)
+    path = "drafts/a.md"
+    (tmp_vault / path).write_text("Original caveated prose.", encoding="utf-8")
+    catchup = commit_paths(cfg, ledger, (path,), "human", "catchup")
+    snapshot(cfg, ledger, path, None, "human", "watcher")
+    snapshot(cfg, ledger, path, "Independent replacement prose.", "human", "watcher")
+
+    result = run_engine(cfg, ledger)
+    assert result.caveats == (CaptureCaveat(catchup, "catchup", "human", ()),)
+    assert (
+        audit(result, (path,), False, hooked_agents=("claude", "codex")).caveats == ()
+    )
 
 
 def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):

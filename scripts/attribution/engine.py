@@ -69,7 +69,7 @@ class OriginEngine:
         caveats: list[CaptureCaveat] = []
 
         for event in events:
-            self._propagate_caveats_through_renames(caveats, event)
+            self._update_caveat_paths(caveats, event)
             if event.capture == "catchup" or (
                 event.agent == "codex" and event.capture == "watcher"
             ):
@@ -78,7 +78,13 @@ class OriginEngine:
                         event.commit,
                         event.capture,
                         event.agent,
-                        tuple(sorted(snapshot.path for snapshot in event.files)),
+                        tuple(
+                            sorted(
+                                snapshot.path
+                                for snapshot in event.files
+                                if snapshot.content is not None
+                            )
+                        ),
                     )
                 )
 
@@ -115,28 +121,36 @@ class OriginEngine:
         )
 
     @staticmethod
-    def _propagate_caveats_through_renames(
+    def _update_caveat_paths(
         caveats: list[CaptureCaveat], event: RevisionEvent
     ) -> None:
-        """Extend historical caveats along in-scope rename lineage."""
+        """Keep caveat paths attached only to active in-scope file lineage."""
         renames = tuple(
             (snapshot.previous_path, snapshot.path)
             for snapshot in event.files
             if snapshot.previous_path is not None
         )
-        if not renames:
+        deleted = frozenset(
+            snapshot.path for snapshot in event.files if snapshot.content is None
+        )
+        if not renames and not deleted:
             return
+        rename_map = dict(renames)
+
+        def active_path(path: str) -> str:
+            """Resolve a same-event rename chain without collapsing a cycle."""
+            original = path
+            seen: set[str] = set()
+            while path in rename_map:
+                if path in seen:
+                    return original
+                seen.add(path)
+                path = rename_map[path]
+            return path
+
         for index, caveat in enumerate(caveats):
-            paths = set(caveat.paths)
-            while True:
-                expanded = paths | {
-                    destination
-                    for previous, destination in renames
-                    if previous in paths
-                }
-                if expanded == paths:
-                    break
-                paths = expanded
+            paths = {active_path(path) for path in caveat.paths}
+            paths.difference_update(deleted)
             caveats[index] = CaptureCaveat(
                 caveat.commit,
                 caveat.capture,

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run codex with the Palimpsest active-agent marker set, so the watcher
+# attributes in-scope changes to Codex instead of human for the run's duration.
+set -euo pipefail
+VAULT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+MARKER="$VAULT/.attribution/agent-active-codex"
+mkdir -p "$VAULT/.attribution"
+touch "$MARKER"
+trap 'rm -f "$MARKER"' EXIT
+codex "$@"

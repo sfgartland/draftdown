@@ -19,7 +19,6 @@
   "original-date": {
    "literal": "1781/1787"
   },
-  "original-title": "<span class=\"nocase\">Kritik der reinen Vernunft</span>",
   "publisher": "Macmillan",
   "publisher-place": "London",
   "title": "Critique of pure reason",
@@ -40,7 +39,6 @@
     "given": "Immanuel"
    }
   ],
-  "collection-title": "The cambridge edition of the works of immanuel kant",
   "editor": [
    {
     "family": "Guyer",
@@ -64,7 +62,6 @@
     ]
    ]
   },
-  "original-title": "<span class=\"nocase\">Kritik der Urteilskraft</span>",
   "publisher": "Cambridge University Press",
   "publisher-place": "Cambridge",
   "title": "Critique of the power of judgment",
@@ -105,7 +102,6 @@
     ]
    ]
   },
-  "original-title": "<span class=\"nocase\">Le ph\u00e9nom\u00e8ne satur\u00e9</span>",
   "page": "18-48",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
@@ -126,7 +122,6 @@
     "given": "Jean-Luc"
    }
   ],
-  "collection-title": "Cultural memory in the present",
   "id": "beinggiven",
   "issued": {
    "date-parts": [
@@ -143,7 +138,6 @@
     ]
    ]
   },
-  "original-title": "<span class=\"nocase\">\u00c9tant donn\u00e9: Essai d\u2019une ph\u00e9nom\u00e9nologie de la donation</span>",
   "publisher": "Stanford University Press",
   "publisher-place": "Stanford, CA",
   "title": "Being given: Toward a phenomenology of givenness",
@@ -188,7 +182,6 @@
     ]
    ]
   },
-  "original-title": "<span class=\"nocase\">La banalit\u00e9 de la saturation</span>",
   "page": "135-155",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
@@ -209,7 +202,6 @@
     "given": "Shane"
    }
   ],
-  "collection-title": "Perspectives in continental philosophy",
   "id": "mackinlay",
   "issued": {
    "date-parts": [
@@ -326,7 +318,6 @@
    }
   ],
   "collection-number": "15",
-  "collection-title": "Perspectives in continental philosophy",
   "id": "janicaud",
   "issued": {
    "date-parts": [
@@ -344,7 +335,6 @@
     ]
    ]
   },
-  "original-title": "<span class=\"nocase\">Le tournant th\u00e9ologique de la ph\u00e9nom\u00e9nologie fran\u00e7aise</span>",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
   "title": "Phenomenology and the \"theological turn\": The french debate",

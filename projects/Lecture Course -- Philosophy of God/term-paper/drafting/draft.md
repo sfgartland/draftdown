@@ -10,9 +10,13 @@ upstream:
 bibliography: references.json
 link-citations: true
 author: "Severin Gartland"
-course: "Philosophy of God -- Final Paper"
+course: "Philosophy of God"
+institution: "KU Leuven"
+term: "Spring 2026"
 date: 17.08.2026
 ---
+
+## Introduction
 
 Metaphysics, Marion argues, instills a debt in the phenomenon. For anything to appear, the metaphysical system demands that it furnish a sufficient reason, as in Leibniz, or be measured against some power of knowing, as in Kant [@satphen, pp. 20-21]. Husserl's "principle of all principles" seemed to promise the liberation of the phenomenon [@satphen, p. 21]. By grounding the phenomenon in giving intuition, this principle would free "phenomena from the duty of rendering a sufficient reason for their appearance" [@satphen, p. 24]. Marion argues, however, that Husserl reintroduces the debt by binding its givenness into a horizon constituted by the _I_ [@satphen, p. 24]. Placed within such systems, the religious phenomenon "amounts to an impossible phenomenon" [@satphen, pp. 18-19]. Revelation, as Marion will define it, is the ultimate figure of what he calls the saturated phenomenon: a phenomenon that appears only from itself [@satphen, pp. 45-46], and thus cannot be accounted for within a system conditioning its appearing.
 

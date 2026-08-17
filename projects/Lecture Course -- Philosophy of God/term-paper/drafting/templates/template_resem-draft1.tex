@@ -23,6 +23,8 @@
 \usepackage{graphicx}
 \usepackage{color}
 
+\usepackage{xstring} % splits the title at its colon on the cover page
+
 \usepackage[german,american,bidi=default]{babel}
 
 \usepackage{csquotes}
@@ -95,12 +97,6 @@ $if(final)$
 $else$
     \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
 $endif$
-}
-
-% The date belongs to the paper, not to every page: it sits in the bottom-left
-% corner of page 1 only, and the running head carries the author alone.
-\fancypagestyle{firstpage}[plain]{%
-    \fancyfoot[L]{\thedate}
 }
 
 \pagestyle{plain}
@@ -242,20 +238,58 @@ $endif$
 
 \begin{document}
 
-\thispagestyle{firstpage}
-
-% Title in the style of the Husserl and Hegel papers: no title page and no
-% table of contents -- a centred \large title at the head of page 1, with the
-% body running on directly beneath it. Author, course, date and page number
-% live in the running head and foot instead.
-\begin{center}
-	{\large \thetitle \par}
+% The assignment brief prescribes the front matter: a cover page carrying the
+% name and the title, then a table of contents, then the text. Both front pages
+% stay unnumbered and outside the running head; arabic numbering starts with
+% the introduction, so the page numbers match the text as counted.
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+% The title carries its own subtitle after a colon, so the cover breaks there
+% and sets the second half a size down. Both halves stay in the body text font
+% at ordinary weight: bold at display size is a heavier, wider cut of Computer
+% Modern, which is what makes a bold cover title sit oddly against the prose.
+\IfSubStr{\thetitle}{: }{%
+  \StrBefore{\thetitle}{: }[\covermain]%
+  \StrBehind{\thetitle}{: }[\coversub]%
+}{%
+  \def\covermain{\thetitle}%
+  \def\coversub{}%
+}%
+% Held to a narrower measure than the text block, and set tighter than the
+% body's 1.5 spacing, so a long title breaks into balanced lines.
+\begin{minipage}{0.85\textwidth}
+\centering
+\setstretch{1.2}
+{\LARGE \covermain \par}
+\IfStrEq{\coversub}{}{}{%
+  \vspace{0.55cm}
+  {\Large \coversub \par}%
+}
 $if(subtitle)$
-	{\large $subtitle$ \par}
+\vspace{0.6cm}
+{\Large $subtitle$ \par}
 $endif$
+\end{minipage}
+\vfill
+{\large \theauthor \par}
+$if(course)$
+\vspace{0.4cm}
+{\large $course$$if(institution)$ -- $institution$$endif$ \par}
+$endif$
+$if(term)$
+\vspace{0.25cm}
+{\large $term$ \par}
+$endif$
+\vspace{2cm}
+\end{titlepage}
 
-	\vskip 1em
-\end{center}
+\tableofcontents
+\thispagestyle{empty}
+
+\clearpage
+
+\pagenumbering{arabic}
 
 % The bibliography is part of the body below -- citeproc places it at the
 % `#refs` div that draft.md ends with, under its own heading. (Do not write

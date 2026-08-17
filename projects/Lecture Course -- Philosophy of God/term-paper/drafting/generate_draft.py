@@ -242,6 +242,27 @@ def count_words(content):
     return bd['body'] + bd['proper_footnotes']
 
 
+# The bibliography lives inside draft.md -- citeproc fills the `#refs` div the
+# file ends with -- so the closing word-count statement has to be spliced in
+# ahead of that tail rather than appended to the file. Matches the optional
+# raw-LaTeX page break that precedes the heading, so the statement lands before
+# the break and stays on the last page of the text.
+RE_BIBLIOGRAPHY_TAIL = re.compile(
+    r'^(?:`\\newpage`\{=latex\}[ \t]*\n+)?#{1,6}[ \t]+Bibliography\b',
+    re.MULTILINE
+)
+RE_REFS_DIV = re.compile(r'^:::+[ \t]*\{#refs[^}]*\}', re.MULTILINE)
+
+
+def insert_word_count(content, statement):
+    """Place the word-count statement after the last section, before the bibliography."""
+    match = RE_BIBLIOGRAPHY_TAIL.search(content) or RE_REFS_DIV.search(content)
+    if not match:
+        return content.rstrip('\n') + '\n\n' + statement + '\n'
+    head = content[:match.start()].rstrip('\n')
+    return f'{head}\n\n{statement}\n\n{content[match.start():]}'
+
+
 def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, accept_changes):
     """Read source, apply requested filters, return path to use for pandoc.
 
@@ -271,6 +292,10 @@ def preprocess_markdown(source_path, remove_blocknotes, remove_inlinenotes, acce
     tmp.close()
     return tmp.name, tmp.name
 
+# CSL fields dropped from the rendered reference list (see build_csl_json).
+SUPPRESSED_CSL_FIELDS = ('original-title', 'collection-title')
+
+
 def build_csl_json(bib_path, out_path):
     """Convert references.bib to CSL JSON, promoting canonical texts.
 
@@ -292,6 +317,27 @@ def build_csl_json(bib_path, out_path):
 
     entries = json.loads(result.stdout)
     for entry in entries:
+        # The assignment counts the bibliography inside the word limit, so
+        # fields that cost words without identifying the work are dropped from
+        # the rendered list: `original-title` ("Originally published as ...")
+        # and `collection-title` (the series). They stay in references.bib,
+        # which remains the record -- take a name out of this tuple to print
+        # the field again.
+        for field in SUPPRESSED_CSL_FIELDS:
+            entry.pop(field, None)
+
+        # `origtitle` names a work in its own language -- French and German here
+        # -- but the item itself is English, so citeproc applies English
+        # title-case to it and prints "de La Phenomenologie Francaise".
+        # Brace-protecting the field in the .bib does not survive this
+        # conversion (pandoc's csljson writer drops the protection), so the
+        # nocase span is added here instead, on the JSON that citeproc reads.
+        orig_title = entry.get('original-title')
+        if orig_title and '<span' not in orig_title:
+            entry['original-title'] = (
+                f'<span class="nocase">{orig_title}</span>'
+            )
+
         keywords = [k.strip() for k in entry.pop('keyword', '').split(',')]
         if 'classic' not in keywords:
             continue
@@ -391,16 +437,34 @@ def main():
         help='Clean output: activates --no-blocknotes, --no-inlinenotes, --no-history, --accept-changes'
     )
     parser.add_argument(
+        '--final', action='store_true',
+        help='Submission-ready build: --clean, and no draft timestamps in the '
+             'running header. Output is suffixed -final.'
+    )
+    parser.add_argument(
+        '--no-wordcount', action='store_true',
+        help='Omit the closing word-count statement'
+    )
+    parser.add_argument(
         '--no-lint', action='store_true',
         help='Skip the pre-build syntax check (lint_draft.py)'
     )
     args = parser.parse_args()
+
+    if args.final:
+        args.clean = True
 
     if args.clean:
         args.no_blocknotes = True
         args.no_inlinenotes = True
         args.no_history = True
         args.accept_changes = True
+
+    if args.final and args.format != 'pdf':
+        print(
+            f"WARNING: --final only drops the header timestamps in PDF output; "
+            f"the {args.format} build otherwise matches --clean."
+        )
 
     target_file = 'draft.md'
     template_file = 'templates/template_resem-draft1.tex'
@@ -457,7 +521,9 @@ def main():
         last_edited = "Unknown"
 
     # Build filename suffix based on Semantic Profile
-    if args.clean:
+    if args.final:
+        suffix = '-final'
+    elif args.clean:
         suffix = '-clean'
     elif args.no_blocknotes or args.no_inlinenotes or args.no_history or args.accept_changes:
         suffix = '-custom'
@@ -473,6 +539,30 @@ def main():
     pandoc_input, tmp_file = preprocess_markdown(
         target_file, args.no_blocknotes, args.no_inlinenotes, args.accept_changes
     )
+
+    # Word-count statement at the end of the text. Counted on the same basis as
+    # wordcount_toc.py — body prose plus proper footnotes, with draftnotes and
+    # inline notes excluded — from draft.md rather than the preprocessed copy,
+    # so the number does not move with the build flags, and never counts itself.
+    if not args.no_wordcount:
+        with open(target_file, 'r', encoding='utf-8') as f:
+            draft_words = count_words(f.read())
+        # In the PDF the statement drops to the foot of the last text page, but
+        # capped: \wordcountgap (defined in the LaTeX template) stops it
+        # \wcgapmax below the last line rather than stranding it at the bottom
+        # of a page the text barely reached. The page break before the
+        # bibliography gives the glue something to stretch against. Markdown and
+        # DOCX have no such page, so they keep the statement inline.
+        vfill = '```{=latex}\n\\wordcountgap\n```\n\n' if args.format == 'pdf' else ''
+        with open(pandoc_input, 'r', encoding='utf-8') as f:
+            content = f.read()
+        statement = (
+            f'{vfill}**Word count:** {draft_words:,} words '
+            f'(body text and footnotes).'
+        )
+        with open(pandoc_input, 'w', encoding='utf-8') as f:
+            f.write(insert_word_count(content, statement))
+        print(f"Word count: {draft_words:,}")
 
     if args.format == 'md':
         output_md = f"philgod-{latest_hash}{suffix}.md"
@@ -576,11 +666,15 @@ def main():
         # Stage 1: pandoc → .tex, with citations and the bibliography already
         # rendered by citeproc (no biblatex, so no biber stage to lose)
         tex_output = output_pdf.replace('.pdf', '.tex')
+        # The template only drops the running header's draft timestamps when
+        # `final` is set; the dates are still passed so the else-branch has them.
+        final_var = '-V final=true ' if args.final else ''
         pandoc_cmd = (
             f'pandoc "{pandoc_input}" -o "{tex_output}" --template "{template_file}" '
             f'--citeproc --bibliography="{csl_json_file}" '
             f'--csl="{csl_file}" '
             f'--lua-filter="templates/div-to-env.lua" '
+            f'{final_var}'
             f'-V created_date="{created_date}" -V last_edited="{last_edited}"'
         )
         run_command(pandoc_cmd, capture_output=False)

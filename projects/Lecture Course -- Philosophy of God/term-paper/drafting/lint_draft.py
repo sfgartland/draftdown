@@ -335,6 +335,67 @@ def rule_unclosed_fence(doc: Document) -> Iterable[Diagnostic]:
 
 
 @rule
+def rule_backticks_in_block_note(doc: Document) -> Iterable[Diagnostic]:
+    """Backticks inside a ```draftnote body are fragile for the counting tools.
+    Every word-counting pass has to strip inline code spans, and a note body's
+    backticks can pair with the fence lines rather than with each other. That
+    corrupts the fence, the note stops being recognised as a note, and its whole
+    body is counted as body prose -- which now shows up directly in the closing
+    word-count statement generate_draft.py prints. wordcount_toc.py and
+    draftdown.py extract fences line-wise and are immune, so this is a practice
+    warning rather than a live miscount. An *odd* number of backticks is the
+    dangerous case and is reported as an error.
+    """
+    for f in doc.fences:
+        if f.info not in ("draftnote", "keepnote"):
+            continue
+        end = f.close_line if f.close_line else len(doc.lines)
+        body_lines = list(enumerate(doc.lines[f.open_line:end - 1], start=f.open_line + 1))
+        total = sum(line.count("`") for _, line in body_lines)
+        if not total:
+            continue
+        first = next((n for n, line in body_lines if "`" in line), f.open_line)
+        if total % 2:
+            yield Diagnostic(
+                first, 1, Severity.ERROR, "unbalanced-backtick-in-block-note",
+                f"Odd number of backticks ({total}) inside this ```{f.info} block. "
+                f"An unclosed span here can pair with the closing fence and make "
+                f"the whole note count as body prose. Close the span or drop the "
+                f"backticks.",
+            )
+        else:
+            yield Diagnostic(
+                first, 1, Severity.WARNING, "backtick-in-block-note",
+                f"{total} backticks inside this ```{f.info} block. Harmless for "
+                f"the current counters, but fragile for any regex-based pass — "
+                f"prefer writing [^id] and ? notes without backticks inside a "
+                f"fenced note.",
+            )
+
+
+@rule
+def rule_heading_in_block_note(doc: Document) -> Iterable[Diagnostic]:
+    """An ATX heading inside a fenced note opens a phantom section.
+    wordcount_toc.py's parse_markdown() splits sections line-wise with no fence
+    awareness, so a '## ...' line inside a draftnote becomes a real section and
+    every word after it is attributed to the wrong heading in the per-section
+    TOC the word ledger reads.
+    """
+    for f in doc.fences:
+        if f.info not in ("draftnote", "keepnote"):
+            continue
+        end = f.close_line if f.close_line else len(doc.lines)
+        for n, line in enumerate(doc.lines[f.open_line:end - 1], start=f.open_line + 1):
+            if re.match(r"^\s{0,3}#{1,6}\s", line):
+                yield Diagnostic(
+                    n, 1, Severity.ERROR, "heading-in-block-note",
+                    f"Heading-like line inside a ```{f.info} block: it opens a "
+                    f"phantom section in the word-count TOC and misattributes "
+                    f"the section totals after it. Use **bold** for note headings.",
+                )
+
+
+@rule
 def rule_stray_code_fence(doc: Document) -> Iterable[Diagnostic]:
     """Fenced blocks that aren't draft/keep notes render as code listings."""
     for f in doc.fences:

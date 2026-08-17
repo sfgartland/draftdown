@@ -24,6 +24,13 @@ def commit(ledger, message, *, author, paths=()):
     return ledger._git("rev-parse", "HEAD").stdout.strip()
 
 
+def commit_tree(ledger, tree, message, *parents):
+    args = ["commit-tree", tree]
+    for parent in parents:
+        args.extend(("-p", parent))
+    return ledger._git(*args, "-m", message).stdout.strip()
+
+
 def test_reader_replays_real_ledger_in_commit_order(monkeypatch, tmp_vault):
     cfg = Config.load(tmp_vault)
     alpha = tmp_vault / "drafts" / "alpha.md"
@@ -161,6 +168,26 @@ def test_reader_rejects_agent_not_declared_in_configuration(tmp_vault):
         LedgerReader(ledger).events(tip=ledger.tip()[0])
 
 
+def test_reader_rejects_declared_agent_with_forged_author(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "forged-author.md"
+    path.write_text("baseline\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+
+    path.write_text("forged\n", encoding="utf-8")
+    forged = commit(
+        ledger,
+        "forged author\n\nAttribution-Agent: claude\nAttribution-Capture: hook",
+        author=cfg.agents["human"],
+        paths=("drafts/forged-author.md",),
+    )
+
+    with pytest.raises(LedgerFormatError, match=f"{forged}: author does not match"):
+        LedgerReader(ledger).events(tip=forged)
+
+
 def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
     cfg = Config.load(tmp_vault)
     ledger = Ledger(tmp_vault)
@@ -171,8 +198,52 @@ def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
         author=cfg.agents["human"],
     )
 
-    with pytest.raises(LedgerFormatError, match=f"{bad_baseline}: baseline must be unknown"):
+    with pytest.raises(
+        LedgerFormatError, match=f"{bad_baseline}: baseline must be unknown"
+    ):
         LedgerReader(ledger).events(tip=ledger.tip()[0])
+
+
+def test_reader_rejects_later_unknown_baseline(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "later-baseline.md"
+    path.write_text("initial\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+
+    path.write_text("reset\n", encoding="utf-8")
+    later_baseline = commit(
+        ledger,
+        "baseline: reset\n\nAttribution-Agent: unknown\nAttribution-Capture: baseline",
+        author=cfg.agents["unknown"],
+        paths=("drafts/later-baseline.md",),
+    )
+
+    with pytest.raises(
+        LedgerFormatError, match=f"{later_baseline}: baseline must be first"
+    ):
+        LedgerReader(ledger).events(tip=later_baseline)
+
+
+def test_reader_requires_unknown_baseline_as_first_content_event(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "wrong-first.md"
+    path.write_text("wrong first\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    wrong_first = commit(
+        ledger,
+        "snapshot: wrong first\n\nAttribution-Agent: unknown\nAttribution-Capture: hook",
+        author=cfg.agents["unknown"],
+        paths=("drafts/wrong-first.md",),
+    )
+
+    with pytest.raises(
+        LedgerFormatError,
+        match=f"{wrong_first}: first content event must be unknown baseline",
+    ):
+        LedgerReader(ledger).events(tip=wrong_first)
 
 
 def test_reader_omits_only_empty_administrative_init(tmp_vault):
@@ -180,6 +251,57 @@ def test_reader_omits_only_empty_administrative_init(tmp_vault):
     ledger.init()
 
     assert LedgerReader(ledger).events(tip=ledger.tip()[0]) == ()
+
+
+def test_reader_allows_explicit_empty_unknown_baseline_before_content(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+    path = tmp_vault / "drafts" / "after-empty-baseline.md"
+    path.write_text("content\n", encoding="utf-8")
+    content = ledger.snapshot(
+        cfg,
+        "drafts/after-empty-baseline.md",
+        "human",
+        cfg.agents["human"],
+        "hook",
+    )
+
+    events = LedgerReader(ledger).events(tip=content)
+    assert [event.capture for event in events] == ["baseline", "hook"]
+
+
+def test_reader_rejects_merge_history(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "merge.md"
+    path.write_text("baseline\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    baseline = ledger.baseline(cfg)
+
+    path.write_text("left\n", encoding="utf-8")
+    left = ledger.snapshot(cfg, "drafts/merge.md", "human", cfg.agents["human"], "hook")
+    tree = ledger._git("rev-parse", f"{left}^{{tree}}").stdout.strip()
+    side = commit_tree(
+        ledger,
+        tree,
+        "side branch\n\nAttribution-Agent: human\nAttribution-Capture: hook",
+        baseline,
+    )
+    merge = commit_tree(
+        ledger,
+        tree,
+        "merge branch\n\nAttribution-Agent: human\nAttribution-Capture: hook",
+        left,
+        side,
+    )
+    ledger._git("update-ref", "refs/heads/main", merge)
+
+    with pytest.raises(
+        LedgerFormatError, match=f"{merge}: merge commits are unsupported"
+    ):
+        LedgerReader(ledger).events(tip=merge)
 
 
 def test_reader_filters_out_of_scope_ledger_paths(tmp_vault):

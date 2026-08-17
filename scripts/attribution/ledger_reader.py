@@ -1,4 +1,5 @@
 """Deterministically replay the shadow attribution ledger."""
+
 from __future__ import annotations
 
 import os
@@ -32,6 +33,15 @@ class RevisionEvent:
     files: tuple[FileSnapshot, ...]
 
 
+@dataclass(frozen=True)
+class _CommitMetadata:
+    commit: str
+    parents: tuple[str, ...]
+    authored_at: str
+    author: str
+    message: bytes
+
+
 class LedgerReader:
     def __init__(self, ledger: Ledger):
         self.ledger = ledger
@@ -47,7 +57,7 @@ class LedgerReader:
             env=env,
         ).stdout
 
-    def _metadata(self, commit: str) -> tuple[str | None, str, bytes]:
+    def _metadata(self, commit: str) -> _CommitMetadata:
         fields = self._git(
             "show",
             "-s",
@@ -56,14 +66,21 @@ class LedgerReader:
         ).split(b"\0", 4)
         if len(fields) != 5:
             raise LedgerFormatError(f"{commit}: malformed commit metadata")
-        sha, parents, authored_at, _author, message = fields
+        sha, parents, authored_at, author, message = fields
         if sha.decode("ascii") != commit:
             raise LedgerFormatError(f"{commit}: metadata SHA mismatch")
-        parent_list = parents.decode("ascii").split()
-        return (parent_list[0] if parent_list else None), authored_at.decode("ascii"), message
+        return _CommitMetadata(
+            commit=commit,
+            parents=tuple(parents.decode("ascii").split()),
+            authored_at=authored_at.decode("ascii"),
+            author=author.decode("utf-8"),
+            message=message,
+        )
 
     def _trailers(self, commit: str, message: bytes) -> tuple[str, str, str | None]:
-        parsed = self._git("interpret-trailers", "--parse", input=message).decode("utf-8")
+        parsed = self._git("interpret-trailers", "--parse", input=message).decode(
+            "utf-8"
+        )
         trailers: dict[str, list[str]] = {}
         for line in parsed.splitlines():
             key, separator, value = line.partition(":")
@@ -87,6 +104,29 @@ class LedgerReader:
         if capture == "baseline" and agent != "unknown":
             raise LedgerFormatError(f"{commit}: baseline must be unknown")
         return agent, capture, sessions[0] if sessions else None
+
+    def _validate_history(self, commits: tuple[_CommitMetadata, ...]) -> None:
+        for metadata in commits:
+            if len(metadata.parents) > 1:
+                raise LedgerFormatError(
+                    f"{metadata.commit}: merge commits are unsupported"
+                )
+
+        previous: str | None = None
+        for metadata in commits:
+            if previous is None:
+                if metadata.parents:
+                    raise LedgerFormatError(
+                        f"{metadata.commit}: history must begin at a root commit"
+                    )
+            elif metadata.parents != (previous,):
+                reason = (
+                    "disconnected root"
+                    if not metadata.parents
+                    else "non-linear ancestry"
+                )
+                raise LedgerFormatError(f"{metadata.commit}: {reason}")
+            previous = metadata.commit
 
     def _in_scope(self, path: str) -> bool:
         return self.cfg.in_scope(Path(self.cfg.vault, path))
@@ -132,21 +172,54 @@ class LedgerReader:
                     continue
                 previous, content = None, None
             else:
-                raise LedgerFormatError(f"{commit}: unsupported change status {status!r}")
+                raise LedgerFormatError(
+                    f"{commit}: unsupported change status {status!r}"
+                )
             files.append(FileSnapshot(path, previous, content))
         return tuple(sorted(files, key=lambda snapshot: snapshot.path)), bool(changed)
 
     def events(self, *, tip: str) -> tuple[RevisionEvent, ...]:
         history = self._git("rev-list", "--reverse", "--parents", tip).decode("ascii")
+        commits = tuple(
+            self._metadata(line.split()[0]) for line in history.splitlines()
+        )
+        self._validate_history(commits)
         events: list[RevisionEvent] = []
-        for line in history.splitlines():
-            commit = line.split()[0]
-            parent, authored_at, message = self._metadata(commit)
-            files, has_changes = self._files(commit)
-            if not parent and not has_changes and message.strip() == b"ledger init":
+        saw_baseline = False
+        for metadata in commits:
+            files, has_changes = self._files(metadata.commit)
+            if (
+                not metadata.parents
+                and not has_changes
+                and metadata.message.strip() == b"ledger init"
+            ):
                 continue
-            agent, capture, session = self._trailers(commit, message)
+            agent, capture, session = self._trailers(metadata.commit, metadata.message)
+            if not saw_baseline:
+                if agent != "unknown" or capture != "baseline":
+                    reason = (
+                        "first content event must be unknown baseline"
+                        if has_changes
+                        else "first ledger event must be unknown baseline"
+                    )
+                    raise LedgerFormatError(f"{metadata.commit}: {reason}")
+                saw_baseline = True
+            elif capture == "baseline":
+                raise LedgerFormatError(f"{metadata.commit}: baseline must be first")
+            if has_changes:
+                if metadata.author != self.cfg.agents[agent]:
+                    raise LedgerFormatError(
+                        f"{metadata.commit}: author does not match Attribution-Agent {agent!r}"
+                    )
             events.append(
-                RevisionEvent(commit, parent, authored_at, agent, capture, session, files)
+                RevisionEvent(
+                    metadata.commit,
+                    metadata.parents[0] if metadata.parents else None,
+                    metadata.authored_at,
+                    agent,
+                    capture,
+                    session,
+                    files,
+                )
             )
         return tuple(events)

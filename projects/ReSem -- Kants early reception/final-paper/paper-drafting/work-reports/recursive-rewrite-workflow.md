@@ -2,7 +2,7 @@
 id: 202607101430
 title: "Recursive Rewrite Workflow: human-agent collaboration"
 created: 2026-07-10
-updated: 2026-07-10
+updated: 2026-08-17
 tags: ["#ReMA/coursework/resem-early-reception-of-kant"]
 upstream:
   - "[[draft.md]] the paper being rebuilt"
@@ -91,6 +91,103 @@ an existing one.
    reciprocity, or only a non-vitalist formal self-relation?
 5. What precisely makes the two sciences mutually necessary without claiming
    circular metaphysical grounding?
+
+The five open questions above are answered, option-by-option, in
+`architecture-memo-2026-08-13.md`; its five recommended rulings are before the
+user. Formal rulings pending as of 2026-08-17 (see decision log below).
+
+### Decision log
+
+**2026-08-17 — discussion outcomes (Grant framing, de Boer care, guiding
+thread). Agreed by the user; rulings on the memo's five questions still
+pending.**
+
+1. **Guiding thread (agreed, verbatim):** "the regionality charge mistakes a
+   condition-of-determinacy for a determinate entity; once the transcendental
+   is read substantively, asking after nature's conditions of determinacy is
+   transcendental inquiry, and its authority runs exactly as far as
+   determinacy does — which is everywhere in nature, and nowhere 'regional.'"
+   This grounds the draft's existing closing line (§5: "no region of nature…
+   condition under which nature has regions at all") and becomes the capstone
+   of the merged §3/§4 closing movement. Cost: ~2 sentences in §1 P3.
+2. **Grant framing:** state the point as what the regionality claim *requires*
+   (construing transcendental authority as jurisdiction over a domain of
+   entities, rather than as conditions of determinacy) — not as a
+   biographical "misunderstanding" by Grant, which would need new exegesis of
+   Grant pp. 161–62 in context and is dropped. Consistent with adversary
+   finding N1: do not attribute "nature beyond the organism is free of
+   transcendental legislation" to Grant. Dilemma form available: determinate
+   claims about the whole → the conditions of determinacy apply ([141]n:
+   the ideal-side proof-form belongs to the STI); no determinate claims → no
+   demotion of the transcendental, since "region" is a determination.
+   Concession retained: nature as productivity (the unconditioned whole) is
+   not under transcendental legislation — only determinacy is; Grant keeps
+   the unconditioned, loses the demotion.
+3. **Consequence for Q5:** the thread supplies the depth-limit against Grant
+   in the paper's own voice at parallelism strength, so the anti-Grant payoff
+   no longer depends on the STI 341 upgrade. STI 341 verification remains
+   worthwhile for the attributed potency upgrade, but is no longer
+   load-bearing for meeting Grant.
+4. **de Boer care (professor stakes):** `[^substantive]` enlists de Boer as an
+   ally against Allison — correct, keep — but must not cast her as a "middle
+   point on the line *ending in* Schelling's substantive radicalization,"
+   which teleologizes her reform reading toward an ontological commitment she
+   does not make for Kant. Use her negatively: the reform reading shows the
+   epistemological construal is not obligatory even for Kant. Mark the seam
+   explicitly: the extension to nature's own forms is Schelling's move (via
+   Gardner), beyond anything she claims for Kant. UNVERIFIED item 8 (Allison
+   2015 pp. 24, 34; de Boer 2020 Introduction) is hereby escalated from
+   "verify opportunistically" to **before-the-rewrite**; confirmed 2026-08-17
+   that `zotero-annotations-kant-fisher-gardner-beiser.md` does *not* cover
+   these quotes.
+5. **Deflationary guard:** the guiding thread must not be purchased with an
+   analytic/deflationary reading of the transcendental ("simply describes
+   what experience means"). §1's Gardner-substantive commitment is what makes
+   transcendental claims collide with Grant's ontology at all; without it the
+   two projects merely change the subject past one another.
+6. **Footnote-surgery caveat:** the §1 budget cut (1,033 → ~800) must spare
+   `[^substantive]` (reworded per point 4); `[^regulative]` still loses its
+   modal chain per the binaries-map verdict.
+7. **Identity guard:** "the entities of phusis are constituted in the same
+   acts" is rejected as a paper-claim — identity of constitutive activity
+   would undermine the two-sciences irreducibility (one science with two
+   topics) and hand Grant his monism under a relabel. At the floor:
+   correspondence, not sameness. The "auto-affection of phusis" instinct is
+   restated as a proportion — self-affection : the subject's
+   becoming-object-to-itself :: self-inhibition : nature's determinate
+   products — a candidate *additional* correspondence, usable only if FO [74]
+   verifies (UNVERIFIED item 4), and always in proportional (four-term) form.
+8. **Verification queue before any rewriting:** Gardner p. 280 (Q3, NP→TP);
+   STI 341 (Q5 upgrade); Allison/de Boer item 8 (per point 4); the [141]n
+   dependency-parse defence (Q3, TP→NP); FO p. 173 (only if the Berger
+   indifference-answer is pursued); FO [74] (only if point 7's proportion is
+   used).
+
+**2026-08-17 (later) — rulings adopted.** The user rules: all five memo
+recommendations adopted as stated in the memo's "Rulings requested" (Q1
+functional fixing; Q2 arrest-mechanism + owned proposals P2.0/P2.2; Q3
+opposed directions with both dependency directions conditional; Q4 dynamic
+self-containment with §3c reduced; Q5 parallelism floor + conditional
+potency upgrade). Supplementary decisions from the same session:
+
+- **Q4 sub-ruling (provisional, per agent lean, user did not object):** keep
+  "organic self-relation," earned by one explicit sentence conceding the
+  difference in kind from finite-organism reciprocity; no rename. Reversible
+  at Stage C if the earning sentence fails.
+- **Berger exposure accepted knowingly:** the paper's argument concerns the
+  structure of nature as a whole, so losing the worked chemical case (§3c)
+  is tolerable; the indifference-answer stays pending per ruling 4.
+- **§4 merge clarified (user):** the merge's purpose is to remove the §3/§4
+  repetition, not to shrink the reversal into a coda. The reversal keeps
+  full argumentative weight, redistributed through §3 and the closing
+  movement, via a thorough rewrite — no cut-and-paste assembly.
+- **Still open:** placement of the gravity thread (three real forces entering
+  an organic self-relation enabling the chiasm) — constrained by the
+  corrected FO [257] ground/appearance reading (gravity a subordinate cause
+  presupposing duplicity); a Stage B decision inside the §3b cycle.
+
+Next: the verification queue (decision-log point 8), then the Section 0
+brief.
 
 ## Recursive section cycle
 

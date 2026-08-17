@@ -42,9 +42,16 @@ class Ledger:
             msg += f"\nAttribution-Session: {session}"
         return msg
 
-    def snapshot(self, rel_path: str, agent_key: str, author: str, capture: str,
-                 session: str | None = None) -> str | None:
-        add = self._git("add", "--", rel_path, check=False)
+    def snapshot(self, cfg: Config, rel_path: str, agent_key: str, author: str,
+                 capture: str, session: str | None = None) -> str | None:
+        if not self.has_baseline():
+            raise RuntimeError("ledger has no unknown baseline")
+        if not cfg.in_scope(cfg.vault / rel_path):
+            return None
+        args = ["add"]
+        if cfg.include_ignored:
+            args.append("-f")
+        add = self._git(*args, "--", rel_path, check=False)
         if add.returncode != 0:
             return None
         msg = self._message(f"snapshot: {rel_path}", agent_key, capture, session)
@@ -58,13 +65,49 @@ class Ledger:
         return self._git("rev-parse", "HEAD").stdout.strip()
 
     def _scope_pathspecs(self, cfg: Config) -> list[str]:
-        return [f":(glob){p}" for p in cfg.scope]
+        includes = [f":(glob){p}" for p in cfg.scope]
+        excludes = [f":(exclude,glob){p}" for p in cfg.exclude]
+        return includes + excludes
+
+    def _stage_scope(self, cfg: Config) -> None:
+        add = self._git("add", "-A", "--", *self._scope_pathspecs(cfg), check=False)
+        if add.returncode != 0 and "did not match any files" not in add.stderr:
+            raise RuntimeError(f"ledger add failed: {add.stderr.strip()}")
+        current = [cfg.rel(path) for path in cfg.covered_files()]
+        for start in range(0, len(current), 100):
+            args = ["add"]
+            if cfg.include_ignored:
+                args.append("-f")
+            forced = self._git(
+                *args, "--", *current[start:start + 100], check=False
+            )
+            if forced.returncode != 0:
+                raise RuntimeError(f"ledger add failed: {forced.stderr.strip()}")
+
+    def has_baseline(self) -> bool:
+        result = self._git("log", "--format=%B%x00", check=False)
+        return result.returncode == 0 and any(
+            "Attribution-Capture: baseline" in message
+            and "Attribution-Agent: unknown" in message
+            for message in result.stdout.split("\0")
+        )
+
+    def baseline(self, cfg: Config) -> str:
+        if self.has_baseline():
+            raise RuntimeError("ledger already has an unknown baseline")
+        self._stage_scope(cfg)
+        msg = self._message(
+            "baseline: pre-existing project prose", "unknown", "baseline", None
+        )
+        self._git(
+            "commit", "--allow-empty", f"--author={cfg.agents['unknown']}", "-m", msg
+        )
+        return self._git("rev-parse", "HEAD").stdout.strip()
 
     def catchup(self, cfg: Config, capture: str = "catchup") -> str | None:
-        for pathspec in self._scope_pathspecs(cfg):
-            add = self._git("add", "-A", "--", pathspec, check=False)
-            if add.returncode != 0 and "did not match any files" not in add.stderr:
-                raise RuntimeError(f"ledger add failed: {add.stderr.strip()}")
+        if not self.has_baseline():
+            raise RuntimeError("ledger has no unknown baseline")
+        self._stage_scope(cfg)
         if self._git("diff", "--cached", "--quiet", check=False).returncode == 0:
             return None
         msg = self._message("catchup: scope drift", "human", capture, None)
@@ -72,9 +115,16 @@ class Ledger:
         return self._git("rev-parse", "HEAD").stdout.strip()
 
     def dirty_paths(self, cfg: Config) -> list[str]:
+        if not self.has_baseline():
+            raise RuntimeError("ledger has no unknown baseline")
         out = self._git("status", "--porcelain", "-uall", "--",
                         *self._scope_pathspecs(cfg)).stdout
-        return sorted(line[3:] for line in out.splitlines() if line)
+        changed = {line[3:] for line in out.splitlines() if line}
+        tracked = set(self._git(
+            "ls-files", "--", *self._scope_pathspecs(cfg)
+        ).stdout.splitlines())
+        current = {cfg.rel(path) for path in cfg.covered_files()}
+        return sorted(changed | (current - tracked))
 
     def tip(self) -> tuple[str, str] | None:
         r = self._git("log", "-1", "--format=%H %cI", check=False)

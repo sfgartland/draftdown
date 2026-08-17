@@ -286,6 +286,37 @@ organicity-stake signal added via P4's "organized whole." §1 brief
 prepared (section-1-brief.md), including the second N1 violation found in
 §1 P3.
 
+**2026-08-17 — §1 CYCLE: verifications, execution, adversary round 1.**
+Verification sub-tasks (per section-1-brief): Grant pp. 10–11 — BANKED
+verbatim (quote-report ll. 253–54: "biocentrism"; "a power or Potenz of
+'the self-construction of matter'"). Di Giovanni 1979 — verified against
+the local PDF: p. 211 verbatim is "not as objects of intuition, but as the
+**apparently** necessary condition for the apprehension of any such
+objects" (the draft had dropped the hedge — restored, and the quote now
+carries Di Giovanni's own "not X but Y" rather than the paper's); pp.
+197–98 (Übergang) and p. 215 check out. KU §67 — VERIFIED against Guyer
+(5:378–79: organized matter → idea of the whole of nature as a system of
+ends, subjectively/regulatively); UNVERIFIED item 6 closes, no
+re-anchoring needed; locator added in P4.
+Execution: second N1 fix in P3 (Grant sentence rebuilt on banked
+characterizations, "office" clause added per adversary F3 to keep the
+eliminate/subordinate contrast); guiding thread landed at END OF P2 — a
+logged deviation from the ruling's "P3" placement, chosen because the
+thread continues P2's recast of the dispute and keeps it out of the
+Grant-exegesis paragraph; [^regulative] chain cut (Beiser p. 488 and STI
+515–16 gone) with the banked §76 corollary RESTORED after adversary F1
+caught its removal (the §4/§5 "regulativity note" cross-references consume
+it); [^substantive] de Boer reword executed (negative use, seam marked);
+[^critical] compressed ~35 words and de-ticced; 5:394 splice fixed ("the
+concept of living matter 'contains a contradiction'"); thread recast to
+the ruled jurisdiction-formulation after adversary F2 (entity-talk
+wedge), with the bound-is-a-determination horn added.
+**Budget arithmetic (honest):** round-2 adversary recount puts §1 at ~823
+stripped (body + footnotes) vs the ~800 target — the earlier ~990 figure
+in this entry was an overcount; §1's residual debt is ~+25, §0's ~+130,
+Stage D debt ≈ +155 against the global 4,500 plan. Round-2 verdict: PASS,
+all seven repairs verified, cycle closed 2026-08-17.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

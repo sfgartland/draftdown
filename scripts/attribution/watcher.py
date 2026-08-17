@@ -28,6 +28,24 @@ TICK = 0.5
 GC_EVERY = 300.0
 
 
+def _covered_roots(cfg: Config) -> list[Path]:
+    """Return existing scope roots, expanding directory globs before ``**``."""
+    candidates: list[Path] = []
+    for scope in cfg.scope:
+        if "**" in scope:
+            prefix = scope.split("**", 1)[0].rstrip("/") or "."
+        else:
+            prefix = str(Path(scope).parent)
+        candidates.extend(path.resolve() for path in cfg.vault.glob(prefix)
+                          if path.is_dir())
+
+    roots: list[Path] = []
+    for path in sorted(set(candidates), key=lambda p: (len(p.parts), str(p))):
+        if not any(path.is_relative_to(root) for root in roots):
+            roots.append(path)
+    return roots
+
+
 def sd_notify(msg: str) -> None:
     """Ping systemd (Type=notify + WatchdogSec); silently no-op outside systemd."""
     sock_path = os.environ.get("NOTIFY_SOCKET")
@@ -107,7 +125,9 @@ def main() -> int:
     else:
         observer = PollingObserver(timeout=2)
         print("watcher: polling mode (inotify self-test failed)", flush=True)
-    observer.schedule(_Handler(cfg, core, lock), str(vault), recursive=True)
+    handler = _Handler(cfg, core, lock)
+    for root in _covered_roots(cfg):
+        observer.schedule(handler, str(root), recursive=True)
     observer.start()
     sd_notify("READY=1")
 

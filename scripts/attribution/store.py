@@ -22,7 +22,7 @@ from attribution.models import (
     Unit,
 )
 
-ENGINE_VERSION = "origin-v1"
+ENGINE_VERSION = "origin-v2"
 
 
 @dataclass(frozen=True)

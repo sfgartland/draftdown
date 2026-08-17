@@ -122,6 +122,36 @@ def test_store_requires_an_exact_cache_key(tmp_path):
             assert store.load(changed) is None
 
 
+def test_current_engine_key_rejects_and_replaces_same_input_origin_v1_cache(
+    tmp_vault,
+):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    current_key = build_cache_key(cfg, ledger)
+    preview_key = replace(current_key, engine_version="origin-v1")
+    preview_result = AnalysisResult(current_key.ledger_tip, (), (), ())
+    current_result = replace(sample_result(), ledger_tip=current_key.ledger_tip)
+    path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+
+    with GraphStore(path) as store:
+        store.replace(preview_key, preview_result)
+        stale_hit = store.load(current_key)
+        store.replace(current_key, current_result)
+        preview_after_replace = store.load(preview_key)
+        current_after_replace = store.load(current_key)
+        meta_count = store.connection.execute(
+            "SELECT COUNT(*) FROM cache_meta"
+        ).fetchone()[0]
+
+    assert stale_hit is None
+    assert current_key.engine_version == "origin-v2"
+    assert preview_after_replace is None
+    assert current_after_replace is not None
+    assert current_after_replace.to_json() == current_result.to_json()
+    assert meta_count == 1
+
+
 def test_replacing_a_different_key_keeps_only_one_complete_graph(tmp_path):
     path = tmp_path / "graph.sqlite"
     old_key = key()
@@ -186,7 +216,7 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
     ledger.init()
     original = build_cache_key(cfg, ledger)
 
-    assert original.engine_version == "origin-v1"
+    assert original.engine_version == "origin-v2"
     assert original.ledger_tip == ledger.tip()[0]
     assert original == build_cache_key(cfg, ledger)
     for changed in (

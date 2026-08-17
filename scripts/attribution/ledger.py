@@ -117,12 +117,29 @@ class Ledger:
     def dirty_paths(self, cfg: Config) -> list[str]:
         if not self.has_baseline():
             raise RuntimeError("ledger has no unknown baseline")
-        out = self._git("status", "--porcelain", "-uall", "--",
+        out = self._git("status", "--porcelain", "-uall", "-z", "--",
                         *self._scope_pathspecs(cfg)).stdout
-        changed = {line[3:] for line in out.splitlines() if line}
-        tracked = set(self._git(
-            "ls-files", "--", *self._scope_pathspecs(cfg)
-        ).stdout.splitlines())
+        records = out.split("\0")
+        changed: set[str] = set()
+        i = 0
+        while i < len(records):
+            record = records[i]
+            if not record:
+                i += 1
+                continue
+            status, path = record[:2], record[3:]
+            changed.add(path)
+            if "R" in status or "C" in status:
+                # -z emits the old path as its own record right after a
+                # rename/copy entry; consume it so it isn't treated as a
+                # separately changed file.
+                i += 1
+            i += 1
+        tracked = {
+            path for path in self._git(
+                "ls-files", "-z", "--", *self._scope_pathspecs(cfg)
+            ).stdout.split("\0") if path
+        }
         current = {cfg.rel(path) for path in cfg.covered_files()}
         return sorted(changed | (current - tracked))
 

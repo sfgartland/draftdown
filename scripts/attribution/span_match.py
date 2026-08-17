@@ -109,7 +109,11 @@ class SpanIndex:
         """Return deterministic non-overlapping maximal destination matches."""
         destination_norms = tuple(attributed.token.norm for attributed in destination)
         grouped: dict[tuple[int, int], set[SpanCandidate]] = {}
-        verified_alignments: set[tuple[int, int]] = set()
+        # Anchors inside one maximal equal run are redundant, but two *separate*
+        # runs of one source can share an alignment delta.  Deduping on the delta
+        # alone would drop the second run, so record the extended runs already
+        # verified at each delta and skip only anchors those runs contain.
+        verified_runs: dict[tuple[int, int], list[tuple[int, int]]] = {}
 
         for dest_start, dest_end in _minimal_windows(
             destination, self.min_lexical_tokens
@@ -119,10 +123,11 @@ class SpanIndex:
                 source = anchor.source
                 if source.norms[anchor.start : anchor.end] != anchor_norms:
                     continue
-                alignment = (source.source_id, anchor.start - dest_start)
-                if alignment in verified_alignments:
+                runs = verified_runs.setdefault(
+                    (source.source_id, anchor.start - dest_start), []
+                )
+                if any(start <= dest_start and dest_end <= end for start, end in runs):
                     continue
-                verified_alignments.add(alignment)
 
                 source_start = anchor.start
                 maximal_dest_start = dest_start
@@ -145,6 +150,7 @@ class SpanIndex:
                     source_end += 1
                     maximal_dest_end += 1
 
+                runs.append((maximal_dest_start, maximal_dest_end))
                 candidate = SpanCandidate(
                     source.commit_order,
                     source_start,

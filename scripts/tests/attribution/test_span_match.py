@@ -158,6 +158,44 @@ def test_overlapping_qualifying_histories_are_partitioned_without_suppression(
     )
 
 
+def test_equally_spaced_duplicate_runs_in_one_source_are_not_collapsed():
+    """Two distinct runs sharing an alignment delta are separate histories.
+
+    A source that repeats the same wording with divergent provenance must offer
+    *both* occurrences as candidates, or the destination silently inherits the
+    first agent instead of resolving the conflict to ``unknown``.
+    """
+    run = " ".join(WORDS[:12])
+    source_tokens = tokenize(f"{run} gap gap gap {run}").tokens
+    source = tuple(
+        AttributedToken(
+            token,
+            OriginRef(
+                "human" if index < 15 else "claude",
+                "source-commit",
+                "drafts/source.md",
+                index,
+            ),
+        )
+        for index, token in enumerate(source_tokens)
+    )
+    index = SpanIndex(min_lexical_tokens=12)
+    index.add(source, commit_order=0)
+
+    destination = attributed(
+        f"{run} pause pause pause {run}",
+        agent="human",
+        commit="destination-commit",
+        path="drafts/destination.md",
+    )
+    match = index.matches(destination)
+
+    assert [(item.dest_start, item.dest_end) for item in match] == [(0, 12), (15, 27)]
+    assert [
+        {candidate.origins[0].agent for candidate in item.candidates} for item in match
+    ] == [{"claude", "human"}, {"claude", "human"}]
+
+
 def test_hash_hits_are_verified_against_the_normalized_token_sequence(monkeypatch):
     monkeypatch.setattr(span_match, "_anchor_hash", lambda _norms: b"collision")
     index = SpanIndex(min_lexical_tokens=12)

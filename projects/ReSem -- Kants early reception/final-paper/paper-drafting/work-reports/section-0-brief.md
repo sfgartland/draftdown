@@ -99,8 +99,13 @@ it is the other way around.
 
 ## Dependencies created downstream
 
-- Relocating authority-confinement to Barton commits the merged closing
-  movement to meeting Barton at that claim and Grant at
+- CORRECTED per adversary F1 (2026-08-17): the jurisdictional
+  authority-confinement claim is attributed to the *methodological
+  construal generally*, not to Barton personally — the bank shows Barton's
+  transcendental conditions Nature as universal organism (pp. 284–85,
+  294), a topical not jurisdictional confinement. §0 now gives Barton only
+  the topical claim; the merged closing movement meets the jurisdictional
+  construal unnamed (or as the methodological reading) and Grant at
   correspondence-strength (memo Q5(d)3 as corrected by N1).
 - P3's full-strength co-constitution commits the final section to the
   documented-dependency formulation with P2 stated in one sentence.

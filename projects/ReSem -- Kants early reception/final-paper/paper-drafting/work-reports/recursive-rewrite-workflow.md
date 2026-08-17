@@ -260,6 +260,32 @@ proof of matter's construction from activities unified *in intuition*.
 **User ruling required before §5 relies on the documented-dependency
 formulation.**
 
+**2026-08-17 — §0 CYCLE COMPLETE (rewrite + two adversary rounds, PASS).**
+§0 rebuilt per section-0-brief.md: two-sciences question as spine, camps as
+one-directional grounding, thesis at full co-constitution strength, roadmap
+to the ruled architecture. Round-1 adversary: FIX-MAJOR, 9 findings — most
+severely F1 (the N1 relocation had over-attributed the jurisdictional
+confinement to Barton personally, against the bank's own Barton entries
+pp. 284–85, 294: his "organism" is Nature as universal organism; §0 now
+gives Barton only the topical claim, and the section-0-brief dependency
+note is corrected) and F2 (the late-and-local concession and
+place/authority distinction had been cut while §4 still cross-references
+"the two senses §0 distinguished" — restored as one P2 sentence, and the
+anti-Beiser clause rebuilt to concede genesis while disputing authority).
+Also fixed: F5 space/time exclusivity → "space and time at least" (the
+user's ruled correction), F8 [^recovery] name-list aligned to the banked
+Fisher n. 1 (Forster/Beiser/Richards), F9 Beiser cited (pp. 471, 483–84),
+Grant p. 5 case-change bracketed "[a]n". Round-2 adversary: PASS, all nine
+repairs verified against the bank; its two residues fixed in place (stale
+scaffold header; antithesis stacking in P2 trimmed per the user's style
+rule — one contrast kept, the load-bearing place/authority one).
+**Documented debt:** §0 runs ~680 words stripped vs the brief's ~550
+target (+~130) — the F2 concession sentence is doing necessary work;
+recovery assigned to the global Stage D pass, arithmetic noted. Berger
+organicity-stake signal added via P4's "organized whole." §1 brief
+prepared (section-1-brief.md), including the second N1 violation found in
+§1 P3.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

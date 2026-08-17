@@ -132,6 +132,41 @@ def test_engine_validates_raw_ledger_before_returning_cached_baseline_result(tmp
             OriginEngine(cfg, ledger, store).analyze()
 
 
+@pytest.mark.parametrize(
+    "mutation",
+    ("missing-path", "wrong-last-change", "incomplete-tokenized-source"),
+)
+def test_engine_rebuilds_cache_whose_current_file_manifest_disagrees(
+    tmp_vault,
+    mutation,
+):
+    cfg, ledger, _ = initialize(tmp_vault)
+    snapshot(cfg, ledger, "drafts/a.md", "Claude-authored prose.", "claude")
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+
+    with GraphStore(cache_path) as store:
+        engine = OriginEngine(cfg, ledger, store)
+        expected = engine.analyze()
+        file = expected.files[0]
+        if mutation == "missing-path":
+            forged = replace(expected, files=())
+        elif mutation == "wrong-last-change":
+            forged = replace(
+                expected,
+                files=(replace(file, commit=expected.commits[0].commit),),
+            )
+        else:
+            forged = replace(
+                expected,
+                files=(replace(file, tokens=file.tokens[:-1]),),
+            )
+        store.replace(build_cache_key(cfg, ledger), forged)
+
+        rebuilt = engine.analyze()
+
+    assert rebuilt.to_json() == expected.to_json()
+
+
 def analyzed_file(result, path):
     return next(item for item in result.files if item.path == path)
 

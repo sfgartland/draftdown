@@ -1,6 +1,11 @@
+import json
+
 from attribution.config import Config
 from attribution.cli import main
 from attribution.ledger import Ledger
+from attribution.ledger_reader import LedgerReader
+from attribution.models import AnalysisResult, CommitInfo
+from attribution.store import GraphStore, build_cache_key
 
 
 def baseline(tmp_vault):
@@ -113,3 +118,45 @@ def test_audit_refuses_admin_only_ledger_with_covered_prose(tmp_vault, capsys):
 
     assert main(["audit", "--all", "--json"], vault=tmp_vault) == 2
     assert "unknown baseline" in capsys.readouterr().err
+
+
+def test_audit_rebuilds_same_key_baseline_shaped_false_clean_cache(
+    tmp_vault,
+    capsys,
+):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "claude.md"
+    path.write_text("Claude-authored prose.\n", encoding="utf-8")
+    claude_commit = ledger.snapshot(
+        cfg, "drafts/claude.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert claude_commit is not None
+    key = build_cache_key(cfg, ledger)
+    events = LedgerReader(ledger).events(tip=key.ledger_tip)
+    assert [event.agent for event in events] == ["unknown", "claude"]
+    baseline_event = events[0]
+    forged = AnalysisResult(
+        key.ledger_tip,
+        (),
+        (
+            CommitInfo(
+                baseline_event.commit,
+                baseline_event.authored_at,
+                baseline_event.agent,
+                baseline_event.capture,
+            ),
+        ),
+        (),
+    )
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    with GraphStore(cache_path) as store:
+        store.replace(key, forged)
+        assert store.load(key) == forged
+
+    exit_code = main(["audit", "--all", "--json"], vault=tmp_vault)
+    report = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 1
+    assert report["known_agent_tokens"] > 0
+    assert report["totals"]["claude"] > 0

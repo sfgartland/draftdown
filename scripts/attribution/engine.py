@@ -50,7 +50,7 @@ class OriginEngine:
             raise LedgerFormatError("ledger has no unknown baseline")
         if not force:
             cached = self.store.load(key)
-            if cached is not None and self._has_unknown_baseline(cached.commits):
+            if cached is not None and self._cache_matches_events(cached, events):
                 return cached
 
         result = self._replay(events, key.ledger_tip)
@@ -62,6 +62,56 @@ class OriginEngine:
         return any(
             event.agent == "unknown" and event.capture == "baseline" for event in events
         )
+
+    @classmethod
+    def _cache_matches_events(
+        cls,
+        cached: AnalysisResult,
+        events: tuple[RevisionEvent, ...],
+    ) -> bool:
+        expected_commits = tuple(
+            CommitInfo(event.commit, event.authored_at, event.agent, event.capture)
+            for event in events
+        )
+        if not events or cached.ledger_tip != events[-1].commit:
+            return False
+        if cached.commits != expected_commits:
+            return False
+
+        expected_files = cls._current_sources(events)
+        cached_files = {file.path: file for file in cached.files}
+        if len(cached_files) != len(cached.files):
+            return False
+        if cached_files.keys() != expected_files.keys():
+            return False
+        for path, (commit, document) in expected_files.items():
+            file = cached_files[path]
+            if file.commit != commit:
+                return False
+            if tuple(token.token for token in file.tokens) != document.tokens:
+                return False
+            if file.sentences != document.sentences:
+                return False
+            if file.paragraphs != document.paragraphs:
+                return False
+        return True
+
+    @staticmethod
+    def _current_sources(
+        events: tuple[RevisionEvent, ...],
+    ) -> dict[str, tuple[str, TokenizedDocument]]:
+        current: dict[str, tuple[str, TokenizedDocument]] = {}
+        for event in events:
+            for snapshot in event.files:
+                if snapshot.previous_path is not None:
+                    current.pop(snapshot.previous_path, None)
+                    current.pop(snapshot.path, None)
+            for snapshot in event.files:
+                if snapshot.content is None:
+                    current.pop(snapshot.path, None)
+                else:
+                    current[snapshot.path] = (event.commit, tokenize(snapshot.content))
+        return current
 
     def _replay(
         self, events: tuple[RevisionEvent, ...], ledger_tip: str

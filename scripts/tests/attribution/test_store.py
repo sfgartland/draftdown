@@ -1,5 +1,8 @@
+import hashlib
 import sqlite3
 from dataclasses import replace
+
+import pytest
 
 from attribution.config import Config
 from attribution.ledger import Ledger
@@ -92,8 +95,14 @@ def test_store_round_trips_canonical_result_after_reopen(tmp_path):
         candidates = connection.execute(
             "SELECT candidates_json FROM tokens WHERE token_index = 2"
         ).fetchone()[0]
+        integrity = (
+            connection.execute("SELECT payload_sha256 FROM cache_integrity").fetchone()
+            if "cache_integrity" in names
+            else None
+        )
     assert {
         "cache_meta",
+        "cache_integrity",
         "commits",
         "caveats",
         "files",
@@ -106,6 +115,68 @@ def test_store_round_trips_canonical_result_after_reopen(tmp_path):
         '"token_index":1},{"agent":"unknown","commit":"base",'
         '"path":"drafts/original.md","token_index":0}]'
     )
+    assert integrity == (hashlib.sha256(result.to_json().encode("utf-8")).hexdigest(),)
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    ("DELETE FROM cache_integrity", "UPDATE cache_integrity SET payload_sha256 = '0'"),
+)
+def test_store_misses_when_integrity_record_is_missing_or_tampered(
+    tmp_path,
+    mutation,
+):
+    path = tmp_path / "graph.sqlite"
+    with GraphStore(path) as store:
+        store.replace(key(), sample_result())
+        integrity_exists = store.connection.execute(
+            """
+            SELECT 1 FROM sqlite_master
+            WHERE type = 'table' AND name = 'cache_integrity'
+            """
+        ).fetchone()
+        if integrity_exists is not None:
+            store.connection.execute(mutation)
+        loaded = store.load(key())
+
+    assert loaded is None
+
+
+def test_store_misses_when_cached_payload_rows_are_tampered(tmp_path):
+    path = tmp_path / "graph.sqlite"
+    with GraphStore(path) as store:
+        store.replace(key(), sample_result())
+        store.connection.execute(
+            "UPDATE tokens SET text = 'Tampered' WHERE token_index = 2"
+        )
+        loaded = store.load(key())
+
+    assert loaded is None
+
+
+def test_opening_legacy_cache_schema_adds_integrity_and_misses_old_payload(tmp_path):
+    path = tmp_path / "graph.sqlite"
+    result = sample_result()
+    with GraphStore(path) as store:
+        store.replace(key(), result)
+    with sqlite3.connect(path) as connection:
+        connection.execute("DROP TABLE IF EXISTS cache_integrity")
+
+    with GraphStore(path) as store:
+        names = {
+            row[0]
+            for row in store.connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        legacy_loaded = store.load(key())
+        store.replace(key(), result)
+        rebuilt_loaded = store.load(key())
+
+    assert "cache_integrity" in names
+    assert legacy_loaded is None
+    assert rebuilt_loaded is not None
+    assert rebuilt_loaded.to_json() == result.to_json()
 
 
 def test_store_requires_an_exact_cache_key(tmp_path):
@@ -162,12 +233,21 @@ def test_replacing_a_different_key_keeps_only_one_complete_graph(tmp_path):
         store.replace(old_key, sample_result())
         store.replace(new_key, new_result)
 
+        table_names = {
+            row[0]
+            for row in store.connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
         row_counts = {
-            table: store.connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[
-                0
-            ]
+            table: (
+                store.connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                if table in table_names
+                else 0
+            )
             for table in (
                 "cache_meta",
+                "cache_integrity",
                 "commits",
                 "caveats",
                 "files",
@@ -181,6 +261,7 @@ def test_replacing_a_different_key_keeps_only_one_complete_graph(tmp_path):
 
     assert row_counts == {
         "cache_meta": 1,
+        "cache_integrity": 1,
         "commits": 3,
         "caveats": 1,
         "files": 1,

@@ -37,6 +37,10 @@ def _compact_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
+def _payload_digest(result: AnalysisResult) -> str:
+    return hashlib.sha256(result.to_json().encode("utf-8")).hexdigest()
+
+
 def _tokenizer_hash() -> str:
     scripts = Path(__file__).resolve().parents[1]
     sources = sorted(
@@ -79,6 +83,10 @@ CREATE TABLE IF NOT EXISTS cache_meta (
     config_hash TEXT NOT NULL,
     result_ledger_tip TEXT NOT NULL,
     UNIQUE (ledger_tip, engine_version, tokenizer_hash, config_hash)
+);
+CREATE TABLE IF NOT EXISTS cache_integrity (
+    cache_id INTEGER PRIMARY KEY REFERENCES cache_meta(id) ON DELETE CASCADE,
+    payload_sha256 TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS commits (
     cache_id INTEGER NOT NULL REFERENCES cache_meta(id) ON DELETE CASCADE,
@@ -182,6 +190,13 @@ class GraphStore:
                 (*_key_values(key), result.ledger_tip),
             )
             cache_id = cursor.lastrowid
+            self.connection.execute(
+                """
+                INSERT INTO cache_integrity (cache_id, payload_sha256)
+                VALUES (?, ?)
+                """,
+                (cache_id, _payload_digest(result)),
+            )
             self.connection.executemany(
                 """
                 INSERT INTO commits (cache_id, commit_index, commit_sha, authored_at, agent, capture)
@@ -306,7 +321,19 @@ class GraphStore:
             )
 
     def load(self, key: CacheKey) -> AnalysisResult | None:
-        """Load the analysis result for exactly *key*, if it is cached."""
+        """Load an intact analysis result for exactly *key*, or miss safely."""
+        try:
+            return self._load_verified(key)
+        except (
+            json.JSONDecodeError,
+            KeyError,
+            TypeError,
+            ValueError,
+            sqlite3.DatabaseError,
+        ):
+            return None
+
+    def _load_verified(self, key: CacheKey) -> AnalysisResult | None:
         meta = self.connection.execute(
             """
             SELECT id, result_ledger_tip FROM cache_meta
@@ -319,6 +346,13 @@ class GraphStore:
         if meta is None:
             return None
         cache_id, ledger_tip = meta
+        integrity = self.connection.execute(
+            "SELECT payload_sha256 FROM cache_integrity WHERE cache_id = ?",
+            (cache_id,),
+        ).fetchone()
+        if integrity is None:
+            return None
+        (payload_sha256,) = integrity
         commits = tuple(
             CommitInfo(commit, authored_at, agent, capture)
             for commit, authored_at, agent, capture in self.connection.execute(
@@ -351,7 +385,8 @@ class GraphStore:
                 (cache_id,),
             )
         )
-        return AnalysisResult(ledger_tip, files, commits, caveats)
+        result = AnalysisResult(ledger_tip, files, commits, caveats)
+        return result if _payload_digest(result) == payload_sha256 else None
 
     def _load_file(self, snapshot_id: int, path: str, commit: str) -> AnalyzedFile:
         tokens = tuple(

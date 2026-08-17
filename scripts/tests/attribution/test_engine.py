@@ -140,6 +140,42 @@ def test_reflow_and_intra_file_paragraph_move_preserve_origin_refs(tmp_vault):
     assert origins(after)[5:] == origins(before)[:5]
 
 
+def test_exact_paragraph_move_does_not_block_local_diff_of_edited_paragraph(
+    tmp_vault,
+):
+    edited_before = "Alpha beta gamma delta."
+    exact = (
+        "Moved exact paragraph has one two three four five six seven eight nine "
+        "ten words."
+    )
+    cfg, ledger, _ = initialize(tmp_vault)
+    source_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/a.md",
+        f"{edited_before}\n\n{exact}",
+        "claude",
+    )
+    before = analyzed_file(run_engine(cfg, ledger), "drafts/a.md")
+
+    edit_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/a.md",
+        f"{exact}\n\nAlpha beta inserted gamma delta.",
+        "human",
+    )
+    after = analyzed_file(run_engine(cfg, ledger), "drafts/a.md")
+    before_by_text = {token.token.text: token.origin for token in before.tokens}
+    after_by_text = {token.token.text: token.origin for token in after.tokens}
+
+    for text in ("Alpha", "beta", "gamma", "delta"):
+        assert after_by_text[text] == before_by_text[text]
+        assert after_by_text[text].commit == source_commit
+    assert after_by_text["inserted"].agent == "human"
+    assert after_by_text["inserted"].commit == edit_commit
+
+
 def test_cross_file_exact_copy_inherits_claude_and_mixed_origin_vectors(tmp_vault):
     cfg, ledger, baseline = initialize(tmp_vault, {"drafts/mixed.md": "Alpha gamma."})
     claude_commit = snapshot(

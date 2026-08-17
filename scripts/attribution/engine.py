@@ -264,19 +264,23 @@ class OriginEngine:
     ) -> None:
         if previous is None:
             return
+        current_indices = [
+            index for index, origin in enumerate(assigned) if origin is None
+        ]
         matcher = SequenceMatcher(
             a=[token.token.norm for token in previous.tokens],
-            b=[token.norm for token in document.tokens],
+            b=[document.tokens[index].norm for index in current_indices],
             autojunk=False,
         )
         for tag, old_start, old_end, new_start, new_end in matcher.get_opcodes():
             if tag != "equal":
                 continue
-            for old_index, new_index in zip(
+            for old_index, current_offset in zip(
                 range(old_start, old_end), range(new_start, new_end), strict=True
             ):
-                if assigned[new_index] is None:
-                    assigned[new_index] = previous.tokens[old_index].origin
+                assigned[current_indices[current_offset]] = previous.tokens[
+                    old_index
+                ].origin
 
     @staticmethod
     def _publish(file: AnalyzedFile, exact_index: _ExactIndex) -> None:

@@ -194,6 +194,7 @@ class OriginEngine:
     ) -> AnalyzedFile:
         document = tokenize(content)
         assigned: list[OriginRef | None] = [None] * len(document.tokens)
+        previous_consumed: set[int] = set()
 
         if event.capture == "baseline":
             assigned = [
@@ -209,6 +210,8 @@ class OriginEngine:
                 event,
                 path,
                 commit_order,
+                previous,
+                previous_consumed,
             )
             self._inherit_units(
                 document,
@@ -218,8 +221,10 @@ class OriginEngine:
                 event,
                 path,
                 commit_order,
+                previous,
+                previous_consumed,
             )
-            self._inherit_local(document, previous, assigned)
+            self._inherit_local(document, previous, assigned, previous_consumed)
             provisional = tuple(origin is None for origin in assigned)
             for index, origin in enumerate(assigned):
                 if origin is None:
@@ -254,8 +259,10 @@ class OriginEngine:
         event: RevisionEvent,
         path: str,
         commit_order: dict[str, int],
+        previous: AnalyzedFile | None,
+        previous_consumed: set[int],
     ) -> None:
-        for unit in units:
+        for unit_position, unit in enumerate(units):
             indices = range(unit.start_token, unit.end_token)
             if any(assigned[index] is not None for index in indices):
                 continue
@@ -270,6 +277,13 @@ class OriginEngine:
             )
             if not candidates:
                 continue
+            self._consume_previous_unit(
+                document,
+                unit,
+                unit_position,
+                previous,
+                previous_consumed,
+            )
             for offset, index in enumerate(indices):
                 origins = tuple(candidate.origins[offset] for candidate in candidates)
                 if len({origin.agent for origin in origins}) == 1:
@@ -285,6 +299,50 @@ class OriginEngine:
                         index,
                         self._candidate_refs(origins),
                     )
+
+    @staticmethod
+    def _consume_previous_unit(
+        document: TokenizedDocument,
+        unit: Unit,
+        unit_position: int,
+        previous: AnalyzedFile | None,
+        consumed: set[int],
+    ) -> None:
+        if previous is None:
+            return
+        previous_units = (
+            previous.paragraphs if unit.kind == "paragraph" else previous.sentences
+        )
+        current_norms = tuple(
+            token.norm for token in document.tokens[unit.start_token : unit.end_token]
+        )
+        candidates: list[tuple[int, Unit]] = []
+        for previous_position, previous_unit in enumerate(previous_units):
+            previous_indices = range(previous_unit.start_token, previous_unit.end_token)
+            if any(index in consumed for index in previous_indices):
+                continue
+            if previous_unit.norm_hash != unit.norm_hash:
+                continue
+            previous_norms = tuple(
+                token.token.norm
+                for token in previous.tokens[
+                    previous_unit.start_token : previous_unit.end_token
+                ]
+            )
+            if previous_norms == current_norms:
+                candidates.append((previous_position, previous_unit))
+        if not candidates:
+            return
+        _, selected = min(
+            candidates,
+            key=lambda item: (
+                item[0] != unit_position,
+                abs(item[0] - unit_position),
+                item[0],
+                item[1].start_token,
+            ),
+        )
+        consumed.update(range(selected.start_token, selected.end_token))
 
     @staticmethod
     def _origin_sort_key(
@@ -330,14 +388,20 @@ class OriginEngine:
         document: TokenizedDocument,
         previous: AnalyzedFile | None,
         assigned: list[OriginRef | None],
+        previous_consumed: set[int],
     ) -> None:
         if previous is None:
             return
+        previous_indices = [
+            index
+            for index in range(len(previous.tokens))
+            if index not in previous_consumed
+        ]
         current_indices = [
             index for index, origin in enumerate(assigned) if origin is None
         ]
         matcher = SequenceMatcher(
-            a=[token.token.norm for token in previous.tokens],
+            a=[previous.tokens[index].token.norm for index in previous_indices],
             b=[document.tokens[index].norm for index in current_indices],
             autojunk=False,
         )
@@ -348,7 +412,7 @@ class OriginEngine:
                 range(old_start, old_end), range(new_start, new_end), strict=True
             ):
                 assigned[current_indices[current_offset]] = previous.tokens[
-                    old_index
+                    previous_indices[old_index]
                 ].origin
 
     def _inherit_partial(

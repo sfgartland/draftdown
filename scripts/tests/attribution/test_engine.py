@@ -167,6 +167,76 @@ def test_baseline_is_unknown_and_local_insertions_receive_event_agents(tmp_vault
     assert origins(file)[4].commit == baseline
 
 
+def test_local_diff_excludes_previous_range_consumed_by_exact_paragraph(tmp_vault):
+    path = "drafts/a.md"
+    cfg, ledger, _ = initialize(tmp_vault, {path: "Alpha beta."})
+    claude = snapshot(
+        cfg,
+        ledger,
+        path,
+        "Alpha beta.\n\nAlpha delta.",
+        "claude",
+    )
+    human = snapshot(
+        cfg,
+        ledger,
+        path,
+        "Alpha beta.\n\nAlpha epsilon.",
+        "human",
+    )
+
+    result = run_engine(cfg, ledger)
+    file = analyzed_file(result, path)
+    assert agents(file) == (
+        "unknown",
+        "unknown",
+        "unknown",
+        "claude",
+        "human",
+        "claude",
+    )
+    assert origins(file)[3].commit == claude
+    assert origins(file)[4].commit == human
+    assert origins(file)[5].commit == claude
+    report = audit(result, (path,), False, hooked_agents=("claude", "codex"))
+    assert report.known_agent_tokens == 2
+    assert report.exit_code == 1
+
+
+def test_repeated_exact_unit_reserves_corresponding_previous_occurrence(tmp_vault):
+    path = "drafts/a.md"
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude = snapshot(
+        cfg,
+        ledger,
+        path,
+        "Repeat alpha.\n\nRepeat alpha.",
+        "claude",
+    )
+    human = snapshot(
+        cfg,
+        ledger,
+        path,
+        "Repeat alpha.\n\nRepeat beta.",
+        "human",
+    )
+
+    file = analyzed_file(run_engine(cfg, ledger), path)
+    assert agents(file) == (
+        "claude",
+        "claude",
+        "claude",
+        "claude",
+        "human",
+        "claude",
+    )
+    assert origins(file)[3].commit == claude
+    assert origins(file)[3].token_index == 3
+    assert origins(file)[4].commit == human
+    assert origins(file)[5].commit == claude
+    assert origins(file)[5].token_index == 5
+
+
 def test_exact_paragraphs_then_remaining_sentences_precede_local_diff(tmp_vault):
     original = "First sentence. Second sentence."
     cfg, ledger, _ = initialize(tmp_vault)
@@ -188,7 +258,7 @@ def test_exact_paragraphs_then_remaining_sentences_precede_local_diff(tmp_vault)
         "claude",
         "human",
         "human",
-        "claude",
+        "human",
         "claude",
         "claude",
         "claude",

@@ -107,3 +107,21 @@ question. Carries the only use of [@beinggiven, pp. 235-236] (Marion's
 > and so restores the prior instance this essay opened with -- I leave
 > open. That question belongs to the phenomenology of givenness rather
 > than to its Kantian derivation.
+
+## From §4 (footnote cut, 2026-08-17)
+
+The Janicaud footnote, cut at the author's call -- it sat uneasily on
+the way-out close. Carries the draft's only use of [@janicaud], so the
+entry drops out of the bibliography with it. If ever restored, note the
+open issue from the 2026-08-17 citation check: the wording below keeps
+Janicaud's p. 65 phrasing nearly verbatim without quotation marks
+(source: "leads us back to an autosufficiency (pure givenness 'gives
+itself'!) that restores metaphysica specialis—and its favorite trick,
+autofoundation—rather than giving it the boot") -- either re-quote it,
+restoring the translator's "favorite", or genuinely reword. The earlier
+direct-quote form is at aa35fdc.
+
+> [^janicaud-verdict]: Whether such a phenomenological analysis can
+> succeed has itself been contested. Janicaud [-@janicaud, p. 65]
+> argues that pure givenness, in grounding itself, restores
+> _metaphysica specialis_ and its favourite trick, autofoundation.

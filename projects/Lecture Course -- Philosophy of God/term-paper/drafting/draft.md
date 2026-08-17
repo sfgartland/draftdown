@@ -70,11 +70,7 @@ What, then, does this imply for the metaphysics which we opened with? Marion's a
 
 The phenomenon's standing within the Kantian system does not, however, undermine the validity of Marion's description. There are encounters in which the gaze cannot bear what it receives, in which finitude is disclosed "as much through excess as through lack—indeed, more through excess than through lack" [@satphen, p. 37]. Nothing in the principles constitutive of appearance excludes intuitions of extreme degree. I grant the experience, but I deny its transcendental status.
 
-A way out remains. Marion could embrace the reversal and transform the concept of experience by widening it beyond objecthood and refusing the transcendental/empirical distinction in its Kantian form. But such an expansion would have to show its necessity from within Kant's own demonstration of the conditions of the possibility of experience. The re-founding of phenomenality on givenness must therefore be chosen; its warrant lies in Marion's phenomenological analyses of reduction and reception, no longer in his negative reading of Kant's Anticipations.[^janicaud-verdict]
-
-Revelation may well be lived as saturation. But an excess of intuition cannot underwrite its liberation from a system of transcendental conditions of appearing. What we are left with is therefore a phenomenology of reception, and not a counter-transcendental philosophy [cf. @beinggiven, p. 248].
-
-[^janicaud-verdict]: Whether such a phenomenological analysis can succeed has itself been contested. Janicaud [-@janicaud, p. 65] argues that pure givenness, in grounding itself, restores _metaphysica specialis_ and its favourite trick, autofoundation.
+A way out remains. Marion could embrace the reversal and transform the concept of experience by widening it beyond objecthood and refusing the transcendental/empirical distinction in its Kantian form. Such a widening would, however, represent a break with the Kantian frame itself. Even in the abscende of such a widening, revelation may well be lived as saturation. But an excess of intuition cannot underwrite its liberation from a system of transcendental conditions of appearing. What we are left with is therefore a phenomenology of reception, and not a counter-transcendental philosophy [cf. @beinggiven, p. 248].
 
 
 `\newpage`{=latex}

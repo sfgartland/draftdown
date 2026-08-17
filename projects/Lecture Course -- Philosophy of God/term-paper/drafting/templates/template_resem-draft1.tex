@@ -41,6 +41,11 @@
         pdfcreator={LaTeX via pandoc}
 }
 
+% Citeproc emits DOIs as \url{...}, which hyperref sets in typewriter by
+% default -- a monospace slab in the middle of a roman reference list. Set them
+% in the surrounding font instead; line-breaking at punctuation is unaffected.
+\urlstyle{same}
+
 \usepackage[normalem]{ulem} % strikeout support
 
 \usepackage{amssymb} % Adds div symbols like \square
@@ -54,6 +59,24 @@
 
 \usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
 
+% Gap before the closing word-count statement, emitted by generate_draft.py in
+% place of a bare \vfill. The statement drops to the foot of the page, but no
+% further than \wcgapmax below the last line: when the final section ends high,
+% a plain \vfill strands it at the bottom of a mostly empty page. Glue cannot
+% express "stretch, but only this far" -- infinite stretch always takes whatever
+% is left -- so the remaining space is measured and the branch chosen. The
+% \baselineskip allowance keeps the statement off a page of its own when the
+% space left is only just over the cap.
+\newlength{\wcgapmax}
+\setlength{\wcgapmax}{3cm}
+\newcommand{\wordcountgap}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax>\wcgapmax
+    \vspace{\wcgapmax}%
+  \else
+    \vfill
+  \fi}
+
 \title{$title$}
 \author{$author$}
 \date{$date$}
@@ -65,7 +88,19 @@
     \fancyhf{} % clear all header and footer fields
     \fancyfoot[R]{\thepage}
     \fancyhead[R]{\theauthor}
+$if(final)$
+    % --final: the draft timestamps are build scaffolding; the left header
+    % carries the course name for submission instead.
+    \fancyhead[L]{$course$}
+$else$
     \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
+$endif$
+}
+
+% The date belongs to the paper, not to every page: it sits in the bottom-left
+% corner of page 1 only, and the running head carries the author alone.
+\fancypagestyle{firstpage}[plain]{%
+    \fancyfoot[L]{\thedate}
 }
 
 \pagestyle{plain}
@@ -207,28 +242,20 @@ $endif$
 
 \begin{document}
 
-\begin{titlepage}
-\centering
-\vspace*{4cm}
-{\LARGE\bfseries $title$\par}
-\vspace{0.6cm}
+\thispagestyle{firstpage}
+
+% Title in the style of the Husserl and Hegel papers: no title page and no
+% table of contents -- a centred \large title at the head of page 1, with the
+% body running on directly beneath it. Author, course, date and page number
+% live in the running head and foot instead.
+\begin{center}
+	{\large \thetitle \par}
 $if(subtitle)$
-{\Large $subtitle$\par}
-\vspace{0.6cm}
+	{\large $subtitle$ \par}
 $endif$
-\vfill
-{\large \theauthor\par}
-\vspace{0.4cm}
-{\large $date$\par}
-\end{titlepage}
 
-\tableofcontents
-\thispagestyle{empty}
-
-\clearpage
-
-\pagestyle{plain}
-\pagenumbering{arabic}
+	\vskip 1em
+\end{center}
 
 % The bibliography is part of the body below -- citeproc places it at the
 % `#refs` div that draft.md ends with, under its own heading. (Do not write

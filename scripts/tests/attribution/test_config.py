@@ -1,14 +1,21 @@
 from pathlib import Path
 
-from attribution.config import Config
+from attribution.config import Config, _glob_to_re
 
 
 def test_load_reads_scope_agents_and_default_thresholds(tmp_vault):
     cfg = Config.load(tmp_vault)
     assert cfg.vault == tmp_vault
-    assert cfg.scope == ("drafts/**/*.md", "projects/*/term-paper/**/*.md")
+    assert cfg.scope == (
+        "drafts/**/*.md",
+        "projects/**/*.md",
+        "projects/*/term-paper/**/*.md",
+    )
+    assert cfg.exclude == ("projects/_Archive/**",)
+    assert cfg.include_ignored is True
     assert cfg.agents["claude"] == "Claude <claude@attribution>"
     assert cfg.thresholds == {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
+    assert cfg.matching == {"copy_min_tokens": 12}
 
 
 def test_in_scope_matches_globstar_and_rejects_outside(tmp_vault):
@@ -21,11 +28,40 @@ def test_in_scope_matches_globstar_and_rejects_outside(tmp_vault):
 
 
 def test_single_star_does_not_cross_slashes(tmp_vault):
+    pattern = _glob_to_re("projects/*/term-paper/**/*.md")
+    assert pattern.match("projects/Course X/term-paper/d.md")
+    assert not pattern.match("projects/a/b/term-paper/d.md")
+
+
+def test_exclusion_wins_over_inclusion(tmp_vault):
     cfg = Config.load(tmp_vault)
-    assert cfg.in_scope(tmp_vault / "projects" / "Course X" / "term-paper" / "d.md")
-    assert not cfg.in_scope(
-        tmp_vault / "projects" / "a" / "b" / "term-paper" / "d.md"
-    )  # '*' must not match 'a/b'
+    assert cfg.in_scope(tmp_vault / "projects" / "Course" / "paper.md")
+    assert not cfg.in_scope(tmp_vault / "projects" / "_Archive" / "old.md")
+
+
+def test_excludes_subtree_for_archive_only(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    assert cfg.excludes_subtree(tmp_vault / "projects" / "_Archive")
+    assert not cfg.excludes_subtree(tmp_vault / "projects" / "Course")
+
+
+def test_covered_files_enumerates_existing_markdown_only(tmp_vault):
+    for rel in (
+        "drafts/a.md",
+        "drafts/generated.md",
+        "projects/Course/root.md",
+        "projects/_Archive/old.md",
+    ):
+        path = tmp_vault / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(rel, encoding="utf-8")
+    (tmp_vault / "drafts" / "not-markdown.txt").write_text("x", encoding="utf-8")
+    cfg = Config.load(tmp_vault)
+    assert [cfg.rel(path) for path in cfg.covered_files()] == [
+        "drafts/a.md",
+        "drafts/generated.md",
+        "projects/Course/root.md",
+    ]
 
 
 def test_rel_returns_posix_relative_path(tmp_vault):

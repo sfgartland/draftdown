@@ -7,12 +7,18 @@ import pytest
 
 CONFIG_TOML = '''\
 [scope]
-paths = ["drafts/**/*.md", "projects/*/term-paper/**/*.md"]
+paths = ["drafts/**/*.md", "projects/**/*.md", "projects/*/term-paper/**/*.md"]
+exclude = ["projects/_Archive/**"]
+include_ignored = true
 
 [agents]
+unknown = "Unknown <unknown@attribution>"
 human  = "Severin <human@attribution>"
 claude = "Claude <claude@attribution>"
 codex  = "Codex <codex@attribution>"
+
+[matching]
+copy_min_tokens = 12
 '''
 
 

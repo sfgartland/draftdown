@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 DEFAULT_THRESHOLDS = {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
+DEFAULT_MATCHING = {"copy_min_tokens": 12}
 
 
 def _glob_to_re(pat: str) -> re.Pattern[str]:
@@ -37,19 +38,26 @@ def _glob_to_re(pat: str) -> re.Pattern[str]:
 class Config:
     vault: Path
     scope: tuple[str, ...]
+    exclude: tuple[str, ...]
+    include_ignored: bool
     agents: dict[str, str]
     thresholds: dict[str, float]
+    matching: dict[str, int]
 
     @classmethod
     def load(cls, vault: Path) -> "Config":
         data = tomllib.loads(
             (vault / ".attribution" / "config.toml").read_text(encoding="utf-8")
         )
+        scope_data = data["scope"]
         return cls(
             vault=vault,
-            scope=tuple(data["scope"]["paths"]),
+            scope=tuple(scope_data["paths"]),
+            exclude=tuple(scope_data.get("exclude", ())),
+            include_ignored=bool(scope_data.get("include_ignored", False)),
             agents=dict(data["agents"]),
             thresholds={**DEFAULT_THRESHOLDS, **data.get("thresholds", {})},
+            matching={**DEFAULT_MATCHING, **data.get("matching", {})},
         )
 
     def rel(self, path: Path) -> str:
@@ -60,4 +68,22 @@ class Config:
             rel = self.rel(path)
         except ValueError:
             return False
-        return any(_glob_to_re(p).match(rel) for p in self.scope)
+        included = any(_glob_to_re(p).match(rel) for p in self.scope)
+        excluded = any(_glob_to_re(p).match(rel) for p in self.exclude)
+        return included and not excluded
+
+    def excludes_subtree(self, path: Path) -> bool:
+        try:
+            rel = self.rel(path / "__palimpsest_probe__.md")
+        except ValueError:
+            return True
+        return any(_glob_to_re(pattern).match(rel) for pattern in self.exclude)
+
+    def covered_files(self) -> tuple[Path, ...]:
+        files = {
+            path.resolve()
+            for pattern in self.scope
+            for path in self.vault.glob(pattern)
+            if path.is_file() and self.in_scope(path)
+        }
+        return tuple(sorted(files, key=self.rel))

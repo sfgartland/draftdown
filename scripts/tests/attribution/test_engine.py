@@ -11,7 +11,7 @@ from attribution.ledger_reader import (
     LedgerReader,
     RevisionEvent,
 )
-from attribution.models import AnalysisResult, CaptureCaveat, SourceRef
+from attribution.models import AnalysisResult, CaptureCaveat, CommitInfo, SourceRef
 from attribution.reports import audit
 from attribution.store import GraphStore, build_cache_key
 from attribution.tokenizer import tokenize as real_tokenize
@@ -103,6 +103,32 @@ def test_engine_refuses_admin_only_ledger_and_invalid_empty_cache(tmp_vault):
     with GraphStore(cache_path) as store:
         store.replace(key, AnalysisResult(key.ledger_tip, (), (), ()))
         with pytest.raises(LedgerFormatError, match="unknown baseline"):
+            OriginEngine(cfg, ledger, store).analyze()
+
+
+def test_engine_validates_raw_ledger_before_returning_cached_baseline_result(tmp_vault):
+    cfg, ledger, baseline = initialize(tmp_vault, {"drafts/initial.md": "Initial.\n"})
+    path = tmp_vault / "drafts" / "later-unknown.md"
+    path.write_text("Invalid later unknown.\n", encoding="utf-8")
+    ledger._git("add", "-A", "--", "drafts/later-unknown.md")
+    ledger._git(
+        "commit",
+        f"--author={cfg.agents['unknown']}",
+        "-m",
+        "invalid later unknown\n\nAttribution-Agent: unknown\nAttribution-Capture: hook",
+    )
+    key = build_cache_key(cfg, ledger)
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    cached = AnalysisResult(
+        key.ledger_tip,
+        (),
+        (CommitInfo(baseline, "2026-08-17T00:00:00Z", "unknown", "baseline"),),
+        (),
+    )
+
+    with GraphStore(cache_path) as store:
+        store.replace(key, cached)
+        with pytest.raises(LedgerFormatError, match="unknown agent"):
             OriginEngine(cfg, ledger, store).analyze()
 
 

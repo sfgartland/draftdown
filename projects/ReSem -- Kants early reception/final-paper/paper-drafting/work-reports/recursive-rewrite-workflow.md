@@ -538,6 +538,28 @@ architecture; every quotation traces to a verified bank entry; all five
 rulings and the user's directives executed; two adversary rounds per
 cycle throughout.
 
+**2026-08-18 — STAGE D EXECUTED TO THE ACCEPTABLE-CUT FLOOR: 6,272 →
+5,641 (−631).** Tier 1 tightening + all four approved Tier 2 victims
+(Sturma → paraphrase; [^garcia] deleted; intussusception case to three
+sentences; act-not-being to one sentence) + both reserves ([^intuitive]
+folded to a §2 parenthesis; circularity question compressed) + a third
+compression pass (Beiser doctrine-quote to paraphrase, [^homology]/
+[^potency]/[^indifference]/[^realism] surgery, §4 P1 concession-cash
+tightened). Substantive cuts parked in parked-prose-stage-d.md per the
+user's instruction; git (`e94f888`) holds the complete pre-Stage-D text.
+**Remaining gap to 5,000: −641 — reachable only by cutting protected or
+user-liked material; named options put to the user. RULED 2026-08-18:
+the user accepts ~5,640 as the final length — all arguments, the payoff,
+liked passages, and thesis-forward gestures survive intact. Stage D
+closes at 5,641; final adversary check, fidelity sweep, and clean build
+follow.**
+
+**2026-08-18 — STAGE D TARGET RULED (user): 5,000 words.** Gap −1,272
+from 6,272. Plan in `stage-d-plan.md`: Tier 1 tightening ≈ −1,000 (no
+argument lost), Tier 2 named victims ≈ −280 (four recommended cuts,
+ruled before execution), protections listed, one final adversary round +
+fidelity sweep + clean build to close.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

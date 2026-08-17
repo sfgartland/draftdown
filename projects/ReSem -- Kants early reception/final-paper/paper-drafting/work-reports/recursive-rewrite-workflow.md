@@ -414,6 +414,69 @@ beyond "binds"); F8a — the "two quites" comment restored verbatim in P2
 wording aligned to the merge clarification; F10 — "sub-organic level"
 replaces "lowest level" (gravity lies deeper), antithesis trimmed.
 
+**2026-08-17 — §3b CYCLE EXECUTED** per section-3b-brief.md + the user's
+gravity ruling. Q5 executed at the exact joint: the old ¶4's "Nor is the
+sameness an analogy … one activity at different potencies" (paper-voice
+potency assertion) is now attributed to the STI's program via the
+verified 341 quote, with "the argument here runs on the documented
+correspondence alone." Q1 executed in ¶5: pole-vocabulary purged
+(ground/appearance per corrected [257]). The user's chiasm/Schweben
+draftnote directive executed in ¶4 (universal→local transition; "the
+Schweben … is the crossing itself in motion") and the draftnote block
+removed as executed. Gravity Option B landed in ¶5 on the [269] verbatim
+with the [269]/[141]n seam presented together (bank rule) and the
+completion-claim marked as the paper's reading. Item 10 CLOSED with a
+better asset than expected: STI [468–69] "space is nothing else but
+objectified outer sense, and time nothing else but objectified inner
+sense" — the alignment is Schelling's own sentence, banked; it replaces
+the old ¶4's unanchored sameness formulation. [74] bracket fixed
+("organic nature" is in the original). De-temporalization clarified
+("the frame of succession, not an item within it"); ¶1 softened to
+"space and time at least … nothing here requires that they exhaust
+formhood" (the user's ruled correction); assimilation/determinacy
+decoupled in ¶1 ("a here and a now that assimilation can even engage")
+answering the false-identification comment. Six §3b user comments
+resolved-and-deleted (each executed by its named fix); "I like this
+point" kept.
+**Budget outcome (honest):** the §3b rewrite ADDED ≈ +300 (region now
+~1,440 incl. the four footnotes; draft total ≈ 6,460) — the user
+directives, clarity fixes, and gravity movement all cost words and the
+planned ¶3 compression could not fund them. Projected end-state: merge
+must take §4+§5 (≈1,975) to ≈1,000, landing ≈5,450 before Stage D;
+**Stage D's task is then ≈ −950, not the earlier ≈ −258** — flag to the
+user at the merge gate.
+**§3b adversary round 1 (FIX-MAJOR) outcomes, all repairs applied:** F1 —
+¶4's gloss had RE-ANCHORED the identity claim on the new [468–69] quote
+("the forms nature constructs ARE the forms...") — recast at
+correspondence strength ("answer, in the STI's own words, to the
+knower's outer and inner intuition"), "sameness" → "correspondence",
+"one activity at different powers" prefixed "in the STI's frame"; F2 —
+two carried-over potency assertions fixed: ¶1's "is the form of outer
+intuition" → "answers to", [^potency] prefixed "In the STI's frame" and
+its pole-vocabulary removed; F3 — ruling 5's re-siting clause finally
+executed at ¶1, §3a P6, and the scaffold ("already transcendental"
+predicated of nature's activity, never of the science's inquiry — [141]n
+compliance); F4 — ¶4's time=ideal/space=real overlay (memo P1.1, flagged
+as added) replaced by intensive/extensive labels with the ideal→real
+work done by ¶1's status register; the Schweben sentence rides the
+status register now; F5 — comment census corrected: EIGHT §3b comments
+deleted (not six); the equivocation comment's disposition is the F1
+repair itself (answered at correspondence strength: separate but
+corresponding); F6 — gravity completion claim now DOCUMENTED, not owned:
+[267–68] "the third force through which Nature first becomes a permanent
+product" verified and banked (adversary's find), "on this paper's
+reading" marker dropped as unnecessary; "seam on the FO's own page" →
+"internal to the FO itself" ([269] and [141]n are ~115 Peterson pages
+apart); F7 — antithesis stacks trimmed in ¶2 and ¶5.
+**Merge-cycle flags (adversary F8):** (a) §4 P1's "differ only as
+potencies of one activity (§3b)" now dangles — §3b attributes, not
+asserts; memo Q5(d)3's parallelist restatement of §4 ¶1 must land in the
+merge; (b) §4 P2's "§3 has shown that its forms are constituted by the
+very forces..." — support thinner than the back-reference implies after
+the ¶2 explicit sentence was cut; (c) [^homology]'s "universality claim
+runs by entailment" holds but barely — watch at the merge. Round 2
+pending.
+
 **2026-08-17 — P2 RATIFIED by the user** (after confirming [141]n is
 Schelling's own footnote, FO SW III [141]n / Peterson p. 75n). The TP→NP
 dependency is adopted per the defense; with Gardner p. 280 verified, both

@@ -141,6 +141,26 @@ def test_reader_rejects_content_commit_without_agent_trailer(tmp_vault):
         LedgerReader(ledger).events()
 
 
+def test_reader_rejects_agent_not_declared_in_configuration(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "unknown-agent.md"
+    path.write_text("baseline\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+
+    path.write_text("forged\n", encoding="utf-8")
+    malformed = commit(
+        ledger,
+        "forged agent\n\nAttribution-Agent: imposter\nAttribution-Capture: hook",
+        author=cfg.agents["human"],
+        paths=("drafts/unknown-agent.md",),
+    )
+
+    with pytest.raises(LedgerFormatError, match=malformed):
+        LedgerReader(ledger).events()
+
+
 def test_reader_rejects_baseline_that_is_not_unknown(tmp_vault):
     cfg = Config.load(tmp_vault)
     ledger = Ledger(tmp_vault)
@@ -179,3 +199,16 @@ def test_reader_filters_out_of_scope_ledger_paths(tmp_vault):
 
     events = LedgerReader(ledger).events()
     assert events[0].files == (FileSnapshot("drafts/included.md", None, "included\n"),)
+
+
+def test_reader_replays_unicode_scoped_path_without_git_quoting(tmp_vault):
+    cfg = Config.load(tmp_vault)
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    ledger.baseline(cfg)
+    path = tmp_vault / "drafts" / "café.md"
+    path.write_text("bonjour\n", encoding="utf-8")
+    ledger.snapshot(cfg, "drafts/café.md", "human", cfg.agents["human"], "hook")
+
+    events = LedgerReader(ledger).events()
+    assert events[-1].files == (FileSnapshot("drafts/café.md", None, "bonjour\n"),)

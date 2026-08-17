@@ -79,6 +79,8 @@ class LedgerReader:
 
         agent = required("Attribution-Agent")
         capture = required("Attribution-Capture")
+        if agent not in self.cfg.agents:
+            raise LedgerFormatError(f"{commit}: unknown Attribution-Agent {agent!r}")
         sessions = trailers.get("Attribution-Session", [])
         if len(sessions) > 1 or (sessions and not sessions[0]):
             raise LedgerFormatError(f"{commit}: invalid Attribution-Session")
@@ -91,26 +93,41 @@ class LedgerReader:
 
     def _files(self, commit: str) -> tuple[tuple[FileSnapshot, ...], bool]:
         changed = self._git(
-            "diff-tree", "--root", "--no-commit-id", "--name-status", "-r", "-M", commit
-        ).decode("utf-8")
+            "diff-tree",
+            "--root",
+            "--no-commit-id",
+            "--name-status",
+            "-r",
+            "-M",
+            "-z",
+            commit,
+        )
         files: list[FileSnapshot] = []
-        for line in changed.splitlines():
-            fields = line.split("\t")
-            status = fields[0]
-            if status.startswith("R") and len(fields) == 3:
-                previous_path, path = fields[1:]
+        fields = changed.split(b"\0")
+        if fields.pop() != b"":
+            raise LedgerFormatError(f"{commit}: malformed change status")
+        index = 0
+        while index < len(fields):
+            status = fields[index].decode("ascii")
+            index += 1
+            if status.startswith("R") and index + 1 < len(fields):
+                previous_path = fields[index].decode("utf-8")
+                path = fields[index + 1].decode("utf-8")
+                index += 2
                 if not self._in_scope(path):
                     continue
                 previous = previous_path if self._in_scope(previous_path) else None
                 content = self._git("show", f"{commit}:{path}").decode("utf-8")
-            elif len(fields) == 2 and status in {"A", "M", "T"}:
-                path = fields[1]
+            elif status in {"A", "M", "T"} and index < len(fields):
+                path = fields[index].decode("utf-8")
+                index += 1
                 if not self._in_scope(path):
                     continue
                 previous = None
                 content = self._git("show", f"{commit}:{path}").decode("utf-8")
-            elif len(fields) == 2 and status == "D":
-                path = fields[1]
+            elif status == "D" and index < len(fields):
+                path = fields[index].decode("utf-8")
+                index += 1
                 if not self._in_scope(path):
                     continue
                 previous, content = None, None

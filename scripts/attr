@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$SCRIPTS_DIR" exec "$SCRIPTS_DIR/.venv/bin/python" -m attribution.cli "$@"

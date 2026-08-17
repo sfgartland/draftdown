@@ -14,6 +14,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "note": "Cited by A/B pagination",
   "original-date": {
    "literal": "1781/1787"
@@ -31,10 +32,18 @@
   "type": "classic"
  },
  {
+  "ISBN": "978-0-521-34447-0",
   "author": [
    {
     "family": "Kant",
     "given": "Immanuel"
+   }
+  ],
+  "collection-title": "The cambridge edition of the works of immanuel kant",
+  "editor": [
+   {
+    "family": "Guyer",
+    "given": "Paul"
    }
   ],
   "id": "cpj",
@@ -45,6 +54,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "note": "Cited by Akademie volume:page",
   "original-date": {
    "date-parts": [
@@ -53,6 +63,7 @@
     ]
    ]
   },
+  "original-title": "<span class=\"nocase\">Kritik der Urteilskraft</span>",
   "publisher": "Cambridge University Press",
   "publisher-place": "Cambridge",
   "title": "Critique of the power of judgment",
@@ -85,6 +96,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "original-date": {
    "date-parts": [
     [
@@ -105,12 +117,14 @@
   "type": "chapter"
  },
  {
+  "ISBN": "978-0-8047-3411-0",
   "author": [
    {
     "family": "Marion",
     "given": "Jean-Luc"
    }
   ],
+  "collection-title": "Cultural memory in the present",
   "id": "beinggiven",
   "issued": {
    "date-parts": [
@@ -119,6 +133,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "original-date": {
    "date-parts": [
     [
@@ -126,8 +141,9 @@
     ]
    ]
   },
+  "original-title": "<span class=\"nocase\">\u00c9tant donn\u00e9: Essai d\u2019une ph\u00e9nom\u00e9nologie de la donation</span>",
   "publisher": "Stanford University Press",
-  "publisher-place": "Stanford",
+  "publisher-place": "Stanford, CA",
   "title": "Being given: Toward a phenomenology of givenness",
   "title-short": "Being given",
   "translator": [
@@ -161,6 +177,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "page": "135-155",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
@@ -168,13 +185,14 @@
   "type": "chapter"
  },
  {
-  "DOI": "10.1515/9780823291823",
+  "ISBN": "978-0-8232-3108-9",
   "author": [
    {
     "family": "Mackinlay",
     "given": "Shane"
    }
   ],
+  "collection-title": "Perspectives in continental philosophy",
   "id": "mackinlay",
   "issued": {
    "date-parts": [
@@ -183,6 +201,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
   "title": "Interpreting excess: Jean-luc marion, saturated phenomena, and hermeneutics",
@@ -190,6 +209,7 @@
   "type": "book"
  },
  {
+  "ISBN": "978-0-253-01428-3",
   "author": [
    {
     "family": "Gschwandtner",
@@ -204,6 +224,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "publisher": "Indiana University Press",
   "publisher-place": "Bloomington",
   "title": "Degrees of givenness: On saturation in jean-luc marion",
@@ -228,6 +249,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "page": "43-63",
   "title": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion: A systematic comparison based on their philosophical origins",
   "title-short": "The concepts of the sublime and the saturated phenomenon in immanuel kant and jean-luc marion",
@@ -252,12 +274,14 @@
     ]
    ]
   },
+  "language": "en-US",
   "page": "73-102",
   "title": "Regulative and constitutive",
   "type": "article-journal",
   "volume": "30"
  },
  {
+  "ISBN": "0-8232-2052-4",
   "author": [
    {
     "family": "Janicaud",
@@ -284,6 +308,8 @@
     "given": "Paul"
    }
   ],
+  "collection-number": "15",
+  "collection-title": "Perspectives in continental philosophy",
   "id": "janicaud",
   "issued": {
    "date-parts": [
@@ -292,6 +318,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "note": "Cited for Janicaud\u2019s title essay",
   "original-date": {
    "date-parts": [
@@ -300,13 +327,21 @@
     ]
    ]
   },
+  "original-title": "<span class=\"nocase\">Le tournant th\u00e9ologique de la ph\u00e9nom\u00e9nologie fran\u00e7aise</span>",
   "publisher": "Fordham University Press",
   "publisher-place": "New York",
   "title": "Phenomenology and the \"theological turn\": The french debate",
   "title-short": "Phenomenology and the \"theological turn\"",
+  "translator": [
+   {
+    "family": "Prusak",
+    "given": "Bernard G."
+   }
+  ],
   "type": "book"
  },
  {
+  "ISBN": "0-300-10266-6",
   "author": [
    {
     "family": "Allison",
@@ -322,6 +357,7 @@
     ]
    ]
   },
+  "language": "en-US",
   "publisher": "Yale University Press",
   "publisher-place": "New Haven",
   "title": "Kant\u2019s transcendental idealism: An interpretation and defense",

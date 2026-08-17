@@ -1,5 +1,15 @@
 % Bibliography for the Phil of God term paper — populated at Stage 2 from the approved reading list.
 % Keys match research/quote-bank.md (citation hard rule: draft cites only banked keys/pages).
+%
+% Metadata pass 2026-08-17: every entry below was checked against the copyright
+% page of the copy on disk in
+% `zotfile/Uniemner/KU Leuven/Philosophy of God/For Final Paper/`, following the
+% record conventions of `projects/Research Paper/drafts/repaper-bibliography.bib`
+% (isbn, series, origtitle/origdate, origlanguage, langid, translator, editor).
+% Two entries could not be verified that way and say so at the entry.
+% NB `isbn` and `origlanguage` are recorded for the record only: the CSL style in
+% use (chicago-author-date) renders neither. `series`, `origtitle`, `editor` and
+% `translator` DO render.
 
 % Canonical text: cited by A/B pagination, not by this edition's pages.
 % Edition corrected from "Palgrave Macmillan, Basingstoke, 2007" to the copy on
@@ -12,33 +22,53 @@
 % `shorttitle` -> CSL `title-short` and `keywords` -> CSL `keyword` are the
 % standard markers for CSL's `classic` item type (CMOS18 14.143-14.147);
 % they are inert for the current pipeline but keep that route open.
+% NO ISBN: verified against the copy, whose reverse of the title page carries
+% only "COPYRIGHT / PRINTED IN GREAT BRITAIN / BY R. & R. CLARK, LIMITED,
+% EDINBURGH". A 1929 printing predates the ISBN system (1970) — the absence is
+% correct, not a gap to fill from a later reissue.
 @book{krv,
-  author     = {Kant, Immanuel},
-  title      = {Critique of Pure Reason},
-  shorttitle = {KrV},
-  keywords   = {classic},
-  translator = {Kemp Smith, Norman},
-  publisher  = {Macmillan},
-  address    = {London},
-  year       = {1929},
-  origdate   = {1781/1787},  % A and B editions; emitted as a literal date
-  note       = {Cited by A/B pagination}
+  author       = {Kant, Immanuel},
+  title        = {Critique of Pure Reason},
+  shorttitle   = {KrV},
+  keywords     = {classic},
+  translator   = {Kemp Smith, Norman},
+  origlanguage = {german},
+  langid       = {english},
+  publisher    = {Macmillan},
+  location     = {London},
+  date         = {1929},
+  origdate     = {1781/1787},  % A and B editions; emitted as a literal date
+  note         = {Cited by A/B pagination}
 }
 
 % Canonical text: cited by Akademie volume:page, not this edition's pages.
 % The Guyer/Matthews edition prints the Akademie numbers in its margins; the
 % mapping used was read off them (p. 134 -> 5:251, p. 139 -> 5:256).
+% Copyright page verified: "© Cambridge University Press 2000"; ISBNs printed
+% there are 978-0-521-34447-0 (hardback), 978-0-521-34892-8 (paperback) and
+% 978-0-511-33745-1 (eBook, EBL). The hardback is recorded as the edition of
+% record. The same page reads "First published in print format 2002" — CUP's
+% boilerplate for the EBL e-book (which is the file on disk), not a second
+% edition; the volume is the 2000 Cambridge Edition text either way.
+% Guyer is both editor and co-translator; the title page prints both roles.
+% NOT CITED in draft.md as of 2026-08-17 — kept for the reading list.
 @book{cpj,
-  author     = {Kant, Immanuel},
-  title      = {Critique of the Power of Judgment},
-  shorttitle = {KdU},
-  keywords   = {classic},
-  translator = {Guyer, Paul and Matthews, Eric},
-  publisher  = {Cambridge University Press},
-  address    = {Cambridge},
-  year       = {2000},
-  origdate   = {1790},
-  note       = {Cited by Akademie volume:page}
+  author       = {Kant, Immanuel},
+  title        = {Critique of the Power of Judgment},
+  shorttitle   = {KdU},
+  keywords     = {classic},
+  editor       = {Guyer, Paul},
+  translator   = {Guyer, Paul and Matthews, Eric},
+  origtitle    = {{Kritik der Urteilskraft}},
+  origlanguage = {german},
+  langid       = {english},
+  series       = {The Cambridge Edition of the Works of Immanuel Kant},
+  publisher    = {Cambridge University Press},
+  location     = {Cambridge},
+  isbn         = {978-0-521-34447-0},
+  date         = {2000},
+  origdate     = {1790},
+  note         = {Cited by Akademie volume:page}
 }
 
 % Original date verified in print: the Janicaud volume (Fordham 2000) reprints
@@ -46,77 +76,121 @@
 % originally published in French as Phenomenologie et theologie by Fleurus-Mame.
 % Copyright (c) 1992 -- Criterion, Paris." The essay was later collected in Le
 % visible et le revele (2005), which is what this Fordham 2008 volume translates.
+% NO ISBN RECORDED: the scan on disk (Marion_2026_The saturated phenomenon.pdf)
+% runs cover -> contents -> essay and carries no copyright page, so the volume's
+% ISBN cannot be verified from the copy in hand. Cover and title page do confirm
+% the translator and the series. Supply the ISBN from a physical copy if wanted.
 @incollection{satphen,
-  author     = {Marion, Jean-Luc},
-  title      = {The Saturated Phenomenon},
-  booktitle  = {The Visible and the Revealed},
-  translator = {Gschwandtner, Christina M.},
-  publisher  = {Fordham University Press},
-  address    = {New York},
-  year       = {2008},
-  origdate   = {1992},
-  pages     = {18--48}
+  author       = {Marion, Jean-Luc},
+  title        = {The Saturated Phenomenon},
+  booktitle    = {The Visible and the Revealed},
+  translator   = {Gschwandtner, Christina M.},
+  origlanguage = {french},
+  langid       = {english},
+  publisher    = {Fordham University Press},
+  location     = {New York},
+  date         = {2008},
+  origdate     = {1992},
+  pages        = {18--48}
 }
 
+% Copyright page verified: "English translation (c) 2002 by the Board of Trustees
+% of the Leland Stanford Junior University"; "originally published in French in
+% 1997 under the title Etant donne: Essai d'une phenomenologie de la donation,
+% (c) 1997, Presses Universitaires de France"; "Original printing 2002".
+% ISBNs printed there: 978-0-8047-3410-3 (cloth), 978-0-8047-3411-0 (pbk).
+% The copy on disk is a LATER PRINTING of that 2002 translation, not a new
+% edition: the printing line's lowest figure is 12 (= 2012) and the volume adds
+% a "2012 Preface (c) 2013". Page cites to the translation are unaffected; a
+% cite to the 2012 preface would need its own entry.
 @book{beinggiven,
-  author     = {Marion, Jean-Luc},
-  title      = {Being Given: Toward a Phenomenology of Givenness},
-  translator = {Kosky, Jeffrey L.},
-  publisher  = {Stanford University Press},
-  address    = {Stanford},
-  year       = {2002},
-  origdate   = {1997}
+  author       = {Marion, Jean-Luc},
+  title        = {Being Given: Toward a Phenomenology of Givenness},
+  translator   = {Kosky, Jeffrey L.},
+  origtitle    = {{{\'E}tant donn{\'e}: Essai d'une ph{\'e}nom{\'e}nologie de la donation}},
+  origlanguage = {french},
+  langid       = {english},
+  series       = {Cultural Memory in the Present},
+  publisher    = {Stanford University Press},
+  location     = {Stanford, CA},
+  isbn         = {978-0-8047-3411-0},
+  date         = {2002},
+  origdate     = {1997}
 }
 
-% TODO metadata: retargeted from Counter-Experiences (Hart ed., Notre Dame 2007)
-% to The Essential Writings, which is the volume the PDF on disk actually comes
-% from -- both reprint the essay at pp. 135-155, so the page cites in the draft
-% hold either way, but the bibliography named a book that was not read. CHECK:
-% (a) the editor -- Hart edited both volumes, but this entry's editor is carried
-% over from the old one and is unverified; (b) the year -- Fordham first issued
-% The Essential Writings in print, and 2022 is the De Gruyter e-edition the PDF
-% came from; (c) no original-date, same French-provenance problem as `satphen`.
+% NOT VERIFIABLE FROM THE COPY: the file on disk is a 21-page offprint of the
+% chapter alone (pp. 135-155) with no front matter, so editor, year and ISBN
+% cannot be checked against a copyright page. Open questions carried over:
+% (a) the editor -- Hart edited both this volume and Counter-Experiences, and
+% this entry's editor is inherited, unverified; (b) the year -- Fordham first
+% issued The Essential Writings in print and 2022 is the De Gruyter e-edition
+% the PDF came from; (c) no original-date, same French-provenance problem as
+% `satphen`. The DOI is KEPT here (unlike `mackinlay`): the De Gruyter e-edition
+% is the copy actually read, so the DOI identifies the text in hand.
+% Retargeted earlier from Counter-Experiences (Hart ed., Notre Dame 2007) --
+% both reprint the essay at pp. 135-155, so the draft's page cites hold either
+% way, but the bibliography named a book that was not read.
 @incollection{banality,
   author    = {Marion, Jean-Luc},
   title     = {The Banality of Saturation},
   editor    = {Hart, Kevin},
   booktitle = {The Essential Writings},
+  langid    = {english},
   publisher = {Fordham University Press},
-  address   = {New York},
-  year      = {2022},
+  location  = {New York},
+  date      = {2022},
   pages     = {135--155},
   doi       = {10.1515/9780823292905-007}
 }
 
-% Year verified: the PDF's copyright page reads "Copyright (c) 2010 Fordham
-% University Press ... First edition", with the cited pages 131-133 present.
+% Copyright page verified: "Copyright (c) 2010 Fordham University Press";
+% "Interpreting excess ... / Shane Mackinlay.-1st ed. ... (Perspectives in
+% continental philosophy)"; "ISBN 978-0-8232-3108-9 (cloth : alk. paper)" (no
+% paperback ISBN is printed); LCCN 2009012149; "First edition".
 % The "2022" in the filename and in Zotero is De Gruyter's re-hosting date, not
 % a new edition.
+% DOI DROPPED (was 10.1515/9780823291823, De Gruyter's e-book): this entry
+% describes the 2010 Fordham print first edition, which is what the copy's own
+% copyright page states and what the draft's page cites follow. Restore the
+% field if the e-book should be the edition of record instead.
 @book{mackinlay,
   author    = {Mackinlay, Shane},
   title     = {Interpreting Excess: Jean-Luc Marion, Saturated Phenomena, and Hermeneutics},
+  langid    = {english},
+  series    = {Perspectives in Continental Philosophy},
   publisher = {Fordham University Press},
-  address   = {New York},
-  year      = {2010},
-  doi       = {10.1515/9780823291823}
+  location  = {New York},
+  isbn      = {978-0-8232-3108-9},
+  date      = {2010}
 }
 
+% Copyright page verified from the EPUB (OPS/xhtml/copyright.html): "(c) 2014 by
+% Christina M. Gschwandtner", Indiana University Press, Bloomington; "ISBN
+% 978-0-253-01419-1 (cloth) ISBN 978-0-253-01428-3 (ebook)". The ebook ISBN is
+% recorded because the EPUB is the copy read (reflowable — page-citation caveat
+% logged at Gate 1).
+% NOT CITED in draft.md as of 2026-08-17 — kept for the reading list.
 @book{gschwandtner,
   author    = {Gschwandtner, Christina M.},
   title     = {Degrees of Givenness: On Saturation in Jean-Luc Marion},
+  langid    = {english},
   publisher = {Indiana University Press},
-  address   = {Bloomington},
-  year      = {2014}
+  location  = {Bloomington},
+  isbn      = {978-0-253-01428-3},
+  date      = {2014}
 }
 
+% Journal article: DOI is the right identifier and is kept.
+% NOT CITED in draft.md as of 2026-08-17 — kept for the reading list.
 @article{karpinski,
   author  = {Karpinski, Andrzej},
   title   = {The Concepts of the Sublime and the Saturated Phenomenon in Immanuel Kant and Jean-Luc Marion: A Systematic Comparison Based on Their Philosophical Origins},
   journal = {International Journal of Philosophy and Theology},
+  langid  = {english},
   volume  = {83},
   number  = {1--3},
   pages   = {43--63},
-  year    = {2022},
+  date    = {2022},
   doi     = {10.1080/21692327.2022.2127421}
 }
 
@@ -127,38 +201,59 @@
   author  = {Friedman, Michael},
   title   = {Regulative and Constitutive},
   journal = {The Southern Journal of Philosophy},
+  langid  = {english},
   volume  = {30},
   number  = {S1},
   pages   = {73--102},
-  year    = {1991},
+  date    = {1991},
   doi     = {10.1111/j.2041-6962.1992.tb00658.x}
 }
 
-% Verified against the volume: the title page lists exactly these six names as
-% authors, Fordham University Press, New York, 2000, and the copyright page
-% states Part I "was originally published in French as Le tournant theologique
-% de la phenomenologie francaise by Editions de l'Eclat. Copyright (c) 1991".
-% Janicaud's Part I is translated by Bernard G. Prusak, pp. 3-103.
-% NOTE: nothing in draft.md cites this key, so it does not reach the
-% bibliography at all. Cite it or drop it.
+% Copyright page verified: "Copyright (c) 2000 by Fordham University Press";
+% "ISBN 0-8232-2052-4-ISBN 0-8232-2053-2 (pbk.)"; "Perspectives in Continental
+% Philosophy, No. 15 / ISSN 1089-3938"; LCCN 00-04267; "First edition". The
+% title page lists exactly these six names as authors.
+% The volume is two translated books, and the draft cites Part I (p. 65):
+%   Part I  = Le tournant theologique de la phenomenologie francaise, Editions
+%             de l'Eclat, (c) 1991 -- pp. 3-103, "Translation by BERNARD G.
+%             PRUSAK" (recorded below, since Part I is what is cited).
+%   Part II = Phenomenologie et theologie, Fleurus-Mame, (c) 1992 Criterion --
+%             ed. Jean-Francois Courtine, translated by Jeffrey L. Kosky and
+%             Thomas A. Carlson; it is where `satphen` first appeared in English
+%             (ch. 8, p. 176).
+% The earlier "nothing cites this key" note is stale: draft.md's footnote on
+% autofoundation now cites it.
 @book{janicaud,
-  author    = {Janicaud, Dominique and Courtine, Jean-Fran{\c c}ois and Chr{\'e}tien, Jean-Louis and Henry, Michel and Marion, Jean-Luc and Ricoeur, Paul},
-  title     = {Phenomenology and the "Theological Turn": The French Debate},
-  publisher = {Fordham University Press},
-  address   = {New York},
-  year      = {2000},
-  origdate  = {1991},
-  note      = {Cited for Janicaud's title essay}
+  author       = {Janicaud, Dominique and Courtine, Jean-Fran{\c c}ois and Chr{\'e}tien, Jean-Louis and Henry, Michel and Marion, Jean-Luc and Ricoeur, Paul},
+  title        = {Phenomenology and the "Theological Turn": The French Debate},
+  translator   = {Prusak, Bernard G.},
+  origtitle    = {{Le tournant th{\'e}ologique de la ph{\'e}nom{\'e}nologie fran{\c c}aise}},
+  origlanguage = {french},
+  langid       = {english},
+  series       = {Perspectives in Continental Philosophy},
+  number       = {15},
+  publisher    = {Fordham University Press},
+  location     = {New York},
+  isbn         = {0-8232-2052-4},
+  date         = {2000},
+  origdate     = {1991},
+  note         = {Cited for Janicaud's title essay}
 }
 
 % Secondary: added 2026-08-03 for the §3 criterion paragraph (taxonomy citation only).
-% NB: the PDF on disk is the 2004 Revised and Enlarged Edition; the Zotero
-% record's "1984" is a Zotfile filename artifact (see work-reports/allison-report-2026-08-03.md).
+% Copyright page verified from a render of the scan (the PDF is image-only, no
+% text layer): "Copyright (c) 2004 by Yale University"; "Kant's transcendental
+% idealism / Henry E. Allison.-Rev. and enl. ed."; "ISBN 0-300-10266-6 (alk.
+% paper)" (the only ISBN printed; = 978-0-300-10266-6); LCCN 2003063157.
+% The Zotero record's "1984" is a Zotfile filename artifact and refers to the
+% first edition, which this is not (see work-reports/allison-report-2026-08-03.md).
 @book{allison,
   author    = {Allison, Henry E.},
   title     = {Kant's Transcendental Idealism: An Interpretation and Defense},
   edition   = {Revised and enlarged},
+  langid    = {english},
   publisher = {Yale University Press},
-  address   = {New Haven},
-  year      = {2004}
+  location  = {New Haven},
+  isbn      = {0-300-10266-6},
+  date      = {2004}
 }

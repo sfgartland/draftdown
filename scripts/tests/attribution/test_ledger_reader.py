@@ -358,6 +358,50 @@ def test_reader_filters_out_of_scope_ledger_paths(tmp_vault):
     assert events[0].files == (FileSnapshot("drafts/included.md", None, "included\n"),)
 
 
+@pytest.mark.parametrize(
+    ("destination", "label"),
+    (
+        ("projects/_Archive/paper.md", "archive-move"),
+        ("outside.md", "out-of-scope-move"),
+    ),
+)
+def test_reader_deletes_the_source_when_a_rename_leaves_scope(
+    tmp_vault, destination, label
+):
+    """A rename out of scope removes the source from the covered corpus.
+
+    Dropping the whole entry left the in-scope source in the derived current
+    state forever, so reports kept describing a file that no longer exists.
+    """
+    cfg = Config.load(tmp_vault)
+    source = tmp_vault / "projects" / "live" / "paper.md"
+    source.parent.mkdir(parents=True)
+    source.write_text("finished project prose\n", encoding="utf-8")
+    ledger = Ledger(tmp_vault)
+    ledger.init()
+    commit(
+        ledger,
+        f"baseline: {label}\n\nAttribution-Agent: unknown\nAttribution-Capture: baseline",
+        author=cfg.agents["unknown"],
+        paths=("projects",),
+    )
+
+    target = tmp_vault / destination
+    target.parent.mkdir(parents=True, exist_ok=True)
+    source.rename(target)
+    commit(
+        ledger,
+        "catchup: archived\n\nAttribution-Agent: human\nAttribution-Capture: catchup",
+        author=cfg.agents["human"],
+        paths=("projects", target.parent.relative_to(tmp_vault).as_posix() or "."),
+    )
+
+    events = LedgerReader(ledger).events(tip=ledger.tip()[0])
+
+    assert not cfg.in_scope(target)
+    assert events[-1].files == (FileSnapshot("projects/live/paper.md", None, None),)
+
+
 def test_reader_replays_unicode_scoped_path_without_git_quoting(tmp_vault):
     cfg = Config.load(tmp_vault)
     ledger = Ledger(tmp_vault)

@@ -155,6 +155,11 @@ class LedgerReader:
                 path = fields[index + 1].decode("utf-8")
                 index += 2
                 if not self._in_scope(path):
+                    # The destination left the covered corpus.  Record the
+                    # in-scope source as removed rather than dropping the
+                    # entry, or it survives in the derived current state.
+                    if self._in_scope(previous_path):
+                        files.append(FileSnapshot(previous_path, None, None))
                     continue
                 previous = previous_path if self._in_scope(previous_path) else None
                 content = self._git("show", f"{commit}:{path}").decode("utf-8")

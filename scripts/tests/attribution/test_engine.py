@@ -794,6 +794,26 @@ def test_rename_delete_and_reintroduction_preserve_historical_origins(tmp_vault)
     assert renamed_commit in {caveat.commit for caveat in deleted.caveats}
 
 
+def test_rename_out_of_scope_clears_the_file_from_the_derived_state(tmp_vault):
+    """Archiving a covered draft must not leave a phantom in the current state."""
+    cfg, ledger, _ = initialize(tmp_vault)
+    snapshot(cfg, ledger, "projects/live/paper.md", "Archived paragraph text.", "claude")
+    assert [file.path for file in run_engine(cfg, ledger).files] == [
+        "projects/live/paper.md"
+    ]
+
+    archive = tmp_vault / "projects" / "_Archive"
+    archive.mkdir(parents=True)
+    (tmp_vault / "projects" / "live" / "paper.md").rename(archive / "paper.md")
+    commit_paths(cfg, ledger, ("projects",), "human", "catchup")
+
+    result = run_engine(cfg, ledger)
+
+    assert not [path for path in cfg.vault.glob("projects/live/*.md")]
+    assert result.files == ()
+    assert audit(result, None, False, hooked_agents=("claude", "codex")).exit_code == 0
+
+
 def test_edited_rename_uses_the_previous_path_as_local_diff_source(tmp_vault):
     original = "\n".join(
         (

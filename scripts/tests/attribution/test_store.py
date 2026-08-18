@@ -10,11 +10,15 @@ from attribution.ledger import Ledger
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
+    AncestorRef,
     AttributedToken,
     CaptureCaveat,
     CommitInfo,
+    DescentSignals,
     OriginRef,
+    SentenceLineage,
     SourceRef,
+    TaintRoot,
     Token,
     Unit,
 )
@@ -379,7 +383,9 @@ def test_source_hash_covers_every_module_that_decides_attribution():
     """A semantic engine edit must invalidate the cache without a manual bump."""
     assert {path.name for path in store_module._hashed_sources()} == {
         "draftdown.py",
+        "descent.py",
         "engine.py",
+        "lineage.py",
         "models.py",
         "span_match.py",
         "tokenizer.py",
@@ -430,4 +436,39 @@ def test_store_evicts_a_cache_written_under_an_incompatible_schema(
         loaded = store_under_test.load(key())
 
     assert loaded is not None
+    assert loaded.to_json() == result.to_json()
+
+
+def test_store_round_trips_sentence_lineages(tmp_path):
+    """The payload digest covers lineages, so a loader that silently drops them
+    turns every cache hit on an agent-touched vault into a miss."""
+    path = tmp_path / "graph.sqlite"
+    result = replace(
+        sample_result(),
+        lineages=(
+            SentenceLineage(
+                path="drafts/current.md",
+                sentence_index=0,
+                roots=(
+                    TaintRoot("c1", "claude", "drafts/current.md", 0, ("origin",)),
+                    TaintRoot("c2", "codex", "drafts/other.md", 3, ("graph", "node")),
+                ),
+                frontiers=(
+                    (DescentSignals(0.5, 0.25, 0.75),),
+                    (DescentSignals(1.0, 0.0, 0.125), DescentSignals(0.0, 1.0, 0.5)),
+                ),
+                ancestry=(
+                    AncestorRef("c0", "claude", "drafts/original.md", ("prose",)),
+                ),
+            ),
+        ),
+    )
+    with GraphStore(path) as store:
+        store.replace(key(), result)
+
+    with GraphStore(path) as store:
+        loaded = store.load(key())
+
+    assert loaded is not None
+    assert loaded == result
     assert loaded.to_json() == result.to_json()

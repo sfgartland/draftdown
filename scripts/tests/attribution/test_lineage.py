@@ -3,14 +3,18 @@
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
+from attribution.lineage import LineageTracker
 from attribution.models import (
     AnalysisResult,
     AncestorRef,
+    AttributedToken,
     DescentSignals,
+    OriginRef,
     SentenceLineage,
     TaintRoot,
 )
 from attribution.store import GraphStore
+from attribution.tokenizer import tokenize
 
 PHRASE = "one two three four five six seven eight nine ten eleven twelve"
 
@@ -50,6 +54,14 @@ def write(tmp_vault, rel_path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
     return path
+
+
+def commit_paths(cfg, ledger, paths, agent, capture="watcher"):
+    """Commit a whole subtree so git reports renames as renames."""
+    ledger._git("add", "-A", "--", *paths)
+    message = f"test event\n\nAttribution-Agent: {agent}\nAttribution-Capture: {capture}"
+    ledger._git("commit", f"--author={cfg.agents[agent]}", "-m", message)
+    return ledger._git("rev-parse", "HEAD").stdout.strip()
 
 
 def test_surviving_tokens_map_to_their_previous_snapshot_index(
@@ -153,3 +165,117 @@ def test_lineage_models_are_frozen_records_with_an_empty_default():
     result = AnalysisResult("tip", (), (), ())
     assert result.lineages == ()
     assert result.to_dict()["lineages"] == ()
+
+
+def test_agent_edit_creates_a_taint_root(tmp_vault):
+    cfg, ledger = build(tmp_vault)
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("Existing prose stands here.\n")
+    ledger.baseline(cfg)
+    draft.write_text("Existing prose stands here. Claude added a whole sentence.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    lineages = {item.sentence_index: item for item in result.lineages}
+    tainted = [item for item in lineages.values() if item.roots]
+    assert tainted, "an agent-authored sentence must carry a taint root"
+    assert tainted[0].roots[0].agent == "claude"
+
+
+def test_untouched_human_sentence_has_no_taint_root(tmp_vault):
+    cfg, ledger = build(tmp_vault)
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("Human wrote this one alone.\n")
+    ledger.baseline(cfg)
+    draft.write_text("Human wrote this one alone. And then a second human line.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    assert all(not item.roots for item in result.lineages)
+
+
+def test_signals_are_measured_against_the_root_not_the_previous_step(tmp_vault):
+    """Twenty trivial edits must not launder identity: each signal compares the
+    current sentence to a0 directly, so cumulative drift is what counts."""
+    cfg, ledger = build(tmp_vault)
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("Placeholder.\n")
+    ledger.baseline(cfg)
+    draft.write_text("The argument proceeds by a careful and patient exposition.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+    for index in range(5):
+        draft.write_text(
+            f"The argument proceeds by a careful and patient exposition{'!' * (index + 1)}\n"
+        )
+        ledger.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    tainted = [item for item in result.lineages if item.roots]
+    assert tainted
+    frontier = tainted[0].frontiers[0]
+    assert frontier, "surviving sentences must accumulate signal history"
+    # Punctuation churn leaves the vocabulary essentially intact.
+    assert max(signals.vocabulary for signals in frontier) > 0.8
+
+
+def test_lineages_are_deterministic_across_a_cache_rebuild(tmp_vault):
+    cfg, ledger = build(tmp_vault)
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("One sentence here.\n")
+    ledger.baseline(cfg)
+    draft.write_text("One sentence here. Claude wrote another entirely new one.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    first = analyze(tmp_vault, cfg, ledger).to_json()
+    (tmp_vault / ".attribution" / "cache" / "graph.sqlite").unlink()
+    second = analyze(tmp_vault, cfg, ledger).to_json()
+    assert first == second
+
+
+def test_taint_root_survives_a_file_rename(tmp_vault):
+    """Parent indices point at the pre-rename snapshot, so the tracker has to
+    carry a path's sentence state across the rename or every root is lost."""
+    cfg, ledger = build(tmp_vault)
+    write(tmp_vault, "drafts/a.md", "Placeholder line.\n")
+    ledger.baseline(cfg)
+    write(tmp_vault, "drafts/a.md", "Claude drafted this careful opening sentence.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+    (tmp_vault / "drafts" / "a.md").rename(tmp_vault / "drafts" / "b.md")
+    commit_paths(cfg, ledger, ("drafts",), "human", "catchup")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    assert [item.path for item in result.lineages] == ["drafts/b.md"]
+    lineage = result.lineages[0]
+    # The root records where the taint happened; the lineage records where the
+    # sentence lives now.
+    assert lineage.roots[0].agent == "claude"
+    assert lineage.roots[0].path == "drafts/a.md"
+    assert lineage.frontiers[0], "the rename snapshot must extend the frontier"
+    assert lineage.frontiers[0][-1].survival == 1.0
+
+
+def observe_text(tracker, path, commit, agent, text):
+    """Drive the tracker directly, with every token authored at `commit`."""
+    document = tokenize(text)
+    tokens = tuple(
+        AttributedToken(token, OriginRef(agent, commit, path, index))
+        for index, token in enumerate(document.tokens)
+    )
+    tracker.observe(
+        path, commit, agent, document, tokens, (None,) * len(tokens), None
+    )
+
+
+def test_a_same_event_rename_swap_keeps_each_path_its_own_lineage():
+    """Renames resolve as a batch against the pre-rename state, as the engine's
+    `_apply_renames` does; applied one at a time, the swap would lose a path."""
+    tracker = LineageTracker(frozenset({"claude"}))
+    observe_text(tracker, "drafts/a.md", "c1", "claude", "Alpha prose stands here.\n")
+    observe_text(tracker, "drafts/b.md", "c1", "claude", "Beta prose stands here.\n")
+    tracker.rename("drafts/a.md", "drafts/b.md")
+    tracker.rename("drafts/b.md", "drafts/a.md")
+
+    roots = {item.path: item.roots[0] for item in tracker.result()}
+    assert sorted(roots) == ["drafts/a.md", "drafts/b.md"]
+    assert roots["drafts/a.md"].norms[0] == "beta"
+    assert roots["drafts/b.md"].norms[0] == "alpha"

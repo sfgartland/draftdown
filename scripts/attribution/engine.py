@@ -9,6 +9,7 @@ from typing import cast
 from attribution.config import Config
 from attribution.ledger import Ledger
 from attribution.ledger_reader import LedgerFormatError, LedgerReader, RevisionEvent
+from attribution.lineage import LineageTracker
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
@@ -133,6 +134,9 @@ class OriginEngine:
         )
         commit_order = {event.commit: index for index, event in enumerate(events)}
         caveats: list[CaptureCaveat] = []
+        tracker = LineageTracker(
+            frozenset(self.cfg.agents) - {"human", "unknown"},
+        )
 
         for event in events:
             self._update_caveat_paths(caveats, event)
@@ -155,15 +159,19 @@ class OriginEngine:
                 )
 
             self._apply_renames(current, event)
-            completed: list[AnalyzedFile] = []
+            for snapshot in event.files:
+                if snapshot.previous_path is not None:
+                    tracker.rename(snapshot.previous_path, snapshot.path)
+            completed: list[tuple[AnalyzedFile, tuple[int | None, ...], str | None]] = []
             for snapshot in sorted(event.files, key=lambda item: item.path):
                 if snapshot.content is None:
                     current.pop(snapshot.path, None)
+                    tracker.forget(snapshot.path)
                     continue
                 previous = current.get(snapshot.path)
                 # `parent_tokens` is this snapshot's same-path predecessor index
                 # per token — replay-local state the descent overlay reads here.
-                file, _parent_tokens = self._analyze_file(
+                file, parent_tokens = self._analyze_file(
                     event,
                     snapshot.path,
                     snapshot.content,
@@ -173,19 +181,29 @@ class OriginEngine:
                     commit_order,
                 )
                 current[snapshot.path] = file
-                completed.append(file)
+                completed.append((file, parent_tokens, snapshot.previous_path))
 
             # Publish only after every path in this event has used the same
             # strictly-earlier view of the global index.
-            for file in completed:
+            for file, parent_tokens, previous_path in completed:
                 self._publish(file, exact_index)
                 span_index.add(file.tokens, commit_order[event.commit])
+                tracker.observe(
+                    file.path,
+                    event.commit,
+                    event.agent,
+                    file,
+                    file.tokens,
+                    parent_tokens,
+                    previous_path,
+                )
 
         return AnalysisResult(
             ledger_tip,
             tuple(sorted(current.values(), key=lambda item: item.path)),
             commits,
             tuple(caveats),
+            tracker.result(),
         )
 
     @staticmethod

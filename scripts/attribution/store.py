@@ -13,11 +13,15 @@ from attribution.ledger import Ledger
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
+    AncestorRef,
     AttributedToken,
     CaptureCaveat,
     CommitInfo,
+    DescentSignals,
     OriginRef,
+    SentenceLineage,
     SourceRef,
+    TaintRoot,
     Token,
     Unit,
 )
@@ -55,7 +59,9 @@ def _hashed_sources() -> tuple[Path, ...]:
         sorted(
             (
                 package.parent / "draftdown.py",
+                package / "descent.py",
                 package / "engine.py",
+                package / "lineage.py",
                 package / "models.py",
                 package / "span_match.py",
                 package / "tokenizer.py",
@@ -168,9 +174,20 @@ CREATE TABLE IF NOT EXISTS units (
     norm_hash TEXT NOT NULL,
     PRIMARY KEY (snapshot_id, kind, unit_index)
 );
+CREATE TABLE IF NOT EXISTS lineages (
+    cache_id INTEGER NOT NULL REFERENCES cache_meta(id) ON DELETE CASCADE,
+    lineage_index INTEGER NOT NULL,
+    path TEXT NOT NULL,
+    sentence_index INTEGER NOT NULL,
+    roots_json TEXT NOT NULL,
+    frontiers_json TEXT NOT NULL,
+    ancestry_json TEXT NOT NULL,
+    PRIMARY KEY (cache_id, lineage_index)
+);
 """
 
 _CACHE_TABLES = (
+    "lineages",
     "units",
     "tokens",
     "snapshots",
@@ -292,6 +309,70 @@ class GraphStore:
                 sorted(result.files, key=lambda item: item.path)
             ):
                 self._insert_file(cache_id, file_index, file)
+            self._insert_lineages(cache_id, result.lineages)
+
+    def _insert_lineages(
+        self, cache_id: int, lineages: tuple[SentenceLineage, ...]
+    ) -> None:
+        """Persist the descent overlay verbatim, in the order it was produced.
+
+        `_replay` already emits lineages sorted by `(path, sentence_index)`, and
+        the payload digest covers them, so the row order is the canonical one
+        rather than something the loader has to reconstruct.
+        """
+        self.connection.executemany(
+            """
+            INSERT INTO lineages (
+                cache_id, lineage_index, path, sentence_index,
+                roots_json, frontiers_json, ancestry_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                (
+                    cache_id,
+                    index,
+                    lineage.path,
+                    lineage.sentence_index,
+                    _compact_json(
+                        [
+                            {
+                                "agent": root.agent,
+                                "commit": root.commit,
+                                "norms": list(root.norms),
+                                "path": root.path,
+                                "sentence_index": root.sentence_index,
+                            }
+                            for root in lineage.roots
+                        ]
+                    ),
+                    _compact_json(
+                        [
+                            [
+                                [
+                                    signals.survival,
+                                    signals.edit_similarity,
+                                    signals.vocabulary,
+                                ]
+                                for signals in frontier
+                            ]
+                            for frontier in lineage.frontiers
+                        ]
+                    ),
+                    _compact_json(
+                        [
+                            {
+                                "agent": ref.agent,
+                                "commit": ref.commit,
+                                "norms": list(ref.norms),
+                                "path": ref.path,
+                            }
+                            for ref in lineage.ancestry
+                        ]
+                    ),
+                )
+                for index, lineage in enumerate(lineages)
+            ),
+        )
 
     def _insert_file(self, cache_id: int, file_index: int, file: AnalyzedFile) -> None:
         cursor = self.connection.execute(
@@ -450,8 +531,54 @@ class GraphStore:
                 (cache_id,),
             )
         )
-        result = AnalysisResult(ledger_tip, files, commits, caveats)
+        result = AnalysisResult(
+            ledger_tip, files, commits, caveats, self._load_lineages(cache_id)
+        )
         return result if _payload_digest(result) == payload_sha256 else None
+
+    def _load_lineages(self, cache_id: int) -> tuple[SentenceLineage, ...]:
+        return tuple(
+            SentenceLineage(
+                path,
+                sentence_index,
+                tuple(
+                    TaintRoot(
+                        root["commit"],
+                        root["agent"],
+                        root["path"],
+                        root["sentence_index"],
+                        tuple(root["norms"]),
+                    )
+                    for root in json.loads(roots_json)
+                ),
+                tuple(
+                    tuple(DescentSignals(*triple) for triple in frontier)
+                    for frontier in json.loads(frontiers_json)
+                ),
+                tuple(
+                    AncestorRef(
+                        ref["commit"],
+                        ref["agent"],
+                        ref["path"],
+                        tuple(ref["norms"]),
+                    )
+                    for ref in json.loads(ancestry_json)
+                ),
+            )
+            for (
+                path,
+                sentence_index,
+                roots_json,
+                frontiers_json,
+                ancestry_json,
+            ) in self.connection.execute(
+                """
+                SELECT path, sentence_index, roots_json, frontiers_json, ancestry_json
+                FROM lineages WHERE cache_id = ? ORDER BY lineage_index
+                """,
+                (cache_id,),
+            )
+        )
 
     def _load_file(self, snapshot_id: int, path: str, commit: str) -> AnalyzedFile:
         tokens = tuple(

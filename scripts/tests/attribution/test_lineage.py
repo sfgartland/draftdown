@@ -64,10 +64,10 @@ def test_surviving_tokens_map_to_their_previous_snapshot_index(
     captured = capture_parents(monkeypatch)
     result = analyze(tmp_vault, cfg, ledger)
 
-    parents = dict(captured)
+    by_path = dict(captured)
     baseline_parents = captured[0][1]
     revision_parents = captured[-1][1]
-    assert list(parents) == ["drafts/a.md"]
+    assert list(by_path) == ["drafts/a.md"]
     # A baseline has no predecessor snapshot at all.
     assert baseline_parents == (None, None, None, None, None, None, None)
     # "quietly" is new; every other token descends from its baseline index.
@@ -76,6 +76,39 @@ def test_surviving_tokens_map_to_their_previous_snapshot_index(
     file = next(item for item in result.files if item.path == "drafts/a.md")
     assert file.tokens[3].token.text == "quietly"
     assert len(file.tokens) == len(revision_parents)
+
+
+def test_unit_match_parents_follow_the_matched_previous_unit_offset(
+    tmp_vault, monkeypatch
+):
+    """Pin `selected.start_token + offset` against the identity map.
+
+    Both sentences move, and each one's previous unit sits at an offset that
+    is not its own, so a parent map built from the *current* index instead of
+    the matched previous unit's start token cannot produce this tuple.
+    """
+    cfg, ledger = build(tmp_vault)
+    first = "Alpha beta gamma delta."
+    second = "One two three four five."
+    write(tmp_vault, "drafts/a.md", f"{first} {second}\n")
+    ledger.baseline(cfg)
+    write(tmp_vault, "drafts/a.md", f"{second} {first}\n")
+    assert ledger.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+
+    captured = capture_parents(monkeypatch)
+    result = analyze(tmp_vault, cfg, ledger)
+
+    revision_parents = captured[-1][1]
+    file = next(item for item in result.files if item.path == "drafts/a.md")
+    assert [token.token.text for token in file.tokens[:6]] == [
+        "One", "two", "three", "four", "five", ".",
+    ]
+    # Tokens 0-5 are the sentence that stood at 5-10; tokens 6-10 are the one
+    # that stood at 0-4. Neither block is the identity map, and the crossing
+    # is unreachable by the SequenceMatcher path, which can hold only one of
+    # the two blocks equal.
+    assert revision_parents == (5, 6, 7, 8, 9, 10, 0, 1, 2, 3, 4)
+    assert revision_parents != tuple(range(len(revision_parents)))
 
 
 def test_cross_file_inheritance_records_no_local_parent(tmp_vault, monkeypatch):

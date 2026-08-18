@@ -265,6 +265,11 @@ class OriginEngine:
         previous_consumed: set[int] = set()
 
         if event.capture == "baseline":
+            # Known limitation: a *non-first* baseline capture (a rebuilt
+            # baseline over a path that already has a snapshot here) leaves
+            # every parent `None` even though `previous` exists, discarding a
+            # real descent edge. Left as is deliberately -- changing it would
+            # move origin semantics, which this map must not do.
             assigned = [
                 OriginRef("unknown", event.commit, path, index)
                 for index in range(len(document.tokens))

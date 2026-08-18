@@ -21,6 +21,10 @@ class Ledger:
         return subprocess.run(
             ["git", f"--git-dir={self.git_dir}", f"--work-tree={self.vault}",
              *_COMMITTER, *args],
+            # Anchor at the vault root: git resolves pathspecs against the cwd
+            # prefix, so scope globs silently match nothing when `attr` is run
+            # from a subdirectory of the vault.
+            cwd=self.vault,
             capture_output=True, text=True, check=check, env=env,
         )
 

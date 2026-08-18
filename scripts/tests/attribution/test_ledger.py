@@ -208,6 +208,18 @@ def test_dirty_paths_reports_staged_rename_once(tmp_vault):
     assert "drafts/a.md -> drafts/b.md" not in dirty
 
 
+def test_dirty_paths_is_independent_of_process_cwd(tmp_vault, monkeypatch):
+    """Git resolves pathspecs against the cwd prefix when the cwd sits inside
+    the work tree, so scope pathspecs must be anchored at the vault root."""
+    cfg, led = initialized_ledger(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("in scope\n")
+    led.catchup(cfg)
+    assert led.dirty_paths(cfg) == []
+
+    monkeypatch.chdir(tmp_vault / "drafts")
+    assert led.dirty_paths(cfg) == []
+
+
 def test_catchup_surfaces_index_failure(tmp_vault):
     cfg, led = initialized_ledger(tmp_vault)
     (tmp_vault / "drafts" / "a.md").write_text("in scope\n")

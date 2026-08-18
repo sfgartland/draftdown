@@ -53,13 +53,18 @@ def _hashed_sources() -> tuple[Path, ...]:
     its own.  `_cache_matches_events` cannot cover the gap — it validates
     commits, paths, tokens and units, never origins, which is the only thing an
     engine edit alters.
+
+    `breakrule.py` is deliberately excluded (final review, item 7): it is pure
+    report layer — thresholds applied to stored signals, nothing it computes
+    is persisted — so retuning a threshold must stay retunable without forcing
+    a full replay and cache eviction.  `descent.py` and `lineage.py` stay: the
+    signals and roots they compute ARE what gets stored.
     """
     package = Path(__file__).resolve().parent
     return tuple(
         sorted(
             (
                 package.parent / "draftdown.py",
-                package / "breakrule.py",
                 package / "descent.py",
                 package / "engine.py",
                 package / "lineage.py",

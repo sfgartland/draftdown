@@ -380,10 +380,15 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
 
 
 def test_source_hash_covers_every_module_that_decides_attribution():
-    """A semantic engine edit must invalidate the cache without a manual bump."""
+    """A semantic engine edit must invalidate the cache without a manual bump.
+
+    `breakrule.py` is deliberately absent (final review, item 7): it is pure
+    report layer -- nothing it computes is stored -- so retuning a threshold
+    must not force a rebuild.  `descent.py` and `lineage.py` stay, since their
+    outputs ARE stored.
+    """
     assert {path.name for path in store_module._hashed_sources()} == {
         "draftdown.py",
-        "breakrule.py",
         "descent.py",
         "engine.py",
         "lineage.py",

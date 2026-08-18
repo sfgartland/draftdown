@@ -17,7 +17,9 @@ from attribution.models import (
     Token,
     Unit,
 )
-from attribution.reports import agent_report, audit, blame, stats, worklist
+from attribution.reports import agent_report, audit, blame
+from attribution.reports import lineage as lineage_report
+from attribution.reports import stats, worklist
 
 
 HOOKED_AGENTS = ("claude", "codex")
@@ -399,6 +401,261 @@ def test_unit_rows_report_descended_status_for_a_token_layer_clean_unit():
         thresholds=THRESHOLDS,
     ).splitlines()
     assert len(flagged_lines) == 1
+
+
+def test_agent_report_tsv_renders_an_empty_frontier_signal_as_na():
+    """Fix round 3 (final review, item 2): an empty frontier means "freshly
+    authored, nothing measured against the root yet" -- the MOST descended
+    case, 36% of records on the real draft -- but `resolve()` reports it as
+    signal 0.0, the same number a barely-descended sentence would show. The
+    TSV renderer must show `n/a`, never `0.000`; the stored/JSON value keeps
+    full precision, unchanged."""
+    path = "drafts/f.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten",)),),
+        ((),),  # empty frontier: nothing measured against the root yet
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    jsonl = agent_report(
+        result,
+        path,
+        by="sentence",
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    ).splitlines()
+    row = json.loads(jsonl[0])
+    assert row["descent"] is True
+    assert row["max_signal"] == 0.0  # JSON keeps full fidelity, untouched
+
+    tsv = agent_report(
+        result,
+        path,
+        by="sentence",
+        output="tsv",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    )
+    columns = tsv.splitlines()[1].split("\t")
+    assert columns[-2] == "n/a"  # the max_signal column
+    assert "0.000" not in tsv
+
+
+def test_worklist_text_renders_an_empty_frontier_signal_as_na():
+    path = "drafts/h.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten",)),),
+        ((),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result, (path,), False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert [item.status for item in report.items] == ["descended"]
+    assert report.items[0].max_signal == 0.0  # struct/JSON fidelity untouched
+    assert json.loads(report.to_json())["items"][0]["max_signal"] == 0.0
+    assert "n/a" in report.text
+    assert "0.000" not in report.text
+
+
+def test_lineage_report_text_renders_an_empty_frontier_signal_as_na():
+    path = "drafts/g.md"
+    tokens = (
+        AttributedToken(
+            Token("Claude", "claude", 0, 6, 1, "body", True),
+            OriginRef("claude", "c1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "c1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    lineage_record = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("claude",)),),
+        ((),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage_record,))
+
+    report = lineage_report(result, path, "1", THRESHOLDS)
+
+    assert report.descended is True
+    assert report.max_signal == 0.0  # struct/JSON fidelity untouched
+    assert json.loads(report.to_json())["max_signal"] == 0.0
+    assert "n/a" in report.text
+    assert "0.000" not in report.text
+
+
+def _locator_fixture_file():
+    """Three sentences packed onto one line (line 5), one more on line 6 --
+    the shape of this vault's one-paragraph-per-line Markdown, where a
+    single line commonly opens several sentences."""
+    path = "drafts/loc.md"
+
+    def tok(text, start, end, line):
+        return AttributedToken(
+            Token(text, text.casefold(), start, end, line, "body", True),
+            OriginRef("human", "h1", path, start),
+        )
+
+    tokens = (
+        tok("Alpha", 0, 5, 5),
+        tok("bravo", 6, 11, 5),
+        tok(".", 11, 12, 5),
+        tok("Charlie", 13, 20, 5),
+        tok("delta", 21, 26, 5),
+        tok(".", 26, 27, 5),
+        tok("Echo", 28, 32, 5),
+        tok("foxtrot", 33, 40, 5),
+        tok(".", 40, 41, 5),
+        tok("Golf", 0, 4, 6),
+        tok("hotel", 5, 10, 6),
+        tok(".", 10, 11, 6),
+    )
+    sentences = (
+        Unit("sentence", 0, 3, "s0"),
+        Unit("sentence", 3, 6, "s1"),
+        Unit("sentence", 6, 9, "s2"),
+        Unit("sentence", 9, 12, "s3"),
+    )
+    return AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 12, "p"),))
+
+
+def test_locate_sentence_line_number_matching_nothing_still_errors():
+    """Boundary case 1 (final review, item 1): unchanged -- a line number no
+    sentence's token range covers is still a plain no-match error."""
+    from attribution.reports import _locate_sentence
+
+    with pytest.raises(ValueError, match="no sentence matches locator"):
+        _locate_sentence(_locator_fixture_file(), "99")
+
+
+def test_locate_sentence_line_number_matching_many_lists_candidates_not_ambiguous():
+    """Boundary case 2 (final review, item 1): the reviewer's top item -- an
+    all-digit locator matching several sentences must LIST them (index +
+    preview), not raise the old bare "locator is ambiguous"."""
+    from attribution.reports import _locate_sentence
+
+    with pytest.raises(ValueError) as excinfo:
+        _locate_sentence(_locator_fixture_file(), "5")
+    message = str(excinfo.value)
+    assert "locator is ambiguous" not in message
+    assert "#0" in message
+    assert "#1" in message
+    assert "#2" in message
+    assert "#3" not in message  # sentence 3 sits on line 6, not line 5
+    assert "Alpha bravo" in message
+    assert "Charlie delta" in message
+    assert "Echo foxtrot" in message
+
+
+def test_locate_sentence_accepts_hash_index_form():
+    """Boundary case 3 (final review, item 1): the `#N` form the listing
+    above hands back must itself resolve directly, with no ambiguity."""
+    from attribution.reports import _locate_sentence
+
+    file = _locator_fixture_file()
+    assert _locate_sentence(file, "#0") == 0
+    assert _locate_sentence(file, "#1") == 1
+    assert _locate_sentence(file, "#3") == 3
+
+
+def test_locate_sentence_all_digit_string_is_never_read_as_a_substring():
+    """Boundary case 4 (final review, item 1, deferred minor): an all-digit
+    locator can never reach the substring branch -- it is always read as a
+    line number (or, with a leading #, a sentence index). A sentence whose
+    rendered text is itself all-digit therefore cannot be found by
+    substring search."""
+    from attribution.reports import _locate_sentence
+
+    path = "drafts/digits.md"
+    tokens = (
+        AttributedToken(
+            Token("42", "42", 0, 2, 9, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    file = AnalyzedFile(
+        path, "h1", tokens, (Unit("sentence", 0, 1, "s0"),), (Unit("paragraph", 0, 1, "p"),)
+    )
+    # "42" is read as line 42 -- which nothing covers -- never as a substring
+    # search for the sentence whose rendered text happens to BE "42".
+    with pytest.raises(ValueError, match="no sentence matches locator"):
+        _locate_sentence(file, "42")
+    # The line the token actually sits on still finds it.
+    assert _locate_sentence(file, "9") == 0
+
+
+def test_agent_report_default_by_paragraph_combines_multi_sentence_descent():
+    """Fix round 3 (final review, item 5): `--by paragraph` is the DEFAULT,
+    and `_sentence_indices` -> `_resolve_descent` max-combining across
+    several sentences of one paragraph was the only untested path that
+    produces a user-facing verdict. One sentence has no lineage at all (not
+    descended); the other's root still holds identity -- the paragraph must
+    report the second sentence's real signal, not silently drop it."""
+    entries = [
+        ("Human", "human", "body", "human"),
+        ("prose", "human", "body", "human"),
+    ]
+    result = result_for(entries)
+    lineage = SentenceLineage(
+        "drafts/a.md",
+        1,
+        (TaintRoot("c1", "claude", "drafts/a.md", 1, ("prose",)),),
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (),
+    )
+    result = replace(result, lineages=(lineage,))
+
+    # `by` omitted entirely -- exercising the actual default, not a named one.
+    rows = agent_report(
+        result,
+        "drafts/a.md",
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    ).splitlines()
+    assert len(rows) == 1  # one paragraph spanning both sentences
+    row = json.loads(rows[0])
+    assert row["status"] == "descended"
+    assert row["descent"] is True
+    assert row["max_signal"] == 0.9
+    assert row["agent_tokens"] == 0
+    assert row["unknown_tokens"] == 0
+
+    tsv = agent_report(
+        result,
+        "drafts/a.md",
+        output="tsv",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    )
+    assert "0.900" in tsv
 
 
 def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():

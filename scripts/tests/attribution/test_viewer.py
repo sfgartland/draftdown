@@ -361,6 +361,40 @@ def test_print_stylesheet_keeps_the_legend_visible(sample_result):
         assert not re.search(r"\.legend-print[^{]*\{[^}]*display:\s*none", print_css)
 
 
+def test_footer_states_descent_is_advisory_and_audit_is_authoritative(sample_result):
+    """Fix round 3 (final review, item 3): 15/20 `descended=False` verdicts on
+    the real draft were artefacts -- "not descended" invites reading as
+    "cleaned", the wrong inference. Both page shapes must carry the same
+    advisory framing that `attr lineage`'s text output now carries."""
+    for html in (
+        render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS),
+        render_index(sample_result, THRESHOLDS, HOOKED_AGENTS),
+    ):
+        assert "advisory" in html.lower()
+        assert "attr audit" in html.lower()
+
+
+def test_header_stamps_the_ledger_tip_for_provenance(sample_result):
+    """Fix round 3 (final review, item 4): `attr view` writes a durable file
+    the user may reopen days later with no indication of what it was
+    generated from. Both page shapes must stamp `result.ledger_tip`."""
+    for html in (
+        render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS),
+        render_index(sample_result, THRESHOLDS, HOOKED_AGENTS),
+    ):
+        assert sample_result.ledger_tip in html
+
+
+def test_detail_panel_js_renders_an_empty_frontier_signal_as_na(sample_result):
+    """Fix round 3 (final review, item 2): the viewer's detail panel is the
+    other rendering site named by the review, alongside the TSV/text
+    renderers -- same defect (0.000 reads as barely descended for the
+    freshest-possible case), same render-layer-only fix."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert "fmtSignal" in html
+    assert '"n/a"' in html
+
+
 def test_viewer_open_descent_gate_is_the_shared_reports_helper():
     """Review finding: viewer.py must not carry its own copy of the gate.
 

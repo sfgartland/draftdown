@@ -340,6 +340,7 @@ def render(
     context = {
         "is_index": False,
         "path": file.path,
+        "ledger_tip": result.ledger_tip,
         "known_agents": ordered_known,
         "legend": _legend_entries(ordered_known),
         "paragraphs": paragraphs,
@@ -392,6 +393,7 @@ def render_index(
         )
     context = {
         "is_index": True,
+        "ledger_tip": result.ledger_tip,
         "known_agents": _known_agents(hooked_agents),
         "legend": _legend_entries(_known_agents(hooked_agents)),
         "rows": tuple(rows),

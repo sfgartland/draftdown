@@ -65,6 +65,16 @@ header {
 }
 header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
 header .path { color: var(--muted); font-size: 0.9rem; word-break: break-all; }
+header .ledger-tip { color: var(--muted); font-size: 0.78rem; word-break: break-all; }
+footer.advisory {
+  max-width: 74rem;
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+footer.advisory code { font-family: inherit; }
 .modebar { margin-left: auto; display: flex; gap: 0.35rem; }
 .modebar button {
   font: inherit;
@@ -213,6 +223,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
     {% else %}
     <div class="path">{{ path }}</div>
     {% endif %}
+    <div class="ledger-tip">ledger tip: {{ ledger_tip }}</div>
   </div>
   {% if not is_index %}
   <div class="modebar">
@@ -285,6 +296,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   <script type="application/json" id="palimpsest-dataset">{{ dataset_json | safe }}</script>
 {% endif %}
 </main>
+<footer class="advisory">Descent is advisory, not a verdict — <code>attr audit</code> is the authoritative check on surviving tokens.</footer>
 <script type="text/javascript">
 (function () {
   "use strict";
@@ -305,6 +317,15 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   function fmt(n) {
     if (typeof n !== "number") { return String(n); }
     return n.toFixed(3);
+  }
+
+  function fmtSignal(descended, n) {
+    // Mirrors reports._format_signal: an empty frontier resolves to
+    // (descended=true, signal=0) -- the freshest-possible taint, nothing
+    // measured against it yet. 0.000 would read as barely descended, the
+    // opposite of what it means, so that one case renders as "n/a" instead.
+    if (descended && n === 0) { return "n/a"; }
+    return fmt(n);
   }
 
   function el(tag, cls, text) {
@@ -336,7 +357,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
       el(
         "p",
         "descent-verdict",
-        "Descent: " + (entry.descended ? "still live" : "broken") + " (max signal " + fmt(entry.max_signal) + ")"
+        "Descent: " + (entry.descended ? "still live" : "broken") + " (max signal " + fmtSignal(entry.descended, entry.max_signal) + ")"
       )
     );
     if (entry.ancestry && entry.ancestry.length) {
@@ -354,7 +375,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
       entry.roots.forEach(function (root) {
         var box = el("div", "root-box");
         box.appendChild(
-          el("div", "agent-badge", root.agent + " · " + root.commit.slice(0, 12) + " — " + (root.descended ? "descended" : "broken") + " (" + fmt(root.max_signal) + ")")
+          el("div", "agent-badge", root.agent + " · " + root.commit.slice(0, 12) + " — " + (root.descended ? "descended" : "broken") + " (" + fmtSignal(root.descended, root.max_signal) + ")")
         );
         box.appendChild(el("div", "normalized-label", "taint root, normalized (lowercased, not the original casing/punctuation):"));
         box.appendChild(el("q", "normalized-text", root.text));

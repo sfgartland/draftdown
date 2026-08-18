@@ -21,6 +21,16 @@ from attribution.models import (
 _SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
 _RESERVED_STATES = frozenset(("human", "unknown"))
 
+# Fix round 3 (final review, item 3): on the real draft, 15 of 20
+# `descended=False` verdicts were artefacts of the descent overlay itself
+# (see `lineage._retaints`, fix round 3 item 6) -- "not descended" invites
+# reading as "cleaned", which is exactly the wrong inference. `attr audit`,
+# not `attr lineage`, is what a submission stands or falls on.
+_DESCENT_ADVISORY_FOOTER = (
+    "NOTE: descent is advisory, not a verdict -- `attr audit` is the "
+    "authoritative check on surviving tokens."
+)
+
 
 def _compact_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
@@ -135,6 +145,27 @@ def _resolve_descent(
             descended = True
             best = max(best, signal)
     return descended, best if descended else 0.0
+
+
+def _format_signal(descended: bool, signal: float) -> str:
+    """Render a resolved descent signal for TSV/text output.
+
+    `breakrule.resolve()` reports `(True, 0.0)` for a root whose frontier is
+    empty -- a sentence freshly authored by an agent, nothing measured
+    against it yet.  That is the MOST descended a sentence can be, but a bare
+    `0.000` reads as *barely* descended, the opposite inference.  Signals are
+    non-negative by construction (spec §6.2, each in `[0, 1]`), so `descended
+    and signal == 0.0` can only arise this way -- combining several sentences
+    (`_resolve_descent`) preserves the same reading, since it is exactly the
+    case where no contributing sentence had anything real to report either.
+
+    Render-layer only: the stored value and every JSON/JSONL renderer keep
+    the raw `0.0` untouched, so nothing here can lose precision that a
+    downstream consumer might need.
+    """
+    if descended and signal == 0.0:
+        return "n/a"
+    return f"{signal:.3f}"
 
 
 @dataclass(frozen=True)
@@ -368,7 +399,7 @@ class WorklistReport:
         return "\n".join(
             f"{item.path}:{item.line_start}-{item.line_end}\t{item.status}\t"
             f"{item.agent_tokens}\t{item.unknown_tokens}\t{item.bucket}\t"
-            f"{item.descent}\t{item.max_signal:.3f}"
+            f"{item.descent}\t{_format_signal(item.descent, item.max_signal)}"
             for item in self.items
         )
 
@@ -633,13 +664,42 @@ def _sentence_text(file: AnalyzedFile, unit: Unit) -> str:
     return "".join(parts)
 
 
-def _locate_sentence(file: AnalyzedFile, locator: str) -> int:
-    """Resolve a line-number or substring locator to one sentence index.
+def _preview(text: str, limit: int = 60) -> str:
+    """A short, single-line rendering of a sentence for an ambiguous listing."""
+    collapsed = " ".join(text.split())
+    if len(collapsed) <= limit:
+        return collapsed
+    return collapsed[: limit - 1].rstrip() + "…"
 
-    An all-digits locator is a 1-based line number, matched against the
-    sentence whose token line range contains it; anything else is a substring
-    matched against the sentence's rendered text.
+
+def _locate_sentence(file: AnalyzedFile, locator: str) -> int:
+    """Resolve a locator to one sentence index. Three forms:
+
+    - `#N` (final review, item 1): a direct 0-based sentence index -- the
+      same index `--json`'s `sentence_index` field reports, and the form the
+      listing below hands back. The leading `#` is what keeps this from ever
+      colliding with a line number.
+    - all-digits, no `#`: a 1-based line number, matched against every
+      sentence whose token line range contains it. In this vault's
+      one-paragraph-per-line Markdown a line commonly opens more than one
+      sentence -- that is the common case, not an edge case -- so more than
+      one match is listed (index + short preview) rather than treated as an
+      error; the caller (`lineage()`/`attr lineage`) surfaces that listing
+      directly instead of a verdict.
+    - anything else: a substring match against the sentence's rendered text.
+      An all-digit string can NEVER reach this branch -- it is always read as
+      a line number (or, with a leading `#`, a sentence index) -- so a
+      sentence whose rendered text is itself all-digit cannot be located by
+      substring; use a line number or `#N` instead.
     """
+    if locator.startswith("#") and locator[1:].isdigit():
+        index = int(locator[1:])
+        if 0 <= index < len(file.sentences):
+            return index
+        raise ValueError(
+            f"sentence index {locator} is out of range "
+            f"(file has {len(file.sentences)} sentences)"
+        )
     if locator.isdigit():
         line = int(locator)
         matches = [
@@ -648,6 +708,15 @@ def _locate_sentence(file: AnalyzedFile, locator: str) -> int:
             if (tokens := file.tokens[unit.start_token : unit.end_token])
             and tokens[0].token.line <= line <= tokens[-1].token.line
         ]
+        if len(matches) > 1:
+            listing = "\n".join(
+                f"  #{index}  {_preview(_sentence_text(file, file.sentences[index]))}"
+                for index in matches
+            )
+            raise ValueError(
+                f"line {line} opens {len(matches)} sentences; not a verdict, "
+                f"pick one with #<index>:\n{listing}"
+            )
     else:
         matches = [
             index
@@ -745,18 +814,23 @@ class LineageReport:
             # Absence of a lineage record is not evidence of anything -- it is
             # reported as exactly that, never as "clean" or "human".
             lines.append("DESCENT: no descent record")
-            return "\n".join(lines)
-        for ancestor in self.ancestry:
+        else:
+            for ancestor in self.ancestry:
+                lines.append(
+                    f"ANCESTOR: {ancestor.commit} {ancestor.agent} "
+                    f'normalized:"{ancestor.text}"'
+                )
+            for root in self.roots:
+                lines.append(
+                    f"ROOT: {root.commit} {root.agent} normalized:\"{root.text}\" "
+                    f"descended={root.descended} "
+                    f"max_signal={_format_signal(root.descended, root.max_signal)}"
+                )
             lines.append(
-                f"ANCESTOR: {ancestor.commit} {ancestor.agent} "
-                f'normalized:"{ancestor.text}"'
+                f"DESCENT: {self.descended} "
+                f"{_format_signal(self.descended, self.max_signal)}"
             )
-        for root in self.roots:
-            lines.append(
-                f"ROOT: {root.commit} {root.agent} normalized:\"{root.text}\" "
-                f"descended={root.descended} max_signal={root.max_signal:.3f}"
-            )
-        lines.append(f"DESCENT: {self.descended} {self.max_signal:.3f}")
+        lines.append(_DESCENT_ADVISORY_FOOTER)
         return "\n".join(lines)
 
 
@@ -1032,7 +1106,7 @@ def agent_report(
                     str(row["agent_tokens"]),
                     str(row["unknown_tokens"]),
                     str(row["descent"]),
-                    f"{row['max_signal']:.3f}",
+                    _format_signal(row["descent"], row["max_signal"]),
                     str(row["status"]),
                 )
             )

@@ -148,7 +148,7 @@ class LineageTracker:
             lexical = tuple(token for token in tokens if token.token.lexical)
             parents = self._parents(unit, parent_tokens, previous, previous_starts)
             roots, frontiers, ancestry = self._inherit(previous, parents)
-            if self._retaints(agent, commit, tokens):
+            if self._retaints(agent, commit, lexical):
                 # Re-tainting starts a new root through the token layer: the
                 # agent's post-edit state becomes `a0` and the drift measured
                 # against the superseded roots no longer describes this text.
@@ -200,7 +200,13 @@ class LineageTracker:
     def _retaints(
         self, agent: str, commit: str, tokens: tuple[AttributedToken, ...]
     ) -> bool:
-        """True when a known agent authored part of this sentence right here."""
+        """True when a known agent authored part of this sentence right here.
+
+        `tokens` must already be filtered to lexical tokens: punctuation and
+        markup carry no authorship, so counting them would mint a fresh root
+        over an edit that touched no prose, and a sentence with no lexical
+        tokens at all would mint an empty-norm root by arithmetic accident.
+        """
         if agent not in self.known_agents:
             return False
         return any(token.origin.commit == commit for token in tokens)

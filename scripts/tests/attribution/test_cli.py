@@ -262,6 +262,33 @@ def test_lineage_rejects_a_locator_matching_nothing(tmp_vault, capsys):
     assert "no sentence matches locator" in capsys.readouterr().err
 
 
+def test_lineage_line_number_ambiguity_lists_sentence_indices(tmp_vault, capsys):
+    """Fix round 3 (final review, item 1, the reviewer's top item): a line
+    number opening more than one sentence -- the common case on this vault's
+    one-paragraph-per-line Markdown -- must list actionable candidates, not
+    the old bare "locator is ambiguous". The listed `#N` form must then
+    resolve directly."""
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text(
+        "Claude wrote the first sentence. Human revised the second sentence.\n",
+        encoding="utf-8",
+    )
+    assert main(["snap"], vault=tmp_vault) == 0
+
+    exit_code = main(["lineage", "drafts/a.md", "1"], vault=tmp_vault)
+    err = capsys.readouterr().err
+
+    assert exit_code == 2
+    assert "locator is ambiguous" not in err
+    assert "#0" in err
+    assert "#1" in err
+
+    exit_code = main(["lineage", "drafts/a.md", "#0"], vault=tmp_vault)
+    out = capsys.readouterr().out
+    assert exit_code == 0
+    assert "Claude wrote the first sentence" in out
+
+
 def test_lineage_reports_agent_tokens_without_a_lineage_record_for_a_copy(
     tmp_vault, capsys
 ):

@@ -317,7 +317,20 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         "lineage", help="show one sentence's revision ancestry"
     )
     p_lineage.add_argument("path")
-    p_lineage.add_argument("locator")
+    p_lineage.add_argument(
+        "locator",
+        help=(
+            "which sentence: a 1-based line number (matches every sentence "
+            "whose lines contain it -- often more than one, since this "
+            "vault packs several sentences per Markdown line; ambiguous "
+            "matches are listed with a #<index> for each), a #<index> "
+            "sentence index (0-based, from a listing above or a previous "
+            "--json sentence_index -- never collides with a line number), "
+            "or a text substring. An all-digit string is ALWAYS read as a "
+            "line number or #index, never as a substring -- a sentence "
+            "whose text is itself all-digit cannot be found by substring"
+        ),
+    )
     p_lineage.add_argument("--json", action="store_true")
     p_view = sub.add_parser(
         "view", help="render a self-contained HTML report to read in a browser"

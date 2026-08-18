@@ -16,6 +16,8 @@ from attribution.models import (
 from attribution.store import GraphStore
 from attribution.tokenizer import tokenize
 
+PATH = "drafts/a.md"
+
 PHRASE = "one two three four five six seven eight nine ten eleven twelve"
 
 
@@ -279,3 +281,80 @@ def test_a_same_event_rename_swap_keeps_each_path_its_own_lineage():
     assert sorted(roots) == ["drafts/a.md", "drafts/b.md"]
     assert roots["drafts/a.md"].norms[0] == "beta"
     assert roots["drafts/b.md"].norms[0] == "alpha"
+
+
+def _attribute(document, origins):
+    """Pair a tokenized document's tokens with chosen (agent, commit) origins."""
+    return tuple(
+        AttributedToken(token, OriginRef(agent, commit, PATH, index))
+        for index, (token, (agent, commit)) in enumerate(zip(document.tokens, origins))
+    )
+
+
+def test_punctuation_only_agent_edit_does_not_mint_a_fresh_root():
+    """Fix round 3 (final review, item 6): `_retaints` must look only at
+    lexical tokens. A known agent's origin landing on nothing but a
+    punctuation token must not mint a new taint root over the whole
+    sentence -- doing so discards every drift signal accumulated against
+    the real root for an edit that touched no prose at all."""
+    tracker = LineageTracker(frozenset({"claude"}))
+    first = tokenize("Alpha beta gamma.\n")
+    tracker.observe(
+        PATH,
+        "c1",
+        "claude",
+        first,
+        _attribute(first, [("claude", "c1")] * 4),
+        (None, None, None, None),
+        None,
+    )
+    established = tracker.result()
+    assert established[0].roots[0].commit == "c1"
+    assert established[0].frontiers == ((),)
+
+    # Second snapshot: the three lexical tokens carry forward their ORIGINAL
+    # (root) origin unchanged -- only the trailing punctuation is stamped
+    # with this commit, as a punctuation-only agent touch would attribute.
+    second = tokenize("Alpha beta gamma!\n")
+    tracker.observe(
+        PATH,
+        "c2",
+        "claude",
+        second,
+        _attribute(second, [("claude", "c1"), ("claude", "c1"), ("claude", "c1"), ("claude", "c2")]),
+        (0, 1, 2, None),
+        None,
+    )
+
+    lineage = tracker.result()[0]
+    # The root must still be the ORIGINAL taint commit -- a punctuation-only
+    # touch is not a re-taint -- and the frontier must have accumulated a
+    # real (non-empty) measurement against it, not been reset to fresh.
+    assert lineage.roots[0].commit == "c1"
+    assert lineage.ancestry == ()
+    assert lineage.frontiers[0] != ()
+    signals = lineage.frontiers[0][-1]
+    assert signals.survival == 1.0
+    assert signals.vocabulary == 1.0
+
+
+def test_a_unit_with_no_lexical_tokens_mints_no_root():
+    """Fix round 3 (final review, item 6): a sentence made entirely of
+    punctuation/markup has no lexical tokens to author, so a known agent's
+    origin on it must not mint an empty-norm root -- that root would carry
+    `norms=()`, which makes every descent signal 0 by arithmetic accident
+    rather than by any measured drift."""
+    tracker = LineageTracker(frozenset({"claude"}))
+    document = tokenize("!!!\n")
+    assert all(not token.lexical for token in document.tokens)
+    tracker.observe(
+        PATH,
+        "c1",
+        "claude",
+        document,
+        _attribute(document, [("claude", "c1")] * 3),
+        (None, None, None),
+        None,
+    )
+
+    assert tracker.result() == ()

@@ -35,6 +35,9 @@ counted words with every accepted comment applied and deleted.
   rationed.
 - Quotes only from quote-report.md; any new quote (the §0 either/or
   candidate) gets verified against the PDF before it enters the draft.
+- **Cut prose routing (user directive 2026-08-19):** reusable prose →
+  `work-reports/parked-prose.md` (entry: where it lived, why cut, future
+  use); everything removed also logged in the cycle's cut-material file.
 - Wordcount after every task:
   `cd scripts && source .venv/bin/activate && python wordcount_toc.py "<draft path>"`.
 - Lint + `--format md --clean` build at T8; full PDF build at the end.

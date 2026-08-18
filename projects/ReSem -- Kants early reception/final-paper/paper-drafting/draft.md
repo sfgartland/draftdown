@@ -1,6 +1,6 @@
 ---
 id: 202606251700
-title: "Draft: The Transcendental as Condition of Regionality"
+title: "Draft: The Transcendental as Condition of Determinacy: Schelling's Two Sciences in the _First Outline_"
 created: 2026-06-25
 updated: 2026-06-25
 tags: ["#ReMA/coursework/resem-early-reception-of-kant"]
@@ -26,7 +26,7 @@ I wonder if §4 comes a bit late and isolated, would it be possible to run the a
 
 ```
 
-# The Transcendental as Condition of Regionality
+# The Transcendental as Condition of Determinacy: Schelling's Two Sciences in the _First Outline_
 
 ```draftnote
 §0 -- Introduction. Rebuilt 2026-08-17 per section-0-brief.md; two adversary rounds passed. Poses the two-sciences question as the governing question, maps the camps as one-directional grounding answers (N1 executed: the jurisdictional authority-confinement claim is attributed to NEITHER Grant NOR Barton — Barton carries only the topical claim, per adversary F1), states the thesis with full-strength co-constitution (both dependencies documented), and roadmaps the ruled post-merge architecture.
@@ -48,7 +48,7 @@ Paragraphs:
 
  The argument proceeds as follows. §1 fixes what "transcendental" must mean: on Gardner's reading Schelling's turn is substantive -- a claim about the constitution of the real -- so that asking after nature's conditions of determinacy is already transcendental inquiry. §2 sets the problem: a self-explaining nature must supply its own limits, yet its infinite productivity threatens the very possibility of a science of nature. §3 gives Schelling's answer and prepares its consequence: nature closes the series by consuming itself into an organized whole with no outside, through forms -- space and time at least -- its own forces construct. The concluding section completes the reversal against both camps -- the charge that the transcendental is "regional" turns into the transcendental as condition of regionality -- and states what this makes of the two sciences: necessary counterparts, each stating a condition the other cannot state for itself.`? Needs to be rewritten to how I like it with a proper devleopment, too much of a disjointed list as it currently stands`
 
-[^recovery]`? I quite liked this positioning, its clear and well structured, only the Barton and berger points were a bit unclear`: The priority dispute is explicit in the historical literature too -- Forster, Beiser, Richards -- as Fisher record`? Could i come up with a more distinctive name for it? I don't think KdB would appreciate this cheekyness`s [@fisher2017, p. 286 n. 1].
+[^recovery]: The priority dispute is explicit in the historical literature too -- Forster, Beiser, Richards -- as Fisher records [@fisher2017, p. 286 n. 1].
 
 ```draftnote
 §1 -- What kind of inquiry is the philosophy of nature? §1 fixes a substantive reading of Schelling's transcendental turn (after Gardner), on which the philosophy of nature's genetic inquiry into the conditions of determinacy within nature is already transcendental, framing the dispute with both camps.
@@ -60,7 +60,7 @@ Paragraphs:
 - P4: Against both, the author's claim: the transcendental is the condition of nature's determinacy, an organicism of potency (universal organism in greatest contraction, reversing Kant's regulative teleology) named a "natural transcendentalism" in which the two sciences co-constitute.
 ```
 
-## §1 -- What kind of inquiry is the philosophy of nature?`? Isn't this now a different question about what the transcendental means?`
+## §1 -- Speculative physics and the substantive transcendental
 
 `? REV-OUTLINE: Schelling's philosophy of nature is "speculative physics," a genetic inquiry that knows objects by seeing the principles of their possibility rather than registering givens.` Schelling calls the philosophy of nature _speculative physics_ (IO §§3–4, SW III [274]–[276]): where empirical physics stays with "the surface of Nature," speculative physics "aims generally at the inner clockwork and what is nonobjective in Nature" (IO, SW III [275]), and holds knowing to a strict standard -- "we can be said to know objects only when they are such that we see the principles of their possibility" (IO, SW III [276]). The inquiry this standard defines is genetic: to know a product is to let it arise from its conditions. Whether such inquiry is transcendental depends on what one takes the transcendental turn to be`? Unclear and circumnavigationg, I would prefer a different type of transition`.[^critical]
 
@@ -88,7 +88,7 @@ Paragraphs:
 - P2 (merged): Products are not termini (Stufenfolge); infinite productivity has no internal stopping point, so a parts-first science is impossible — two-step: the force argument secures autonomy, the whole-prior-to-parts direction toward the organism secures possibility; the arrest is nature's own self-inhibition, raised into self-consumption in §3. Kant's intuitive intellect demoted to a body parenthesis (Stage D) per the user's comment.
 ```
 
-## §2 -- The problem of infinite productivity
+## §2 -- Infinite productivity and the demand for closure
 
 `? REV-OUTLINE: Schelling constitutes nature through two opposing forces (expansive and retarding) whose interplay produces the "wavering" between productivity and product — the universal forms under which anything determinate appears.` But first, a difficulty of the philosophy of nature's own making. Schelling takes nature to be constituted by two opposing forces: an expansive, productive force, without which nothing at all would be, and a retarding, inhibiting one, without which nothing determinate; their interplay explains how anything finite can appear immanently in nature. Nature limits its own productivity, and what results is a "wavering" (_Schweben_) of nature "between productivity and product" (IO, SW III [277]). The forces are the process of production itself, the interplay through which anything determinate comes about; magnetism, electricity, and the chemical process are the stages Schelling treats as their most elementary expressions.
 
@@ -102,7 +102,7 @@ Subsections:
 - 3b: The universal forms — space and time at least — are constructed by nature's own forces; correspondence with the knower's forms at floor strength, potency reading attributed (STI 341); gravity movement per the user's Option-B ruling.
 ```
 
-## §3 -- Closure through the forces: the chiasm
+## §3 -- Closure through the forces
 
 ```draftnote
 3a. Nature's self-organization and the universal organism. Rebuilt 2026-08-17 per section-3a-brief.md (ruling 4 + sub-ruling; §3c absorbed as P3). 3a shows nature closes the Stufenfolge by self-organizing into the universal organism (dynamic self-containment, no outside), of which the finite organism is the greatest contraction; it ends by posing the question 3b takes up.
@@ -116,7 +116,7 @@ Paragraphs:
 - P6: Handoff — self-organization doesn't yet explain determinacy itself; the question of the forms is §3b's.
 ```
 
-### 3a. Nature's self-organization and the universal organism
+### 3a. Self-organization and the universal organism
 
 `? REV-OUTLINE: From §2's self-inhibition to the division into organic and anorganic, each intelligible only through the other; the anorganic determinate only as some organism's outer nature.` How does nature's self-inhibition organize anything? The FO's answer begins with a division. Nature divides into two spheres that are what they are only through one another: organic nature, of self-causing, self-maintaining beings, and the anorganic, of arrested, "dead" products -- "no organic nature, no anorganic. No anorganic, no organic" (FO p. 69). And so the anorganic is not determinate matter in its own right: taken by itself it is undifferentiated product in §2's endless series; it becomes determinate _as_ anorganic only as the outer nature against which some organic being maintains itself.
 
@@ -142,7 +142,7 @@ Paragraphs:
 - P6 (merged from old §4 ¶1+¶3): the operative/transparent distinction as the construction's payoff; becoming-object-to-oneself as nature's own structure (same-phrase pair [257] ↔ Heath p. 28; [180] sensibility-before-organ); potency framing attributed ("in the STI's frame").
 ```
 
-### 3b. The forces construct space and time
+### 3b. The construction of space and time
 
 `? REV-OUTLINE: Among the conditions of determinacy are the universal forms, space and time at least; ideal in the forces, real in the products; if nature's own forces produce them, what the philosophy of nature exhibits is already transcendental — nature's activity, not the science's proof.` §3a left a question it could not answer: _how_ does a product of the universal organism come to be a determinate _this_ -- a here and a now that assimilation can even engage? Among the conditions of that determinacy, in the substantive sense fixed in §1, are the universal forms space and time -- space and time at least; nothing requires that they exhaust formhood. Everything turns on _whose_ forms these are, and in what status. In the forces, the two forms are _ideal_, prefigured in the opposed activities themselves; in the products they are _real_, an actual spatio-temporal manifold of heres and nows. Were the forms imposed on nature by a subject, the transcendental would indeed be a late, regional addition; but Schelling's claim is that nature's own forces produce them. If so, the inference is immediate: a condition of determinacy is internal to nature -- and what the philosophy of nature thereby exhibits is, in §1's substantive sense, already transcendental: nature's own conditioning activity, not a proof the science gives. The claim must be taken exactly: the forces do not _represent_ space -- nature never intuits or represents; they are the unconscious-real activity whose form, raised to consciousness, answers to the form of outer intuition.
 
@@ -174,7 +174,7 @@ Paragraphs:
 - P6: Two open questions (1801 identity; method's circularity), clarified and shown non-load-bearing.
 ```
 
-## §4 -- Conclusion: the reversal and the two sciences
+## §4 -- Conclusion: the condition of regionality
 
 `? REV-OUTLINE: Two senses of "regional" (place conceded, authority disputed); the slide is the error; Grant's substantive use closes the methodological retreat; his organization-concession cashed; not downstream organicism.` We can now be exact about "regional," in the two senses §0 distinguished. In the sense of place the transcendental is regional, and the point is conceded: the transparent mode is one local product among others. In the sense of authority -- the sense the regionality thesis requires -- it is not: the operative mode holds wherever anything is determinate, for §3b has shown the universal forms to be constructed by nature's own forces, the third among them ([267–68]) binding every product into one system of places and times. The slide from the first sense to the second is the error. Nor is a methodological retreat open, making "transcendental" merely epistemic: Grant himself calls nature, not the subject, transcendental -- "nature is transcendental with regard to the production and producing of intelligence" [@grant2006, p. 162] -- so both sides use the word substantively, and the dispute is over its direction. That direction §3b's payoff settles: the very structure by which Grant defines the I is the structure Schelling predicates of nature as such -- what Grant means to regionalize, Schelling's account distributes through nature. He likewise concedes organization below the organism ("a power or Potenz of 'the self-construction of matter'" [@grant2006, p. 11; quoted in §1]): only its transcendental valence is in dispute -- and the valence claimed here is Schelling's own direction, not the "organicism applied all the way down" Grant disavows by that very name: the finite organism is the universal organism's greatest contraction (§3a), not its source.
 

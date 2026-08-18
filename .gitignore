@@ -28,6 +28,23 @@ repaper-*clean*.md
 repaper-*uncommited*.md
 repaper-*no-draftnotes*.md
 
+# ReSem / Philosophy of God generated exports. Same build as RePaper's
+# (generate_draft.py), same naming: <paper>-<git-hash>[-uncommited]-<profile>.<ext>
+# with profile one of annotated/custom/clean/final. All regenerable from the hash
+# in the filename, so they are artifacts, not sources. .pdf is already covered by
+# the **/*.pdf rule above. Patterns end in the profile suffix so they cannot catch
+# a real note such as overview-resem-early-reception-of-kant.md.
+resem-*.docx
+resem-*-annotated.md
+resem-*-custom.md
+resem-*-clean.md
+resem-*-final.md
+philgod-*.docx
+philgod-*-annotated.md
+philgod-*-custom.md
+philgod-*-clean.md
+philgod-*-final.md
+
 build.log
 
 

@@ -260,3 +260,47 @@ def test_lineage_rejects_a_locator_matching_nothing(tmp_vault, capsys):
 
     assert exit_code == 2
     assert "no sentence matches locator" in capsys.readouterr().err
+
+
+def test_lineage_reports_agent_tokens_without_a_lineage_record_for_a_copy(
+    tmp_vault, capsys
+):
+    """Binding ruling #2: a human commit that pastes Claude prose into a
+    *different* covered file leaves no lineage record for that path (no
+    same-path predecessor for `LineageTracker` to carry state from), but the
+    copied tokens still carry their claude origin via cross-file span
+    matching at the token layer. `attr lineage` must report both halves:
+    agent-origin tokens present, and the missing record honestly as "no
+    descent record" -- never "clean", never "human"."""
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    sentence = (
+        "Claude wrote this entire opening paragraph about grammatization "
+        "and originary technicity today for the record indeed.\n"
+    )
+    source = tmp_vault / "drafts" / "a.md"
+    source.write_text(sentence, encoding="utf-8")
+    claude_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert claude_commit is not None
+
+    copy = tmp_vault / "drafts" / "b.md"
+    copy.write_text(sentence, encoding="utf-8")
+    human_commit = ledger.snapshot(
+        cfg, "drafts/b.md", "human", cfg.agents["human"], "hook"
+    )
+    assert human_commit is not None
+
+    assert main(["lineage", "drafts/b.md", "1"], vault=tmp_vault) == 0
+    text_out = capsys.readouterr().out
+    assert "AGENT TOKENS: claude=" in text_out
+    assert "claude=0" not in text_out
+    assert "DESCENT: no descent record" in text_out
+    assert "clean" not in text_out.lower()
+    assert "human" not in text_out.lower()
+
+    assert main(["lineage", "drafts/b.md", "1", "--json"], vault=tmp_vault) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["agent_tokens"].get("claude", 0) > 0
+    assert payload["has_lineage"] is False

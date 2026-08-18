@@ -732,11 +732,12 @@ class LineageReport:
             return "\n".join(lines)
         for ancestor in self.ancestry:
             lines.append(
-                f'ANCESTOR: {ancestor.commit} {ancestor.agent} "{ancestor.text}"'
+                f"ANCESTOR: {ancestor.commit} {ancestor.agent} "
+                f'normalized:"{ancestor.text}"'
             )
         for root in self.roots:
             lines.append(
-                f'ROOT: {root.commit} {root.agent} "{root.text}" '
+                f"ROOT: {root.commit} {root.agent} normalized:\"{root.text}\" "
                 f"descended={root.descended} max_signal={root.max_signal:.3f}"
             )
         lines.append(f"DESCENT: {self.descended} {self.max_signal:.3f}")

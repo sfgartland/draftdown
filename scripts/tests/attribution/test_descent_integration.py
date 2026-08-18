@@ -297,7 +297,7 @@ def _replay_script(root: Path, script) -> AnalysisResult:
 
 
 @settings(
-    max_examples=12,
+    max_examples=25,
     deadline=None,
     suppress_health_check=[HealthCheck.too_slow],
 )
@@ -308,6 +308,13 @@ def test_replay_is_byte_identical_after_the_cache_is_deleted(tmp_path_factory, s
     The cache is disposable derived data; if a cold rebuild disagreed with the
     warm read by even one float, every descent number the author reads would
     depend on whether a file happened to be on disk.
+
+    Scope note: both analyses here miss the cache — `_replay_script`'s last
+    snapshot moves the ledger tip past whatever the previous `analyze()`
+    stored — so this compares *replay against replay*, which is exactly what
+    "deterministic given the ledger" means. It does **not** exercise the
+    SQLite round-trip; that a stored graph reloads identically is pinned
+    separately by `test_store.py::test_store_round_trips_sentence_lineages`.
     """
     root = tmp_path_factory.mktemp("determinism")
     incremental = _replay_script(root, script)

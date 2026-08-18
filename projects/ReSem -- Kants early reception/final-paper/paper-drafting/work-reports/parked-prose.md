@@ -58,3 +58,20 @@ beside the paragraph if it is ever revived.
   "double identity" circularity as co-constitution in method).
 - **T5/Stage-E:** [^substantive]'s De Boer/Allison contrast if any of its
   phrasing is worth keeping beyond the surviving body clause.
+
+---
+
+## §1 footnotes (cut 2026-08-19, T5 / flag 8) — scholarly-apparatus layer
+
+**[^substantive]** (Allison half survives as a body clause in §1 ¶2):
+> That the epistemological construal is not obligatory even for Kant is shown by De Boer's reading of the first _Critique_ as a _reform_ of metaphysics, argued explicitly against Allison's "epistemological reading" [@deboer2020, Introduction]; the further step -- conditions of experience as determinations of the real, sought in nature's own forms -- is Schelling's on Gardner's reconstruction, and no claim De Boer makes for Kant.
+
+**[^critical]** (pattern sentence survives in §1 ¶2):
+> The procedure remains critical: the forces are justified regressively, "not as objects of intuition, but as the apparently necessary condition for the apprehension of any such objects" [@digiovanni1979, p. 211], continuing Kant's unfinished _transition_ (_Übergang_) to a science of nature [@digiovanni1979, pp. 197–98, 215].
+
+**[^foerster]** (the Förster differentiation — thesis material):
+> The present reading exceeds Förster's "two equally basic, complementary aspects of philosophy" (as Fisher puts it, concurring [@fisher2017, p. 286 n. 1]): not parallelism but mutual conditioning -- each science states a condition the other cannot state for itself.
+
+**[^recovery]**: priority dispute in the historical literature (Forster, Beiser, Richards) per [@fisher2017, p. 286 n. 1].
+
+Also cut from §1 ¶1: the IO [275] color-quote ("aims generally at the inner clockwork and what is nonobjective in Nature"; "the surface of Nature").

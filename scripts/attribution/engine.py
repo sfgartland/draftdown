@@ -161,7 +161,9 @@ class OriginEngine:
                     current.pop(snapshot.path, None)
                     continue
                 previous = current.get(snapshot.path)
-                file = self._analyze_file(
+                # `parent_tokens` is this snapshot's same-path predecessor index
+                # per token — replay-local state the descent overlay reads here.
+                file, _parent_tokens = self._analyze_file(
                     event,
                     snapshot.path,
                     snapshot.content,
@@ -249,9 +251,17 @@ class OriginEngine:
         exact_index: _ExactIndex,
         span_index: SpanIndex,
         commit_order: dict[str, int],
-    ) -> AnalyzedFile:
+    ) -> tuple[AnalyzedFile, tuple[int | None, ...]]:
+        """Return the attributed file and, per token, the index it descends from.
+
+        The second element is the token's index in the *previous snapshot of
+        this same path*, or `None` when the token is new here or was inherited
+        from another path — a cross-file copy is provenance inheritance, not
+        local descent.
+        """
         document = tokenize(content)
         assigned: list[OriginRef | None] = [None] * len(document.tokens)
+        parents: list[int | None] = [None] * len(document.tokens)
         previous_consumed: set[int] = set()
 
         if event.capture == "baseline":
@@ -264,6 +274,7 @@ class OriginEngine:
                 document,
                 document.paragraphs,
                 assigned,
+                parents,
                 exact_index,
                 event,
                 path,
@@ -275,6 +286,7 @@ class OriginEngine:
                 document,
                 document.sentences,
                 assigned,
+                parents,
                 exact_index,
                 event,
                 path,
@@ -282,7 +294,9 @@ class OriginEngine:
                 previous,
                 previous_consumed,
             )
-            self._inherit_local(document, previous, assigned, previous_consumed)
+            self._inherit_local(
+                document, previous, assigned, parents, previous_consumed
+            )
             provisional = tuple(origin is None for origin in assigned)
             for index, origin in enumerate(assigned):
                 if origin is None:
@@ -297,15 +311,18 @@ class OriginEngine:
                 commit_order,
             )
 
-        return AnalyzedFile(
-            path,
-            event.commit,
-            tuple(
-                AttributedToken(token, assigned[index])
-                for index, token in enumerate(document.tokens)
+        return (
+            AnalyzedFile(
+                path,
+                event.commit,
+                tuple(
+                    AttributedToken(token, assigned[index])
+                    for index, token in enumerate(document.tokens)
+                ),
+                document.sentences,
+                document.paragraphs,
             ),
-            document.sentences,
-            document.paragraphs,
+            tuple(parents),
         )
 
     def _inherit_units(
@@ -313,6 +330,7 @@ class OriginEngine:
         document: TokenizedDocument,
         units: tuple[Unit, ...],
         assigned: list[OriginRef | None],
+        parents: list[int | None],
         exact_index: _ExactIndex,
         event: RevisionEvent,
         path: str,
@@ -335,13 +353,18 @@ class OriginEngine:
             )
             if not candidates:
                 continue
-            self._consume_previous_unit(
+            selected = self._consume_previous_unit(
                 document,
                 unit,
                 unit_position,
                 previous,
                 previous_consumed,
             )
+            if selected is not None:
+                # The consumed unit is norm-identical to this one, so its
+                # tokens line up position by position with ours.
+                for offset, index in enumerate(indices):
+                    parents[index] = selected.start_token + offset
             for offset, index in enumerate(indices):
                 origins = tuple(candidate.origins[offset] for candidate in candidates)
                 if len({origin.agent for origin in origins}) == 1:
@@ -365,9 +388,10 @@ class OriginEngine:
         unit_position: int,
         previous: AnalyzedFile | None,
         consumed: set[int],
-    ) -> None:
+    ) -> Unit | None:
+        """Claim the same-path prior unit this one descends from, if any."""
         if previous is None:
-            return
+            return None
         previous_units = (
             previous.paragraphs if unit.kind == "paragraph" else previous.sentences
         )
@@ -390,7 +414,7 @@ class OriginEngine:
             if previous_norms == current_norms:
                 candidates.append((previous_position, previous_unit))
         if not candidates:
-            return
+            return None
         _, selected = min(
             candidates,
             key=lambda item: (
@@ -401,6 +425,7 @@ class OriginEngine:
             ),
         )
         consumed.update(range(selected.start_token, selected.end_token))
+        return selected
 
     @staticmethod
     def _origin_sort_key(
@@ -446,6 +471,7 @@ class OriginEngine:
         document: TokenizedDocument,
         previous: AnalyzedFile | None,
         assigned: list[OriginRef | None],
+        parents: list[int | None],
         previous_consumed: set[int],
     ) -> None:
         if previous is None:
@@ -469,9 +495,10 @@ class OriginEngine:
             for old_index, current_offset in zip(
                 range(old_start, old_end), range(new_start, new_end), strict=True
             ):
-                assigned[current_indices[current_offset]] = previous.tokens[
-                    previous_indices[old_index]
-                ].origin
+                current_index = current_indices[current_offset]
+                previous_index = previous_indices[old_index]
+                assigned[current_index] = previous.tokens[previous_index].origin
+                parents[current_index] = previous_index
 
     def _inherit_partial(
         self,

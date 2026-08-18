@@ -87,11 +87,63 @@ class CaptureCaveat:
 
 
 @dataclass(frozen=True)
+class DescentSignals:
+    """The three spec §6.2 signals, each in [0, 1], measured against one root."""
+
+    survival: float
+    edit_similarity: float
+    vocabulary: float
+
+    def dominates(self, other: "DescentSignals") -> bool:
+        """True when self breaks under every threshold set that breaks other.
+
+        Used to prune the stored frontier: a triple that is componentwise
+        less-or-equal than another makes the larger one redundant for the
+        sticky break test.
+        """
+        return (
+            self.survival <= other.survival
+            and self.edit_similarity <= other.edit_similarity
+            and self.vocabulary <= other.vocabulary
+        )
+
+
+@dataclass(frozen=True)
+class TaintRoot:
+    """A sentence's state immediately after the agent snapshot that tainted it."""
+
+    commit: str
+    agent: str
+    path: str
+    sentence_index: int
+    norms: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class AncestorRef:
+    commit: str
+    agent: str
+    path: str
+    norms: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class SentenceLineage:
+    path: str
+    sentence_index: int
+    roots: tuple[TaintRoot, ...]
+    frontiers: tuple[tuple[DescentSignals, ...], ...]
+    ancestry: tuple[AncestorRef, ...]
+
+
+@dataclass(frozen=True)
 class AnalysisResult:
     ledger_tip: str
     files: tuple[AnalyzedFile, ...]
     commits: tuple[CommitInfo, ...]
     caveats: tuple[CaptureCaveat, ...]
+    # Last, with a default, so existing positional constructions keep working.
+    lineages: tuple[SentenceLineage, ...] = ()
 
     def to_dict(self) -> dict:
         return asdict(self)

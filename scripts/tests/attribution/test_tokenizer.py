@@ -362,6 +362,7 @@ def test_analysis_result_serialization_is_canonical():
                 "paths": ("paper.md",),
             },
         ),
+        "lineages": (),
     }
     assert result.to_json() == (
         '{"caveats":[{"agent":"human","capture":"watcher","commit":"c1",'
@@ -375,5 +376,5 @@ def test_analysis_result_serialization_is_canonical():
         '"commit":"c0","path":"source.md","token_index":2}],"commit":"c1",'
         '"path":"paper.md","token_index":0},"token":{"bucket":"body",'
         '"end":4,"lexical":true,"line":1,"norm":"word","start":0,'
-        '"text":"Word"}}]}],"ledger_tip":"tip"}'
+        '"text":"Word"}}]}],"ledger_tip":"tip","lineages":[]}'
     )

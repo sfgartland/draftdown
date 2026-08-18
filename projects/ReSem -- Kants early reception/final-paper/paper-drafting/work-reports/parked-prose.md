@@ -95,3 +95,20 @@ transcendental philosophy articulates the forms in virtue of which there
 are determinate products to organize") — replaced by the plain
 two-dependencies statement; and "requirements of ideality" (glossed in
 prose instead).
+
+---
+
+## Consequence-arc cuts (2026-08-19, post-adversary package)
+
+**[^realism]** (the transcendental-realism dilemma — thesis-usable defense):
+> Determinacy located on the purely real side -- the real taken without form -- faces a dilemma: either it belongs to things in themselves -- Allison's _transcendental realism_, shown incoherent by the Antinomies [@allison2015, pp. 25–31] -- or there is no determining form at all and nature collapses into "pure identity" [@schelling-io, SW III [288]]. The substantive transcendental is the omitted option: determinacy through form, the form nature's own activity, no mind-independent in-itself presupposed.
+
+**[^potency]** (the STI-frame gloss + the highest-goal guard):
+> In the STI's frame, what in consciousness is the form of intuition is, in unconscious nature, the producing force itself. Nature's "highest goal" -- to become wholly "an object to herself" through man -- does not subordinate nature to that terminus: the self-objectification is at work throughout, and knowing only in man.
+
+**The Sturma sentence** (§0 ¶1; sturma2000 released from the bibliography):
+> Sturma reads this demand as the systematic task of the whole enterprise: a reformulation of Kant's refutation of idealism, on which subjectivity's immanence is broken only where subjectivity can recognize itself in what it is not [@sturma2000, pp. 219, 221].
+
+Also trimmed: the [269] quote's intellectual-world half (now paraphrased
+with "original restrictedness" kept verbatim); the §0 nerve-sentence's
+Barton/Berger clauses.

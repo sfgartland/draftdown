@@ -251,10 +251,18 @@ def test_render_index_lists_surviving_tokens_and_open_descent_and_links(sample_r
     html = render_index(sample_result, THRESHOLDS, HOOKED_AGENTS)
     assert not _EXTERNAL.search(html)
     # 6 claude tokens survive (5 in sentence 0 + 1 in sentence 3); one sentence
-    # (index 2) has an open (still-descended) lineage record.
-    assert "drafts__a.md.html" in html
-    assert re.search(r"\b6\b", html)  # surviving-token count somewhere on the row
-    assert re.search(r"\b1\b", html)  # open-descent count somewhere on the row
+    # (index 2) has an open (still-descended) lineage record. Scoped to the
+    # table row itself (not `\b6\b`/`\b1\b` anywhere in the whole document —
+    # a wrong count elsewhere, e.g. in unrelated CSS/markup, must not pass).
+    tbody = re.search(r"<tbody>(.*?)</tbody>", html, re.S)
+    assert tbody is not None
+    row = re.search(r"<tr>(.*?)</tr>", tbody.group(1), re.S)
+    assert row is not None
+    cells = re.findall(r"<td>(.*?)</td>", row.group(1), re.S)
+    assert len(cells) == 3
+    assert "drafts__a.md.html" in cells[0]
+    assert cells[1].strip() == "6"
+    assert cells[2].strip() == "1"
 
 
 def test_render_index_is_byte_stable(sample_result):
@@ -296,3 +304,71 @@ def _extract_dataset(html: str) -> dict:
     raw = match.group(1)
     assert "<" not in raw, "raw script content must never contain a literal '<'"
     return json.loads(raw)
+
+
+def _balanced_block(html: str, marker: str) -> str:
+    """Extract the brace-balanced body following `marker {` (e.g. an
+    `@media` block) — a naive non-greedy regex would stop at the first
+    inner rule's closing `}`, not the block's own."""
+    start = html.index(marker)
+    open_brace = html.index("{", start) + 1
+    depth = 1
+    i = open_brace
+    while depth > 0:
+        if html[i] == "{":
+            depth += 1
+        elif html[i] == "}":
+            depth -= 1
+        i += 1
+    return html[open_brace : i - 1]
+
+
+# --- Fix round 1 (review findings) ------------------------------------------
+
+
+def test_print_stylesheet_keeps_the_legend_visible(sample_result):
+    """Review finding: the legend must survive printing.
+
+    It keys every non-colour treatment (border style/pattern), which the
+    design goal explicitly promises still works on a printed page. Only the
+    interactive chrome (mode toggle, click-to-inspect panel, ranked jump
+    list) is dropped for print.
+    """
+    for html in (
+        render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS),
+        render_index(sample_result, THRESHOLDS, HOOKED_AGENTS),
+    ):
+        # A dedicated print-only legend block exists, immediately followed
+        # by real legend rows (not just an empty shell) before the next
+        # major section of the page.
+        marker = html.index('<div class="legend-print">')
+        next_section = min(
+            index
+            for index in (html.find("<section", marker), html.find('<div class="reading-pane"', marker))
+            if index != -1
+        )
+        assert "legend-row" in html[marker:next_section]
+        assert "origin-claude" in html[marker:next_section]
+
+        print_css = re.sub(r"/\*.*?\*/", "", _balanced_block(html, "@media print"), flags=re.S)
+        # Interactive chrome is dropped...
+        assert re.search(r"aside\.side[^{]*\{[^}]*display:\s*none", print_css)
+        assert re.search(r"\.modebar[^{]*\{[^}]*display:\s*none", print_css)
+        # ...but the print legend block is explicitly kept visible, and nothing
+        # in the print stylesheet hides it (it lives outside <aside>, so the
+        # blanket aside.side rule above cannot catch it either).
+        assert re.search(r"\.legend-print\s*\{[^}]*display:\s*block", print_css)
+        assert not re.search(r"\.legend-print[^{]*\{[^}]*display:\s*none", print_css)
+
+
+def test_viewer_open_descent_gate_is_the_shared_reports_helper():
+    """Review finding: viewer.py must not carry its own copy of the gate.
+
+    Pins both modules to the SAME function object (via import, not a
+    structurally-similar reimplementation) so a future retune of the rule in
+    `reports.py` cannot silently fail to reach the viewer.
+    """
+    import attribution.viewer as viewer_module
+    from attribution.reports import _is_open_descent
+
+    assert viewer_module._is_open_descent is _is_open_descent

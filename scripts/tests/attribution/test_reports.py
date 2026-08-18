@@ -307,6 +307,19 @@ def test_worklist_adds_a_third_tier_for_sentences_clean_at_the_token_layer():
     assert "0.900" in report.text
 
 
+def test_is_open_descent_gates_on_a_token_clean_still_descended_span():
+    """Fix round 1: `_is_open_descent` is the one shared gate `_descended_work_item`
+    (this module) and the HTML viewer's descent overlay both defer to, so a
+    future retune of the rule cannot silently reach one call site and not the
+    other. Pinned here as a plain truth table on the extracted helper."""
+    from attribution.reports import _is_open_descent
+
+    assert _is_open_descent(0, 0, True) is True
+    assert _is_open_descent(1, 0, True) is False  # known-agent token present
+    assert _is_open_descent(0, 1, True) is False  # unknown token present
+    assert _is_open_descent(0, 0, False) is False  # not descended at all
+
+
 def test_worklist_never_surfaces_a_sentence_whose_frontier_already_broke():
     """A broken lineage must not produce a `descended` item -- the token layer
     already says clean, and the drift signals confirm the identity is gone."""

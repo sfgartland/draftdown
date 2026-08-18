@@ -145,7 +145,15 @@ aside section {
   border-radius: 0.5rem;
   padding: 0.9rem 1rem;
 }
-aside h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
+aside h2, .legend-print h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
+.legend-print {
+  display: none;
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+.legend-print .legend-row { break-inside: avoid; }
 .legend-row { display: flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; margin: 0.35rem 0; }
 .legend-swatch { width: 1.1rem; height: 0.85rem; border-radius: 0.15rem; flex: none; }
 .legend-swatch.origin-claude { background: var(--claude-bg); border-left: 3px solid var(--claude-border); }
@@ -183,7 +191,15 @@ table.index-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; 
 table.index-table th, table.index-table td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); }
 table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
 @media print {
+  /* Interactive chrome (mode toggle, click-to-inspect detail panel, the
+     ranked jump list) has no role on paper and is dropped. The legend is
+     the one piece of the sidebar the design goal ("distinguishable without
+     colour... the user may print it") depends on, so it is NOT dropped with
+     the rest of aside.side -- it is rendered a second time as its own block
+     at the top of the page flow (see .legend-print) instead of living inside
+     the sidebar's grid column, so it does not fight pagination. */
   aside.side, .modebar { display: none; }
+  .legend-print { display: block; }
   main { grid-template-columns: 1fr; }
 }
 </style>
@@ -206,7 +222,17 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   </div>
   {% endif %}
 </header>
+{% macro legend_rows() %}
+{% for entry in legend %}
+      <div class="legend-row"><span class="legend-swatch {{ entry['class'] }}"></span><span><strong>{{ entry.label }}</strong> — <span class="legend-note">{{ entry.note }}</span></span></div>
+{% endfor %}
+      <div class="legend-row"><span class="legend-swatch descended"></span><span><strong>descended</strong> — <span class="legend-note">still measurably close to an earlier agent taint root; dotted-underline thickness scales with the strongest surviving signal</span></span></div>
+{% endmacro %}
 <main>
+  <div class="legend-print">
+    <h2>Legend</h2>
+    {{ legend_rows() }}
+  </div>
 {% if is_index %}
   <section>
     <table class="index-table">
@@ -225,10 +251,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   <aside class="side">
     <section class="legend">
       <h2>Legend</h2>
-      {% for entry in legend %}
-      <div class="legend-row"><span class="legend-swatch {{ entry['class'] }}"></span><span><strong>{{ entry.label }}</strong> — <span class="legend-note">{{ entry.note }}</span></span></div>
-      {% endfor %}
-      <div class="legend-row"><span class="legend-swatch descended"></span><span><strong>descended</strong> — <span class="legend-note">still measurably close to an earlier agent taint root; dotted-underline thickness scales with the strongest surviving signal</span></span></div>
+      {{ legend_rows() }}
     </section>
   </aside>
 {% else %}
@@ -240,10 +263,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   <aside class="side">
     <section class="legend">
       <h2>Legend</h2>
-      {% for entry in legend %}
-      <div class="legend-row"><span class="legend-swatch {{ entry['class'] }}"></span><span><strong>{{ entry.label }}</strong> — <span class="legend-note">{{ entry.note }}</span></span></div>
-      {% endfor %}
-      <div class="legend-row"><span class="legend-swatch descended"></span><span><strong>descended</strong> — <span class="legend-note">still measurably close to an earlier agent taint root; dotted-underline thickness scales with the strongest surviving signal</span></span></div>
+      {{ legend_rows() }}
     </section>
     <section class="detail-panel-wrap">
       <h2>Sentence detail</h2>
@@ -366,6 +386,12 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
   var jumps = document.querySelectorAll("[data-jump]");
   for (var k = 0; k < jumps.length; k++) {
     jumps[k].addEventListener("click", function (event) {
+      // Worklist mode hides .reading-pane entirely, so the link's own
+      // href="#s-N" anchor-scroll would land on an invisible element.
+      // Switch back to blame mode first (synchronously, before the
+      // browser's default same-event anchor navigation runs) so the
+      // sentence the link names is on-screen for that scroll to reach.
+      body.dataset.mode = "blame";
       var target = document.querySelector('.reading-pane [data-index="' + event.currentTarget.getAttribute("data-jump") + '"]');
       if (target && dataset) {
         var entry = dataset.sentences[target.getAttribute("data-index")];

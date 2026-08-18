@@ -38,6 +38,7 @@ from attribution.breakrule import resolve
 from attribution.models import AnalysisResult, AnalyzedFile, SentenceLineage, Unit
 from attribution.reports import (
     _RESERVED_STATES,
+    _is_open_descent,
     _known_agents,
     _lineage_by_sentence,
     _resolve_descent,
@@ -100,30 +101,16 @@ def _rank_tier(agent_tokens: int, unknown_tokens: int, descended: bool) -> int |
     """Mirror `reports.worklist()`'s tiering, for the worklist-mode jump list.
 
     0 = a known-agent token is present, 1 = only unknown tokens, 2 = clean at
-    the token layer but still descended, `None` = excluded from the list.
+    the token layer but still descended (per the shared
+    `reports._is_open_descent` gate), `None` = excluded from the list.
     """
     if agent_tokens:
         return 0
     if unknown_tokens:
         return 1
-    if descended:
+    if _is_open_descent(agent_tokens, unknown_tokens, descended):
         return 2
     return None
-
-
-def _open_descent(agent_tokens: int, unknown_tokens: int, descended: bool) -> bool:
-    """The visually-meaningful "descended" case: mirrors `_descended_work_item`.
-
-    A sentence the token layer already marks `origin-claude`/`origin-codex`/
-    `origin-mixed`/`origin-unknown` is never given the `descended` overlay too
-    — that would just repaint what the origin colour already says (including
-    the trivial case of a just-authored, never-yet-revised sentence, whose
-    fresh root is technically "descended" from itself at signal 0.0).  The
-    overlay exists for the one case token colour cannot show: prose retyped
-    clean at the token layer that still measurably descends from an earlier
-    agent draft.
-    """
-    return descended and not agent_tokens and not unknown_tokens
 
 
 def _commit_rank(result: AnalysisResult):
@@ -247,7 +234,7 @@ def _sentence_views(
         agent_tokens = sum(token.origin.agent in known for token in tokens)
         unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
         raw_descended, max_signal = _resolve_descent(by_sentence, (index,), thresholds)
-        descended = _open_descent(agent_tokens, unknown_tokens, raw_descended)
+        descended = _is_open_descent(agent_tokens, unknown_tokens, raw_descended)
         detail = _sentence_detail(file, unit, index, by_sentence, thresholds, commit_rank)
         views.append(
             _SentenceView(
@@ -393,7 +380,7 @@ def render_index(
             agent_tokens = sum(token.origin.agent in known for token in tokens)
             unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
             descended, _ = _resolve_descent(by_sentence, (index,), thresholds)
-            if _open_descent(agent_tokens, unknown_tokens, descended):
+            if _is_open_descent(agent_tokens, unknown_tokens, descended):
                 open_descent += 1
         rows.append(
             {

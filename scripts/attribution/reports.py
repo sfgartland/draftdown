@@ -425,6 +425,22 @@ def _work_item(
     )
 
 
+def _is_open_descent(agent_tokens: int, unknown_tokens: int, descended: bool) -> bool:
+    """True exactly when a token-clean span still carries a live taint root.
+
+    This is the shared gate between the worklist's third tier
+    (`_descended_work_item`, below) and the HTML viewer's descent overlay
+    (`attribution.viewer`): a span already showing a known-agent or unknown
+    token reads as tainted from the token layer alone, so the "descended"
+    treatment — tier or overlay — exists only for the one case token colour
+    cannot show, prose retyped clean that still measurably descends from an
+    earlier agent draft.  A single named function here, imported by both call
+    sites, is what keeps them from silently drifting apart if this rule is
+    ever retuned.
+    """
+    return descended and not agent_tokens and not unknown_tokens
+
+
 def _descended_work_item(
     file: AnalyzedFile,
     span: tuple[AttributedToken, ...],
@@ -451,7 +467,7 @@ def _descended_work_item(
     if agent_tokens or unknown_tokens:
         return None
     descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
-    if not descended:
+    if not _is_open_descent(agent_tokens, unknown_tokens, descended):
         return None
     return WorkItem(
         file.path,

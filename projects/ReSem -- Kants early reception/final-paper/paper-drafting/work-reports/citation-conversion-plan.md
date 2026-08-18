@@ -82,27 +82,49 @@ Proposed attributions, each defensible but worth your confirmation:
 | `(SW III 332–3)` | `[@schelling-sti, SW III 332--33]` | Gardner quotes it as Schelling's charge against Fichte; SW III 330–31 is already labelled STI in the draft |
 | `(SW III 467–69)` | `[@schelling-sti, SW III 467--69]` | quote-report: "STI, SW III [468–69]; Heath pp. 104–05" |
 
-## D. UNRESOLVED — needs the Peterson PDF
+## D. RESOLVED 2026-08-18 against the primary PDFs
 
-The Peterson translation is **not on disk** (searched Downloads, attachments, and
-the project tree; `quote-report.md` references it as
-`Primary/Schelling_2004_First outline…pdf`, which is gone). These cite a
-translator page with no marginal recorded anywhere, so the marginal cannot be
-supplied without guessing:
+The Peterson, Heath and Harris/Heath PDFs were located under `~/zotfile/` (the
+earlier search only covered Downloads, attachments and the project tree, so it
+missed them):
 
-| Current | What it anchors | Note |
+- FO — `~/zotfile/Uniemner/KU Leuven/Kant's early reception - ReSem/Block 2 (Spring 2026)/For Final Paper/Primary/Schelling_2004_First outline of a system of the philosophy of nature.pdf` (`schellingFirstOutlineSystem2004a`, 300 pp.)
+- STI — same folder, `Schelling_1978_System of transcendental idealism (1800).pdf` (`schelling1978system`, 290 pp.)
+- Ideas — `~/Downloads/Ideas for a philosophy of nature… 1989 … Anna's Archive.pdf` (Harris & Heath; **image-only, no text layer**)
+
+Method for the FO: `pdftotext -layout`, then for each quoted passage the nearest
+*preceding* `[NNN]` marginal, since Peterson prints the marginal where the SW page
+begins. Printed page = PDF page − 34, an offset that held for all four passages
+and confirms each is the right passage.
+
+| Was | Now | Evidence |
 |---|---|---|
-| `(FO p. 69)` | "no organic nature, no anorganic. No anorganic, no organic" | quote-report says "near SW III [133]" and explicitly defers: "Pin the exact marginal in the Stage D fidelity sweep." **Also flags the trap: this p. 69 is a different passage from the [69] survey line (Peterson p. 6).** |
-| `(FO p. 117)` | "sensibility of Nature" | no marginal recorded |
-| `(FO p. 118)` | "cease to be its own object" / "lose itself in itself" | no marginal recorded; note the [117–18] span is a *different* passage (Peterson p. 54) |
-| `(FO p. 173)` | "a new body is formed as common product" | inside the [246–47] span; exact marginal not pinned |
-| `(Ideas, p. 63)` | "Nature becomes a circle which returns into itself" | Ideas is SW I/2, not III; no marginal recorded |
-| `(STI, Heath p. 28)` | — | no SW III equivalent recorded |
+| `(FO p. 69)` | `[@schelling-fo, SW III [132]]` | "no organic nature, no anorganic" sits between [132] and [133] — so [132], not the [133] the quote report guessed |
+| `(FO p. 117)` | `[@schelling-fo, SW III [183]]` | "sensibility does not belong exclusively to organic nature" between [183] and [184] |
+| `(FO p. 118)` | `[@schelling-fo, SW III [183]]` | "cease to be its own object … lose itself in itself" also in [183] |
+| `(FO p. 173)` | `[@schelling-fo, SW III [247]]` | "a new body is formed as common product" between [247] and [248] |
+| `(Ideas, p. 63)` | `[@schelling-ideas, p. 40]` | **was citing a PDF page, not a book page** — see below |
+| `(STI, Heath p. 28)` | `[@schelling-sti, SW III 369--71]` | Heath's running head prints the SW III span per page |
 
-Three ways forward, per cite: re-acquire the Peterson/Heath PDFs and pin the
-marginals; keep the page form with a preserved label
-(`[@schelling-fo, Peterson p. 69]` → `(FO, Peterson p. 69)`); or accept the bare
-number (`(FO, 69)`).
+Three findings worth recording:
+
+1. **`(Ideas, p. 63)` was wrong.** It cited the page of a PDF copy, not the book:
+   `quote-report.md`'s legend says its Ideas locators are "the page of *this PDF
+   copy* (form-feed count)", and that provenance leaked into the draft. PDF page
+   63 is printed page **40**, read directly off the page image. Now `(Ideas, 40)`.
+2. **Heath's SW numbers extract with a corrupted leading digit.** The running-head
+   `3` comes out as `8` on recto pages: p. 28 shows `[869-71]`, p. 25 `[866-67]`,
+   p. 20 `[859-60]`. Verso pages are clean (`[355-57]`, `[394-96]`). The true
+   values interpolate exactly against the known anchors (Heath p. 104 = [467-68],
+   p. 135 = [506-7], p. 142 = [515-16]), so Heath p. 28 = SW III 369–71. **Don't
+   trust a `pdftotext` reading of these heads without the cross-check.**
+3. **"one identical occupation of space" occurs twice** — printed p. 173 (SW III
+   [246]) and printed p. 183 (SW III [261]). The draft cites p. 183, so `[261]`
+   is right; a global text search finds the p. 173 one first.
+
+Citeproc strips a bare `p.` label, so `[@schelling-ideas, p. 40]` renders
+`(Ideas, 40)`. No escape preserves it (`{p. 40}`, `p.\ 40` both fail); only a
+word prefix does, e.g. `Harris and Heath p. 40`.
 
 ## E. Leave alone
 

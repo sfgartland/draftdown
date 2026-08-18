@@ -15,6 +15,7 @@ from attribution.models import (
     AttributedToken,
     OriginRef,
     SentenceLineage,
+    Unit,
 )
 
 _SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
@@ -118,6 +119,10 @@ def _resolve_descent(
     A span spanning several sentences reports descended if any of them still
     is, at the strongest signal among those that do — never derived from
     lineage *absence*, only from what the lineages that exist say.
+
+    The returned signal keeps full precision: this value is stored as-is in
+    JSONL/JSON output, and three-decimal formatting is applied only where a
+    report renders it as text or TSV.
     """
     descended = False
     best = 0.0
@@ -129,7 +134,7 @@ def _resolve_descent(
         if item_descended:
             descended = True
             best = max(best, signal)
-    return descended, round(best, 3) if descended else 0.0
+    return descended, best if descended else 0.0
 
 
 @dataclass(frozen=True)
@@ -423,6 +428,7 @@ def _work_item(
 def _descended_work_item(
     file: AnalyzedFile,
     span: tuple[AttributedToken, ...],
+    known: frozenset[str],
     sentence_index: int,
     by_sentence: dict[int, SentenceLineage],
     thresholds: dict[str, float],
@@ -432,7 +438,18 @@ def _descended_work_item(
     Never built from lineage absence — only from a lineage that is present and
     still holds identity under `thresholds`.  Returns `None` when the sentence
     either carries no lineage or has already broken every root's identity.
+
+    `agent_tokens`/`unknown_tokens` are computed from `span`, not hardcoded:
+    the caller only reaches this path when the token layer already saw no
+    flagged token in the sentence, but that is an invariant of the caller
+    (sentences are single-bucket), not a guarantee this function can assume.
+    If either count is ever non-zero here, the `descended` tier must not
+    silently swallow a flagged token, so this returns `None` instead.
     """
+    agent_tokens = sum(token.origin.agent in known for token in span)
+    unknown_tokens = sum(token.origin.agent == "unknown" for token in span)
+    if agent_tokens or unknown_tokens:
+        return None
     descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
     if not descended:
         return None
@@ -444,8 +461,8 @@ def _descended_work_item(
         span[-1].token.line,
         span[0].token.bucket,
         len(span),
-        0,
-        0,
+        agent_tokens,
+        unknown_tokens,
         "descended",
         (),
         descended,
@@ -523,7 +540,7 @@ def worklist(
                 and _included(sentence_tokens[0], submitted_only)
             ):
                 item = _descended_work_item(
-                    file, sentence_tokens, sentence_index, by_sentence, thresholds
+                    file, sentence_tokens, known, sentence_index, by_sentence, thresholds
                 )
                 if item is not None:
                     items.append(item)
@@ -577,6 +594,238 @@ def blame(result: AnalysisResult, path: str) -> BlameReport:
             }
         )
     return BlameReport(tuple(lines))
+
+
+def _sentence_text(file: AnalyzedFile, unit: Unit) -> str:
+    """Rebuild a sentence's rendered text from its tokens.
+
+    The tokenizer captures every non-whitespace character as some token, so a
+    gap between two consecutive tokens' offsets is always whitespace in the
+    source; a single space stands in for it here.  Adjacent tokens (no gap,
+    e.g. a word followed immediately by its period) get no separator.  This is
+    exact for prose spacing and is only ever used for locator matching and
+    display, never for re-deriving attribution.
+    """
+    parts: list[str] = []
+    previous_end: int | None = None
+    for attributed in file.tokens[unit.start_token : unit.end_token]:
+        token = attributed.token
+        if previous_end is not None and token.start > previous_end:
+            parts.append(" ")
+        parts.append(token.text)
+        previous_end = token.end
+    return "".join(parts)
+
+
+def _locate_sentence(file: AnalyzedFile, locator: str) -> int:
+    """Resolve a line-number or substring locator to one sentence index.
+
+    An all-digits locator is a 1-based line number, matched against the
+    sentence whose token line range contains it; anything else is a substring
+    matched against the sentence's rendered text.
+    """
+    if locator.isdigit():
+        line = int(locator)
+        matches = [
+            index
+            for index, unit in enumerate(file.sentences)
+            if (tokens := file.tokens[unit.start_token : unit.end_token])
+            and tokens[0].token.line <= line <= tokens[-1].token.line
+        ]
+    else:
+        matches = [
+            index
+            for index, unit in enumerate(file.sentences)
+            if locator in _sentence_text(file, unit)
+        ]
+    if not matches:
+        raise ValueError("no sentence matches locator")
+    if len(matches) > 1:
+        raise ValueError("locator is ambiguous")
+    return matches[0]
+
+
+@dataclass(frozen=True)
+class LineageAncestor:
+    """A superseded taint root, demoted to ancestry by a later re-taint.
+
+    Carries no signals — `DescentSignals` are only ever measured against a
+    *current* root, never against a superseded one.
+    """
+
+    commit: str
+    agent: str
+    text: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {"agent": self.agent, "commit": self.commit, "text": self.text}
+
+
+@dataclass(frozen=True)
+class LineageRoot:
+    """A current taint root together with its resolved signal under `thresholds`."""
+
+    commit: str
+    agent: str
+    text: str
+    descended: bool
+    max_signal: float
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "agent": self.agent,
+            "commit": self.commit,
+            "descended": self.descended,
+            "max_signal": self.max_signal,
+            "text": self.text,
+        }
+
+
+@dataclass(frozen=True)
+class LineageReport:
+    path: str
+    sentence_index: int
+    line_start: int
+    line_end: int
+    sentence: str
+    agent_tokens: dict[str, int]
+    has_lineage: bool
+    ancestry: tuple[LineageAncestor, ...]
+    roots: tuple[LineageRoot, ...]
+    descended: bool
+    max_signal: float
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "agent_tokens": self.agent_tokens,
+            "ancestry": [entry.to_dict() for entry in self.ancestry],
+            "descended": self.descended,
+            "has_lineage": self.has_lineage,
+            "line_end": self.line_end,
+            "line_start": self.line_start,
+            "max_signal": self.max_signal,
+            "path": self.path,
+            "roots": [entry.to_dict() for entry in self.roots],
+            "sentence": self.sentence,
+            "sentence_index": self.sentence_index,
+        }
+
+    def to_json(self) -> str:
+        return _compact_json(self.to_dict())
+
+    @property
+    def text(self) -> str:
+        lines = [
+            f"{self.path}:{self.line_start}-{self.line_end}\t{self.sentence}",
+            "AGENT TOKENS: "
+            + (
+                ", ".join(
+                    f"{agent}={count}" for agent, count in self.agent_tokens.items()
+                )
+                or "(none)"
+            ),
+        ]
+        if not self.has_lineage:
+            # Absence of a lineage record is not evidence of anything -- it is
+            # reported as exactly that, never as "clean" or "human".
+            lines.append("DESCENT: no descent record")
+            return "\n".join(lines)
+        for ancestor in self.ancestry:
+            lines.append(
+                f'ANCESTOR: {ancestor.commit} {ancestor.agent} "{ancestor.text}"'
+            )
+        for root in self.roots:
+            lines.append(
+                f'ROOT: {root.commit} {root.agent} "{root.text}" '
+                f"descended={root.descended} max_signal={root.max_signal:.3f}"
+            )
+        lines.append(f"DESCENT: {self.descended} {self.max_signal:.3f}")
+        return "\n".join(lines)
+
+
+def lineage(
+    result: AnalysisResult,
+    path: str,
+    locator: str,
+    thresholds: dict[str, float],
+) -> LineageReport:
+    """One sentence's revision ancestry: superseded roots, current roots and
+    their resolved signals, and the aggregate descent verdict.
+
+    Ancestry (binding ruling #1): this chain is the taint roots -- current
+    plus superseded -- not every intermediate human revision.  A later agent
+    re-taint demotes the previous root to a signal-less `AncestorRef`, and
+    that demotion is exactly what is rendered here; no human intermediate
+    version is implied that the model does not actually carry.
+
+    Agent presence (binding ruling #2): `agent_tokens` always comes from the
+    token layer of the matched sentence, never from lineage presence or
+    absence -- a sentence with surviving agent tokens but no lineage record
+    (e.g. a human commit that copied LLM prose into a new file) still reports
+    those tokens here, and the missing record is reported as exactly that.
+    """
+    file = next((item for item in result.files if item.path == path), None)
+    if file is None:
+        raise ValueError("no sentence matches locator")
+    sentence_index = _locate_sentence(file, locator)
+    unit = file.sentences[sentence_index]
+    tokens = file.tokens[unit.start_token : unit.end_token]
+
+    agent_tokens = dict(
+        sorted(
+            Counter(
+                token.origin.agent
+                for token in tokens
+                if token.origin.agent not in _RESERVED_STATES
+            ).items()
+        )
+    )
+
+    by_sentence = _lineage_by_sentence(result, path)
+    record = by_sentence.get(sentence_index)
+    commit_order = {commit.commit: index for index, commit in enumerate(result.commits)}
+
+    def _rank(commit: str) -> tuple[int, str]:
+        return commit_order.get(commit, len(commit_order)), commit
+
+    ancestry: tuple[LineageAncestor, ...] = ()
+    roots: tuple[LineageRoot, ...] = ()
+    if record is not None:
+        ancestry = tuple(
+            LineageAncestor(ref.commit, ref.agent, " ".join(ref.norms))
+            for ref in sorted(record.ancestry, key=lambda ref: _rank(ref.commit))
+        )
+        root_pairs = sorted(
+            zip(record.roots, record.frontiers, strict=True),
+            key=lambda pair: _rank(pair[0].commit),
+        )
+        roots = tuple(
+            LineageRoot(
+                root.commit,
+                root.agent,
+                " ".join(root.norms),
+                *resolve(
+                    SentenceLineage(record.path, record.sentence_index, (root,), (frontier,), ()),
+                    thresholds,
+                ),
+            )
+            for root, frontier in root_pairs
+        )
+
+    descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
+    return LineageReport(
+        file.path,
+        sentence_index,
+        tokens[0].token.line,
+        tokens[-1].token.line,
+        _sentence_text(file, unit),
+        agent_tokens,
+        record is not None,
+        ancestry,
+        roots,
+        descended,
+        max_signal,
+    )
 
 
 @dataclass(frozen=True)

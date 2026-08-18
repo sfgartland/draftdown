@@ -14,7 +14,7 @@ from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.rebuild import rebuild_unknown_baseline
-from attribution.reports import agent_report, audit, blame, stats, worklist
+from attribution.reports import agent_report, audit, blame, lineage, stats, worklist
 from attribution.runtime_lock import WatcherActiveError
 from attribution.store import GraphStore
 
@@ -215,6 +215,24 @@ def cmd_blame(cfg: Config, ledger: Ledger, path: str, as_json: bool) -> int:
     return 0
 
 
+def cmd_lineage(
+    cfg: Config, ledger: Ledger, path: str, locator: str, as_json: bool
+) -> int:
+    resolved = _report_path(cfg, path)
+    if resolved is None:
+        return 2
+    try:
+        result = _result(cfg, ledger)
+        if not _validate_derived_paths(result, (resolved,)):
+            return 2
+        report = lineage(result, resolved, locator, cfg.thresholds)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return 0
+
+
 def cmd_stats(cfg: Config, ledger: Ledger, since: str | None, as_json: bool) -> int:
     try:
         report = stats(_result(cfg, ledger), since)
@@ -269,6 +287,12 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     p_blame = sub.add_parser("blame", help="show sentence origin states")
     p_blame.add_argument("path")
     p_blame.add_argument("--json", action="store_true")
+    p_lineage = sub.add_parser(
+        "lineage", help="show one sentence's revision ancestry"
+    )
+    p_lineage.add_argument("path")
+    p_lineage.add_argument("locator")
+    p_lineage.add_argument("--json", action="store_true")
     p_stats = sub.add_parser("stats", help="show surviving token contribution totals")
     p_stats.add_argument("--since")
     p_stats.add_argument("--json", action="store_true")
@@ -300,6 +324,8 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         )
     if args.command == "blame":
         return cmd_blame(cfg, ledger, args.path, args.json)
+    if args.command == "lineage":
+        return cmd_lineage(cfg, ledger, args.path, args.locator, args.json)
     if args.command == "stats":
         return cmd_stats(cfg, ledger, args.since, args.json)
     return cmd_agent_report(

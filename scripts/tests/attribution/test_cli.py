@@ -215,3 +215,48 @@ def test_audit_rebuilds_same_key_baseline_shaped_false_clean_cache(
     assert exit_code == 1
     assert report["known_agent_tokens"] > 0
     assert report["totals"]["claude"] > 0
+
+
+def test_lineage_resolves_a_line_number_locator(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "a.md"
+    path.write_text("Claude wrote this sentence.\n", encoding="utf-8")
+    agent_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert agent_commit is not None
+
+    exit_code = main(["lineage", "drafts/a.md", "1"], vault=tmp_vault)
+    out = capsys.readouterr().out
+
+    assert exit_code == 0
+    assert agent_commit in out
+    assert "claude" in out
+
+
+def test_lineage_rejects_an_ambiguous_substring_locator(tmp_vault, capsys):
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text(
+        "Claude wrote the first sentence. Human revised the second sentence.\n",
+        encoding="utf-8",
+    )
+    assert main(["snap"], vault=tmp_vault) == 0
+
+    exit_code = main(["lineage", "drafts/a.md", "sentence"], vault=tmp_vault)
+
+    assert exit_code == 2
+    assert "locator is ambiguous" in capsys.readouterr().err
+
+
+def test_lineage_rejects_a_locator_matching_nothing(tmp_vault, capsys):
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text(
+        "Nothing special here.\n", encoding="utf-8"
+    )
+    assert main(["snap"], vault=tmp_vault) == 0
+
+    exit_code = main(["lineage", "drafts/a.md", "unicorn"], vault=tmp_vault)
+
+    assert exit_code == 2
+    assert "no sentence matches locator" in capsys.readouterr().err

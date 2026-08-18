@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+import webbrowser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -17,6 +18,7 @@ from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, lineage, stats, worklist
 from attribution.runtime_lock import WatcherActiveError
 from attribution.store import GraphStore
+from attribution.viewer import write as write_report
 
 HEARTBEAT_STALE = 10.0  # seconds; watcher touches every TICK=0.5s
 
@@ -233,6 +235,30 @@ def cmd_lineage(
     return 0
 
 
+def cmd_view(
+    cfg: Config,
+    ledger: Ledger,
+    path: str | None,
+    all_paths: bool,
+    do_open: bool,
+) -> int:
+    paths = _paths_for_command(cfg, path, all_paths)
+    if paths is None:
+        return 2
+    try:
+        result = _result(cfg, ledger)
+        if not all_paths and not _validate_derived_paths(result, paths):
+            return 2
+        entry = write_report(result, cfg, paths, cfg.vault / ".attribution" / "report")
+    except (RuntimeError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(entry)
+    if do_open:
+        webbrowser.open(entry.resolve().as_uri())
+    return 0
+
+
 def cmd_stats(cfg: Config, ledger: Ledger, since: str | None, as_json: bool) -> int:
     try:
         report = stats(_result(cfg, ledger), since)
@@ -293,6 +319,12 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     p_lineage.add_argument("path")
     p_lineage.add_argument("locator")
     p_lineage.add_argument("--json", action="store_true")
+    p_view = sub.add_parser(
+        "view", help="render a self-contained HTML report to read in a browser"
+    )
+    p_view.add_argument("path", nargs="?")
+    p_view.add_argument("--all", action="store_true")
+    p_view.add_argument("--open", action="store_true")
     p_stats = sub.add_parser("stats", help="show surviving token contribution totals")
     p_stats.add_argument("--since")
     p_stats.add_argument("--json", action="store_true")
@@ -326,6 +358,8 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         return cmd_blame(cfg, ledger, args.path, args.json)
     if args.command == "lineage":
         return cmd_lineage(cfg, ledger, args.path, args.locator, args.json)
+    if args.command == "view":
+        return cmd_view(cfg, ledger, args.path, args.all, args.open)
     if args.command == "stats":
         return cmd_stats(cfg, ledger, args.since, args.json)
     return cmd_agent_report(

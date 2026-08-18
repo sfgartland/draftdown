@@ -53,6 +53,7 @@ _site/
 .attribution/ledger.git/
 .attribution/cache/
 .attribution/claims/
+.attribution/report/
 .attribution/selftest/
 .attribution/watcher.heartbeat
 .attribution/watcher.lock

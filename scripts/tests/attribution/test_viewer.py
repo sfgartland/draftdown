@@ -1,0 +1,298 @@
+"""`attr view` — self-contained HTML report. Pure presentation of engine output.
+
+Fixtures build `AnalysisResult` directly (no git, no ledger, no engine), so
+these tests stay fast and independent, per the task-7 ruling that the brief's
+`sample_result`/`sample_result_with_html`/`THRESHOLDS` gap is filled here.
+"""
+
+import json
+import re
+
+import pytest
+
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AncestorRef,
+    AttributedToken,
+    CommitInfo,
+    DescentSignals,
+    OriginRef,
+    SentenceLineage,
+    TaintRoot,
+    Token,
+    Unit,
+)
+from attribution.viewer import render, render_index, write
+
+HOOKED_AGENTS = ("claude", "codex")
+THRESHOLDS = {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
+
+_EXTERNAL = re.compile(r"""(?:src|href)\s*=\s*["'](?!#)(?:https?:)?//""", re.I)
+
+PATH = "drafts/a.md"
+
+
+def _tok(index, text, start, end, agent, commit, line):
+    return AttributedToken(
+        Token(text, text.casefold(), start, end, line, "body", True),
+        OriginRef(agent, commit, PATH, index),
+    )
+
+
+@pytest.fixture
+def sample_result() -> AnalysisResult:
+    """One file, four sentences in two paragraphs, exercising every axis:
+
+    - sentence 0: pure `claude` tokens, NO lineage record at all (ruling #1:
+      the token layer alone must still highlight it `origin-claude`).
+    - sentence 1: pure `unknown` (pre-baseline) tokens, no lineage record.
+    - sentence 2: pure `human` tokens, WITH a lineage record whose root
+      still holds identity under `THRESHOLDS` (`descended=True`) — plus one
+      superseded ancestor, to exercise the ancestry chain and the ruling #2
+      normalized-text labelling (the root/ancestor text is a different,
+      lowercased phrase from the real-case current sentence).
+    - sentence 3: one `claude` token mixed with `human` tokens (`origin-mixed`).
+    """
+    tokens = (
+        # Sentence 0: "Claude wrote this sentence." (adjacent final period).
+        _tok(0, "Claude", 0, 6, "claude", "c-claude", 1),
+        _tok(1, "wrote", 7, 12, "claude", "c-claude", 1),
+        _tok(2, "this", 13, 17, "claude", "c-claude", 1),
+        _tok(3, "sentence", 18, 26, "claude", "c-claude", 1),
+        _tok(4, ".", 26, 27, "claude", "c-claude", 1),
+        # Sentence 1: "Ancient prose remains." — offsets reset per sentence;
+        # `_sentence_text` resets its own gap tracking per call, so reusing
+        # small local ranges across sentences is safe and realistic.
+        _tok(5, "Ancient", 0, 7, "unknown", "base", 2),
+        _tok(6, "prose", 8, 13, "unknown", "base", 2),
+        _tok(7, "remains", 14, 21, "unknown", "base", 2),
+        _tok(8, ".", 21, 22, "unknown", "base", 2),
+        # Sentence 2: "Human revised the phrasing carefully."
+        _tok(9, "Human", 0, 5, "human", "c-human2", 3),
+        _tok(10, "revised", 6, 13, "human", "c-human2", 3),
+        _tok(11, "the", 14, 17, "human", "c-human2", 3),
+        _tok(12, "phrasing", 18, 26, "human", "c-human2", 3),
+        _tok(13, "carefully", 27, 36, "human", "c-human2", 3),
+        _tok(14, ".", 36, 37, "human", "c-human2", 3),
+        # Sentence 3: "Claude and human shared this." (mixed origins).
+        _tok(15, "Claude", 0, 6, "claude", "c-claude2", 4),
+        _tok(16, "and", 7, 10, "human", "c-human3", 4),
+        _tok(17, "human", 11, 16, "human", "c-human3", 4),
+        _tok(18, "shared", 17, 23, "human", "c-human3", 4),
+        _tok(19, "this", 24, 28, "human", "c-human3", 4),
+        _tok(20, ".", 28, 29, "human", "c-human3", 4),
+    )
+    sentences = (
+        Unit("sentence", 0, 5, "s0"),
+        Unit("sentence", 5, 9, "s1"),
+        Unit("sentence", 9, 15, "s2"),
+        Unit("sentence", 15, 21, "s3"),
+    )
+    paragraphs = (
+        Unit("paragraph", 0, 9, "pA"),
+        Unit("paragraph", 9, 21, "pB"),
+    )
+    file = AnalyzedFile(PATH, "c-human3", tokens, sentences, paragraphs)
+    lineage_s2 = SentenceLineage(
+        PATH,
+        2,
+        (
+            TaintRoot(
+                "c-claude-root",
+                "claude",
+                PATH,
+                2,
+                ("claude", "originally", "wrote", "something", "different"),
+            ),
+        ),
+        # (0.10, 0.30, 0.90): edit(0.30)<=0.50 and vocab(0.90)<=0.50 is False,
+        # so this root's frontier is not broken -- still descended, best=0.90.
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (AncestorRef("c-claude-superseded", "claude", PATH, ("earlier", "claude", "draft")),),
+    )
+    commits = (
+        CommitInfo("base", "2026-01-01T00:00:00Z", "unknown", "baseline"),
+        CommitInfo("c-claude", "2026-01-02T00:00:00Z", "claude", "hook"),
+        CommitInfo("c-claude-superseded", "2026-01-03T00:00:00Z", "claude", "hook"),
+        CommitInfo("c-claude-root", "2026-01-04T00:00:00Z", "claude", "hook"),
+        CommitInfo("c-human2", "2026-01-05T00:00:00Z", "human", "watcher"),
+        CommitInfo("c-claude2", "2026-01-06T00:00:00Z", "claude", "hook"),
+        CommitInfo("c-human3", "2026-01-07T00:00:00Z", "human", "watcher"),
+    )
+    return AnalysisResult("c-human3", (file,), commits, (), (lineage_s2,))
+
+
+@pytest.fixture
+def sample_result_with_html() -> AnalysisResult:
+    """A sentence whose lone token's text is itself HTML/script-like markup."""
+    token = AttributedToken(
+        Token(
+            "<script>alert(1)</script>",
+            "<script>alert(1)</script>",
+            0,
+            26,
+            1,
+            "body",
+            True,
+        ),
+        OriginRef("claude", "c1", PATH, 0),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(PATH, "c1", (token,), sentences, (Unit("paragraph", 0, 1, "p"),))
+    commits = (CommitInfo("c1", "2026-01-01T00:00:00Z", "claude", "hook"),)
+    return AnalysisResult("c1", (file,), commits, (), ())
+
+
+# --- The four mandated tests (brief Step 1), verbatim -----------------------
+
+
+def test_rendered_page_references_no_external_resources(sample_result):
+    """A strict offline document: no CDN, no fonts, no remote images."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, ("claude", "codex"))
+    assert not _EXTERNAL.search(html)
+
+
+def test_rendered_page_marks_agent_spans_and_unknown_spans_differently(sample_result):
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, ("claude", "codex"))
+    assert 'class="origin-claude"' in html
+    assert 'class="origin-unknown"' in html
+
+
+def test_rendered_page_is_byte_stable_for_the_same_result(sample_result):
+    """The viewer is a pure function of engine output — the golden-file contract."""
+    first = render(sample_result, "drafts/a.md", THRESHOLDS, ("claude", "codex"))
+    second = render(sample_result, "drafts/a.md", THRESHOLDS, ("claude", "codex"))
+    assert first == second
+
+
+def test_rendered_page_escapes_prose_that_looks_like_markup(sample_result_with_html):
+    html = render(sample_result_with_html, "drafts/a.md", THRESHOLDS, ("claude",))
+    assert "<script>" not in html
+
+
+# --- Supplementary coverage --------------------------------------------------
+
+
+def test_no_script_src_or_external_stylesheet_anywhere(sample_result):
+    """Belt-and-braces beyond the mandated regex: no local *or* remote refs."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert "<link " not in html
+    assert re.search(r"<script[^>]*\bsrc\s*=", html) is None
+    assert "@import" not in html
+
+
+def test_agent_tokens_without_a_lineage_record_are_still_highlighted(sample_result):
+    """Binding ruling #1: highlighting comes from token origins, never lineage."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    # Sentence 0 is pure-claude with NO lineage record for it at all.
+    match = re.search(r'<span[^>]*class="origin-claude"[^>]*>([^<]*)</span>', html)
+    assert match is not None
+    assert "wrote this sentence" in match.group(1)
+
+
+def test_mixed_origin_sentence_gets_the_mixed_class(sample_result):
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert 'class="origin-mixed"' in html
+
+
+def test_descended_sentence_carries_descended_class_and_data_signal(sample_result):
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert 'class="origin-human descended"' in html
+    assert 'data-signal="0.900"' in html
+
+
+def test_detail_dataset_labels_normalized_root_and_ancestor_text(sample_result):
+    """Binding ruling #2: normalized text must be labelled, not silently shown."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    payload = _extract_dataset(html)
+    detail = payload["sentences"]["2"]
+    assert detail["has_lineage"] is True
+    assert detail["sentence"] == "Human revised the phrasing carefully."
+    root = detail["roots"][0]
+    assert root["text"] == "claude originally wrote something different"
+    assert root["descended"] is True
+    assert root["signals"][0] == {
+        "survival": 0.10,
+        "edit_similarity": 0.30,
+        "vocabulary": 0.90,
+    }
+    ancestor = detail["ancestry"][0]
+    assert ancestor["text"] == "earlier claude draft"
+    assert "commit" in ancestor and "commit" in root
+
+
+def test_dataset_json_survives_round_trip_after_unescaping(sample_result_with_html):
+    """The `<` -> \\u003c escape must be reversible: valid JSON underneath."""
+    html = render(sample_result_with_html, "drafts/a.md", THRESHOLDS, ("claude",))
+    payload = _extract_dataset(html)
+    assert payload["sentences"]["0"]["sentence"] == "<script>alert(1)</script>"
+
+
+def test_legend_explains_every_treatment(sample_result):
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    for needle in ("origin-claude", "origin-codex", "origin-unknown", "origin-human", "origin-mixed", "descended"):
+        assert needle in html
+
+
+def test_mode_toggles_are_present_as_data_attribute_switches(sample_result):
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert 'data-mode="blame"' in html
+    assert 'data-mode-select="audit"' in html or 'data-mode="audit"' in html
+    assert 'data-mode-select="worklist"' in html or 'data-mode="worklist"' in html
+
+
+def test_render_raises_for_a_path_not_in_the_result(sample_result):
+    with pytest.raises(ValueError):
+        render(sample_result, "drafts/missing.md", THRESHOLDS, HOOKED_AGENTS)
+
+
+def test_render_index_lists_surviving_tokens_and_open_descent_and_links(sample_result):
+    html = render_index(sample_result, THRESHOLDS, HOOKED_AGENTS)
+    assert not _EXTERNAL.search(html)
+    # 6 claude tokens survive (5 in sentence 0 + 1 in sentence 3); one sentence
+    # (index 2) has an open (still-descended) lineage record.
+    assert "drafts__a.md.html" in html
+    assert re.search(r"\b6\b", html)  # surviving-token count somewhere on the row
+    assert re.search(r"\b1\b", html)  # open-descent count somewhere on the row
+
+
+def test_render_index_is_byte_stable(sample_result):
+    first = render_index(sample_result, THRESHOLDS, HOOKED_AGENTS)
+    second = render_index(sample_result, THRESHOLDS, HOOKED_AGENTS)
+    assert first == second
+
+
+def test_write_single_path_returns_that_page_and_still_builds_an_index(sample_result, tmp_path):
+    class _Cfg:
+        thresholds = THRESHOLDS
+        agents = {"human": "H", "unknown": "U", "claude": "C", "codex": "X"}
+
+    out_dir = tmp_path / "report"
+    entry = write(sample_result, _Cfg(), (PATH,), out_dir)
+
+    assert entry == out_dir / "drafts__a.md.html"
+    assert entry.exists()
+    assert (out_dir / "index.html").exists()
+
+
+def test_write_all_paths_returns_the_index(sample_result, tmp_path):
+    class _Cfg:
+        thresholds = THRESHOLDS
+        agents = {"human": "H", "unknown": "U", "claude": "C", "codex": "X"}
+
+    out_dir = tmp_path / "report"
+    entry = write(sample_result, _Cfg(), (), out_dir)
+
+    assert entry == out_dir / "index.html"
+    assert (out_dir / "drafts__a.md.html").exists()
+
+
+def _extract_dataset(html: str) -> dict:
+    match = re.search(
+        r'<script type="application/json"[^>]*>(.*?)</script>', html, re.S
+    )
+    assert match is not None, "no embedded application/json dataset block found"
+    raw = match.group(1)
+    assert "<" not in raw, "raw script content must never contain a literal '<'"
+    return json.loads(raw)

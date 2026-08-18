@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if is_index %}Palimpsest — report index{% else %}Palimpsest — {{ path }}{% endif %}</title>
+<style>
+:root {
+  --bg: #faf8f3;
+  --panel-bg: #ffffff;
+  --fg: #1d1a15;
+  --muted: #6c6659;
+  --border: #ddd6c6;
+  --claude-border: #5b52c4;
+  --claude-bg: #ecebf9;
+  --codex-border: #147a55;
+  --codex-bg: #e6f5ee;
+  --unknown-border: #9c7a1f;
+  --unknown-bg-a: #fdf2d8;
+  --unknown-bg-b: #f7e6ba;
+  --mixed-border: #a1406a;
+  --mixed-bg-a: var(--claude-bg);
+  --mixed-bg-b: var(--codex-bg);
+  --accent: #1d1a15;
+  --active-bg: #1d1a15;
+  --active-fg: #faf8f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17140f;
+    --panel-bg: #201c15;
+    --fg: #ece7db;
+    --muted: #a49c89;
+    --border: #3c362a;
+    --claude-border: #a29bef;
+    --claude-bg: #2a2650;
+    --codex-border: #6fd6ab;
+    --codex-bg: #133228;
+    --unknown-border: #e0c064;
+    --unknown-bg-a: #3a2f10;
+    --unknown-bg-b: #2d2408;
+    --mixed-border: #e69bbb;
+    --mixed-bg-a: var(--claude-bg);
+    --mixed-bg-b: var(--codex-bg);
+    --accent: #ece7db;
+    --active-bg: #ece7db;
+    --active-fg: #17140f;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+body { padding: 0 0 3rem; }
+header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+}
+header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+header .path { color: var(--muted); font-size: 0.9rem; word-break: break-all; }
+.modebar { margin-left: auto; display: flex; gap: 0.35rem; }
+.modebar button {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+body[data-mode="blame"] .modebar button[data-mode-select="blame"],
+body[data-mode="audit"] .modebar button[data-mode-select="audit"],
+body[data-mode="worklist"] .modebar button[data-mode-select="worklist"] {
+  background: var(--active-bg);
+  color: var(--active-fg);
+  border-color: var(--active-bg);
+}
+main {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 42rem) minmax(16rem, 20rem);
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 60rem) {
+  main { grid-template-columns: 1fr; }
+}
+.reading-pane {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+.reading-pane p.para { margin: 0 0 1.35em; max-width: 42rem; }
+.reading-pane span[data-index] {
+  cursor: pointer;
+  padding: 0.02em 0.1em;
+  border-radius: 0.15em;
+  transition: box-shadow 0.1s ease;
+}
+.reading-pane span[data-index]:hover {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.reading-pane span.origin-claude {
+  background: var(--claude-bg);
+  border-left: 3px solid var(--claude-border);
+  padding-left: 0.3em;
+}
+.reading-pane span.origin-codex {
+  background: var(--codex-bg);
+  border-left: 3px double var(--codex-border);
+  padding-left: 0.3em;
+}
+.reading-pane span.origin-unknown {
+  background: repeating-linear-gradient(135deg, var(--unknown-bg-a), var(--unknown-bg-a) 6px, var(--unknown-bg-b) 6px, var(--unknown-bg-b) 12px);
+  border-left: 3px dashed var(--unknown-border);
+  padding-left: 0.3em;
+}
+.reading-pane span.origin-mixed {
+  background: linear-gradient(90deg, var(--mixed-bg-a), var(--mixed-bg-b));
+  border-left: 3px dotted var(--mixed-border);
+  padding-left: 0.3em;
+}
+.reading-pane span.origin-human { background: none; border-left: 3px solid transparent; }
+.reading-pane span.descended {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: calc(1px + 2px * var(--signal, 0));
+  text-underline-offset: 0.22em;
+}
+aside.side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 1.5rem; }
+aside section {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+}
+aside h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
+.legend-row { display: flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; margin: 0.35rem 0; }
+.legend-swatch { width: 1.1rem; height: 0.85rem; border-radius: 0.15rem; flex: none; }
+.legend-swatch.origin-claude { background: var(--claude-bg); border-left: 3px solid var(--claude-border); }
+.legend-swatch.origin-codex { background: var(--codex-bg); border-left: 3px double var(--codex-border); }
+.legend-swatch.origin-unknown { background: repeating-linear-gradient(135deg, var(--unknown-bg-a), var(--unknown-bg-a) 4px, var(--unknown-bg-b) 4px, var(--unknown-bg-b) 8px); border-left: 3px dashed var(--unknown-border); }
+.legend-swatch.origin-mixed { background: linear-gradient(90deg, var(--mixed-bg-a), var(--mixed-bg-b)); border-left: 3px dotted var(--mixed-border); }
+.legend-swatch.origin-human { background: none; border-left: 3px solid var(--border); }
+.legend-swatch.descended { background: none; border-left: none; border-bottom: 2px dotted var(--accent); height: 0; align-self: center; }
+.legend-note { color: var(--muted); }
+#detail-panel { font-size: 0.86rem; line-height: 1.5; }
+#detail-panel .placeholder { color: var(--muted); }
+#detail-panel h3 { font-size: 0.92rem; margin: 0 0 0.4rem; }
+#detail-panel h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0.8rem 0 0.3rem; }
+#detail-panel .current-text { font-family: Georgia, serif; }
+#detail-panel .normalized-label, #detail-panel .current-label { color: var(--muted); font-size: 0.78rem; margin: 0.3rem 0 0.1rem; }
+#detail-panel q.normalized-text, #detail-panel q.current-text { display: block; margin: 0 0 0.3rem; quotes: none; }
+#detail-panel .root-box, #detail-panel .ancestor-row {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  margin: 0.4rem 0;
+}
+#detail-panel .agent-badge { font-weight: 600; }
+#detail-panel .signal-row { color: var(--muted); font-size: 0.78rem; }
+.worklist-pane ol { margin: 0; padding-left: 1.2rem; }
+.worklist-pane li { margin: 0.3rem 0; font-size: 0.88rem; }
+.worklist-pane a { color: inherit; }
+body:not([data-mode="worklist"]) .worklist-pane { display: none; }
+body[data-mode="worklist"] .reading-pane { display: none; }
+body[data-mode="audit"] .reading-pane span[data-index].origin-human:not(.descended) {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+table.index-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+table.index-table th, table.index-table td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); }
+table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+@media print {
+  aside.side, .modebar { display: none; }
+  main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-mode="blame">
+<header>
+  <div>
+    <h1>Palimpsest — reading view</h1>
+    {% if is_index %}
+    <div class="path">report index — {{ rows|length }} file{{ '' if rows|length == 1 else 's' }}</div>
+    {% else %}
+    <div class="path">{{ path }}</div>
+    {% endif %}
+  </div>
+  {% if not is_index %}
+  <div class="modebar">
+    <button type="button" data-mode-select="blame">Blame</button>
+    <button type="button" data-mode-select="audit">Audit</button>
+    <button type="button" data-mode-select="worklist">Worklist</button>
+  </div>
+  {% endif %}
+</header>
+<main>
+{% if is_index %}
+  <section>
+    <table class="index-table">
+      <thead><tr><th>File</th><th>Surviving agent tokens</th><th>Open descent</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a href="{{ row.href }}">{{ row.path }}</a></td>
+          <td>{{ row.surviving_tokens }}</td>
+          <td>{{ row.open_descent }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <aside class="side">
+    <section class="legend">
+      <h2>Legend</h2>
+      {% for entry in legend %}
+      <div class="legend-row"><span class="legend-swatch {{ entry['class'] }}"></span><span><strong>{{ entry.label }}</strong> — <span class="legend-note">{{ entry.note }}</span></span></div>
+      {% endfor %}
+      <div class="legend-row"><span class="legend-swatch descended"></span><span><strong>descended</strong> — <span class="legend-note">still measurably close to an earlier agent taint root; dotted-underline thickness scales with the strongest surviving signal</span></span></div>
+    </section>
+  </aside>
+{% else %}
+  <div class="reading-pane">
+  {% for group in paragraphs %}
+    <p class="para">{% for span in group %}<span id="s-{{ span.index }}" class="{{ span.classes }}" data-index="{{ span.index }}"{% if span.data_signal %} data-signal="{{ span.data_signal }}" style="--signal:{{ span.data_signal }}"{% endif %}>{{ span.text }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  {% endfor %}
+  </div>
+  <aside class="side">
+    <section class="legend">
+      <h2>Legend</h2>
+      {% for entry in legend %}
+      <div class="legend-row"><span class="legend-swatch {{ entry['class'] }}"></span><span><strong>{{ entry.label }}</strong> — <span class="legend-note">{{ entry.note }}</span></span></div>
+      {% endfor %}
+      <div class="legend-row"><span class="legend-swatch descended"></span><span><strong>descended</strong> — <span class="legend-note">still measurably close to an earlier agent taint root; dotted-underline thickness scales with the strongest surviving signal</span></span></div>
+    </section>
+    <section class="detail-panel-wrap">
+      <h2>Sentence detail</h2>
+      <div id="detail-panel"><p class="placeholder">Click a sentence to see its origin, taint root and ancestry.</p></div>
+    </section>
+    <section class="worklist-pane">
+      <h2>Worklist (ranked)</h2>
+      {% if worklist_entries %}
+      <ol>
+        {% for span in worklist_entries %}
+        <li><a href="#s-{{ span.index }}" data-jump="{{ span.index }}">{{ span.text }}</a></li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="placeholder">Nothing flagged in this file.</p>
+      {% endif %}
+    </section>
+  </aside>
+  <script type="application/json" id="palimpsest-dataset">{{ dataset_json | safe }}</script>
+{% endif %}
+</main>
+<script type="text/javascript">
+(function () {
+  "use strict";
+  var body = document.body;
+  var buttons = document.querySelectorAll("[data-mode-select]");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function (event) {
+      body.dataset.mode = event.currentTarget.getAttribute("data-mode-select");
+    });
+  }
+
+  var raw = document.getElementById("palimpsest-dataset");
+  var dataset = null;
+  if (raw) {
+    try { dataset = JSON.parse(raw.textContent); } catch (err) { dataset = null; }
+  }
+
+  function fmt(n) {
+    if (typeof n !== "number") { return String(n); }
+    return n.toFixed(3);
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text !== undefined) { node.textContent = text; }
+    return node;
+  }
+
+  var panel = document.getElementById("detail-panel");
+
+  function renderDetail(entry) {
+    if (!panel) { return; }
+    while (panel.firstChild) { panel.removeChild(panel.firstChild); }
+    panel.appendChild(
+      el("h3", null, "Sentence " + entry.sentence_index + " (lines " + entry.line_start + "-" + entry.line_end + ")")
+    );
+    panel.appendChild(el("p", "current-text", entry.sentence));
+    var agentKeys = Object.keys(entry.agent_tokens || {});
+    var tokLine = agentKeys.length
+      ? "Agent tokens: " + agentKeys.map(function (a) { return a + "=" + entry.agent_tokens[a]; }).join(", ")
+      : "Agent tokens: (none)";
+    panel.appendChild(el("p", "agent-tokens", tokLine));
+    if (!entry.has_lineage) {
+      panel.appendChild(el("p", "descent-note", "No descent record for this sentence — presence/absence of agent tokens above is the only claim being made."));
+      return;
+    }
+    panel.appendChild(
+      el(
+        "p",
+        "descent-verdict",
+        "Descent: " + (entry.descended ? "still live" : "broken") + " (max signal " + fmt(entry.max_signal) + ")"
+      )
+    );
+    if (entry.ancestry && entry.ancestry.length) {
+      panel.appendChild(el("h4", null, "Superseded ancestry"));
+      entry.ancestry.forEach(function (ancestor) {
+        var row = el("div", "ancestor-row");
+        row.appendChild(el("div", "agent-badge", ancestor.agent + " · " + ancestor.commit.slice(0, 12)));
+        row.appendChild(el("div", "normalized-label", "normalized text (lowercased, not the original casing/punctuation):"));
+        row.appendChild(el("q", "normalized-text", ancestor.text));
+        panel.appendChild(row);
+      });
+    }
+    if (entry.roots && entry.roots.length) {
+      panel.appendChild(el("h4", null, "Current taint root(s)"));
+      entry.roots.forEach(function (root) {
+        var box = el("div", "root-box");
+        box.appendChild(
+          el("div", "agent-badge", root.agent + " · " + root.commit.slice(0, 12) + " — " + (root.descended ? "descended" : "broken") + " (" + fmt(root.max_signal) + ")")
+        );
+        box.appendChild(el("div", "normalized-label", "taint root, normalized (lowercased, not the original casing/punctuation):"));
+        box.appendChild(el("q", "normalized-text", root.text));
+        box.appendChild(el("div", "current-label", "current sentence, as written:"));
+        box.appendChild(el("q", "current-text", entry.sentence));
+        if (root.signals && root.signals.length) {
+          root.signals.forEach(function (s) {
+            box.appendChild(
+              el("div", "signal-row", "survival " + fmt(s.survival) + " · edit similarity " + fmt(s.edit_similarity) + " · vocabulary " + fmt(s.vocabulary))
+            );
+          });
+        } else {
+          box.appendChild(el("div", "signal-row", "no revision recorded against this root yet"));
+        }
+        panel.appendChild(box);
+      });
+    }
+  }
+
+  var spans = document.querySelectorAll(".reading-pane [data-index]");
+  for (var j = 0; j < spans.length; j++) {
+    spans[j].addEventListener("click", function (event) {
+      if (!dataset) { return; }
+      var entry = dataset.sentences[event.currentTarget.getAttribute("data-index")];
+      if (entry) { renderDetail(entry); }
+    });
+  }
+
+  var jumps = document.querySelectorAll("[data-jump]");
+  for (var k = 0; k < jumps.length; k++) {
+    jumps[k].addEventListener("click", function (event) {
+      var target = document.querySelector('.reading-pane [data-index="' + event.currentTarget.getAttribute("data-jump") + '"]');
+      if (target && dataset) {
+        var entry = dataset.sentences[target.getAttribute("data-index")];
+        if (entry) { renderDetail(entry); }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

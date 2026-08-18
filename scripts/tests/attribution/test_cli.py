@@ -304,3 +304,60 @@ def test_lineage_reports_agent_tokens_without_a_lineage_record_for_a_copy(
     payload = json.loads(capsys.readouterr().out)
     assert payload["agent_tokens"].get("claude", 0) > 0
     assert payload["has_lineage"] is False
+
+
+def test_view_no_args_errors(tmp_vault, capsys):
+    baseline(tmp_vault)
+    assert main(["view"], vault=tmp_vault) == 2
+    assert "specify a file or --all" in capsys.readouterr().err
+
+
+def test_view_writes_a_page_and_prints_its_path(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("Claude wrote this.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    assert main(["view", "drafts/a.md"], vault=tmp_vault) == 0
+    printed = capsys.readouterr().out.strip()
+    entry = tmp_vault / ".attribution" / "report" / "drafts__a.md.html"
+    assert printed == str(entry)
+    assert entry.exists()
+    assert 'class="origin-claude"' in entry.read_text(encoding="utf-8")
+    # `--all` also builds an index alongside the single requested page.
+    assert (tmp_vault / ".attribution" / "report" / "index.html").exists()
+
+
+def test_view_all_prints_and_writes_the_index(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("Claude wrote this.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    assert main(["view", "--all"], vault=tmp_vault) == 0
+    printed = capsys.readouterr().out.strip()
+    entry = tmp_vault / ".attribution" / "report" / "index.html"
+    assert printed == str(entry)
+    assert entry.exists()
+    assert "drafts__a.md.html" in entry.read_text(encoding="utf-8")
+
+
+def test_view_open_calls_webbrowser_with_a_file_uri(tmp_vault, capsys, monkeypatch):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("Claude wrote this.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    opened = []
+    monkeypatch.setattr("attribution.cli.webbrowser.open", opened.append)
+
+    assert main(["view", "drafts/a.md", "--open"], vault=tmp_vault) == 0
+    entry = tmp_vault / ".attribution" / "report" / "drafts__a.md.html"
+    assert opened == [entry.resolve().as_uri()]
+
+
+def test_view_rejects_a_path_never_captured_by_the_ledger(tmp_vault, capsys):
+    baseline(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("Never captured.\n", encoding="utf-8")
+    assert main(["view", "drafts/a.md"], vault=tmp_vault) == 2
+    assert "is not in the current derived analysis" in capsys.readouterr().err

@@ -75,3 +75,23 @@ beside the paragraph if it is ever revived.
 **[^recovery]**: priority dispute in the historical literature (Forster, Beiser, Richards) per [@fisher2017, p. 286 n. 1].
 
 Also cut from §1 ¶1: the IO [275] color-quote ("aims generally at the inner clockwork and what is nonobjective in Nature"; "the surface of Nature").
+
+---
+
+## Conclusion cuts (2026-08-19, T7 / R1-out + #11 + flag 6)
+
+**The possibility/actuality formula + discursive seam** (thesis material —
+the two-sciences necessity indexed to discursive finitude; pairs with the
+intellectual-intuition-without-divine-cognition idea, zettel queued):
+> The formula: transcendental philosophy shows the possibility of the object; the philosophy of nature shows the actuality of that possibility. And the seam between possibility and actuality is itself discursive (§1's regulativity note): for an understanding that must distinguish the possible from the actual, no single science states both sides.
+
+**The open-questions paragraph** (1801 identity; Gardner circularity —
+both thesis material):
+> Two questions are left deliberately open, and it matters that they can be. First: whether the crossings traced here -- of space and time, of organic and anorganic, of the two sciences -- are finally one structure. That belongs to the identity philosophy of 1801, argued in the intuitive intellect's own "reflexive reality" [@gardner2019, p. 288]; the paper's correspondence-claims neither assert nor need that unity -- a task for the thesis. Second: the circularity by which the philosophy of nature presupposes, in its method, the forms it constructs -- Gardner's "double identity" question [@gardner2015, p. 16] -- which, reframed by the present result, is co-constitution in method. Neither unsettles the result. The transcendental is no region of nature, because it is the condition under which nature has regions at all.
+
+Also cut: the counterparts-¶ gloss sentence ("The philosophy of nature
+shows _that_ nature's products are determinate and self-organizing;
+transcendental philosophy articulates the forms in virtue of which there
+are determinate products to organize") — replaced by the plain
+two-dependencies statement; and "requirements of ideality" (glossed in
+prose instead).

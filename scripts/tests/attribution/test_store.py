@@ -285,7 +285,7 @@ def test_current_engine_key_rejects_and_replaces_same_input_origin_v1_cache(
         ).fetchone()[0]
 
     assert stale_hit is None
-    assert current_key.engine_version == "origin-v2"
+    assert current_key.engine_version == "origin-v3"
     assert preview_after_replace is None
     assert current_after_replace is not None
     assert current_after_replace.to_json() == current_result.to_json()
@@ -366,7 +366,7 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
     ledger.init()
     original = build_cache_key(cfg, ledger)
 
-    assert original.engine_version == "origin-v2"
+    assert original.engine_version == "origin-v3"
     assert original.ledger_tip == ledger.tip()[0]
     assert original == build_cache_key(cfg, ledger)
     for changed in (
@@ -383,6 +383,7 @@ def test_source_hash_covers_every_module_that_decides_attribution():
     """A semantic engine edit must invalidate the cache without a manual bump."""
     assert {path.name for path in store_module._hashed_sources()} == {
         "draftdown.py",
+        "breakrule.py",
         "descent.py",
         "engine.py",
         "lineage.py",
@@ -454,7 +455,7 @@ def test_store_round_trips_sentence_lineages(tmp_path):
                     TaintRoot("c2", "codex", "drafts/other.md", 3, ("graph", "node")),
                 ),
                 frontiers=(
-                    (DescentSignals(0.5, 0.25, 0.75),),
+                    (DescentSignals(1 / 12, 0.25, 0.75),),
                     (DescentSignals(1.0, 0.0, 0.125), DescentSignals(0.0, 1.0, 0.5)),
                 ),
                 ancestry=(

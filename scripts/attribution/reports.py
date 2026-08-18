@@ -8,7 +8,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Iterable, Literal
 
-from attribution.models import AnalysisResult, AnalyzedFile, AttributedToken, OriginRef
+from attribution.breakrule import resolve
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AttributedToken,
+    OriginRef,
+    SentenceLineage,
+)
 
 _SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
 _RESERVED_STATES = frozenset(("human", "unknown"))
@@ -67,6 +74,62 @@ def _caveat_dicts(
         for caveat in result.caveats
         if selected.intersection(caveat.paths)
     )
+
+
+def _lineage_by_sentence(
+    result: AnalysisResult, path: str
+) -> dict[int, SentenceLineage]:
+    """Index one path's sentence lineages by position in `file.sentences`.
+
+    `LineageTracker.observe` enumerates a path's sentences 0-based on every
+    snapshot, and the final observation of a surviving path is exactly the
+    `AnalyzedFile` held in `result.files` — so `sentence_index` lines up with
+    `enumerate(file.sentences)` with no further translation needed.
+    """
+    return {
+        lineage.sentence_index: lineage
+        for lineage in result.lineages
+        if lineage.path == path
+    }
+
+
+def _sentence_indices(
+    file: AnalyzedFile, start_token: int, end_token: int
+) -> tuple[int, ...]:
+    """Every sentence position fully contained in a token range.
+
+    A sentence unit's own range yields just itself; a paragraph's range yields
+    every sentence it contains, in order.
+    """
+    return tuple(
+        index
+        for index, sentence in enumerate(file.sentences)
+        if sentence.start_token >= start_token and sentence.end_token <= end_token
+    )
+
+
+def _resolve_descent(
+    by_sentence: dict[int, SentenceLineage],
+    indices: tuple[int, ...],
+    thresholds: dict[str, float],
+) -> tuple[bool, float]:
+    """Combine `breakrule.resolve()` across several sentences.
+
+    A span spanning several sentences reports descended if any of them still
+    is, at the strongest signal among those that do — never derived from
+    lineage *absence*, only from what the lineages that exist say.
+    """
+    descended = False
+    best = 0.0
+    for index in indices:
+        lineage = by_sentence.get(index)
+        if lineage is None:
+            continue
+        item_descended, signal = resolve(lineage, thresholds)
+        if item_descended:
+            descended = True
+            best = max(best, signal)
+    return descended, round(best, 3) if descended else 0.0
 
 
 @dataclass(frozen=True)
@@ -260,8 +323,8 @@ class WorkItem:
     unknown_tokens: int
     status: str
     origin_refs: tuple[dict[str, object], ...]
-    descent: None = None
-    max_signal: None = None
+    descent: bool
+    max_signal: float
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -299,13 +362,19 @@ class WorklistReport:
     def text(self) -> str:
         return "\n".join(
             f"{item.path}:{item.line_start}-{item.line_end}\t{item.status}\t"
-            f"{item.agent_tokens}\t{item.unknown_tokens}\t{item.bucket}"
+            f"{item.agent_tokens}\t{item.unknown_tokens}\t{item.bucket}\t"
+            f"{item.descent}\t{item.max_signal:.3f}"
             for item in self.items
         )
 
 
 def _work_item(
-    file: AnalyzedFile, span: tuple[AttributedToken, ...], known: frozenset[str]
+    file: AnalyzedFile,
+    span: tuple[AttributedToken, ...],
+    known: frozenset[str],
+    by_sentence: dict[int, SentenceLineage],
+    sentence_index: int,
+    thresholds: dict[str, float],
 ) -> WorkItem:
     agent_tokens = sum(token.origin.agent in known for token in span)
     unknown_tokens = sum(token.origin.agent == "unknown" for token in span)
@@ -316,6 +385,7 @@ def _work_item(
         if agent_tokens
         else "unknown"
     )
+    descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
     refs = tuple(
         sorted(
             {
@@ -345,6 +415,41 @@ def _work_item(
             }
             for agent, commit, path, token_index in refs
         ),
+        descended,
+        max_signal,
+    )
+
+
+def _descended_work_item(
+    file: AnalyzedFile,
+    span: tuple[AttributedToken, ...],
+    sentence_index: int,
+    by_sentence: dict[int, SentenceLineage],
+    thresholds: dict[str, float],
+) -> WorkItem | None:
+    """A sentence clean at the token layer that still descends from an LLM root.
+
+    Never built from lineage absence — only from a lineage that is present and
+    still holds identity under `thresholds`.  Returns `None` when the sentence
+    either carries no lineage or has already broken every root's identity.
+    """
+    descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
+    if not descended:
+        return None
+    return WorkItem(
+        file.path,
+        span[0].token.start,
+        span[-1].token.end,
+        span[0].token.line,
+        span[-1].token.line,
+        span[0].token.bucket,
+        len(span),
+        0,
+        0,
+        "descended",
+        (),
+        descended,
+        max_signal,
     )
 
 
@@ -354,17 +459,27 @@ def worklist(
     submitted_only: bool = False,
     *,
     hooked_agents: Iterable[str],
+    thresholds: dict[str, float],
 ) -> WorklistReport:
-    """Group adjacent flagged tokens within current sentence boundaries."""
+    """Group adjacent flagged tokens within current sentence boundaries.
+
+    A sentence with no flagged tokens at all can still surface here: the token
+    layer alone would call a fully retyped-but-not-yet-original sentence
+    clean, so any such sentence whose lineage still holds identity is reported
+    too, as a third `descended` category.
+    """
     selected = _selected_paths(result, paths)
     known = frozenset(_known_agents(hooked_agents))
     items: list[WorkItem] = []
     for file in sorted(result.files, key=lambda item: item.path):
         if file.path not in selected:
             continue
-        for sentence in file.sentences:
+        by_sentence = _lineage_by_sentence(result, file.path)
+        for sentence_index, sentence in enumerate(file.sentences):
+            sentence_tokens = file.tokens[sentence.start_token : sentence.end_token]
             group: list[AttributedToken] = []
-            for attributed in file.tokens[sentence.start_token : sentence.end_token]:
+            sentence_has_flagged = False
+            for attributed in sentence_tokens:
                 flagged = (
                     attributed.origin.agent in known
                     or attributed.origin.agent == "unknown"
@@ -374,17 +489,47 @@ def worklist(
                 )
                 if flagged and _included(attributed, submitted_only) and contiguous:
                     group.append(attributed)
+                    sentence_has_flagged = True
                     continue
                 if group:
-                    items.append(_work_item(file, tuple(group), known))
+                    items.append(
+                        _work_item(
+                            file,
+                            tuple(group),
+                            known,
+                            by_sentence,
+                            sentence_index,
+                            thresholds,
+                        )
+                    )
                     group = []
                 if flagged and _included(attributed, submitted_only):
                     group.append(attributed)
+                    sentence_has_flagged = True
             if group:
-                items.append(_work_item(file, tuple(group), known))
+                items.append(
+                    _work_item(
+                        file,
+                        tuple(group),
+                        known,
+                        by_sentence,
+                        sentence_index,
+                        thresholds,
+                    )
+                )
+            elif (
+                not sentence_has_flagged
+                and sentence_tokens
+                and _included(sentence_tokens[0], submitted_only)
+            ):
+                item = _descended_work_item(
+                    file, sentence_tokens, sentence_index, by_sentence, thresholds
+                )
+                if item is not None:
+                    items.append(item)
     items.sort(
         key=lambda item: (
-            0 if item.agent_tokens else 1,
+            0 if item.agent_tokens else 1 if item.unknown_tokens else 2,
             item.path,
             item.start,
             item.end,
@@ -519,11 +664,13 @@ def _unit_rows(
     by: Literal["sentence", "paragraph"],
     only_flagged: bool,
     hooked_agents: Iterable[str],
+    thresholds: dict[str, float],
 ) -> tuple[dict[str, object], ...]:
     file = next((item for item in result.files if item.path == path), None)
     if file is None:
         return ()
     known = frozenset(_known_agents(hooked_agents))
+    by_sentence = _lineage_by_sentence(result, path)
     units = file.sentences if by == "sentence" else file.paragraphs
     rows: list[dict[str, object]] = []
     for index, unit in enumerate(units, start=1):
@@ -532,7 +679,12 @@ def _unit_rows(
             continue
         agent_tokens = sum(token.origin.agent in known for token in tokens)
         unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
-        if only_flagged and not agent_tokens and not unknown_tokens:
+        descended, max_signal = _resolve_descent(
+            by_sentence,
+            _sentence_indices(file, unit.start_token, unit.end_token),
+            thresholds,
+        )
+        if only_flagged and not agent_tokens and not unknown_tokens and not descended:
             continue
         status = (
             "mixed"
@@ -541,6 +693,8 @@ def _unit_rows(
             if agent_tokens
             else "unknown"
             if unknown_tokens
+            else "descended"
+            if descended
             else "human"
         )
         refs = tuple(
@@ -555,10 +709,10 @@ def _unit_rows(
         rows.append(
             {
                 "agent_tokens": agent_tokens,
-                "descent": None,
+                "descent": descended,
                 "line_end": tokens[-1].token.line,
                 "line_start": tokens[0].token.line,
-                "max_signal": None,
+                "max_signal": max_signal,
                 "origin_refs": [
                     {
                         "agent": agent,
@@ -585,9 +739,10 @@ def agent_report(
     only_flagged: bool = False,
     output: Literal["tsv", "jsonl"] = "tsv",
     hooked_agents: Iterable[str],
+    thresholds: dict[str, float],
 ) -> str:
     """Emit terse per-unit provenance data without recomputing attribution."""
-    rows = _unit_rows(result, path, by, only_flagged, hooked_agents)
+    rows = _unit_rows(result, path, by, only_flagged, hooked_agents, thresholds)
     if output == "jsonl":
         return "\n".join(_compact_json(row) for row in rows)
     columns = (
@@ -610,8 +765,8 @@ def agent_report(
                     str(row["tokens"]),
                     str(row["agent_tokens"]),
                     str(row["unknown_tokens"]),
-                    "",
-                    "",
+                    str(row["descent"]),
+                    f"{row['max_signal']:.3f}",
                     str(row["status"]),
                 )
             )

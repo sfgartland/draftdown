@@ -190,6 +190,7 @@ def cmd_worklist(
             None if all_paths else paths,
             submitted_only,
             hooked_agents=_hooked_agents(cfg),
+            thresholds=cfg.thresholds,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -242,6 +243,7 @@ def cmd_agent_report(
                 only_flagged=only_flagged,
                 output=output,
                 hooked_agents=_hooked_agents(cfg),
+                thresholds=cfg.thresholds,
             )
         )
     except ValueError as exc:

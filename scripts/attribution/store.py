@@ -26,7 +26,7 @@ from attribution.models import (
     Unit,
 )
 
-ENGINE_VERSION = "origin-v2"
+ENGINE_VERSION = "origin-v3"
 
 
 @dataclass(frozen=True)
@@ -59,6 +59,7 @@ def _hashed_sources() -> tuple[Path, ...]:
         sorted(
             (
                 package.parent / "draftdown.py",
+                package / "breakrule.py",
                 package / "descent.py",
                 package / "engine.py",
                 package / "lineage.py",
@@ -264,6 +265,7 @@ class GraphStore:
                 (*_key_values(key), result.ledger_tip),
             )
             cache_id = cursor.lastrowid
+            assert cache_id is not None  # non-None after a successful single-row insert
             self.connection.execute(
                 """
                 INSERT INTO cache_integrity (cache_id, payload_sha256)

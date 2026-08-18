@@ -9,8 +9,11 @@ from attribution.models import (
     AttributedToken,
     CaptureCaveat,
     CommitInfo,
+    DescentSignals,
     OriginRef,
+    SentenceLineage,
     SourceRef,
+    TaintRoot,
     Token,
     Unit,
 )
@@ -18,6 +21,7 @@ from attribution.reports import agent_report, audit, blame, stats, worklist
 
 
 HOOKED_AGENTS = ("claude", "codex")
+THRESHOLDS = {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
 
 
 def result_for(entries, *, path="drafts/a.md", caveats=()):
@@ -163,7 +167,9 @@ def test_audit_drift_outranks_a_clean_or_failing_verdict():
 
     assert clean.exit_code == 2
     assert tainted.exit_code == 2
-    assert clean.text.startswith("DRIFT: uncaptured working-tree changes in drafts/a.md")
+    assert clean.text.startswith(
+        "DRIFT: uncaptured working-tree changes in drafts/a.md"
+    )
     assert json.loads(clean.to_json())["drift_paths"] == ["drafts/a.md"]
 
 
@@ -212,7 +218,13 @@ def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown()
         (),
     )
 
-    report = worklist(result, (path_a, path_b), False, hooked_agents=HOOKED_AGENTS)
+    report = worklist(
+        result,
+        (path_a, path_b),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    )
     assert [(item.path, item.start, item.status) for item in report.items] == [
         (path_a, 0, "mixed"),
         (path_b, 0, "unknown"),
@@ -227,12 +239,153 @@ def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown()
     assert first.agent_tokens == 2
     assert first.unknown_tokens == 1
     assert {ref["commit"] for ref in first.origin_refs} == {"base", "c1"}
-    assert first.descent is None
-    assert first.max_signal is None
+    # No lineages were supplied for this result, so nothing has descended --
+    # confirms `descent`/`max_signal` never come from lineage *absence*.
+    assert first.descent is False
+    assert first.max_signal == 0.0
     encoded = report.to_json()
     assert encoded == json.dumps(
         report.to_dict(), ensure_ascii=False, separators=(",", ":"), sort_keys=True
     )
+
+
+def test_worklist_adds_a_third_tier_for_sentences_clean_at_the_token_layer():
+    """A fully retyped LLM sentence has no agent/unknown tokens left, so the
+    token layer alone would call it clean.  If its lineage still holds
+    identity, worklist must still surface it -- as a lowest-priority
+    `descended` item, never derived from the *absence* of a lineage record."""
+    path = "drafts/c.md"
+    tokens = (
+        AttributedToken(
+            Token("Claude", "claude", 0, 6, 1, "body", True),
+            OriginRef("claude", "c1", path, 0),
+        ),
+        AttributedToken(
+            Token("mystery", "mystery", 10, 17, 2, "body", True),
+            OriginRef("unknown", "base", path, 1),
+        ),
+        AttributedToken(
+            Token("Rewritten", "rewritten", 20, 29, 3, "body", True),
+            OriginRef("human", "h1", path, 2),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 30, 35, 3, "body", True),
+            OriginRef("human", "h1", path, 3),
+        ),
+    )
+    sentences = (
+        Unit("sentence", 0, 1, "s0"),
+        Unit("sentence", 1, 2, "s1"),
+        Unit("sentence", 2, 4, "s2"),
+    )
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 4, "p"),))
+    lineage = SentenceLineage(
+        path,
+        2,
+        (TaintRoot("c1", "claude", path, 2, ("rewritten", "prose")),),
+        # vocabulary still holds (0.90 > 0.50), so this root's identity persists.
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result, (path,), False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert [(item.status, item.descent) for item in report.items] == [
+        ("tainted", False),
+        ("unknown", False),
+        ("descended", True),
+    ]
+    descended_item = report.items[-1]
+    assert descended_item.agent_tokens == 0
+    assert descended_item.unknown_tokens == 0
+    assert descended_item.origin_refs == ()
+    assert descended_item.max_signal == 0.9
+    assert "descended" in report.text
+    assert "0.900" in report.text
+
+
+def test_worklist_never_surfaces_a_sentence_whose_frontier_already_broke():
+    """A broken lineage must not produce a `descended` item -- the token layer
+    already says clean, and the drift signals confirm the identity is gone."""
+    path = "drafts/d.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten",)),),
+        # every signal at or below threshold: broken.
+        ((DescentSignals(0.20, 0.50, 0.50),),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result, (path,), False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert report.items == ()
+
+
+def test_unit_rows_report_descended_status_for_a_token_layer_clean_unit():
+    path = "drafts/e.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 10, 15, 1, "body", True),
+            OriginRef("human", "h1", path, 1),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 2, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),))
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten", "prose")),),
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    lines = agent_report(
+        result,
+        path,
+        by="sentence",
+        only_flagged=False,
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    ).splitlines()
+    row = json.loads(lines[0])
+
+    assert row["status"] == "descended"
+    assert row["descent"] is True
+    assert row["max_signal"] == 0.9
+
+    # only_flagged must treat a live descent as flagged too, not just
+    # agent/unknown tokens.
+    flagged_lines = agent_report(
+        result,
+        path,
+        by="sentence",
+        only_flagged=True,
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    ).splitlines()
+    assert len(flagged_lines) == 1
 
 
 def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
@@ -258,6 +411,7 @@ def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
         only_flagged=True,
         output="tsv",
         hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
     )
     lines = agent_report(
         result,
@@ -266,6 +420,7 @@ def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
         only_flagged=True,
         output="jsonl",
         hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
     ).splitlines()
     assert len(lines) == 2
     assert all("origin_refs" in json.loads(line) for line in lines)

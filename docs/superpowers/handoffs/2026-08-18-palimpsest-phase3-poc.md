@@ -16,10 +16,12 @@ thresholds on top of the current sentence unit would be calibrating noise.
 **On performance, the headline is the opposite of what it first looked like.**
 Measured against the *recorded* `origin-v2` baseline the cold rebuild appears
 3–4× slower — but that baseline is 90 commits older. Run at the same ledger
-tip, the Phase-2 engine takes 1052.7 s and Phase 3 takes 600.3 s, and direct
-instrumentation puts the entire descent overlay at 2–3.6 % of a replay.
-**There is no Phase-3 performance regression.** What the corpus does have is a
-Phase-2 cold path dominated by `_inherit_units` (79 %) and a warm path that
+tip, the Phase-2 engine lands at 1052.7 s, *inside* Phase 3's own 600.3 –
+1106.9 s spread for the identical workload: **run-to-run variance exceeds the
+effect being measured, so there is no measurable Phase-3 regression.** Direct
+instrumentation says the same thing far more sharply, and it is what the
+recommendation rests on: the descent overlay is 2–3.6 % of a replay, while the
+Phase-2 exact-unit matcher `_inherit_units` is 79 %, and the warm path
 re-tokenises every file before it will trust its own cache (46.5 s). §7.
 
 ---
@@ -86,41 +88,60 @@ between them. §7 item 8 shows replay cost is superlinear in commit count, so a
 
 So I ran the **Phase-2 engine itself** (`ac15ea6`'s `scripts/`, `ENGINE_VERSION
 = origin-v2`, exported to a scratch tree) against a replica at the **same
-361-commit tip**. That is the like-for-like number:
+361-commit tip**. Same corpus, same ledger, both engines — but, as the next
+paragraphs set out, not a quiet machine and not a clean pair:
 
 | at the same 361-commit tip | Phase 2 (`ac15ea6`) | Phase 3 (`HEAD`) |
 |---|---|---|
-| cold full replay | **1052.7 s** | **600.3 s** |
-| warm read | **97.5 s** | 61.2 – 79.1 s (whole CLI) |
+| cold full replay | 1052.7 s | 600.3 s / 774.7 s / 1106.9 s (three runs) |
+| warm read | 97.5 s | 61.2 – 79.1 s (whole CLI) |
 | cache payload, `VACUUM INTO` | **271.7 MiB** | **272.2 MiB** |
 
-**Phase 3 is not slower than Phase 2 on the same corpus, and its cache is
-0.5 MiB bigger.** These are single runs on a machine the user was actively
-working on, so I will not claim Phase 3 is *faster* — the honest reading is
-that the two are in the same band and the 3–4× against the recorded baseline is
-corpus growth, not an algorithmic regression. §7 gives the direct instrumented
-confirmation: everything Phase 3 adds to a replay is 2–3.6 % of it.
+**Do not read 1052.7 vs 600.3 as a 1.75× speedup — it is noise, and it cannot
+be anything else.** The Phase-2→Phase-3 diff only *adds* work to the replay
+(the `parents` bookkeeping, `LineageTracker.observe`, lineage persistence);
+nothing is removed. Phase 3 therefore cannot genuinely be faster than Phase 2
+on the same input, so the gap is a measurement artefact and reporting it as a
+speedup would just replace one overclaim with its mirror image.
 
-The 0.5 MiB is exactly the overlay: the whole `lineages` table is **534 882
-bytes** — 346 KB of root norms, 76 KB of ancestry norms, 16 KB of frontier
-floats — against 819 039 token rows. **Cache size is not a Phase-3 problem
-either.**
+Neither side was measured on a quiet machine, and I did not control for it:
 
-**State it plainly, because the obvious reading is the wrong one: there is no
-Phase-3 performance regression.** What there is, is a tool that takes ten to
-seventeen minutes to replay a one-day-old ledger — which is already past the
-point where it can be run casually, and the ledger only grows. That cost is
-Phase-2 cost, and §7 says where it lives.
+- The Phase-2 cold run held 15:59:30 → 16:17:03. A *second* full engine replay
+  (`/tmp/palimpsest-growth`, created 16:00:50, writing until 16:19:49) ran in
+  another process across essentially that whole window, on a box already at
+  13 GB of 15.7 GB committed with swap near exhaustion.
+- Phase 3's 600.3 s run overlapped the CLI batch of 15:09:51 → 15:17:07 —
+  seven warm loads of a 300 MB graph.
 
-Two honesty caveats on the wall clock. First, the machine was under real
-memory pressure for much of the run — 13 GB of 15.7 GB committed by the user's
-own session, and at the worst point swap was exhausted. The 774.7 s cold
-figure and the outlier 227.2 s warm figure were taken while memory was tight;
-the 600.3 s and 1052.7 s cold figures and the 61–79 s warm figures after it
-eased. Second, every figure here is a single run. The same-tip Phase-2/Phase-3
-pair is the one comparison in this document where both sides were measured on
-this machine, in this session, against the identical ledger — which is why it,
-and not the recorded baseline, is what §7 is built on.
+So the loads differed and both are contaminated. What the numbers *do* support
+is the weaker, sufficient claim: **Phase 2's single 1052.7 s sits inside
+Phase 3's own 600.3 – 1106.9 s spread for the identical workload. Run-to-run
+variance (≈ 1.8×) is larger than the effect being measured, so there is no
+measurable Phase-3 cold regression — and no measurable improvement either.**
+
+The cache comparison is the one clean number in that table: **+0.5 MiB**, and
+it is exactly the overlay. The whole `lineages` table is **534 882 bytes** —
+346 KB of root norms, 76 KB of ancestry norms, 16 KB of frontier floats —
+against 819 039 token rows. **Cache size is not a Phase-3 problem.**
+
+**The recommendation in §7 does not rest on this noisy pair.** It rests on the
+instrumented *shares* within a single process — `_inherit_units` at 79 % of a
+replay against the descent overlay's 2–3.6 % — which are internally consistent
+regardless of how contended that process was, because contention scales the
+whole run. That two-orders-of-magnitude separation is what says to attack
+`_inherit_units` and leave the overlay alone; the same-tip pair only rules out
+the *opposite* conclusion, that Phase 3 introduced the cost.
+
+What remains true either way is that the tool takes ten to eighteen minutes to
+replay a one-day-old ledger — already past the point where it can be run
+casually, and the ledger only grows. That cost is overwhelmingly Phase-2 cost,
+and §7 says where it lives.
+
+One further caveat on every wall-clock figure here: the machine was under real
+memory pressure for much of the session — 13 GB of 15.7 GB committed by the
+user's own work, swap exhausted at the worst point — and every number is a
+single run. Treat all of them as order-of-magnitude, and prefer the
+within-process shares wherever a decision depends on them.
 
 Peak RSS sampled during the cold rebuild was **1.37 GB**. A process holding two
 graphs at once peaked at 3.57 GB, which is what pushed the machine into swap.
@@ -457,12 +478,14 @@ judged as untested-in-production rather than working.
 > **Direct instrumentation contradicts that, and it has been withdrawn.** TER
 > is 2.6 % of a cold replay and the descent overlay in its entirety is 2.0–3.6 %.
 > The cold replay is dominated by `OriginEngine._inherit_units` at **79 %** —
-> the global exact-unit matcher, which is **Phase-2 code, unchanged since
-> `ac15ea6`**. And a Phase-2 engine run against the same 361-commit replica
-> takes **1052.7 s** against Phase 3's **600.3 s**, so there is no Phase-3 cold
-> regression to explain: the 3–4× against the recorded 189 s baseline is 90
-> commits of corpus growth. The corrected ranking is below. Nothing in the
-> top three is Phase-3 code.
+> the global exact-unit matcher, whose **expensive algorithm is Phase 2's and
+> is unchanged in approach** (Phase 3 did add per-token `parents` bookkeeping
+> inside it; see item 1). And a Phase-2 engine run against the same 361-commit
+> replica lands at **1052.7 s**, inside Phase 3's own 600.3 – 1106.9 s spread
+> for the same workload, so there is no *measurable* Phase-3 cold regression:
+> the 3–4× against the recorded 189 s baseline is 90 commits of corpus growth.
+> The corrected ranking is below. The top three costs are all Phase-2
+> algorithms.
 
 ### Where the time actually goes
 
@@ -481,7 +504,14 @@ the **shares**, not the absolute seconds):
 | ⤷ `span_index.matches` | 1 518 | 3.6 | 0.3 % |
 | ⤷ `_publish` | 586 | 2.1 | 0.2 % |
 | ⤷ `_inherit_local` | 306 | 0.8 | 0.1 % |
-| **`LineageTracker.observe` — all of Phase 3** | 586 | 22.6 | **2.0 %** |
+| **`LineageTracker.observe` — the descent overlay proper** | 586 | 22.6 | **2.0 %** |
+
+That last row is *most* of Phase 3's replay cost, not all of it: Phase 3 also
+writes a `parents` entry per token inside `_inherit_units` and `_inherit_local`,
+and that work is counted in their rows, not in `observe`'s. It is a flat array
+write per token with no search in it, so it cannot plausibly be large next to
+the candidate scan it sits beside — but it is not separately measured here, and
+"2.0 %" is the overlay proper rather than a Phase-3 total.
 
 `_inherit_units` minus its nested `_consume_previous_unit` is **794 s, 71.7 %
 of the replay**, spent in the exact-unit candidate scan and origin assignment.
@@ -524,8 +554,16 @@ command is spent getting the graph into memory.
    count. *(The 79 % is measured; that unbounded bucket growth is the code
    path it sits in and is the first thing the performance pass should confirm
    with a bucket-size histogram — my attempt to instrument that in this pass
-   did not bind correctly and I have not counted it.)* Phase-2 code, untouched
-   by Phase 3. **Nothing else on this list is worth doing first.**
+   did not bind correctly and I have not counted it.)*
+
+   The expensive algorithm here is Phase 2's and is unchanged in approach, so
+   attacking it is not undoing Phase-3 work. Phase 3 is not *absent* from this
+   function, though: it added a `parents` parameter and a per-token
+   `parents[index] = selected.start_token + offset` write beside the existing
+   origin-assignment loop, so a small part of the 79 % is Phase-3 bookkeeping.
+   Flat array writes, no search — but the honest statement is "Phase 2's
+   algorithm, lightly amended by Phase 3", not "untouched".
+   **Nothing else on this list is worth doing first.**
 
 2. **Every warm read re-tokenises all 278 surviving files to validate the
    cache — 46.54 s, measured standalone.** `_cache_matches_events` calls
@@ -627,7 +665,8 @@ The rendered HTML view of the ReSem draft is at `/tmp/palimpsest-poc-view.html`
    10 % false-positive class in §5.
 3. **Then** performance items 1–3 of §7 — `_inherit_units` for cold rebuilds,
    `_current_sources` and the integrity digest for warm reads. All three are
-   Phase-2 code; none of them is the descent overlay, which costs 2–3.6 % of a
+   Phase-2 algorithms (item 1 lightly amended by Phase 3's `parents`
+   bookkeeping); none of them is the descent overlay, which costs 2–3.6 % of a
    replay and 0.5 MiB of cache.
 4. **Then** consider `attr calibrate`. Not before.
 5. Fix D1 (make a line locator resolve to all sentences on that line, or

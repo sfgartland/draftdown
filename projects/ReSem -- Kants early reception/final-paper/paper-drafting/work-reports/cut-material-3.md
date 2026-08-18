@@ -167,3 +167,21 @@ own conditioning activity -- is, in §1's substantive sense, transcendental"
 (#17, verbatim pre-claim of §3b P1's conclusion). The locality-contrast
 idea (intussusception local vs organic_1 non-local vs organic_2 closed)
 goes to a zettel (T9).
+
+## Cut 2026-08-19 — T2 (§3b rebuild)
+
+- Old P3 (parallelism ¶) folded into P2; dropped from the [78]n quote: "In
+  philosophy of nature objective being is as little something originary as
+  in transcendental philosophy" (kept in the quote bank; the ideality work
+  is done by P2's datelessness sentence).
+- Floor statements deduped (#3): "however that ultimate unity is decided"
+  and "and the argument needs no more" cut; one floor statement survives
+  ("the argument here runs on the documented correspondence alone").
+- Old P5 tail cut (#5 pre-use): "already the self-objectifying activity by
+  which nature comes to be 'object to itself,' the deep reason why the
+  transcendental is no latecomer" — the payoff now lands only in the
+  operative/transparent paragraphs.
+- P1: "in the substantive sense fixed in §1" dropped from S2 (kept at S6);
+  S1 meta-frame "§3a left a question it could not answer" dropped (#19);
+  S7's asserted correspondence ("answers to the form of outer intuition")
+  softened to the open question.

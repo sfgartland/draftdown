@@ -19,11 +19,13 @@ the string/emptiness itself.
 """
 import json
 
-from attribution.disclose import disclose
+from attribution.disclose import AgentSession, disclose
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
     AttributedToken,
+    CaptureCaveat,
+    CommitInfo,
     DescentSignals,
     OriginRef,
     SentenceLineage,
@@ -211,3 +213,117 @@ def test_disclosure_reports_unknown_tokens_without_a_threshold():
     report = disclose(_result_with_agent_tokens())
     assert report.unknown_tokens == 1
     assert report.known_agent_tokens == 2
+
+
+def _result_with_freshly_minted_root_not_yet_rewritten():
+    """Regression for the shipped double-count bug: an ordinary, unedited,
+    agent-authored sentence -- the most common shape in this vault -- pairs a
+    live agent token with a live `SentenceLineage` for the SAME sentence.
+    Every earlier fixture avoided this exact pairing (agent-token fixtures
+    pass empty `lineages`; live-lineage fixtures use all-`human` tokens),
+    which is why `live_spans = tuple(item for item in live_report.items if
+    item.hull_start is not None)` shipped without anything catching that
+    `_work_item` computes a real hull for a `tainted` item too."""
+    tokens = (
+        _token("Claude", 0, "claude", "c1", index=0),
+        _token("wrote", 7, "claude", "c1", index=1),
+    )
+    lineage = SentenceLineage(
+        _PATH,
+        0,
+        (TaintRoot("c1", "claude", _PATH, 0, ("claude", "wrote")),),
+        ((),),  # freshly minted: empty frontier, never broken -- live
+        (),
+        ((0, 1),),  # the root's own (still-surviving) tokens are its descendants
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (), (lineage,))
+
+
+def _result_with_sessions():
+    tokens = (
+        _token("Claude", 0, "claude", "c1", index=0),
+        _token("wrote", 7, "claude", "c1", index=1),
+    )
+    commits = (
+        CommitInfo("baseline", "2026-01-01T00:00:00Z", "unknown", "baseline"),
+        CommitInfo("c1", "2026-02-01T00:00:00Z", "claude", "hook"),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), commits, ())
+
+
+def _result_with_a_capture_caveat():
+    tokens = (
+        _token("Claude", 0, "claude", "c1", index=0),
+        _token("wrote", 7, "claude", "c1", index=1),
+    )
+    caveat = CaptureCaveat("cw1", "watcher", "codex", (_PATH,))
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (caveat,))
+
+
+def test_disclosure_does_not_double_count_an_unedited_agent_sentence():
+    """The finding this regresses: a `tainted` `WorkItem` (agent tokens
+    present) also carries a real hull span, so filtering `live_spans` on
+    `hull_start is not None` alone put the same sentence under both TOKEN
+    TOTALS and "surviving machine wording not visible above" -- and that
+    section's own header promises "no token itself reads as agent-authored",
+    which was false for the entry it printed. Only `status == "descended"`
+    belongs there."""
+    report = disclose(_result_with_freshly_minted_root_not_yet_rewritten())
+
+    assert report.known_agent_tokens == 2
+    assert report.live_spans == ()
+
+    text = report.text
+    assert f"{_PATH}:0-12" not in text
+    assert "none currently measured" in text
+
+
+def test_disclosure_lists_agent_sessions_from_commit_info():
+    """Spec §7b's fifth assembled component -- agent sessions and commits
+    (`CommitInfo`) -- distinct from `ledger_tip` and from the caveat-scoped
+    commit mentions, which only ever surface degraded-confidence commits."""
+    report = disclose(_result_with_sessions())
+
+    assert report.sessions == (
+        AgentSession("claude", "c1", "2026-02-01T00:00:00Z", "hook"),
+    )
+    text = report.text
+    assert "AGENT SESSIONS" in text
+    assert "claude" in text
+    assert "c1" in text
+    assert "2026-02-01T00:00:00Z" in text
+    assert "hook" in text
+
+
+def test_disclosure_sessions_are_empty_and_labelled_none_without_commit_info():
+    """A fixture with agent tokens but no populated `CommitInfo` cannot
+    fabricate a session row -- absence of data reads as absence, not as a
+    session that didn't happen to get mentioned."""
+    report = disclose(_result_with_agent_tokens())
+    assert report.sessions == ()
+    lines = report.text.splitlines()
+    header = lines.index("AGENT SESSIONS (commits currently touching this scope -- agent, "
+                          "commit, when, how captured):")
+    assert lines[header + 1] == "  none"
+
+
+def test_disclosure_renders_capture_gaps_when_present():
+    """Capture gaps are where the statement admits it cannot see -- load-
+    bearing for its honesty, and previously untested end to end."""
+    report = disclose(_result_with_a_capture_caveat())
+
+    assert report.caveats  # sanity: the caveat was actually picked up
+    text = report.text
+    assert "CAPTURE GAPS:" in text
+    assert "watcher commit cw1 (codex) covers drafts/a.md" in text
+
+
+def test_disclosure_capture_gaps_header_shows_none_when_absent():
+    """A reader must be able to tell "no gaps" from "this statement doesn't
+    check for gaps" -- the header always prints, with an explicit placeholder
+    when there is nothing to report, matching the other two body sections."""
+    report = disclose(_result_with_agent_tokens())
+    assert report.caveats == ()
+    lines = report.text.splitlines()
+    header = lines.index("CAPTURE GAPS:")
+    assert lines[header + 1] == "  none"

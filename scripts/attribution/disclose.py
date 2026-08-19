@@ -2,13 +2,14 @@
 
 Spec §7b/§11 (`docs/superpowers/specs/2026-08-19-palimpsest-unit-identity-and-
 root-granularity-design.md`): a per-file or per-project statement assembling
-data that already exists in `AnalysisResult` -- token totals, live hulls,
-broken-and-rewritten spans, capture gaps -- plus the two limits on the claim,
-stated in the output rather than left implicit. No new analysis is computed
-here: every substantive number comes from `reports.audit()` and
-`reports.worklist()`, which are already tested and already the authoritative
-Layer 1/2 verdicts. This module only re-presents them for a reader who is not
-going to run four separate commands and reconstruct the picture themselves.
+data that already exists in `AnalysisResult` -- agent sessions and commits,
+token totals, live hulls, broken-and-rewritten spans, capture gaps -- plus
+the two limits on the claim, stated in the output rather than left implicit.
+No new analysis is computed here: every substantive number comes from
+`reports.audit()` and `reports.worklist()`, which are already tested and
+already the authoritative Layer 1/2 verdicts. This module only re-presents
+them for a reader who is not going to run four separate commands and
+reconstruct the picture themselves.
 
 **The gate is deliberately not `reports._is_open_descent`.** That gate requires
 a token-clean sentence (zero known-agent tokens AND zero unknown tokens) that
@@ -23,6 +24,13 @@ currently-live taint root, or any taint root that has broken (both threshold-
 governed, Layer 2) -- checked directly against `result.lineages`, not proxied
 through worklist item shape, so the answer does not depend on incidental hull
 nullness.
+
+**Agent sessions deliberately scope to current token origins plus current
+(non-superseded) taint roots, not `SentenceLineage.ancestry`.** A superseded
+root -- one demoted by a later re-taint -- is already surfaced in full,
+per-sentence, by `attr lineage`'s ANCESTOR listing; folding that same history
+into a project-wide session list here would bury "who touched this file, and
+when" under every rewrite the file has ever had, rather than clarifying it.
 """
 from __future__ import annotations
 
@@ -86,6 +94,27 @@ _IDEATION_BOUNDARY = (
 
 
 @dataclass(frozen=True)
+class AgentSession:
+    """One `(agent, commit)` currently visible in the disclosed scope, with
+    the `CommitInfo` metadata that names when it happened and how it was
+    captured. Not a UI "session" grouping -- one row per commit, since that
+    is the unit `CommitInfo` actually carries."""
+
+    agent: str
+    commit: str
+    authored_at: str
+    capture: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "agent": self.agent,
+            "authored_at": self.authored_at,
+            "capture": self.capture,
+            "commit": self.commit,
+        }
+
+
+@dataclass(frozen=True)
 class DisclosureReport:
     paths: tuple[str, ...]
     has_story: bool
@@ -93,6 +122,7 @@ class DisclosureReport:
     known_agent_tokens: int
     unknown_tokens: int
     agent_totals: dict[str, int]
+    sessions: tuple[AgentSession, ...]
     live_spans: tuple[WorkItem, ...]
     broken_spans: tuple[WorkItem, ...]
     caveats: tuple[dict[str, object], ...]
@@ -108,6 +138,7 @@ class DisclosureReport:
             "limits": {"ideation_boundary": _IDEATION_BOUNDARY, "paste_gap": _PASTE_GAP},
             "live_spans": [item.to_dict() for item in self.live_spans],
             "paths": list(self.paths),
+            "sessions": [session.to_dict() for session in self.sessions],
             "unknown_tokens": self.unknown_tokens,
         }
 
@@ -136,6 +167,19 @@ class DisclosureReport:
         )
         lines.append("")
         lines.append(
+            "AGENT SESSIONS (commits currently touching this scope -- agent, "
+            "commit, when, how captured):"
+        )
+        if self.sessions:
+            for session in self.sessions:
+                lines.append(
+                    f"  {session.agent}\t{session.commit}\t"
+                    f"{session.authored_at}\t{session.capture}"
+                )
+        else:
+            lines.append("  none")
+        lines.append("")
+        lines.append(
             "SURVIVING MACHINE WORDING NOT VISIBLE ABOVE (spans where no "
             "token itself reads as agent-authored, but a live root still "
             "measures identity against it -- in addition to, not instead "
@@ -157,15 +201,17 @@ class DisclosureReport:
                 lines.append(f"  {item.path}:{item.start}-{item.end}")
         else:
             lines.append("  none")
+        lines.append("")
+        lines.append("CAPTURE GAPS:")
         if self.caveats:
-            lines.append("")
-            lines.append("CAPTURE GAPS:")
             for caveat in self.caveats:
                 paths = ", ".join(caveat["paths"])
                 lines.append(
                     f"  {caveat['capture']} commit {caveat['commit']} "
                     f"({caveat['agent']}) covers {paths}"
                 )
+        else:
+            lines.append("  none")
         lines.append("")
         lines.append("LIMITS OF THIS DISCLOSURE:")
         lines.append(_PASTE_GAP)
@@ -174,19 +220,29 @@ class DisclosureReport:
 
 
 def _infer_agents(result: AnalysisResult, selected: tuple[str, ...]) -> frozenset[str]:
-    """Every non-reserved origin agent seen in the selected files' tokens.
+    """Every non-reserved agent identity visible in the selected paths, from
+    either current token origins or a current taint root -- the same two
+    sources `_agent_touch_commits` reads. A root can name an agent with no
+    currently-surviving token of its own (the sentence was rewritten, but the
+    root's identity still holds or has broken), so token origins alone would
+    under-count here.
 
     Used only when the caller (a standalone test, typically) does not supply
-    `hooked_agents` -- the token layer already distinguishes an agent from
-    `human`/`unknown` on its own (mirrors `runs.py`'s `_NON_AGENT_STATES`
-    reasoning: this deployment's actual configured agent set can always be
-    supplied explicitly; this is a fallback for callers that have none).
+    `hooked_agents` -- this deployment's actual configured agent set can
+    always be supplied explicitly; this is a fallback for callers that have
+    none.
     """
     seen = {
         attributed.origin.agent
         for file in result.files
         if file.path in selected
         for attributed in file.tokens
+    }
+    seen |= {
+        root.agent
+        for record in result.lineages
+        if record.path in selected
+        for root in record.roots
     }
     return frozenset(seen - _RESERVED_STATES)
 
@@ -209,6 +265,62 @@ def _has_root_of_kind(
             if is_broken(frontier, thresholds) == broken:
                 return True
     return False
+
+
+def _agent_touch_commits(
+    result: AnalysisResult, selected: tuple[str, ...], known: frozenset[str]
+) -> dict[str, set[str]]:
+    """`agent -> {commit sha, ...}` for every commit currently visible in the
+    selected paths for that agent -- from current token origins (an unedited
+    agent-authored span) and current taint roots (a root whose origin token
+    no longer survives because the sentence was rewritten, but the root still
+    names the commit that touched it). See the module docstring for why
+    superseded ancestry is deliberately excluded.
+    """
+    by_agent: dict[str, set[str]] = {}
+    for file in result.files:
+        if file.path not in selected:
+            continue
+        for attributed in file.tokens:
+            agent = attributed.origin.agent
+            if agent in known:
+                by_agent.setdefault(agent, set()).add(attributed.origin.commit)
+    for record in result.lineages:
+        if record.path not in selected:
+            continue
+        for root in record.roots:
+            if root.agent in known:
+                by_agent.setdefault(root.agent, set()).add(root.commit)
+    return by_agent
+
+
+def _sessions(
+    result: AnalysisResult,
+    selected: tuple[str, ...],
+    known_sorted: list[str],
+) -> tuple[AgentSession, ...]:
+    commit_lookup = {commit.commit: commit for commit in result.commits}
+    commit_order = {commit.commit: index for index, commit in enumerate(result.commits)}
+    touches = _agent_touch_commits(result, selected, frozenset(known_sorted))
+    return tuple(
+        AgentSession(
+            agent,
+            commit,
+            commit_lookup[commit].authored_at,
+            commit_lookup[commit].capture,
+        )
+        for agent in known_sorted
+        for commit in sorted(
+            touches.get(agent, ()),
+            key=lambda commit: commit_order.get(commit, len(commit_order)),
+        )
+        # A commit named by a token origin or a root is always expected to
+        # resolve against `result.commits` in a real analysis; a caller that
+        # hands over an incomplete `commits` tuple (common in a standalone
+        # test fixture) simply gets no session row for it, rather than a
+        # crash or a fabricated one.
+        if commit in commit_lookup
+    )
 
 
 def disclose(
@@ -245,7 +357,16 @@ def disclose(
         thresholds=resolved_thresholds,
         broken=True,
     )
-    live_spans = tuple(item for item in live_report.items if item.hull_start is not None)
+    # `live_report.items` is the FULL non-broken worklist -- every status,
+    # not just the token-clean "descended" tier. An ordinary, unedited,
+    # agent-authored sentence gets a real hull too (`_work_item` calls
+    # `_sentence_hull` unconditionally), so filtering on `hull_start is not
+    # None` alone double-counts it: once under TOKEN TOTALS (it has agent
+    # tokens) and again here, under a header that specifically promises "no
+    # token itself reads as agent-authored". Only `status == "descended"` --
+    # equivalently `agent_tokens == 0 and unknown_tokens == 0`, exactly what
+    # `_descended_work_item` already guarantees -- belongs in this section.
+    live_spans = tuple(item for item in live_report.items if item.status == "descended")
     broken_spans = broken_report.items
 
     has_story = bool(
@@ -267,6 +388,7 @@ def disclose(
         audit_report.known_agent_tokens,
         audit_report.unknown_tokens,
         agent_totals,
+        _sessions(result, selected, known_sorted),
         live_spans,
         broken_spans,
         _caveat_dicts(result, selected),

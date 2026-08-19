@@ -445,6 +445,29 @@ def test_store_evicts_a_cache_written_under_an_incompatible_schema(
     assert loaded.to_json() == result.to_json()
 
 
+def test_content_hash_round_trips(tmp_path):
+    """The stored graph carries each file's content hash verbatim."""
+    content = "alpha beta gamma\n"
+    result = replace(
+        sample_result(),
+        files=(
+            replace(
+                sample_result().files[0],
+                content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+            ),
+        ),
+    )
+    store_path = tmp_path / "graph.sqlite"
+    with GraphStore(store_path) as store:
+        store.replace(key(), result)
+    with GraphStore(store_path) as store:
+        loaded = store.load(key())
+
+    assert loaded is not None
+    assert loaded.files[0].content_sha256 == result.files[0].content_sha256
+    assert len(loaded.files[0].content_sha256) == 64
+
+
 def test_store_round_trips_sentence_lineages(tmp_path):
     """The payload digest covers lineages, so a loader that silently drops them
     turns every cache hit on an agent-touched vault into a miss."""

@@ -290,6 +290,7 @@ def test_analysis_result_serialization_is_canonical():
                 ),
                 sentences=(unit,),
                 paragraphs=(Unit("paragraph", 0, 1, "hash"),),
+                content_sha256="hash",
             ),
         ),
         commits=(CommitInfo("c1", "2026-08-17T12:00:00Z", "human", "watcher"),),
@@ -301,6 +302,7 @@ def test_analysis_result_serialization_is_canonical():
             {
                 "path": "paper.md",
                 "commit": "c1",
+                "content_sha256": "hash",
                 "tokens": (
                     {
                         "token": {
@@ -368,7 +370,8 @@ def test_analysis_result_serialization_is_canonical():
         '{"caveats":[{"agent":"human","capture":"watcher","commit":"c1",'
         '"paths":["paper.md"]}],"commits":[{"agent":"human",'
         '"authored_at":"2026-08-17T12:00:00Z","capture":"watcher",'
-        '"commit":"c1"}],"files":[{"commit":"c1","paragraphs":'
+        '"commit":"c1"}],"files":[{"commit":"c1","content_sha256":"hash",'
+        '"paragraphs":'
         '[{"end_token":1,"kind":"paragraph","norm_hash":"hash",'
         '"start_token":0}],"path":"paper.md","sentences":[{"end_token":1,'
         '"kind":"sentence","norm_hash":"hash","start_token":0}],"tokens":'

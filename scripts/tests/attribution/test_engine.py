@@ -135,7 +135,7 @@ def test_engine_validates_raw_ledger_before_returning_cached_baseline_result(tmp
 
 @pytest.mark.parametrize(
     "mutation",
-    ("missing-path", "wrong-last-change", "incomplete-tokenized-source"),
+    ("missing-path", "wrong-last-change", "mismatched-content-hash"),
 )
 def test_engine_rebuilds_cache_whose_current_file_manifest_disagrees(
     tmp_vault,
@@ -159,7 +159,7 @@ def test_engine_rebuilds_cache_whose_current_file_manifest_disagrees(
         else:
             forged = replace(
                 expected,
-                files=(replace(file, tokens=file.tokens[:-1]),),
+                files=(replace(file, content_sha256="0" * 64),),
             )
         store.replace(build_cache_key(cfg, ledger), forged)
 
@@ -1027,9 +1027,13 @@ def test_warm_report_cost_does_not_grow_with_ledger_history(tmp_vault, monkeypat
     assert long_calls <= 4
 
 
-def test_cache_validation_tokenizes_surviving_files_not_every_snapshot(
-    tmp_vault, monkeypatch
-):
+def test_cache_hit_through_full_analyze_does_not_tokenize(tmp_vault, monkeypatch):
+    """A warm cache hit through the public `analyze()` path must not tokenize.
+
+    Content-hash comparison (`_current_contents`) replaced the previous
+    per-surviving-file re-tokenization, so a hit here costs zero `tokenize`
+    calls -- not one per surviving file as before.
+    """
     cfg, ledger, _ = initialize(tmp_vault, {"drafts/a.md": "Baseline paragraph.\n"})
     for step in range(6):
         snapshot(cfg, ledger, "drafts/a.md", f"Paragraph revision {step}.\n", "human")
@@ -1047,7 +1051,27 @@ def test_cache_validation_tokenizes_surviving_files_not_every_snapshot(
     result = run_engine(cfg, ledger)
 
     assert len(result.files) == 2
-    assert len(tokenized) == 2
+    assert tokenized == []
+
+
+def test_cache_validation_does_not_tokenize(monkeypatch, tmp_vault):
+    """A cache hit must not re-tokenize the corpus (46.5s of warm-path waste)."""
+    cfg, ledger, _ = initialize(tmp_vault, {"drafts/a.md": "alpha beta gamma\n"})
+    events = LedgerReader(ledger).events(tip=ledger.tip()[0])
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    with GraphStore(cache_path) as store:
+        cached = OriginEngine(cfg, ledger, store).analyze()
+
+    calls: list[str] = []
+    real_tokenize = engine_module.tokenize
+    monkeypatch.setattr(
+        engine_module,
+        "tokenize",
+        lambda text: (calls.append(text), real_tokenize(text))[1],
+    )
+
+    assert OriginEngine._cache_matches_events(cached, events) is True
+    assert calls == []
 
 
 def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):

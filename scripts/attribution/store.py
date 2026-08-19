@@ -143,6 +143,7 @@ CREATE TABLE IF NOT EXISTS files (
     file_index INTEGER NOT NULL,
     path TEXT NOT NULL,
     commit_sha TEXT NOT NULL,
+    content_sha256 TEXT NOT NULL DEFAULT '',
     UNIQUE (cache_id, file_index),
     UNIQUE (cache_id, path)
 );
@@ -384,9 +385,10 @@ class GraphStore:
     def _insert_file(self, cache_id: int, file_index: int, file: AnalyzedFile) -> None:
         cursor = self.connection.execute(
             """
-            INSERT INTO files (cache_id, file_index, path, commit_sha) VALUES (?, ?, ?, ?)
+            INSERT INTO files (cache_id, file_index, path, commit_sha, content_sha256)
+            VALUES (?, ?, ?, ?, ?)
             """,
-            (cache_id, file_index, file.path, file.commit),
+            (cache_id, file_index, file.path, file.commit, file.content_sha256),
         )
         file_id = cursor.lastrowid
         snapshot = self.connection.execute(
@@ -527,10 +529,10 @@ class GraphStore:
             )
         )
         files = tuple(
-            self._load_file(snapshot_id, path, commit)
-            for snapshot_id, path, commit in self.connection.execute(
+            self._load_file(snapshot_id, path, commit, content_sha256)
+            for snapshot_id, path, commit, content_sha256 in self.connection.execute(
                 """
-                SELECT snapshots.id, files.path, files.commit_sha
+                SELECT snapshots.id, files.path, files.commit_sha, files.content_sha256
                 FROM files JOIN snapshots ON snapshots.file_id = files.id
                 WHERE files.cache_id = ?
                 ORDER BY files.file_index, files.path
@@ -587,7 +589,9 @@ class GraphStore:
             )
         )
 
-    def _load_file(self, snapshot_id: int, path: str, commit: str) -> AnalyzedFile:
+    def _load_file(
+        self, snapshot_id: int, path: str, commit: str, content_sha256: str
+    ) -> AnalyzedFile:
         tokens = tuple(
             AttributedToken(
                 Token(text, norm, start, end, line, bucket, bool(lexical)),
@@ -631,7 +635,7 @@ class GraphStore:
         )
         sentences = self._load_units(snapshot_id, "sentence")
         paragraphs = self._load_units(snapshot_id, "paragraph")
-        return AnalyzedFile(path, commit, tokens, sentences, paragraphs)
+        return AnalyzedFile(path, commit, tokens, sentences, paragraphs, content_sha256)
 
     def _load_units(self, snapshot_id: int, kind: str) -> tuple[Unit, ...]:
         return tuple(

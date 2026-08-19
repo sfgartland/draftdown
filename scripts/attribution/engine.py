@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import cast
@@ -79,32 +80,31 @@ class OriginEngine:
         if cached.commits != expected_commits:
             return False
 
-        expected_files = cls._current_sources(events)
+        expected_files = cls._current_contents(events)
         cached_files = {file.path: file for file in cached.files}
         if len(cached_files) != len(cached.files):
             return False
         if cached_files.keys() != expected_files.keys():
             return False
-        for path, (commit, document) in expected_files.items():
+        for path, (commit, content) in expected_files.items():
             file = cached_files[path]
             if file.commit != commit:
                 return False
-            if tuple(token.token for token in file.tokens) != document.tokens:
-                return False
-            if file.sentences != document.sentences:
-                return False
-            if file.paragraphs != document.paragraphs:
+            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+            if file.content_sha256 != digest:
                 return False
         return True
 
     @staticmethod
-    def _current_sources(
+    def _current_contents(
         events: tuple[RevisionEvent, ...],
-    ) -> dict[str, tuple[str, TokenizedDocument]]:
-        """Tokenize once per *surviving* path, not once per historical snapshot.
+    ) -> dict[str, tuple[str, str]]:
+        """Track content once per *surviving* path, not once per historical snapshot.
 
         Cache validation only compares the current files, so tokenizing every
-        superseded revision was pure waste on the hit path.
+        superseded revision was pure waste on the hit path -- and even the
+        surviving-file content no longer needs tokenizing, since a content
+        hash comparison against the cached graph's stored digest is sufficient.
         """
         current: dict[str, tuple[str, str]] = {}
         for event in events:
@@ -117,10 +117,7 @@ class OriginEngine:
                     current.pop(snapshot.path, None)
                 else:
                     current[snapshot.path] = (event.commit, snapshot.content)
-        return {
-            path: (commit, tokenize(content))
-            for path, (commit, content) in current.items()
-        }
+        return current
 
     def _replay(
         self, events: tuple[RevisionEvent, ...], ledger_tip: str
@@ -344,6 +341,7 @@ class OriginEngine:
                 ),
                 document.sentences,
                 document.paragraphs,
+                content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
             ),
             tuple(parents),
         )

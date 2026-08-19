@@ -354,6 +354,110 @@ def test_worklist_never_surfaces_a_sentence_whose_frontier_already_broke():
     assert report.items == ()
 
 
+def test_work_items_carry_the_hull_span():
+    """The hull locates the surviving machine wording inside the sentence --
+    narrower than the sentence itself, not the whole span rubber-stamped
+    back.  Descendants 1 and 3 survive out of a five-token sentence; token 2
+    sits between them and is pulled into the hull too (a human word planted
+    between two survivors), but tokens 0 and 4 -- outside the descendant
+    extrema -- are not."""
+    path = "drafts/hull.md"
+    tokens = (
+        AttributedToken(
+            Token("The", "the", 0, 3, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+        AttributedToken(
+            Token("rewritten", "rewritten", 10, 19, 1, "body", True),
+            OriginRef("human", "h1", path, 1),
+        ),
+        AttributedToken(
+            Token("sentence", "sentence", 20, 28, 1, "body", True),
+            OriginRef("human", "h1", path, 2),
+        ),
+        AttributedToken(
+            Token("continues", "continues", 30, 39, 1, "body", True),
+            OriginRef("human", "h1", path, 3),
+        ),
+        AttributedToken(
+            Token("here", "here", 40, 44, 1, "body", True),
+            OriginRef("human", "h1", path, 4),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 5, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 5, "p"),), "hash")
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten", "sentence", "continues")),),
+        # every signal well above threshold: still descended.
+        ((DescentSignals(0.30, 0.60, 0.60),),),
+        (),
+        ((1, 3),),  # tokens 1 and 3 survive; 2 did not
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result, (path,), False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert [item.status for item in report.items] == ["descended"]
+    item = report.items[0]
+    assert (item.start, item.end) == (0, 44)  # the whole sentence, token-clean
+    assert item.hull_start is not None
+    assert item.hull_end is not None
+    assert item.hull_start >= item.start
+    assert item.hull_end <= item.end
+    assert (item.hull_start, item.hull_end) == (10, 39)
+    assert (item.hull_end - item.hull_start) < (item.end - item.start)
+    assert item.to_dict()["hull_start"] == 10
+    assert item.to_dict()["hull_end"] == 39
+    assert json.loads(report.to_json())["items"][0]["hull_start"] == 10
+
+
+def test_work_items_hull_is_none_when_the_descendant_set_is_empty():
+    """A freshly minted root or a `SentenceLineage` with no descendants
+    recorded at all (the pre-Phase-3-descendants default `()`, still used by
+    several fixtures in this file) has measured nothing -- the hull must
+    read `None`/`None`, never `0`/`0`, which would look like a real span at
+    the start of the file."""
+    path = "drafts/hull-empty.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 10, 15, 1, "body", True),
+            OriginRef("human", "h1", path, 1),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 2, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),), "hash")
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten", "prose")),),
+        ((DescentSignals(0.30, 0.60, 0.60),),),
+        (),
+        # descendants omitted entirely -- defaults to (), mismatched against
+        # one root, exactly the shape several pre-existing fixtures use.
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result, (path,), False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert [item.status for item in report.items] == ["descended"]
+    item = report.items[0]
+    assert item.descent is True  # still descended -- frontier alone decides that
+    assert item.hull_start is None
+    assert item.hull_end is None
+    assert item.to_dict()["hull_start"] is None
+    assert item.to_dict()["hull_end"] is None
+
+
 def test_unit_rows_report_descended_status_for_a_token_layer_clean_unit():
     path = "drafts/e.md"
     tokens = (
@@ -529,6 +633,67 @@ def test_lineage_report_text_renders_an_empty_frontier_signal_as_na():
     assert json.loads(report.to_json())["max_signal"] == 0.0
     assert "n/a" in report.text
     assert "0.000" not in report.text
+
+
+def test_lineage_report_prints_each_roots_hull_alongside_it():
+    """`attr lineage`'s text output prints the hull span alongside the root
+    (Task 12) -- one root with real survivors gets a real span, a root with
+    nothing recorded gets `(none)`, never `0-0`."""
+    path = "drafts/hull-lineage.md"
+    tokens = (
+        AttributedToken(
+            Token("Claude", "claude", 0, 6, 1, "body", True),
+            OriginRef("claude", "c1", path, 0),
+        ),
+        AttributedToken(
+            Token("wrote", "wrote", 7, 12, 1, "body", True),
+            OriginRef("claude", "c1", path, 1),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 13, 18, 1, "body", True),
+            OriginRef("claude", "c2", path, 2),
+        ),
+        AttributedToken(
+            Token("today", "today", 19, 24, 1, "body", True),
+            OriginRef("claude", "c2", path, 3),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 4, "s0"),)
+    file = AnalyzedFile(path, "c2", tokens, sentences, (Unit("paragraph", 0, 4, "p"),), "hash")
+    lineage_record = SentenceLineage(
+        path,
+        0,
+        (
+            TaintRoot("c1", "claude", path, 0, ("claude", "wrote")),
+            TaintRoot("c2", "claude", path, 0, ("prose", "today")),
+        ),
+        (
+            (DescentSignals(0.30, 0.60, 0.60),),  # c1: measured, still holds
+            (),  # c2: freshly minted, nothing measured yet
+        ),
+        (),
+        ((0, 1), ()),  # c1's tokens survive; c2 has no descendants recorded
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage_record,))
+
+    report = lineage_report(result, path, "1", THRESHOLDS)
+
+    by_commit = {root.commit: root for root in report.roots}
+    assert (by_commit["c1"].hull_start, by_commit["c1"].hull_end) == (0, 12)
+    assert by_commit["c2"].hull_start is None
+    assert by_commit["c2"].hull_end is None
+
+    text = report.text
+    assert "ROOT: c1 claude" in text and "hull=0-12" in text
+    assert "ROOT: c2 claude" in text and "hull=(none)" in text
+
+    payload = json.loads(report.to_json())
+    hulls = {
+        entry["commit"]: (entry["hull_start"], entry["hull_end"])
+        for entry in payload["roots"]
+    }
+    assert hulls["c1"] == (0, 12)
+    assert hulls["c2"] == (None, None)
 
 
 def _locator_fixture_file():

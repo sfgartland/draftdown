@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Iterable, Literal
 
-from attribution.breakrule import resolve
+from attribution.breakrule import is_broken, resolve
+from attribution.lineage import hull_indices
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
@@ -169,6 +170,81 @@ def _resolve_descent(
     return descended, best if descended else 0.0
 
 
+def _root_descendants(record: SentenceLineage) -> tuple[tuple[int, ...], ...]:
+    """`record.descendants`, one tuple per root -- defensively padded.
+
+    `descendants` carries a default of `()` (spec: kept last, for backward
+    compatibility with hand-built `SentenceLineage`s that predate Phase 3's
+    descendant tracking, mirroring `AnalysisResult.lineages`). Reading it
+    positionally against `roots` would raise on any such record; treating an
+    unpopulated or mismatched tuple as "no descendants recorded for any root"
+    is the same reading `_signals` gives an empty set -- an empty hull, never
+    a crash.
+    """
+    if len(record.descendants) == len(record.roots):
+        return record.descendants
+    return tuple(() for _ in record.roots)
+
+
+def _hull_span(
+    file: AnalyzedFile, sentence: Unit, descendants: tuple[int, ...]
+) -> tuple[int | None, int | None]:
+    """One root's hull as character offsets, via `lineage.hull_indices`.
+
+    The ONE place hull character offsets are derived -- indices come from
+    `hull_indices` (the one place a hull is computed) and are turned into
+    offsets via `Token.start`/`Token.end`, never by re-deriving a min/max
+    over the descendants ourselves. `(None, None)` for an empty descendant
+    set: a freshly minted root has measured nothing, and `(0, 0)` would read
+    as a real span at the start of the file.
+    """
+    indices = hull_indices(
+        file.tokens, frozenset(descendants), sentence.start_token, sentence.end_token
+    )
+    if not indices:
+        return None, None
+    return file.tokens[indices[0]].token.start, file.tokens[indices[-1]].token.end
+
+
+def _sentence_hull(
+    file: AnalyzedFile,
+    by_sentence: dict[int, SentenceLineage],
+    sentence_index: int,
+    thresholds: dict[str, float],
+) -> tuple[int | None, int | None]:
+    """The span of currently surviving machine wording for one sentence.
+
+    Unions the hull indices of every root whose identity still holds under
+    `thresholds` -- mirroring `_resolve_descent`'s "any live root" reading of
+    a sentence's `descent`/`max_signal` fields, so a `WorkItem`'s hull never
+    disagrees with its own descent verdict about which roots count. A broken
+    root contributes nothing: its identity claim no longer holds, so its
+    survivors are not "still carries machine wording" for this report.
+    """
+    record = by_sentence.get(sentence_index)
+    if record is None:
+        return None, None
+    sentence = file.sentences[sentence_index]
+    merged: set[int] = set()
+    for _root, frontier, descendants in zip(
+        record.roots, record.frontiers, _root_descendants(record), strict=True
+    ):
+        if is_broken(frontier, thresholds):
+            continue
+        merged.update(
+            hull_indices(
+                file.tokens,
+                frozenset(descendants),
+                sentence.start_token,
+                sentence.end_token,
+            )
+        )
+    if not merged:
+        return None, None
+    ordered = sorted(merged)
+    return file.tokens[ordered[0]].token.start, file.tokens[ordered[-1]].token.end
+
+
 def _format_signal(descended: bool, signal: float) -> str:
     """Render a resolved descent signal for TSV/text output.
 
@@ -188,6 +264,19 @@ def _format_signal(descended: bool, signal: float) -> str:
     if descended and signal == 0.0:
         return "n/a"
     return f"{signal:.3f}"
+
+
+def _format_hull(hull_start: int | None, hull_end: int | None) -> str:
+    """Render a hull span for text output.
+
+    `None` means the descendant set behind it is empty -- a freshly minted
+    root has measured nothing yet, or every live root's identity has broken.
+    Rendered as `(none)`, never `0-0`, which would read as a real span
+    anchored at the start of the file.
+    """
+    if hull_start is None or hull_end is None:
+        return "(none)"
+    return f"{hull_start}-{hull_end}"
 
 
 @dataclass(frozen=True)
@@ -383,6 +472,8 @@ class WorkItem:
     origin_refs: tuple[dict[str, object], ...]
     descent: bool
     max_signal: float
+    hull_start: int | None
+    hull_end: int | None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -390,6 +481,8 @@ class WorkItem:
             "bucket": self.bucket,
             "descent": self.descent,
             "end": self.end,
+            "hull_end": self.hull_end,
+            "hull_start": self.hull_start,
             "line_end": self.line_end,
             "line_start": self.line_start,
             "max_signal": self.max_signal,
@@ -446,6 +539,7 @@ def _work_item(
         else "unknown"
     )
     descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
+    hull_start, hull_end = _sentence_hull(file, by_sentence, sentence_index, thresholds)
     refs = tuple(
         sorted(
             {
@@ -477,6 +571,8 @@ def _work_item(
         ),
         descended,
         max_signal,
+        hull_start,
+        hull_end,
     )
 
 
@@ -524,6 +620,7 @@ def _descended_work_item(
     descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
     if not _is_open_descent(agent_tokens, unknown_tokens, descended):
         return None
+    hull_start, hull_end = _sentence_hull(file, by_sentence, sentence_index, thresholds)
     return WorkItem(
         file.path,
         span[0].token.start,
@@ -538,6 +635,8 @@ def _descended_work_item(
         (),
         descended,
         max_signal,
+        hull_start,
+        hull_end,
     )
 
 
@@ -779,12 +878,16 @@ class LineageRoot:
     text: str
     descended: bool
     max_signal: float
+    hull_start: int | None
+    hull_end: int | None
 
     def to_dict(self) -> dict[str, object]:
         return {
             "agent": self.agent,
             "commit": self.commit,
             "descended": self.descended,
+            "hull_end": self.hull_end,
+            "hull_start": self.hull_start,
             "max_signal": self.max_signal,
             "text": self.text,
         }
@@ -848,7 +951,8 @@ class LineageReport:
                 lines.append(
                     f"ROOT: {root.commit} {root.agent} normalized:\"{root.text}\" "
                     f"descended={root.descended} "
-                    f"max_signal={_format_signal(root.descended, root.max_signal)}"
+                    f"max_signal={_format_signal(root.descended, root.max_signal)} "
+                    f"hull={_format_hull(root.hull_start, root.hull_end)}"
                 )
             lines.append(
                 f"DESCENT: {self.descended} "
@@ -916,9 +1020,9 @@ def lineage(
             LineageAncestor(ref.commit, ref.agent, " ".join(ref.norms))
             for ref in sorted(record.ancestry, key=lambda ref: _rank(ref.commit))
         )
-        root_pairs = sorted(
-            zip(record.roots, record.frontiers, strict=True),
-            key=lambda pair: _rank(pair[0].commit),
+        root_triples = sorted(
+            zip(record.roots, record.frontiers, _root_descendants(record), strict=True),
+            key=lambda triple: _rank(triple[0].commit),
         )
         roots = tuple(
             LineageRoot(
@@ -929,8 +1033,9 @@ def lineage(
                     SentenceLineage(record.path, record.sentence_index, (root,), (frontier,), ()),
                     thresholds,
                 ),
+                *_hull_span(file, unit, descendants),
             )
-            for root, frontier in root_pairs
+            for root, frontier, descendants in root_triples
         )
 
     descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)

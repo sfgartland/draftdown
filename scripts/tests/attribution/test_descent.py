@@ -1,6 +1,7 @@
 import pytest
 
 from attribution.descent import (
+    content_norms,
     edit_similarity,
     survival,
     vocabulary_overlap,
@@ -57,3 +58,15 @@ def test_vocabulary_overlap_ignores_word_order():
 
 def test_vocabulary_overlap_of_stopwords_only_is_zero():
     assert vocabulary_overlap(("the", "of"), ("a", "and")) == 0.0
+
+
+def test_content_norms_drops_function_words():
+    assert content_norms(("the", "organism", "is", "prior")) == ("organism", "prior")
+
+
+def test_content_norms_keeps_duplicates_and_order():
+    assert content_norms(("nature", "and", "nature")) == ("nature", "nature")
+
+
+def test_content_norms_of_only_function_words_is_empty():
+    assert content_norms(("a", "it")) == ()

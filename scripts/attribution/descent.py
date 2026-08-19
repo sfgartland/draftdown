@@ -25,6 +25,15 @@ STOPWORDS: frozenset[str] = frozenset(
 _TER = TER()
 
 
+def content_norms(norms: tuple[str, ...]) -> tuple[str, ...]:
+    """The content-word subsequence, order and duplicates preserved.
+
+    Function words are what a rewrite cannot avoid reusing, so counting them
+    inflates survival exactly where the standard needs it to fall.
+    """
+    return tuple(norm for norm in norms if norm not in STOPWORDS)
+
+
 def survival(agent_token_count: int, total_token_count: int) -> float:
     """Fraction of the sentence's tokens whose origin is an agent."""
     if total_token_count <= 0:

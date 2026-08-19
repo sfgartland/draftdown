@@ -13,7 +13,7 @@ from attribution.models import (
     Token,
     Unit,
 )
-from attribution.tokenizer import PROSE_BUCKETS, tokenize
+from attribution.tokenizer import PROSE_BUCKETS, prose_indices, tokenize
 from draftdown import classify_prose_spans
 
 
@@ -413,8 +413,74 @@ def test_an_ellipsis_does_not_end_a_sentence():
     assert all(u.end_token - u.start_token > 1 for u in doc.sentences)
 
 
+def _prose_free_units(doc):
+    """Units that carry no prose (`PROSE_BUCKETS`) content at all.
+
+    A phantom of this shape hashes to the constant `blake2b(b"")` regardless
+    of what apparatus it spans, so it must never be minted.
+    """
+    return [
+        unit
+        for unit in (*doc.sentences, *doc.paragraphs)
+        if not prose_indices(doc.tokens, unit.start_token, unit.end_token)
+    ]
+
+
 def test_body_and_footnote_prose_stay_separate_units():
     text = "Body prose here.\n[^a]: Footnote prose here.\n"
     doc = tokenize(text)
     buckets = {doc.tokens[u.start_token].bucket for u in doc.sentences}
     assert "body" in buckets and "proper_footnote" in buckets
+    assert len(doc.sentences) == 2
+    assert _prose_free_units(doc) == []
+
+
+def test_a_footnote_marker_does_not_mint_its_own_zero_prose_sentence():
+    """The `[^a]:` marker, sandwiched between the closing period of the body
+    sentence and the footnote's own prose, has no prose of its own. It must
+    fold into a real sentence rather than becoming a third, phantom one."""
+    doc = tokenize("Body prose here.\n[^a]: Footnote prose here.\n")
+    assert len(doc.sentences) == 2
+    assert _prose_free_units(doc) == []
+
+
+def test_a_trailing_comment_does_not_mint_its_own_zero_prose_sentence():
+    doc = tokenize(
+        "Body ends here. `? trailing comment`\n\nNext paragraph starts and ends.\n"
+    )
+    assert len(doc.sentences) == 2
+    assert len(doc.paragraphs) == 2
+    assert _prose_free_units(doc) == []
+
+
+def test_editing_a_trailing_comment_leaves_the_merged_sentence_hash_unchanged():
+    before = tokenize("Body ends here. `? check this`\n\nNext paragraph.\n")
+    after = tokenize("Body ends here. `? rewritten entirely`\n\nNext paragraph.\n")
+    assert before.sentences[0].norm_hash == after.sentences[0].norm_hash
+
+
+def test_a_standalone_draftnote_does_not_mint_its_own_zero_prose_paragraph():
+    doc = tokenize(
+        "First paragraph text.\n\n```draftnote\nscratch notes\n```\n\n"
+        "Second paragraph text.\n"
+    )
+    assert len(doc.paragraphs) == 2
+    assert _prose_free_units(doc) == []
+
+
+def test_a_dot_run_ends_the_sentence_when_followed_by_whitespace_and_a_capital():
+    doc = tokenize("He trailed off.... And then continued speaking.\n")
+    assert len(doc.sentences) == 2
+
+
+def test_a_dot_run_with_no_following_whitespace_does_not_end_the_sentence():
+    """Ambiguous by design, decided here: no whitespace at all right after
+    the run reads as the author continuing straight through the ellipsis,
+    not as two sentences run together with no separator."""
+    doc = tokenize("He trailed off...New sentence begins here.\n")
+    assert len(doc.sentences) == 1
+
+
+def test_an_ellipsis_inside_a_quotation_still_lets_the_real_period_close_the_sentence():
+    doc = tokenize('He finished. "...quoted material..." she said.\n')
+    assert len(doc.sentences) == 2

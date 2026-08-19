@@ -82,15 +82,43 @@ def _functional_word_spans(text: str) -> set[tuple[int, int]]:
     return spans
 
 
+def _ellipsis_run_ends_sentence(text: str, end: int) -> bool:
+    """Whether the last `.` of a run of two-or-more dots reads as a boundary.
+
+    Bare end-of-text, or whitespace followed by a capital letter, is terminal
+    (`He trailed off.... And then continued.`). Anything else -- no
+    whitespace at all right after the run (`off...New sentence`), or
+    whitespace then a lowercase continuation (`off... and then`), or a
+    closing quote/bracket (`[...]`, `...quoted...")` -- reads as the author
+    running straight through the ellipsis, so it stays internal. The
+    no-whitespace case is a genuine judgment call, not a derived rule: this
+    corpus's authorial style never abuts a real sentence boundary directly
+    against the next word with no separating space, so treating that shape
+    as continuation costs fewer false splits than the alternative.
+    """
+    rest = text[end:]
+    if not rest:
+        return True
+    stripped = rest.lstrip(" \t\r\n")
+    if stripped == rest:
+        return False
+    return not stripped or stripped[0].isupper()
+
+
 def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
     if token.text not in (".", "?", "!"):
         return False
     if token.text != ".":
         return True
-    if text[token.start : token.start + 2] == ".." or text[
-        max(token.start - 1, 0) : token.start + 1
-    ] == "..":
-        return False
+    before_is_dot = token.start > 0 and text[token.start - 1] == "."
+    after_is_dot = token.end < len(text) and text[token.end] == "."
+    if before_is_dot or after_is_dot:
+        # Part of a run of two-or-more dots. Every dot but the last is
+        # unconditionally internal; the last is terminal only per the rule
+        # above.
+        if after_is_dot:
+            return False
+        return _ellipsis_run_ends_sentence(text, token.end)
     fragment = text[sentence_start : token.end].rstrip()
     # The first period in e.g./i.e. is internal even before the whole
     # abbreviation is visible to the left-hand guard.
@@ -101,6 +129,38 @@ def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
     if _ABBREVIATION_RE.search(fragment):
         return False
     return True
+
+
+def _merge_prose_free_ranges(
+    tokens: tuple[Token, ...], ranges: list[tuple[int, int]]
+) -> list[tuple[int, int]]:
+    """Fold apparatus-only ranges into a prose-bearing neighbour.
+
+    A unit with no prose content -- e.g. a standalone fenced draftnote
+    between two blank-line-separated paragraphs -- is not a sentence or
+    paragraph under this system's own vocabulary (`PROSE_BUCKETS`, which
+    mirrors `reports._SUBMITTED_BUCKETS`): nothing in it is ever submitted,
+    so it must never be minted as its own unit with a constant empty-string
+    hash. It is folded into the range it trails (extending that range's
+    end); apparatus with no preceding prose-bearing range yet (i.e. leading
+    apparatus before any prose has appeared) is instead prepended onto the
+    first prose-bearing range that follows. If the whole token stream has
+    no prose anywhere, no ranges survive -- zero units, not phantom ones.
+    """
+    merged: list[list[int]] = []
+    pending_start: int | None = None
+    for begin, end in ranges:
+        if not prose_indices(tokens, begin, end):
+            if merged:
+                merged[-1][1] = end
+            elif pending_start is None:
+                pending_start = begin
+            continue
+        if pending_start is not None:
+            begin = pending_start
+            pending_start = None
+        merged.append([begin, end])
+    return [(begin, end) for begin, end in merged]
 
 
 def _units(
@@ -132,6 +192,7 @@ def _units(
         if current_prose:
             last_prose_bucket = current.bucket
     paragraph_ranges.append((start, len(tokens)))
+    paragraph_ranges = _merge_prose_free_ranges(tokens, paragraph_ranges)
 
     paragraphs = tuple(
         Unit("paragraph", begin, end, _hash_unit(tokens, begin, end))
@@ -158,14 +219,37 @@ def _units(
                 if sentence_start < paragraph_end:
                     source_start = tokens[sentence_start].start
         if sentence_start < paragraph_end:
-            sentences.append(
-                Unit(
-                    "sentence",
-                    sentence_start,
-                    paragraph_end,
-                    _hash_unit(tokens, sentence_start, paragraph_end),
+            if prose_indices(tokens, sentence_start, paragraph_end):
+                sentences.append(
+                    Unit(
+                        "sentence",
+                        sentence_start,
+                        paragraph_end,
+                        _hash_unit(tokens, sentence_start, paragraph_end),
+                    )
                 )
-            )
+            elif sentence_start > paragraph_start and sentences:
+                # Trailing apparatus with no prose of its own (e.g. a
+                # comment right after the closing period) is not a sentence
+                # under this system's vocabulary. Fold it into the sentence
+                # it trails instead of minting a zero-prose phantom whose
+                # hash would be the constant blake2b(b"") for every such
+                # fragment in the corpus. `sentence_start > paragraph_start`
+                # guarantees `sentences[-1]` was closed in *this* paragraph,
+                # not carried over from a previous one.
+                previous = sentences[-1]
+                sentences[-1] = Unit(
+                    "sentence",
+                    previous.start_token,
+                    paragraph_end,
+                    _hash_unit(tokens, previous.start_token, paragraph_end),
+                )
+            # else: a paragraph-wide leftover with no prose at all and no
+            # earlier sentence to fold into cannot occur here --
+            # `_merge_prose_free_ranges` already guarantees every surviving
+            # paragraph range has at least one prose token -- but nothing
+            # is minted in that hypothetical case either, consistent with
+            # the same rule.
     return tuple(sentences), paragraphs
 
 

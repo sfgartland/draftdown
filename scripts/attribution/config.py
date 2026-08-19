@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 DEFAULT_THRESHOLDS = {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
-DEFAULT_MATCHING = {"copy_min_tokens": 12}
+DEFAULT_MATCHING = {"copy_min_tokens": 12, "root_min_tokens": 4}
 
 
 def _glob_to_re(pat: str) -> re.Pattern[str]:

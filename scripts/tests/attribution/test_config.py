@@ -3,6 +3,39 @@ from pathlib import Path
 from attribution.config import Config, _glob_to_re
 
 
+def load_config(vault_path: Path) -> Config:
+    """Load config from a vault directory."""
+    return Config.load(vault_path)
+
+
+def _vault_with_config(tmp_path: Path, extra_config: str) -> Path:
+    """Create a vault with custom [matching] config in .attribution/config.toml.
+
+    Args:
+        tmp_path: temporary directory path
+        extra_config: additional TOML content to append after scope/agents sections
+
+    Returns:
+        path to the temporary vault
+    """
+    (tmp_path / ".attribution").mkdir()
+
+    base_config = '''\
+[scope]
+paths = ["drafts/**/*.md", "projects/**/*.md"]
+exclude = []
+include_ignored = false
+
+[agents]
+human = "Severin <human@attribution>"
+claude = "Claude <claude@attribution>"
+'''
+    config_text = base_config + extra_config
+    (tmp_path / ".attribution" / "config.toml").write_text(config_text)
+    (tmp_path / "drafts").mkdir()
+    return tmp_path
+
+
 def test_load_reads_scope_agents_and_default_thresholds(tmp_vault):
     cfg = Config.load(tmp_vault)
     assert cfg.vault == tmp_vault
@@ -15,7 +48,7 @@ def test_load_reads_scope_agents_and_default_thresholds(tmp_vault):
     assert cfg.include_ignored is True
     assert cfg.agents["claude"] == "Claude <claude@attribution>"
     assert cfg.thresholds == {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
-    assert cfg.matching == {"copy_min_tokens": 12}
+    assert cfg.matching == {"copy_min_tokens": 12, "root_min_tokens": 4}
 
 
 def test_in_scope_matches_globstar_and_rejects_outside(tmp_vault):
@@ -67,3 +100,15 @@ def test_covered_files_enumerates_existing_markdown_only(tmp_vault):
 def test_rel_returns_posix_relative_path(tmp_vault):
     cfg = Config.load(tmp_vault)
     assert cfg.rel(tmp_vault / "drafts" / "a.md") == "drafts/a.md"
+
+
+def test_root_min_tokens_defaults_to_four(tmp_path):
+    cfg = load_config(_vault_with_config(tmp_path, ""))
+    assert cfg.matching["root_min_tokens"] == 4
+
+
+def test_root_min_tokens_is_overridable(tmp_path):
+    cfg = load_config(
+        _vault_with_config(tmp_path, "[matching]\nroot_min_tokens = 9\n")
+    )
+    assert cfg.matching["root_min_tokens"] == 9

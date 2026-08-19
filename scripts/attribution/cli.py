@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 import webbrowser
@@ -16,6 +17,7 @@ from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, lineage, stats, worklist
+from attribution.runs import WATERMARK_CAVEATS, agent_runs
 from attribution.runtime_lock import WatcherActiveError
 from attribution.store import GraphStore
 from attribution.viewer import write as write_report
@@ -269,6 +271,46 @@ def cmd_stats(cfg: Config, ledger: Ledger, since: str | None, as_json: bool) -> 
     return 0
 
 
+def cmd_runs(cfg: Config, ledger: Ledger, min_tokens: int, as_json: bool) -> int:
+    try:
+        runs = agent_runs(_result(cfg, ledger), min_tokens)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if as_json:
+        print(
+            json.dumps(
+                {
+                    "caveats": list(WATERMARK_CAVEATS),
+                    "runs": [
+                        {
+                            "path": run.path,
+                            "start": run.start,
+                            "end": run.end,
+                            "token_count": run.token_count,
+                            "origin_agent": run.origin_agent,
+                            "origin_commit": run.origin_commit,
+                            "origin_path": run.origin_path,
+                        }
+                        for run in runs
+                    ],
+                },
+                ensure_ascii=False,
+                separators=(",", ":"),
+                sort_keys=True,
+            )
+        )
+        return 0
+    for caveat in WATERMARK_CAVEATS:
+        print(f"NOTE: {caveat}")
+    for run in runs:
+        print(
+            f"{run.path}:{run.start}-{run.end}\t{run.token_count}\t"
+            f"{run.origin_agent}\t{run.origin_commit}\t{run.origin_path}"
+        )
+    return 0
+
+
 def cmd_agent_report(
     cfg: Config, ledger: Ledger, path: str, by: str, only_flagged: bool, output: str
 ) -> int:
@@ -341,6 +383,11 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     p_stats = sub.add_parser("stats", help="show surviving token contribution totals")
     p_stats.add_argument("--since")
     p_stats.add_argument("--json", action="store_true")
+    p_runs = sub.add_parser(
+        "runs", help="contiguous same-origin agent token runs (forensic)"
+    )
+    p_runs.add_argument("--min-tokens", type=int, default=0)
+    p_runs.add_argument("--json", action="store_true")
     p_report = sub.add_parser("report", help="terse per-unit agent report")
     p_report.add_argument("path")
     p_report.add_argument(
@@ -375,6 +422,8 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         return cmd_view(cfg, ledger, args.path, args.all, args.open)
     if args.command == "stats":
         return cmd_stats(cfg, ledger, args.since, args.json)
+    if args.command == "runs":
+        return cmd_runs(cfg, ledger, args.min_tokens, args.json)
     return cmd_agent_report(
         cfg, ledger, args.path, args.by, args.only_flagged, args.format
     )

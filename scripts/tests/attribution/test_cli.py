@@ -388,3 +388,28 @@ def test_view_rejects_a_path_never_captured_by_the_ledger(tmp_vault, capsys):
     (tmp_vault / "drafts" / "a.md").write_text("Never captured.\n", encoding="utf-8")
     assert main(["view", "drafts/a.md"], vault=tmp_vault) == 2
     assert "is not in the current derived analysis" in capsys.readouterr().err
+
+
+def test_runs_prints_watermark_caveats_and_ledger_pointer_rows(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("Claude words here now.\n")
+    agent_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert agent_commit is not None
+
+    assert main(["runs"], vault=tmp_vault) == 0
+    out = capsys.readouterr().out
+    assert "absence of a watermark is never evidence of human authorship" in out
+    assert "drafts/a.md:" in out
+    assert agent_commit in out
+
+    assert main(["runs", "--json"], vault=tmp_vault) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert len(report["caveats"]) == 4
+    assert report["runs"][0]["origin_commit"] == agent_commit
+    assert "norms" not in report["runs"][0]
+
+    assert main(["runs", "--min-tokens", "100"], vault=tmp_vault) == 0
+    assert capsys.readouterr().out.strip().count("\n") == 3  # caveats only, no rows

@@ -53,6 +53,7 @@ def result_for(entries, *, path="drafts/a.md", caveats=()):
                 tokens,
                 sentences,
                 (Unit("paragraph", 0, len(tokens), "p"),),
+                "hash",
             ),
         ),
         (
@@ -207,6 +208,7 @@ def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown()
                 file_b_tokens,
                 (Unit("sentence", 0, 1, "b"),),
                 (Unit("paragraph", 0, 1, "b"),),
+                "hash",
             ),
             AnalyzedFile(
                 path_a,
@@ -214,6 +216,7 @@ def test_worklist_groups_adjacent_tokens_and_stably_ranks_known_before_unknown()
                 file_a_tokens,
                 (Unit("sentence", 0, 3, "a"),),
                 (Unit("paragraph", 0, 3, "a"),),
+                "hash",
             ),
         ),
         (),
@@ -280,7 +283,7 @@ def test_worklist_adds_a_third_tier_for_sentences_clean_at_the_token_layer():
         Unit("sentence", 1, 2, "s1"),
         Unit("sentence", 2, 4, "s2"),
     )
-    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 4, "p"),))
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 4, "p"),), "hash")
     lineage = SentenceLineage(
         path,
         2,
@@ -333,7 +336,7 @@ def test_worklist_never_surfaces_a_sentence_whose_frontier_already_broke():
         ),
     )
     sentences = (Unit("sentence", 0, 1, "s0"),)
-    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
     lineage = SentenceLineage(
         path,
         0,
@@ -364,7 +367,7 @@ def test_unit_rows_report_descended_status_for_a_token_layer_clean_unit():
         ),
     )
     sentences = (Unit("sentence", 0, 2, "s0"),)
-    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),))
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),), "hash")
     lineage = SentenceLineage(
         path,
         0,
@@ -418,7 +421,7 @@ def test_agent_report_tsv_renders_an_empty_frontier_signal_as_na():
         ),
     )
     sentences = (Unit("sentence", 0, 1, "s0"),)
-    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
     lineage = SentenceLineage(
         path,
         0,
@@ -462,7 +465,7 @@ def test_worklist_text_renders_an_empty_frontier_signal_as_na():
         ),
     )
     sentences = (Unit("sentence", 0, 1, "s0"),)
-    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
     lineage = SentenceLineage(
         path,
         0,
@@ -492,7 +495,7 @@ def test_lineage_report_text_renders_an_empty_frontier_signal_as_na():
         ),
     )
     sentences = (Unit("sentence", 0, 1, "s0"),)
-    file = AnalyzedFile(path, "c1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),))
+    file = AnalyzedFile(path, "c1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
     lineage_record = SentenceLineage(
         path,
         0,
@@ -543,7 +546,7 @@ def _locator_fixture_file():
         Unit("sentence", 6, 9, "s2"),
         Unit("sentence", 9, 12, "s3"),
     )
-    return AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 12, "p"),))
+    return AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 12, "p"),), "hash")
 
 
 def test_locate_sentence_line_number_matching_nothing_still_errors():
@@ -601,7 +604,12 @@ def test_locate_sentence_all_digit_string_is_never_read_as_a_substring():
         ),
     )
     file = AnalyzedFile(
-        path, "h1", tokens, (Unit("sentence", 0, 1, "s0"),), (Unit("paragraph", 0, 1, "p"),)
+        path,
+        "h1",
+        tokens,
+        (Unit("sentence", 0, 1, "s0"),),
+        (Unit("paragraph", 0, 1, "p"),),
+        "hash",
     )
     # "42" is read as line 42 -- which nothing covers -- never as a substring
     # search for the sentence whose rendered text happens to BE "42".

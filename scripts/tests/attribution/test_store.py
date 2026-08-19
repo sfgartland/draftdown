@@ -63,6 +63,7 @@ def sample_result() -> AnalysisResult:
                 tokens=(unknown, claude, human),
                 sentences=(Unit("sentence", 0, 3, "sentence-hash"),),
                 paragraphs=(Unit("paragraph", 0, 3, "paragraph-hash"),),
+                content_sha256="hash",
             ),
         ),
         commits=(
@@ -78,6 +79,32 @@ def sample_result() -> AnalysisResult:
 
 def key() -> CacheKey:
     return CacheKey("c2", "origin-v1", "tokenizer-digest", "config-digest")
+
+
+def _result_with_one_file(tmp_path, content: str) -> AnalysisResult:
+    """A minimal one-file result whose file carries `content`'s real digest,
+    mirroring `test_content_hash_round_trips` below."""
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    base = sample_result()
+    return replace(base, files=(replace(base.files[0], content_sha256=digest),))
+
+
+def test_payload_digest_matches_json_digest_without_materializing(tmp_path):
+    """The incremental digest agrees with the old whole-JSON digest, and never
+    builds the payload string."""
+    result = _result_with_one_file(tmp_path, content="alpha beta gamma\n")
+    expected = hashlib.sha256(result.to_json().encode("utf-8")).hexdigest()
+
+    calls = []
+    original = type(result).to_json
+    try:
+        type(result).to_json = lambda self: (calls.append(1), original(self))[1]
+        actual = store_module._payload_digest(result)
+    finally:
+        type(result).to_json = original
+
+    assert actual == expected
+    assert calls == []
 
 
 def test_store_round_trips_canonical_result_after_reopen(tmp_path):

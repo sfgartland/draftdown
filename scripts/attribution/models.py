@@ -68,7 +68,7 @@ class AnalyzedFile:
     tokens: TokenSequence
     sentences: tuple[Unit, ...]
     paragraphs: tuple[Unit, ...]
-    content_sha256: str = ""
+    content_sha256: str
 
 
 @dataclass(frozen=True)

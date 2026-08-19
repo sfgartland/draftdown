@@ -93,7 +93,7 @@ def sample_result() -> AnalysisResult:
         Unit("paragraph", 0, 9, "pA"),
         Unit("paragraph", 9, 21, "pB"),
     )
-    file = AnalyzedFile(PATH, "c-human3", tokens, sentences, paragraphs)
+    file = AnalyzedFile(PATH, "c-human3", tokens, sentences, paragraphs, "hash")
     lineage_s2 = SentenceLineage(
         PATH,
         2,
@@ -139,7 +139,9 @@ def sample_result_with_html() -> AnalysisResult:
         OriginRef("claude", "c1", PATH, 0),
     )
     sentences = (Unit("sentence", 0, 1, "s0"),)
-    file = AnalyzedFile(PATH, "c1", (token,), sentences, (Unit("paragraph", 0, 1, "p"),))
+    file = AnalyzedFile(
+        PATH, "c1", (token,), sentences, (Unit("paragraph", 0, 1, "p"),), "hash"
+    )
     commits = (CommitInfo("c1", "2026-01-01T00:00:00Z", "claude", "hook"),)
     return AnalysisResult("c1", (file,), commits, (), ())
 

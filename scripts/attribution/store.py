@@ -42,7 +42,16 @@ def _compact_json(value: object) -> str:
 
 
 def _payload_digest(result: AnalysisResult) -> str:
-    return hashlib.sha256(result.to_json().encode("utf-8")).hexdigest()
+    """Hash exactly the bytes `result.to_json()` would produce, without ever
+    materialising that ~270 MiB string in production. `to_json()` delegates
+    to `_compact_json`, so this streams the same canonical encoding
+    (`ensure_ascii=False`, `(",", ":")` separators, `sort_keys=True`) through
+    `iterencode` and feeds each chunk to the digest as it is produced."""
+    digest = hashlib.sha256()
+    encoder = json.JSONEncoder(ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    for chunk in encoder.iterencode(result.to_dict()):
+        digest.update(chunk.encode("utf-8"))
+    return digest.hexdigest()
 
 
 def _hashed_sources() -> tuple[Path, ...]:

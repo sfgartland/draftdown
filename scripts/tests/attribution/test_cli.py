@@ -221,7 +221,10 @@ def test_lineage_resolves_a_line_number_locator(tmp_vault, capsys):
     ledger = baseline(tmp_vault)
     cfg = Config.load(tmp_vault)
     path = tmp_vault / "drafts" / "a.md"
-    path.write_text("Claude wrote this sentence.\n", encoding="utf-8")
+    # Five content words, clearing the default `root_min_tokens` floor -- a
+    # three-content-word sentence ("Claude wrote this sentence.") no longer
+    # mints a root to resolve a locator against.
+    path.write_text("Claude wrote this careful opening sentence.\n", encoding="utf-8")
     agent_commit = ledger.snapshot(
         cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
     )
@@ -289,16 +292,24 @@ def test_lineage_line_number_ambiguity_lists_sentence_indices(tmp_vault, capsys)
     assert "Claude wrote the first sentence" in out
 
 
-def test_lineage_reports_agent_tokens_without_a_lineage_record_for_a_copy(
+def test_lineage_reports_agent_tokens_and_a_source_anchored_root_for_a_copy(
     tmp_vault, capsys
 ):
-    """Binding ruling #2: a human commit that pastes Claude prose into a
-    *different* covered file leaves no lineage record for that path (no
-    same-path predecessor for `LineageTracker` to carry state from), but the
-    copied tokens still carry their claude origin via cross-file span
-    matching at the token layer. `attr lineage` must report both halves:
-    agent-origin tokens present, and the missing record honestly as "no
-    descent record" -- never "clean", never "human"."""
+    """Binding ruling #2 -- `agent_tokens` always comes from the token layer,
+    never from lineage presence or absence -- is what this test actually
+    pins; that must hold whether or not a lineage record exists.
+
+    Before Task 8 this scenario also pinned a genuine defect (spec §4, D3): a
+    human commit that pastes Claude prose into a different covered file
+    resolves the copy's tokens to the *original* commit via the global
+    exact-unit index, so the old `_retaints` test (`origin.commit == this
+    commit`) was always false and no root was minted -- "no descent record"
+    for prose the token layer itself reads as `claude`. Root minting is now
+    keyed by each token's own origin group, not the observing commit, so the
+    copy mints a root anchored at the *source* authorship (`claude_commit`),
+    exactly where the prose was actually written -- not at the human commit
+    that carried the bytes into this path.
+    """
     ledger = baseline(tmp_vault)
     cfg = Config.load(tmp_vault)
     sentence = (
@@ -323,14 +334,16 @@ def test_lineage_reports_agent_tokens_without_a_lineage_record_for_a_copy(
     text_out = capsys.readouterr().out
     assert "AGENT TOKENS: claude=" in text_out
     assert "claude=0" not in text_out
-    assert "DESCENT: no descent record" in text_out
-    assert "clean" not in text_out.lower()
+    assert f"ROOT: {claude_commit} claude" in text_out
+    assert human_commit not in text_out
+    assert "DESCENT: True" in text_out
     assert "human" not in text_out.lower()
 
     assert main(["lineage", "drafts/b.md", "1", "--json"], vault=tmp_vault) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["agent_tokens"].get("claude", 0) > 0
-    assert payload["has_lineage"] is False
+    assert payload["has_lineage"] is True
+    assert payload["roots"][0]["commit"] == claude_commit
 
 
 def test_view_no_args_errors(tmp_vault, capsys):

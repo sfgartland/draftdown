@@ -133,6 +133,7 @@ class OriginEngine:
         caveats: list[CaptureCaveat] = []
         tracker = LineageTracker(
             frozenset(self.cfg.agents) - {"human", "unknown"},
+            self.cfg.matching["root_min_tokens"],
         )
 
         for event in events:

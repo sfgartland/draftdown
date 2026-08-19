@@ -450,9 +450,15 @@ HEAVY_REVISION = (
     "sovereignty legislature monarch civil society right."
 )
 STICKY_EDIT = HEAVY_REVISION[:-1] + " indeed."
+# Seven new content words in the added clause, clearing the default
+# `root_min_tokens` floor (4) -- below it, Claude's touch would not mint at
+# all (spec §4's distinctiveness criterion), which is a different scenario
+# (see `test_a_root_below_the_floor_is_not_minted` in test_lineage.py). The
+# unchanged head ("Rabble ... right") keeps its prior (human) origin, so this
+# commit's Claude-origin group is exactly the new clause, not the sentence.
 RETAINT = (
-    "Rabble poverty recognition estrangement corporation "
-    "sovereignty legislature monarch civil society right, decisively."
+    HEAVY_REVISION[:-1]
+    + ", filtered now through a wholly new dialectical framework."
 )
 # Deliberately shares no wording with CLAUDE_SENTENCE: a second file carrying
 # the *same* sentence would be resolved by the engine's global exact-unit match
@@ -556,22 +562,56 @@ def test_one_sentence_walks_the_whole_descent_story(tmp_path, capsys):
     assert resolve(sticky, THRESHOLDS) == (False, 0.0)
     assert is_broken(sticky.frontiers[0], THRESHOLDS)
 
-    # 5. Claude touches it again: a NEW root, the old one demoted to ancestry.
+    # 5. Claude touches it again: a NEW group root mints alongside the old
+    # one -- they coexist rather than replace (spec §4: per-group roots don't
+    # supersede; ancestry is written only by Task 10's carriage path, which
+    # has not landed yet). The old whole-sentence root is still present --
+    # roots are never dropped -- but its descendant set stayed empty (none of
+    # its own tokens survived the heavy revision), so it stays broken.
     retaint_commit = _snapshot(cfg, ledger, DRAFT, RETAINT + "\n", "claude")
     retainted = _lineage_for(_analyze(cfg, ledger), DRAFT)
-    assert [root.commit for root in retainted.roots] == [retaint_commit]
-    assert [ancestor.commit for ancestor in retainted.ancestry] == [claude_commit]
-    assert retainted.frontiers == ((),)
+    assert {root.commit for root in retainted.roots} == {claude_commit, retaint_commit}
+    by_commit = {
+        root.commit: frontier
+        for root, frontier in zip(retainted.roots, retainted.frontiers, strict=True)
+    }
+    assert is_broken(by_commit[claude_commit], THRESHOLDS)
+    assert by_commit[retaint_commit] == (), "freshly minted, nothing measured yet"
+    assert retainted.ancestry == ()
+    # One un-broken root (the fresh mint) is enough for the sentence to read
+    # as descended overall -- `resolve` is a disjunction across roots.
     assert resolve(retainted, THRESHOLDS) == (True, 0.0)
 
     exit_code, report = _cli(capsys, tmp_path, ["lineage", DRAFT, "1"])
     assert exit_code == 0
     assert report["descended"] is True
-    assert [root["commit"] for root in report["roots"]] == [retaint_commit]
-    assert [entry["commit"] for entry in report["ancestry"]] == [claude_commit]
+    assert {root["commit"] for root in report["roots"]} == {claude_commit, retaint_commit}
+    assert report["ancestry"] == []
     assert report["agent_tokens"]["claude"] > 0
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Task 8 finding, not in the brief: under per-token descendant tracking "
+        "(spec §4.1), a token's origin can only still read `claude` while it "
+        "remains part of the local same-path parent chain -- `_inherit_local` "
+        "carries origin and `parents[index]` together from the same equal-opcode "
+        "match, and `_inherit_units`/`_inherit_partial`'s global/span matches set "
+        "origin without ever setting `parents`. So for local (non-copied) descent, "
+        "'every current token reads human' and 'the root's descendant set is "
+        "empty' are the same condition: the sentence being fully token-clean "
+        "necessarily breaks the lineage (0,0,0). `_build_retyped_file`'s "
+        "construction destroys the last surviving claude-origin tokens at the "
+        "exact step that reaches token-cleanliness, so it now reaches a BROKEN "
+        "lineage, not tier 2. This matches spec §6/D6's own finding that the "
+        "descended tier is 'nearly unreachable by construction' post-fix -- "
+        "Task 11 documents that emptiness rather than restoring reachability. "
+        "Reaching tier 2 again would need Task 10's cross-file carriage (a "
+        "copy's lineage carried wholesale, decoupled from local per-token "
+        "descent), which has not landed yet."
+    ),
+)
 def test_worklist_ranks_agent_above_unknown_above_descended(tmp_path, capsys):
     """The three tiers, all produced by the real engine, in priority order.
 
@@ -692,6 +732,17 @@ def test_audit_exit_codes_and_shape_are_unchanged_by_phase_three(tmp_path, capsy
     assert set(all_report) - {"warning", "drift"} == PRE_PHASE3_AUDIT_KEYS
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Task 8 inverts this defect: root minting is now keyed by each token's "
+        "own (agent, commit) origin group, not by the observing snapshot's "
+        "commit, so a copy resolved via the global exact-unit index mints a "
+        "root anchored at the source authorship instead of minting nothing. "
+        "Task 11 removes this xfail and replaces this test with the inverted "
+        "`test_an_agent_copy_of_indexed_prose_mints_a_taint_root`."
+    ),
+)
 def test_an_agent_copy_of_indexed_prose_mints_no_taint_root(tmp_path):
     """DEFECT (found by this task, pinned as current behaviour, not endorsed).
 

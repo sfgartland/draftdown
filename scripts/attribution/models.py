@@ -115,7 +115,16 @@ class DescentSignals:
 
 @dataclass(frozen=True)
 class TaintRoot:
-    """A sentence's state immediately after the agent snapshot that tainted it."""
+    """One origin group's lexical tokens, anchored at the commit and agent
+    that authored them (spec §4).
+
+    `norms` is every lexical token of the group -- content and function words
+    alike, since TER needs the function words to judge structure -- not the
+    whole containing sentence. `path` is the sentence's home at the moment the
+    root was minted; for a copied group it names where the copy landed, not
+    necessarily where the tokens were first authored, so it may name a state
+    that never existed verbatim at that path.
+    """
 
     commit: str
     agent: str

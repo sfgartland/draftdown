@@ -26,11 +26,15 @@ from __future__ import annotations
 from bisect import bisect_right
 from dataclasses import dataclass
 
-from attribution.descent import edit_similarity, survival, vocabulary_overlap
+from attribution.descent import (
+    content_norms,
+    edit_similarity,
+    survival,
+    vocabulary_overlap,
+)
 from attribution.models import (
     AnalyzedFile,
     AncestorRef,
-    AttributedToken,
     DescentSignals,
     SentenceLineage,
     TaintRoot,
@@ -50,6 +54,44 @@ def _root_key(root: TaintRoot) -> tuple[str, str, str, int, tuple[str, ...]]:
 
 def _ancestor_key(ref: AncestorRef) -> tuple[str, str, str, tuple[str, ...]]:
     return (ref.commit, ref.agent, ref.path, ref.norms)
+
+
+def hull_indices(
+    attributed_tokens: TokenSequence,
+    descendants: frozenset[int],
+    start: int,
+    end: int,
+) -> tuple[int, ...]:
+    """The contiguous lexical-token hull spanning a root's surviving descendants.
+
+    Spec §4.1, binding: let `lo`/`hi` be the lowest/highest current token
+    indices among the root's surviving descendants; the hull is every
+    **lexical** token in `[lo, hi]`, in current order, bounded by the
+    containing sentence `[start, end)`. An empty descendant set yields an
+    empty hull -- which is how a broken lineage reads `(0, 0, 0)`.
+
+    This is the ONE place the hull is computed. `_signals` measures against
+    it here; `reports.py` (Task 12) derives its display offsets from these
+    same indices, so the two can never silently diverge the way
+    `viewer.py`'s reimplementation of `reports._descended_work_item`'s
+    condition once did.
+
+    Comparing the bare descendant subsequence against the root instead of
+    this hull would make `edit_similarity` mathematically equal to
+    `survival` -- the parent chain links only norm-identical tokens, so the
+    descendants are always an order-preserving subsequence of the root with
+    identical norms, and TER over a deletions-only alignment reduces to
+    `|desc| / |root|` exactly. The hull restores independence: a human
+    insertion between two surviving agent tokens lowers `edit_similarity`
+    while `survival` stays put.
+    """
+    if not descendants:
+        return ()
+    lo = max(min(descendants), start)
+    hi = min(max(descendants) + 1, end)
+    return tuple(
+        index for index in range(lo, hi) if attributed_tokens[index].token.lexical
+    )
 
 
 def prune(
@@ -98,8 +140,9 @@ class LineageTracker:
     the name they now carry.
     """
 
-    def __init__(self, known_agents: frozenset[str]):
+    def __init__(self, known_agents: frozenset[str], root_min_tokens: int = 4):
         self.known_agents = known_agents
+        self.root_min_tokens = root_min_tokens
         self._state: dict[str, tuple[_Sentence, ...]] = {}
         self._pending_renames: list[tuple[str, str]] = []
 
@@ -146,47 +189,75 @@ class LineageTracker:
         rebuilt: list[_Sentence] = []
         for index, unit in enumerate(document.sentences):
             tokens = attributed_tokens[unit.start_token : unit.end_token]
-            lexical = tuple(token for token in tokens if token.token.lexical)
             parents = self._parents(unit, parent_tokens, previous, previous_starts)
             roots, frontiers, descendants, ancestry = self._inherit(previous, parents)
-            if self._retaints(agent, commit, lexical):
-                # Re-tainting starts a new root through the token layer: the
-                # agent's post-edit state becomes `a0` and the drift measured
-                # against the superseded roots no longer describes this text.
-                ancestry = self._supersede(ancestry, roots)
-                roots = (
-                    TaintRoot(
-                        commit,
-                        agent,
-                        path,
-                        index,
-                        tuple(token.token.norm for token in lexical),
+
+            # Advance each inherited root's descendant set into this
+            # snapshot's index space before measuring -- `_signals` needs
+            # current-space indices to compute the hull.
+            descendants = tuple(
+                self._advance(
+                    previous_descendants, parent_tokens, unit.start_token, unit.end_token
+                )
+                for previous_descendants in descendants
+            )
+            frontiers = tuple(
+                prune(
+                    frontier,
+                    (
+                        self._signals(
+                            attributed_tokens, desc, root, unit.start_token, unit.end_token
+                        ),
                     ),
                 )
-                frontiers = ((),)
-                # A freshly minted root's descendants are its own lexical
-                # tokens -- the same tokens that make up its `norms`.
-                descendants = (
-                    frozenset(
-                        unit.start_token + offset
-                        for offset, token in enumerate(tokens)
-                        if token.token.lexical
-                    ),
+                for root, frontier, desc in zip(
+                    roots, frontiers, descendants, strict=True
                 )
-            else:
-                frontiers = tuple(
-                    prune(frontier, (self._signals(lexical, root),))
-                    for root, frontier in zip(roots, frontiers, strict=True)
+            )
+
+            # Mint one root per origin group not already covered by an
+            # inherited root (spec §4). INV-1: this partitions purely on
+            # each token's own origin, never on this snapshot's observing
+            # `agent`/`commit` -- a copied group is anchored where it was
+            # actually authored, not where it happens to be read.
+            groups: dict[tuple[str, str], list[int]] = {}
+            for offset, token in enumerate(tokens):
+                if token.origin.agent not in self.known_agents:
+                    continue
+                if not token.token.lexical:
+                    continue
+                groups.setdefault(
+                    (token.origin.agent, token.origin.commit), []
+                ).append(unit.start_token + offset)
+
+            covered = {(root.agent, root.commit) for root in roots}
+            for (group_agent, group_commit), token_indices in sorted(groups.items()):
+                if (group_agent, group_commit) in covered:
+                    continue
+                norms = tuple(
+                    attributed_tokens[token_index].token.norm
+                    for token_index in token_indices
                 )
-                descendants = tuple(
-                    self._advance(
-                        previous_descendants,
-                        parent_tokens,
-                        unit.start_token,
-                        unit.end_token,
+                if len(content_norms(norms)) < self.root_min_tokens:
+                    continue
+                roots = roots + (
+                    TaintRoot(group_commit, group_agent, path, index, norms),
+                )
+                frontiers = frontiers + ((),)
+                descendants = descendants + (frozenset(token_indices),)
+
+            # Freshly minted roots were appended in origin-group order, not
+            # `_root_key` order -- re-sort the three parallel tuples together
+            # so every collection this module hands out is sorted, per the
+            # module's own determinism rule.
+            if roots:
+                roots, frontiers, descendants = zip(
+                    *sorted(
+                        zip(roots, frontiers, descendants, strict=True),
+                        key=lambda triple: _root_key(triple[0]),
                     )
-                    for previous_descendants in descendants
                 )
+
             rebuilt.append(
                 _Sentence(
                     unit.start_token,
@@ -223,20 +294,6 @@ class LineageTracker:
         return tuple(
             sorted(lineages, key=lambda item: (item.path, item.sentence_index))
         )
-
-    def _retaints(
-        self, agent: str, commit: str, tokens: tuple[AttributedToken, ...]
-    ) -> bool:
-        """True when a known agent authored part of this sentence right here.
-
-        `tokens` must already be filtered to lexical tokens: punctuation and
-        markup carry no authorship, so counting them would mint a fresh root
-        over an edit that touched no prose, and a sentence with no lexical
-        tokens at all would mint an empty-norm root by arithmetic accident.
-        """
-        if agent not in self.known_agents:
-            return False
-        return any(token.origin.commit == commit for token in tokens)
 
     @staticmethod
     def _parents(
@@ -321,37 +378,55 @@ class LineageTracker:
         )
 
     @staticmethod
-    def _supersede(
-        ancestry: tuple[AncestorRef, ...], roots: tuple[TaintRoot, ...]
-    ) -> tuple[AncestorRef, ...]:
-        """Keep superseded roots as ancestry when a re-taint replaces them."""
-        refs = set(ancestry)
-        refs.update(
-            AncestorRef(root.commit, root.agent, root.path, root.norms)
-            for root in roots
-        )
-        return tuple(sorted(refs, key=_ancestor_key))
-
-    @staticmethod
     def _signals(
-        lexical: tuple[AttributedToken, ...], root: TaintRoot
+        attributed_tokens: TokenSequence,
+        descendants: frozenset[int],
+        root: TaintRoot,
+        start: int,
+        end: int,
     ) -> DescentSignals:
-        """Measure the current sentence against `root`, never against the step.
+        """Measure the root's surviving descendants and their hull against a0.
 
-        Only lexical tokens count.  Punctuation and apparatus carry no
-        authorship, and letting them in would make a period swapped for an
-        exclamation mark read as revision of the prose.
+        Three definitions, binding (spec §4.1):
+
+        * `survival`'s denominator is `len(content_norms(root.norms))` --
+          content-scoped, not the current sentence length and not the raw
+          descendant count. Deleting root tokens must drive survival down; a
+          shrinking denominator would hide exactly that. The numerator counts
+          only the surviving descendants' content tokens too: function words
+          are what a rewrite cannot avoid reusing, so counting them inflates
+          survival exactly where the standard needs it to fall.
+        * `edit_similarity` and `vocabulary_overlap` compare `root.norms`
+          against the *hull* of the descendants' current positions
+          (`hull_indices`), not the bare descendant subsequence. The parent
+          chain links only norm-identical tokens, so the bare subsequence is
+          always an order-preserving subsequence of the root with identical
+          norms -- comparing that against the root would make
+          `edit_similarity` mathematically equal to `survival`, collapsing
+          the three-signal break rule into one. The hull pulls in the
+          surviving descendants' current lexical neighbours (human
+          insertions included), restoring an independent dimension.
+        * `root.norms` itself stores every lexical token of the group, content
+          and function words alike -- TER needs the function words to judge
+          structure. Only the survival *count* is content-scoped.
+
+        An empty descendant set gives an empty hull, hence `(0, 0, 0)` -- the
+        break.
         """
-        norms = tuple(token.token.norm for token in lexical)
-        surviving = sum(
-            1
-            for token in lexical
-            if token.origin.commit == root.commit and token.origin.agent == root.agent
+        root_content = content_norms(root.norms)
+        surviving_content = content_norms(
+            tuple(
+                attributed_tokens[index].token.norm for index in sorted(descendants)
+            )
+        )
+        hull = tuple(
+            attributed_tokens[index].token.norm
+            for index in hull_indices(attributed_tokens, descendants, start, end)
         )
         return DescentSignals(
-            survival(surviving, len(lexical)),
-            edit_similarity(norms, root.norms),
-            vocabulary_overlap(norms, root.norms),
+            survival(len(surviving_content), len(root_content)),
+            edit_similarity(hull, root.norms),
+            vocabulary_overlap(hull, root.norms),
         )
 
     def _flush_renames(self) -> None:

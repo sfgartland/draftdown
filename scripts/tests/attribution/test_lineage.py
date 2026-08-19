@@ -260,6 +260,92 @@ def test_taint_root_survives_a_file_rename(tmp_vault):
     assert lineage.frontiers[0][-1].survival == 1.0
 
 
+def test_a_root_covers_only_the_agents_own_tokens(tmp_vault):
+    """An agent fixing one word roots on that word, not the whole sentence.
+
+    Drives the real engine rather than hand-building tokens: reproducing
+    `_inherit_local`'s equal-opcode origin carriage by hand for a precise
+    single-word substitution is exactly the kind of logic that could
+    silently diverge from the engine it is meant to stand in for.
+    """
+    cfg, ledger = build(tmp_vault)
+    cfg.matching["root_min_tokens"] = 1
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("The organism precedes its parts.\n")
+    ledger.baseline(cfg)
+    draft.write_text("The organism precedes its members.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    lineage = next(item for item in result.lineages if item.roots)
+    assert len(lineage.roots) == 1
+    assert lineage.roots[0].norms == ("members",)
+
+
+def test_two_agent_commits_in_one_sentence_mint_two_roots(tmp_vault):
+    """Two separate agent commits touching one sentence each get their own
+    root, keyed by their own origin group -- not merged into one and not
+    dropped once the sentence already carries a root."""
+    cfg, ledger = build(tmp_vault)
+    cfg.matching["root_min_tokens"] = 1
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("Alpha beta gamma delta epsilon.\n")
+    ledger.baseline(cfg)
+    draft.write_text("Widescreen beta gamma delta epsilon.\n")
+    first_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    analyze(tmp_vault, cfg, ledger)
+    draft.write_text("Widescreen beta gamma delta zeta.\n")
+    second_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+
+    result = analyze(tmp_vault, cfg, ledger)
+    lineage = next(item for item in result.lineages if item.path == "drafts/a.md")
+    assert {root.commit for root in lineage.roots} == {first_commit, second_commit}
+    by_commit = {root.commit: root for root in lineage.roots}
+    assert by_commit[first_commit].norms == ("widescreen",)
+    assert by_commit[second_commit].norms == ("zeta",)
+
+
+def test_a_root_below_the_floor_is_not_minted(tmp_vault):
+    """Three or fewer content words are not a detectable pattern by any
+    mechanism, so the default floor (4) must suppress the mint entirely --
+    not just shrink it."""
+    cfg, ledger = build(tmp_vault)
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("The organism precedes its parts.\n")
+    ledger.baseline(cfg)
+    draft.write_text("The organism precedes its members.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    assert result.lineages == ()
+
+
+def test_survival_counts_content_tokens_against_the_root_size(tmp_vault):
+    """Function words surviving a rewrite must not hold survival up.
+
+    A genuine paraphrase leaves only "a" and "it" aligned to the root by
+    norm -- both stopwords -- so content-scoped survival must read 0.0, not
+    the 2/16 a lexical-token count would give.
+    """
+    cfg, ledger = build(tmp_vault)
+    cfg.matching["root_min_tokens"] = 1
+    draft = tmp_vault / "drafts" / "a.md"
+    draft.write_text("Placeholder.\n")
+    ledger.baseline(cfg)
+    draft.write_text("The demand sharpens a question it does not answer.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+    draft.write_text("This requirement makes vivid a problem it leaves open.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+
+    result = analyze(tmp_vault, cfg, ledger)
+    lineage = next(item for item in result.lineages if item.path == "drafts/a.md")
+    assert lineage.frontiers[0][-1].survival == 0.0
+
+
 def observe_text(tracker, path, commit, agent, text):
     """Drive the tracker directly, with every token authored at `commit`."""
     document = tokenize(text)
@@ -275,7 +361,7 @@ def observe_text(tracker, path, commit, agent, text):
 def test_a_same_event_rename_swap_keeps_each_path_its_own_lineage():
     """Renames resolve as a batch against the pre-rename state, as the engine's
     `_apply_renames` does; applied one at a time, the swap would lose a path."""
-    tracker = LineageTracker(frozenset({"claude"}))
+    tracker = LineageTracker(frozenset({"claude"}), root_min_tokens=1)
     observe_text(tracker, "drafts/a.md", "c1", "claude", "Alpha prose stands here.\n")
     observe_text(tracker, "drafts/b.md", "c1", "claude", "Beta prose stands here.\n")
     tracker.rename("drafts/a.md", "drafts/b.md")
@@ -301,7 +387,7 @@ def test_punctuation_only_agent_edit_does_not_mint_a_fresh_root():
     punctuation token must not mint a new taint root over the whole
     sentence -- doing so discards every drift signal accumulated against
     the real root for an edit that touched no prose at all."""
-    tracker = LineageTracker(frozenset({"claude"}))
+    tracker = LineageTracker(frozenset({"claude"}), root_min_tokens=1)
     first = tokenize("Alpha beta gamma.\n")
     tracker.observe(
         PATH,
@@ -426,7 +512,7 @@ def _snapshot():
 
 def test_descendants_follow_the_parent_chain(_snapshot):
     """A root's descendant set tracks its tokens forward across a revision."""
-    tracker = LineageTracker(frozenset({"claude"}))
+    tracker = LineageTracker(frozenset({"claude"}), root_min_tokens=1)
     tracker.observe(**_snapshot("a.md", "c1", "claude", "alpha beta gamma"))
     tracker.observe(**_snapshot("a.md", "c2", "human", "alpha beta gamma delta"))
     (lineage,) = tracker.result()
@@ -437,7 +523,7 @@ def test_deleting_root_tokens_shrinks_the_descendant_set(_snapshot):
     """Every lexical token is replaced, but the trailing period is shared, so
     the sentence link (and its root) survives while the root's own
     descendant set -- which never counted the period -- empties out."""
-    tracker = LineageTracker(frozenset({"claude"}))
+    tracker = LineageTracker(frozenset({"claude"}), root_min_tokens=1)
     tracker.observe(**_snapshot("a.md", "c1", "claude", "alpha beta gamma."))
     tracker.observe(**_snapshot("a.md", "c2", "human", "wholly different wording."))
     (lineage,) = tracker.result()

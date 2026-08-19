@@ -585,13 +585,21 @@ class OriginEngine:
 
     @staticmethod
     def _publish(file: AnalyzedFile, exact_index: _ExactIndex) -> None:
-        norms = tuple(token.token.norm for token in file.tokens)
+        plain = file.plain_tokens()
         origins = tuple(token.origin for token in file.tokens)
         for units in (file.paragraphs, file.sentences):
             for unit in units:
+                # Same prose_indices call `_inherit_units` uses to build its
+                # query -- one definition of a unit's norms, not two that
+                # must be kept in sync by hand. Apparatus is transparent to
+                # unit identity (Task 3), so it must be transparent here too:
+                # a candidate's norms/origins cover only the tokens its hash
+                # covers, or the equality check on the query side can never
+                # hold for any unit that carries apparatus.
+                indices = prose_indices(plain, unit.start_token, unit.end_token)
                 exact_index.setdefault((unit.kind, unit.norm_hash), []).append(
                     _ExactCandidate(
-                        norms[unit.start_token : unit.end_token],
-                        origins[unit.start_token : unit.end_token],
+                        tuple(plain[index].norm for index in indices),
+                        tuple(origins[index] for index in indices),
                     )
                 )

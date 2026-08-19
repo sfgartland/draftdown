@@ -481,6 +481,100 @@ def test_cross_file_exact_copy_inherits_claude_and_mixed_origin_vectors(tmp_vaul
     assert origins(destination)[7].commit == human_commit
 
 
+def test_cross_file_exact_sentence_copy_with_a_comment_inherits_via_unit_matching(
+    tmp_vault, monkeypatch
+):
+    """A sentence carrying an inline comment, copied verbatim (prose-wise)
+    into a new file, must still inherit its source agent via *exact-unit*
+    matching -- the primary inheritance mechanism and the backbone of INV-1
+    for cross-file copies. `_publish` used to store a unit's norms/origins
+    over its raw token range (apparatus included), so the prose-only query
+    `_inherit_units` builds could never equal it once a unit carried
+    apparatus: the match silently never fired.
+
+    To prove this passes via exact-unit matching and not incidentally via
+    span/partial matching, `SpanIndex.matches` is monkeypatched to always
+    return no matches -- span matching is the only other mechanism that
+    could inherit an origin into a brand-new file (there is no same-path
+    `previous` for `_inherit_local` to work from here). The destination's
+    comment also differs from the source's, so even an (incorrect) literal
+    full-token match could not explain a pass.
+    """
+    from attribution.span_match import SpanIndex
+
+    monkeypatch.setattr(SpanIndex, "matches", lambda self, destination: ())
+
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        "The organism precedes its parts and every part depends on the living "
+        "whole `? check this claim`.\n",
+        "claude",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/dest.md",
+        "The organism precedes its parts and every part depends on the living "
+        "whole `? worth citing here instead`.\n",
+        "human",
+    )
+
+    result = run_engine(cfg, ledger)
+    dest = analyzed_file(result, "drafts/dest.md")
+    prose = [t for t in dest.tokens if t.token.bucket == "body"]
+    assert {t.origin.agent for t in prose} == {"claude"}
+    assert all(t.origin.commit == claude_commit for t in prose)
+
+
+def test_cross_file_exact_paragraph_copy_with_a_comment_inherits_via_unit_matching(
+    tmp_vault, monkeypatch
+):
+    """Paragraph-level equivalent of the sentence test above: paragraphs are
+    the worse-hit unit kind (apparatus sits between sentences, or trails a
+    paragraph, far more often than it sits inside a single sentence), so
+    they need their own direct coverage of the same `_publish` fix. Two
+    sentences form one paragraph here, with the differing comment sitting
+    between them, so the paragraph-level exact match must span both
+    sentences and the comment to succeed. Span matching is disabled the
+    same way, for the same reason -- to rule it out as the actual source of
+    a passing result.
+    """
+    from attribution.span_match import SpanIndex
+
+    monkeypatch.setattr(SpanIndex, "matches", lambda self, destination: ())
+
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        "The whole precedes its parts and unifies them into a single living "
+        "organism. `? note this idea` Each part depends on that whole for its "
+        "own continued reality.\n",
+        "claude",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/dest.md",
+        "The whole precedes its parts and unifies them into a single living "
+        "organism. `? this needs a citation` Each part depends on that whole "
+        "for its own continued reality.\n",
+        "human",
+    )
+
+    result = run_engine(cfg, ledger)
+    dest = analyzed_file(result, "drafts/dest.md")
+    assert len(dest.paragraphs) == 1
+    assert len(dest.sentences) == 2
+    prose = [t for t in dest.tokens if t.token.bucket == "body"]
+    assert {t.origin.agent for t in prose} == {"claude"}
+    assert all(t.origin.commit == claude_commit for t in prose)
+
+
 def test_same_commit_files_cannot_attribute_one_another(tmp_vault):
     cfg, ledger, _ = initialize(tmp_vault)
     text = "The same new paragraph appears in both files."

@@ -181,6 +181,7 @@ def cmd_worklist(
     all_paths: bool,
     submitted_only: bool,
     as_json: bool,
+    broken: bool = False,
 ) -> int:
     paths = _paths_for_command(cfg, path, all_paths)
     if paths is None:
@@ -195,6 +196,7 @@ def cmd_worklist(
             submitted_only,
             hooked_agents=_hooked_agents(cfg),
             thresholds=cfg.thresholds,
+            broken=broken,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -352,6 +354,15 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         report_parser.add_argument("--all", action="store_true")
         report_parser.add_argument("--submitted-only", action="store_true")
         report_parser.add_argument("--json", action="store_true")
+        if name == "worklist":
+            report_parser.add_argument(
+                "--broken",
+                action="store_true",
+                help=(
+                    "list sentences whose every taint root has broken -- a "
+                    "style-check handoff, never a provenance verdict"
+                ),
+            )
     p_blame = sub.add_parser("blame", help="show sentence origin states")
     p_blame.add_argument("path")
     p_blame.add_argument("--json", action="store_true")
@@ -412,7 +423,7 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         )
     if args.command == "worklist":
         return cmd_worklist(
-            cfg, ledger, args.path, args.all, args.submitted_only, args.json
+            cfg, ledger, args.path, args.all, args.submitted_only, args.json, args.broken
         )
     if args.command == "blame":
         return cmd_blame(cfg, ledger, args.path, args.json)

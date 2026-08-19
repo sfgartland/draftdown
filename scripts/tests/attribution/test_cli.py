@@ -112,6 +112,22 @@ def test_origin_report_commands_reject_missing_in_scope_current_paths(
     assert "not in the current derived analysis" in capsys.readouterr().err
 
 
+def test_worklist_broken_flag_prints_the_style_check_advisory(tmp_vault, capsys):
+    """`worklist --broken` is a distinct view: no tier legend, the
+    style-check advisory instead, and it must never mention a style verdict
+    -- only point at the separate tool."""
+    baseline(tmp_vault)
+    assert main(["worklist", "--all", "--broken"], vault=tmp_vault) == 0
+    out = capsys.readouterr().out
+    assert "rewritten -- style check advised (see style_arbiter.py)" in out
+    assert "TIERS:" not in out
+
+    assert main(["worklist", "--all", "--broken", "--json"], vault=tmp_vault) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["items"] == []
+    assert payload["broken"] is True
+
+
 def test_audit_refuses_admin_only_ledger_with_covered_prose(tmp_vault, capsys):
     (tmp_vault / "drafts" / "uncaptured.md").write_text("Uncaptured prose.\n")
     Ledger(tmp_vault).init()

@@ -54,6 +54,15 @@ _WORKLIST_TIER_LEGEND = (
     "retyping."
 )
 
+# A break is a falsifiable claim -- "this span no longer carries machine
+# wording" -- and freshly broken spans are exactly where style residue would
+# hide (spec Part 4, "`--broken` view and style handoff"). This line is a
+# POINTER to the author's own separately-run `style_arbiter.py`, never a
+# verdict computed or imported here: strictly one-directional, so a style
+# judgement can never enter attribution output and read as provenance
+# clearance.
+_BROKEN_STYLE_ADVISORY = "rewritten -- style check advised (see style_arbiter.py)"
+
 
 def _compact_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
@@ -499,9 +508,15 @@ class WorkItem:
 class WorklistReport:
     items: tuple[WorkItem, ...]
     submitted_only: bool
+    # `--broken`: a different view entirely (spec Part 4), so `.text` swaps
+    # the normal-mode tier legend for the style-check advisory rather than
+    # printing both -- the two views answer different questions and must not
+    # bleed into each other's footer.
+    broken: bool = False
 
     def to_dict(self) -> dict[str, object]:
         return {
+            "broken": self.broken,
             "items": [item.to_dict() for item in self.items],
             "submitted_only": self.submitted_only,
         }
@@ -517,7 +532,7 @@ class WorklistReport:
             f"{item.descent}\t{_format_signal(item.descent, item.max_signal)}"
             for item in self.items
         ]
-        lines.append(_WORKLIST_TIER_LEGEND)
+        lines.append(_BROKEN_STYLE_ADVISORY if self.broken else _WORKLIST_TIER_LEGEND)
         return "\n".join(lines)
 
 
@@ -640,6 +655,103 @@ def _descended_work_item(
     )
 
 
+def _all_roots_broken(record: SentenceLineage, thresholds: dict[str, float]) -> bool:
+    """True when every taint root this sentence ever carried has broken.
+
+    `breakrule.is_broken` is sticky per root; this asks it of *every* root in
+    `record.frontiers` and requires at least one to exist -- a record with no
+    roots at all (ancestry only, or a hand-built stub) was never tainted
+    here, so it reports nothing under `--broken` rather than reading an empty
+    `all()` as vacuously true. Broken roots are still readable off
+    `record.roots`/`record.frontiers` because `breakrule.resolve` SKIPS a
+    broken root but `lineage.result()` keeps it (spec Part 4) -- this is
+    exactly the survival that makes `--broken` possible.
+    """
+    return bool(record.roots) and all(
+        is_broken(frontier, thresholds) for frontier in record.frontiers
+    )
+
+
+def _broken_work_item(
+    file: AnalyzedFile,
+    span: tuple[AttributedToken, ...],
+    known: frozenset[str],
+    by_sentence: dict[int, SentenceLineage],
+    sentence_index: int,
+    thresholds: dict[str, float],
+) -> WorkItem:
+    """One sentence every one of whose taint roots has broken.
+
+    `descent`/`hull_start`/`hull_end` are still read from the shared
+    `_resolve_descent`/`_sentence_hull` helpers, not hardcoded -- both
+    resolve to "nothing live" here as a consequence of every root being
+    broken (`_sentence_hull` unions only non-broken roots), so this reuses
+    the same single definitions `_work_item` does rather than asserting the
+    answer independently and risking drift.
+    """
+    agent_tokens = sum(token.origin.agent in known for token in span)
+    unknown_tokens = sum(token.origin.agent == "unknown" for token in span)
+    descended, max_signal = _resolve_descent(by_sentence, (sentence_index,), thresholds)
+    hull_start, hull_end = _sentence_hull(file, by_sentence, sentence_index, thresholds)
+    return WorkItem(
+        file.path,
+        span[0].token.start,
+        span[-1].token.end,
+        span[0].token.line,
+        span[-1].token.line,
+        span[0].token.bucket,
+        len(span),
+        agent_tokens,
+        unknown_tokens,
+        "broken",
+        (),
+        descended,
+        max_signal,
+        hull_start,
+        hull_end,
+    )
+
+
+def _broken_worklist(
+    result: AnalysisResult,
+    selected: tuple[str, ...],
+    known: frozenset[str],
+    submitted_only: bool,
+    thresholds: dict[str, float],
+) -> WorklistReport:
+    """`worklist --broken`: sentences whose every taint root has broken.
+
+    A break is a falsifiable claim -- "this span no longer carries machine
+    wording" -- and freshly broken spans are exactly where style residue
+    would hide (spec Part 4). This is a pure report addition over lineage
+    records already present; it selects independently of the token-layer
+    tiering the rest of `worklist()` does, since a broken sentence is by
+    definition token-clean already (nothing agent/unknown survives it) but
+    still worth a style pass.
+    """
+    items: list[WorkItem] = []
+    for file in sorted(result.files, key=lambda item: item.path):
+        if file.path not in selected:
+            continue
+        by_sentence = _lineage_by_sentence(result, file.path)
+        for sentence_index, sentence in enumerate(file.sentences):
+            record = by_sentence.get(sentence_index)
+            if record is None or not _all_roots_broken(record, thresholds):
+                continue
+            span = tuple(
+                token
+                for token in file.tokens[sentence.start_token : sentence.end_token]
+                if _included(token, submitted_only)
+            )
+            if not span:
+                continue
+            items.append(
+                _broken_work_item(file, span, known, by_sentence, sentence_index, thresholds)
+            )
+    items.sort(key=lambda item: (item.path, item.start, item.end))
+    return WorklistReport(tuple(items), submitted_only, broken=True)
+
+
 def worklist(
     result: AnalysisResult,
     paths: Iterable[str] | None = None,
@@ -647,6 +759,7 @@ def worklist(
     *,
     hooked_agents: Iterable[str],
     thresholds: dict[str, float],
+    broken: bool = False,
 ) -> WorklistReport:
     """Group adjacent flagged tokens within current sentence boundaries.
 
@@ -654,9 +767,15 @@ def worklist(
     layer alone would call a fully retyped-but-not-yet-original sentence
     clean, so any such sentence whose lineage still holds identity is reported
     too, as a third `descended` category.
+
+    `broken=True` switches to an entirely different, simpler view (spec Part
+    4): sentences whose every taint root has broken, for a style-check
+    handoff -- see `_broken_worklist`.
     """
     selected = _selected_paths(result, paths)
     known = frozenset(_known_agents(hooked_agents))
+    if broken:
+        return _broken_worklist(result, selected, known, submitted_only, thresholds)
     items: list[WorkItem] = []
     for file in sorted(result.files, key=lambda item: item.path):
         if file.path not in selected:

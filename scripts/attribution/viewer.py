@@ -42,6 +42,7 @@ from attribution.reports import (
     _known_agents,
     _lineage_by_sentence,
     _resolve_descent,
+    _sentence_hull,
     _sentence_indices,
     _sentence_text,
 )
@@ -140,16 +141,21 @@ def _sentence_detail(
     by_sentence: dict[int, SentenceLineage],
     thresholds: dict[str, float],
     commit_rank,
+    hull_start: int | None,
+    hull_end: int | None,
 ) -> dict[str, object]:
     """The per-sentence payload embedded for the detail panel.
 
     Shaped like `reports.lineage()`'s `LineageReport.to_dict()` (agent
     tokens from the token layer regardless of lineage presence, ancestry
-    with no signals, roots with their resolved verdict) plus one addition:
+    with no signals, roots with their resolved verdict) plus two additions:
     each root also carries its raw `signals` — the three spec §6.2 values
     (survival / edit similarity / vocabulary) that fed `breakrule.resolve()`
     — since the detail panel, unlike the terse CLI line, has room to show
-    them and the brief calls for exactly that.
+    them and the brief calls for exactly that; and the sentence-level
+    `hull_start`/`hull_end` (Task 12's `reports._sentence_hull`, consumed
+    here rather than recomputed) so the embedded JSON carries the same hull
+    offsets the reading pane's `<span class="hull">` renders from.
     """
     tokens = file.tokens[unit.start_token : unit.end_token]
     agent_tokens = dict(
@@ -194,6 +200,8 @@ def _sentence_detail(
         "ancestry": ancestry,
         "descended": descended,
         "has_lineage": record is not None,
+        "hull_end": hull_end,
+        "hull_start": hull_start,
         "line_end": tokens[-1].token.line,
         "line_start": tokens[0].token.line,
         "max_signal": max_signal,
@@ -202,6 +210,63 @@ def _sentence_detail(
         "sentence": _sentence_text(file, unit),
         "sentence_index": index,
     }
+
+
+def _hull_segments(
+    file: AnalyzedFile, unit: Unit, hull_start: int | None, hull_end: int | None
+) -> tuple[dict[str, object], ...]:
+    """Split one sentence's rendered text into in-hull / out-of-hull runs.
+
+    Layer 2 (hull) sub-highlighting inside Layer 1 (origin colour): this
+    walks the sentence's tokens exactly the way `reports._sentence_text`
+    rebuilds rendered text (a single space for a real source gap between two
+    tokens, nothing for adjacent tokens), but cuts a new segment whenever a
+    token's hull membership changes, so the caller can wrap only the hull's
+    characters in `<span class="hull">` while the surrounding text — and the
+    existing outer origin-coloured `<span>` — is untouched. Consumes
+    `hull_start`/`hull_end` from `reports._sentence_hull` (Task 12's single
+    hull definition); nothing here re-derives which tokens survive.
+
+    A source gap that sits exactly on a hull boundary is kept with whichever
+    side is NOT the hull, so the highlighted run hugs the surviving words
+    rather than swallowing an incidental separating space (`hull_start`/
+    `hull_end` bound token character extrema, not this rendering choice).
+    """
+    tokens = file.tokens[unit.start_token : unit.end_token]
+    if not tokens:
+        return ()
+
+    def _in_hull(start: int, end: int) -> bool:
+        return hull_start is not None and hull_end is not None and start >= hull_start and end <= hull_end
+
+    raw: list[tuple[str, bool]] = []
+    parts: list[str] = []
+    current_hull: bool | None = None
+    previous_end: int | None = None
+    for attributed in tokens:
+        token = attributed.token
+        in_hull = _in_hull(token.start, token.end)
+        prefix = " " if previous_end is not None and token.start > previous_end else ""
+        if current_hull is None:
+            current_hull = in_hull
+        elif in_hull != current_hull:
+            raw.append(("".join(parts), current_hull))
+            parts = []
+            current_hull = in_hull
+        parts.append(prefix)
+        parts.append(token.text)
+        previous_end = token.end
+    if parts:
+        raw.append(("".join(parts), current_hull))
+
+    # Boundary normalisation: a hull segment that opens on a bare separator
+    # space hands that one character back to the previous (non-hull) segment.
+    segments = [{"text": text, "hull": hull} for text, hull in raw]
+    for i, seg in enumerate(segments):
+        if seg["hull"] and i > 0 and seg["text"].startswith(" "):
+            segments[i - 1]["text"] += " "
+            seg["text"] = seg["text"][1:]
+    return tuple(seg for seg in segments if seg["text"])
 
 
 @dataclass(frozen=True)
@@ -214,6 +279,7 @@ class _SentenceView:
     rank_tier: int | None
     line_start: int
     line_end: int
+    segments: tuple[dict[str, object], ...]
     detail: dict[str, object]
 
 
@@ -235,7 +301,10 @@ def _sentence_views(
         unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
         raw_descended, max_signal = _resolve_descent(by_sentence, (index,), thresholds)
         descended = _is_open_descent(agent_tokens, unknown_tokens, raw_descended)
-        detail = _sentence_detail(file, unit, index, by_sentence, thresholds, commit_rank)
+        hull_start, hull_end = _sentence_hull(file, by_sentence, index, thresholds)
+        detail = _sentence_detail(
+            file, unit, index, by_sentence, thresholds, commit_rank, hull_start, hull_end
+        )
         views.append(
             _SentenceView(
                 index=index,
@@ -246,6 +315,7 @@ def _sentence_views(
                 rank_tier=_rank_tier(agent_tokens, unknown_tokens, raw_descended),
                 line_start=tokens[0].token.line,
                 line_end=tokens[-1].token.line,
+                segments=_hull_segments(file, unit, hull_start, hull_end),
                 detail=detail,
             )
         )
@@ -261,6 +331,7 @@ def _span_context(view: _SentenceView) -> dict[str, object]:
         "data_signal": f"{view.max_signal:.3f}" if view.descended else None,
         "line_start": view.line_start,
         "line_end": view.line_end,
+        "segments": view.segments,
     }
 
 
@@ -307,6 +378,18 @@ def _legend_entries(known_agents: tuple[str, ...]) -> tuple[dict[str, str], ...]
             "class": "origin-mixed",
             "label": "mixed",
             "note": "the sentence's tokens carry more than one origin state",
+        }
+    )
+    entries.append(
+        {
+            "class": "hull",
+            "label": "hull",
+            "note": (
+                "the current span of surviving machine wording located "
+                "within the sentence -- Layer 2 (descent, threshold-"
+                "governed), nested inside but never merged with the Layer 1 "
+                "origin colouring above"
+            ),
         }
     )
     return tuple(entries)

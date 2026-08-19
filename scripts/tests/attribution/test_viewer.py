@@ -146,6 +146,37 @@ def sample_result_with_html() -> AnalysisResult:
     return AnalysisResult("c1", (file,), commits, (), ())
 
 
+@pytest.fixture
+def sample_result_with_partial_hull() -> AnalysisResult:
+    """One sentence, five tokens, whose surviving descendants (1 and 3) leave
+    a hull narrower than the sentence itself -- mirrors
+    `test_reports.test_work_items_carry_the_hull_span`'s fixture shape, so
+    the hull the viewer highlights is the same hull `reports.py` already
+    verifies for `WorkItem`.  Token 0 ("The") and token 4 ("here") sit
+    outside the hull and must render unwrapped."""
+    tokens = (
+        _tok(0, "The", 0, 3, "human", "h1", 1),
+        _tok(1, "rewritten", 10, 19, "human", "h1", 1),
+        _tok(2, "sentence", 20, 28, "human", "h1", 1),
+        _tok(3, "continues", 30, 39, "human", "h1", 1),
+        _tok(4, "here", 40, 44, "human", "h1", 1),
+    )
+    sentences = (Unit("sentence", 0, 5, "s0"),)
+    paragraphs = (Unit("paragraph", 0, 5, "p"),)
+    file = AnalyzedFile(PATH, "h1", tokens, sentences, paragraphs, "hash")
+    lineage_s0 = SentenceLineage(
+        PATH,
+        0,
+        (TaintRoot("c1", "claude", PATH, 0, ("rewritten", "sentence", "continues")),),
+        # every signal well above threshold: still descended.
+        ((DescentSignals(0.30, 0.60, 0.60),),),
+        (),
+        ((1, 3),),  # tokens 1 and 3 survive; 2 did not
+    )
+    commits = (CommitInfo("h1", "2026-01-01T00:00:00Z", "human", "watcher"),)
+    return AnalysisResult("h1", (file,), commits, (), (lineage_s0,))
+
+
 # --- The four mandated tests (brief Step 1), verbatim -----------------------
 
 
@@ -233,7 +264,15 @@ def test_dataset_json_survives_round_trip_after_unescaping(sample_result_with_ht
 
 def test_legend_explains_every_treatment(sample_result):
     html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
-    for needle in ("origin-claude", "origin-codex", "origin-unknown", "origin-human", "origin-mixed", "descended"):
+    for needle in (
+        "origin-claude",
+        "origin-codex",
+        "origin-unknown",
+        "origin-human",
+        "origin-mixed",
+        "descended",
+        "hull",
+    ):
         assert needle in html
 
 
@@ -395,6 +434,72 @@ def test_detail_panel_js_renders_an_empty_frontier_signal_as_na(sample_result):
     html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
     assert "fmtSignal" in html
     assert '"n/a"' in html
+
+
+def test_the_viewer_highlights_the_hull(sample_result_with_partial_hull):
+    """Layer 2b: the hull is nested INSIDE the existing Layer-1 origin span,
+    never merged into its `class` attribute -- keeping token-origin colouring
+    (forensic, unthresholded) structurally distinct from the hull (descent,
+    threshold-governed)."""
+    html = render(sample_result_with_partial_hull, PATH, THRESHOLDS, HOOKED_AGENTS)
+    assert 'class="hull"' in html
+    # The outer sentence span keeps its own untouched class attribute --
+    # hull nesting must not add a class onto it.
+    assert 'class="origin-human descended"' in html
+
+
+def test_hull_span_wraps_only_the_surviving_tokens_not_the_whole_sentence(
+    sample_result_with_partial_hull,
+):
+    html = render(sample_result_with_partial_hull, PATH, THRESHOLDS, HOOKED_AGENTS)
+    hull_match = re.search(r'<span class="hull">([^<]*)</span>', html)
+    assert hull_match is not None
+    hulled_text = hull_match.group(1)
+    assert "rewritten" in hulled_text
+    assert "sentence" in hulled_text
+    assert "continues" in hulled_text
+    # tokens outside the descendant extrema are not swallowed into the hull.
+    assert "The" not in hulled_text
+    assert "here" not in hulled_text
+    # the outer sentence span still renders the full, untruncated sentence.
+    full_sentence = re.search(
+        r'<span id="s-0"[^>]*>(.*?)</span>\s*</p>', html, re.S
+    )
+    assert full_sentence is not None
+    assert "The" in full_sentence.group(1)
+    assert "here" in full_sentence.group(1)
+
+
+def test_dataset_json_embeds_the_hull_offsets(sample_result_with_partial_hull):
+    """Brief: "Emit the hull offsets into the embedded JSON" -- the detail
+    panel's dataset carries the same `hull_start`/`hull_end` the DOM span
+    renders from, via `reports._sentence_hull` (Task 12's single hull
+    definition), never re-derived here."""
+    html = render(sample_result_with_partial_hull, PATH, THRESHOLDS, HOOKED_AGENTS)
+    payload = _extract_dataset(html)
+    detail = payload["sentences"]["0"]
+    assert detail["hull_start"] == 10
+    assert detail["hull_end"] == 39
+
+
+def test_sentence_with_no_hull_renders_no_hull_span(sample_result):
+    """`sample_result`'s sentence 2 carries a lineage record but no recorded
+    descendants (`descendants` omitted -- defaults to `()`), so its hull is
+    `None`/`None`: nothing to highlight, and the sentence renders exactly as
+    it did before hull support existed."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    payload = _extract_dataset(html)
+    assert payload["sentences"]["2"]["hull_start"] is None
+    assert payload["sentences"]["2"]["hull_end"] is None
+    assert 'class="hull"' not in html
+
+
+def test_legend_describes_the_hull_distinctly_from_descended(sample_result):
+    """The legend must explain hull as its own row, not folded into the
+    existing `descended` row's note -- Layer 1 vs Layer 2 vs the hull inside
+    Layer 2 must each read as a distinct concept."""
+    html = render(sample_result, "drafts/a.md", THRESHOLDS, HOOKED_AGENTS)
+    assert "legend-swatch hull" in html
 
 
 def test_viewer_open_descent_gate_is_the_shared_reports_helper():

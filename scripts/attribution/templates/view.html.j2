@@ -24,6 +24,8 @@
   --accent: #1d1a15;
   --active-bg: #1d1a15;
   --active-fg: #faf8f3;
+  --hull-border: #1c6b8c;
+  --hull-bg: rgba(28, 107, 140, 0.16);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -45,6 +47,8 @@
     --accent: #ece7db;
     --active-bg: #ece7db;
     --active-fg: #17140f;
+    --hull-border: #7fd1ff;
+    --hull-bg: rgba(127, 209, 255, 0.18);
   }
 }
 * { box-sizing: border-box; }
@@ -148,6 +152,15 @@ main {
   text-decoration-thickness: calc(1px + 2px * var(--signal, 0));
   text-underline-offset: 0.22em;
 }
+/* Layer 2b: the hull is a nested span INSIDE a Layer-1 origin span, never a
+   class added onto it -- box-shadow (not background alone) so it reads
+   distinctly from every Layer-1 origin treatment above, including on top of
+   origin-unknown's own background pattern. */
+.reading-pane span.hull {
+  background: var(--hull-bg);
+  box-shadow: inset 0 0 0 1px var(--hull-border);
+  border-radius: 0.15em;
+}
 aside.side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 1.5rem; }
 aside section {
   background: var(--panel-bg);
@@ -172,6 +185,7 @@ aside h2, .legend-print h2 { font-size: 0.78rem; text-transform: uppercase; lett
 .legend-swatch.origin-mixed { background: linear-gradient(90deg, var(--mixed-bg-a), var(--mixed-bg-b)); border-left: 3px dotted var(--mixed-border); }
 .legend-swatch.origin-human { background: none; border-left: 3px solid var(--border); }
 .legend-swatch.descended { background: none; border-left: none; border-bottom: 2px dotted var(--accent); height: 0; align-self: center; }
+.legend-swatch.hull { background: var(--hull-bg); box-shadow: inset 0 0 0 1px var(--hull-border); border-left: none; border-radius: 0.15rem; }
 .legend-note { color: var(--muted); }
 #detail-panel { font-size: 0.86rem; line-height: 1.5; }
 #detail-panel .placeholder { color: var(--muted); }
@@ -268,7 +282,7 @@ table.index-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem
 {% else %}
   <div class="reading-pane">
   {% for group in paragraphs %}
-    <p class="para">{% for span in group %}<span id="s-{{ span.index }}" class="{{ span.classes }}" data-index="{{ span.index }}"{% if span.data_signal %} data-signal="{{ span.data_signal }}" style="--signal:{{ span.data_signal }}"{% endif %}>{{ span.text }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+    <p class="para">{% for span in group %}<span id="s-{{ span.index }}" class="{{ span.classes }}" data-index="{{ span.index }}"{% if span.data_signal %} data-signal="{{ span.data_signal }}" style="--signal:{{ span.data_signal }}"{% endif %}>{% for seg in span.segments %}{% if seg.hull %}<span class="hull">{{ seg.text }}</span>{% else %}{{ seg.text }}{% endif %}{% endfor %}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
   {% endfor %}
   </div>
   <aside class="side">

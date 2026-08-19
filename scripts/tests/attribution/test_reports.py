@@ -1007,6 +1007,168 @@ def test_stats_date_since_compares_each_origin_date_not_ledger_position():
     assert stats(result, since="2026-02-01").counts == {"claude": 1}
 
 
+def test_worklist_broken_lists_sentences_whose_every_root_broke():
+    """A break is a falsifiable claim; broken spans are where style residue
+    hides. `--broken` selects sentences whose every taint root has broken,
+    labels them `broken`, and the text carries the style-check advisory
+    instead of the normal-mode tier legend."""
+    path = "drafts/broken.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 10, 15, 1, "body", True),
+            OriginRef("human", "h1", path, 1),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 2, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),), "hash")
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten", "prose")),),
+        # every signal at or below threshold: broken.
+        ((DescentSignals(0.20, 0.50, 0.50),),),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result,
+        (path,),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+        broken=True,
+    )
+
+    assert report.items
+    assert all(item.status == "broken" for item in report.items)
+    assert report.items[0].descent is False
+    assert report.items[0].hull_start is None
+    assert report.items[0].hull_end is None
+    assert "rewritten -- style check advised (see style_arbiter.py)" in report.text
+    assert "TIERS:" not in report.text
+
+
+def test_worklist_broken_is_empty_when_the_root_still_holds():
+    """A sentence whose root still holds identity must not appear under
+    `--broken` -- it has not been rewritten clean, only descended."""
+    path = "drafts/live.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
+    lineage = SentenceLineage(
+        path,
+        0,
+        (TaintRoot("c1", "claude", path, 0, ("rewritten",)),),
+        ((DescentSignals(0.30, 0.60, 0.60),),),  # still holds identity
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result,
+        (path,),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+        broken=True,
+    )
+
+    assert report.items == ()
+    # The advisory line still prints even when nothing currently qualifies --
+    # it names the flag's purpose, not a per-item count.
+    assert "rewritten -- style check advised" in report.text
+
+
+def test_worklist_broken_requires_every_root_broken_not_just_one():
+    """Two roots on one sentence, only one broken -- the sentence still
+    carries live machine wording via the surviving root, so it must NOT
+    appear in `--broken`."""
+    path = "drafts/partial.md"
+    tokens = (
+        AttributedToken(
+            Token("Rewritten", "rewritten", 0, 9, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+        AttributedToken(
+            Token("prose", "prose", 10, 15, 1, "body", True),
+            OriginRef("human", "h1", path, 1),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 2, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 2, "p"),), "hash")
+    lineage = SentenceLineage(
+        path,
+        0,
+        (
+            TaintRoot("c1", "claude", path, 0, ("rewritten",)),
+            TaintRoot("c2", "codex", path, 0, ("prose",)),
+        ),
+        (
+            (DescentSignals(0.20, 0.50, 0.50),),  # c1: broken
+            (DescentSignals(0.30, 0.60, 0.60),),  # c2: still live
+        ),
+        (),
+    )
+    result = AnalysisResult("tip", (file,), (), (), (lineage,))
+
+    report = worklist(
+        result,
+        (path,),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+        broken=True,
+    )
+
+    assert report.items == ()
+
+
+def test_worklist_broken_skips_sentences_with_no_lineage_record():
+    """No lineage record at all is not evidence of a break -- it is reported
+    as nothing, never surfaced under `--broken`."""
+    path = "drafts/nolineage.md"
+    tokens = (
+        AttributedToken(
+            Token("Human", "human", 0, 5, 1, "body", True),
+            OriginRef("human", "h1", path, 0),
+        ),
+    )
+    sentences = (Unit("sentence", 0, 1, "s0"),)
+    file = AnalyzedFile(path, "h1", tokens, sentences, (Unit("paragraph", 0, 1, "p"),), "hash")
+    result = AnalysisResult("tip", (file,), (), (), ())
+
+    report = worklist(
+        result,
+        (path,),
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+        broken=True,
+    )
+
+    assert report.items == ()
+
+
+def test_worklist_broken_flag_is_carried_in_report_shape():
+    result = AnalysisResult("tip", (), (), ())
+    normal = worklist(result, None, False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS)
+    broken = worklist(
+        result, None, False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS, broken=True
+    )
+    assert normal.to_dict()["broken"] is False
+    assert broken.to_dict()["broken"] is True
+
+
 def test_reports_require_explicit_configured_agent_keys():
     human_only = result_for([("human", "human", "body", "human")])
 

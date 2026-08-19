@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from attribution.claims import Claims
 from attribution.config import Config
+from attribution.disclose import disclose
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.rebuild import rebuild_unknown_baseline
@@ -313,6 +314,33 @@ def cmd_runs(cfg: Config, ledger: Ledger, min_tokens: int, as_json: bool) -> int
     return 0
 
 
+def cmd_disclose(
+    cfg: Config,
+    ledger: Ledger,
+    path: str | None,
+    all_paths: bool,
+    as_json: bool,
+) -> int:
+    paths = _paths_for_command(cfg, path, all_paths)
+    if paths is None:
+        return 2
+    try:
+        result = _result(cfg, ledger)
+        if not all_paths and not _validate_derived_paths(result, paths):
+            return 2
+        report = disclose(
+            result,
+            None if all_paths else paths,
+            hooked_agents=_hooked_agents(cfg),
+            thresholds=cfg.thresholds,
+        )
+    except (RuntimeError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(report.to_json() if as_json else report.text)
+    return 0
+
+
 def cmd_agent_report(
     cfg: Config, ledger: Ledger, path: str, by: str, only_flagged: bool, output: str
 ) -> int:
@@ -399,6 +427,13 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     )
     p_runs.add_argument("--min-tokens", type=int, default=0)
     p_runs.add_argument("--json", action="store_true")
+    p_disclose = sub.add_parser(
+        "disclose",
+        help="disclosure statement for a file or the whole project (Layer 3)",
+    )
+    p_disclose.add_argument("path", nargs="?")
+    p_disclose.add_argument("--all", action="store_true")
+    p_disclose.add_argument("--json", action="store_true")
     p_report = sub.add_parser("report", help="terse per-unit agent report")
     p_report.add_argument("path")
     p_report.add_argument(
@@ -435,6 +470,8 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         return cmd_stats(cfg, ledger, args.since, args.json)
     if args.command == "runs":
         return cmd_runs(cfg, ledger, args.min_tokens, args.json)
+    if args.command == "disclose":
+        return cmd_disclose(cfg, ledger, args.path, args.all, args.json)
     return cmd_agent_report(
         cfg, ledger, args.path, args.by, args.only_flagged, args.format
     )

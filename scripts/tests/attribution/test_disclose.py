@@ -1,0 +1,213 @@
+"""Layer 3: `attr disclose` -- the disclosure statement.
+
+Fixtures are built directly (`AnalysisResult`/`AnalyzedFile`/`SentenceLineage`),
+the same style `test_reports.py::result_for` and `test_runs.py`'s local
+builders use -- `disclose()` is a pure function over an already-computed
+`AnalysisResult`, so no ledger replay is needed.
+
+On the brief's illustrative tests: they call `disclose(result)` and treat the
+return value as a bare string (`text = disclose(...)`; `disclose(...) == ""`).
+Every other report function in this codebase (`audit`, `worklist`, `lineage`,
+`stats`, `blame`) returns a frozen dataclass carrying `.text`/`.to_json()`/
+`.to_dict()`, and `cli.py` depends on exactly that shape
+(`report.to_json() if as_json else report.text`) for every other command, plus
+Step 4 of this task asks for `--json` support, which a bare string cannot
+carry on its own. `disclose()` follows the established convention instead:
+every assertion from the brief is preserved verbatim below, with one `.text`
+(or `.has_story`) accessor added where the brief treated the return value as
+the string/emptiness itself.
+"""
+import json
+
+from attribution.disclose import disclose
+from attribution.models import (
+    AnalysisResult,
+    AnalyzedFile,
+    AttributedToken,
+    DescentSignals,
+    OriginRef,
+    SentenceLineage,
+    TaintRoot,
+    Token,
+    Unit,
+)
+
+_PATH = "drafts/a.md"
+_OTHER_PATH = "drafts/b.md"
+
+
+def _token(text, start, agent, commit, *, index, path=_PATH, bucket="body", line=1):
+    return AttributedToken(
+        Token(text, text.casefold(), start, start + len(text), line, bucket, True),
+        OriginRef(agent, commit, path, index),
+    )
+
+
+def _file(path, tokens, *, sentences=None, commit="tip"):
+    n = len(tokens)
+    sentences = sentences if sentences is not None else (Unit("sentence", 0, n, "s"),)
+    paragraphs = (Unit("paragraph", 0, n, "p"),)
+    return AnalyzedFile(path, commit, tokens, sentences, paragraphs, "hash")
+
+
+def _result_with_agent_tokens():
+    """A surviving claude token sits right next to an unknown token -- the
+    realistic 96%-unknown-corpus shape (spec §1), where `_is_open_descent`
+    (which requires zero unknown tokens too) would already read False. The
+    gate must not depend on that."""
+    tokens = (
+        _token("Claude", 0, "claude", "c1", index=0),
+        _token("wrote", 7, "claude", "c1", index=1),
+        _token("this", 13, "unknown", "base", index=2),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), ())
+
+
+def _result_with_only_broken_roots():
+    """Token layer is entirely human (nothing left to flag); the sentence
+    still carries a taint root, and it has broken -- genuinely rewritten,
+    nothing survives, but there was a story here."""
+    tokens = (
+        _token("Rewritten", 0, "human", "h1", index=0),
+        _token("prose", 10, "human", "h1", index=1),
+    )
+    lineage = SentenceLineage(
+        _PATH,
+        0,
+        (TaintRoot("c1", "claude", _PATH, 0, ("rewritten", "prose")),),
+        # every signal at/under threshold: broken.
+        ((DescentSignals(0.20, 0.50, 0.50),),),
+        (),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (), (lineage,))
+
+
+def _result_with_only_live_root():
+    """Same token-clean shape as above, but the root's identity still holds
+    -- surviving machine wording with no trace at the token layer at all."""
+    tokens = (
+        _token("Rewritten", 0, "human", "h1", index=0),
+        _token("prose", 10, "human", "h1", index=1),
+    )
+    lineage = SentenceLineage(
+        _PATH,
+        0,
+        (TaintRoot("c1", "claude", _PATH, 0, ("rewritten", "prose")),),
+        # vocabulary still holds (0.90 > 0.50): identity persists, live.
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (),
+        ((0, 1),),  # both tokens survive -- a real hull span
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (), (lineage,))
+
+
+def _result_with_no_agent_tokens():
+    tokens = (
+        _token("Human", 0, "human", "h1", index=0),
+        _token("prose", 10, "human", "h1", index=1),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), ())
+
+
+def _result_with_one_storied_file_and_one_clean_file():
+    storied = _file(
+        _PATH,
+        (
+            _token("Claude", 0, "claude", "c1", index=0, path=_PATH),
+            _token("wrote", 7, "claude", "c1", index=1, path=_PATH),
+        ),
+    )
+    clean = _file(
+        _OTHER_PATH,
+        (_token("Human", 0, "human", "h1", index=0, path=_OTHER_PATH),),
+    )
+    return AnalysisResult("tip", (storied, clean), (), ())
+
+
+def test_disclosure_states_the_paste_gap():
+    """The claim is bounded by what capture can see; say so, or it overstates."""
+    text = disclose(_result_with_agent_tokens()).text
+    assert "hooked agent" in text
+    assert "pasted" in text.lower()
+
+
+def test_disclosure_states_the_ideation_boundary():
+    text = disclose(_result_with_agent_tokens()).text
+    assert "ideation" in text.lower() or "conversation" in text.lower()
+
+
+def test_disclosure_gate_is_not_open_descent():
+    """`_is_open_descent` requires a token-clean sentence; this fixture is
+    token-clean (nothing survives at the token layer) but the gate must fire
+    on the broken root itself, not on any descent-tier status."""
+    text = disclose(_result_with_only_broken_roots()).text
+    assert "broken" in text.lower()
+
+
+def test_disclosure_gate_fires_on_a_live_root_alone():
+    """Neither an agent token nor a broken root -- only a live one. The gate
+    must fire on this by itself, the way §7b's three-clause gate says."""
+    report = disclose(_result_with_only_live_root())
+    assert report.has_story
+    assert report.text != ""
+    assert f"{_PATH}:0-15" in report.text
+
+
+def test_disclosure_gate_fires_on_agent_tokens_even_when_not_open_descent():
+    """The common real-corpus case: a known-agent token beside an unknown
+    one. `_is_open_descent` would read False here (unknown_tokens != 0);
+    disclosure must not inherit that blind spot."""
+    report = disclose(_result_with_agent_tokens())
+    assert report.has_story
+    assert report.known_agent_tokens == 2
+    assert report.agent_totals == {"claude": 2}
+
+
+def test_disclosure_is_empty_for_a_file_with_no_story():
+    report = disclose(_result_with_no_agent_tokens())
+    assert report.has_story is False
+    assert report.text == ""
+
+
+def test_disclosure_scopes_per_file_and_per_project():
+    """A path argument is the per-file statement; `None` (the vault-wide
+    default) is the per-project statement -- the same convention `audit()`/
+    `worklist()` already use for `--all` vs. a single path."""
+    result = _result_with_one_storied_file_and_one_clean_file()
+
+    file_report = disclose(result, (_OTHER_PATH,))
+    assert file_report.has_story is False
+    assert file_report.text == ""
+
+    project_report = disclose(result, None)
+    assert project_report.has_story is True
+    assert project_report.paths == (_PATH, _OTHER_PATH)
+
+
+def test_disclosure_json_always_has_a_stable_shape():
+    payload = json.loads(disclose(_result_with_no_agent_tokens()).to_json())
+    assert payload["has_story"] is False
+    assert payload["paths"] == [_PATH]
+    assert payload["live_spans"] == []
+    assert payload["broken_spans"] == []
+    assert "paste_gap" in payload["limits"]
+    assert "ideation_boundary" in payload["limits"]
+
+    storied_payload = json.loads(disclose(_result_with_agent_tokens()).to_json())
+    assert storied_payload["has_story"] is True
+    assert storied_payload["known_agent_tokens"] == 2
+
+
+def test_disclosure_lists_broken_spans_with_the_style_check_pointer():
+    report = disclose(_result_with_only_broken_roots())
+    assert "attr worklist --broken" in report.text
+    assert f"{_PATH}:0-15" in report.text
+    assert len(report.broken_spans) == 1
+
+
+def test_disclosure_reports_unknown_tokens_without_a_threshold():
+    """The token-layer counts quoted here (known-agent, unknown) must never
+    be threshold-gated -- only the Layer 2 live/broken sections may be."""
+    report = disclose(_result_with_agent_tokens())
+    assert report.unknown_tokens == 1
+    assert report.known_agent_tokens == 2

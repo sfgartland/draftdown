@@ -442,3 +442,54 @@ def test_runs_prints_watermark_caveats_and_ledger_pointer_rows(tmp_vault, capsys
 
     assert main(["runs", "--min-tokens", "100"], vault=tmp_vault) == 0
     assert capsys.readouterr().out.strip().count("\n") == 3  # caveats only, no rows
+
+
+def test_disclose_states_the_limits_for_a_file_with_a_story(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "a.md"
+    path.write_text("Claude wrote this careful opening sentence.\n", encoding="utf-8")
+    agent_commit = ledger.snapshot(
+        cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook"
+    )
+    assert agent_commit is not None
+
+    assert main(["disclose", "drafts/a.md"], vault=tmp_vault) == 0
+    out = capsys.readouterr().out
+    assert "hooked agent" in out
+    assert "pasted" in out.lower()
+    assert "ideation" in out.lower()
+    assert "claude" in out
+
+    assert main(["disclose", "--all", "--json"], vault=tmp_vault) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["has_story"] is True
+    assert payload["known_agent_tokens"] > 0
+    assert "paste_gap" in payload["limits"]
+    assert "ideation_boundary" in payload["limits"]
+
+
+def test_disclose_is_empty_for_a_purely_human_file(tmp_vault, capsys):
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    (tmp_vault / "drafts" / "human.md").write_text("Entirely human prose.\n")
+    assert ledger.snapshot(
+        cfg, "drafts/human.md", "human", cfg.agents["human"], "hook"
+    )
+
+    assert main(["disclose", "drafts/human.md"], vault=tmp_vault) == 0
+    assert capsys.readouterr().out == "\n"
+
+    assert main(["disclose", "drafts/human.md", "--json"], vault=tmp_vault) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["has_story"] is False
+
+
+def test_disclose_rejects_missing_path_and_validates_scope(tmp_vault, capsys):
+    baseline(tmp_vault)
+    assert main(["disclose"], vault=tmp_vault) == 2
+    assert "specify a file or --all" in capsys.readouterr().err
+    assert main(["disclose", "outside.md"], vault=tmp_vault) == 2
+    assert "not in scope" in capsys.readouterr().err
+    assert main(["disclose", "drafts/missing.md"], vault=tmp_vault) == 2
+    assert "not in the current derived analysis" in capsys.readouterr().err

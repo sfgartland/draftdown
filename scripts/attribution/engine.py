@@ -24,7 +24,7 @@ from attribution.models import (
 )
 from attribution.span_match import SpanIndex
 from attribution.store import GraphStore, build_cache_key
-from attribution.tokenizer import tokenize
+from attribution.tokenizer import prose_indices, tokenize
 
 
 @dataclass(frozen=True)
@@ -360,13 +360,12 @@ class OriginEngine:
         previous_consumed: set[int],
     ) -> None:
         for unit_position, unit in enumerate(units):
-            indices = range(unit.start_token, unit.end_token)
+            indices = prose_indices(
+                document.tokens, unit.start_token, unit.end_token
+            )
             if any(assigned[index] is not None for index in indices):
                 continue
-            norms = tuple(
-                token.norm
-                for token in document.tokens[unit.start_token : unit.end_token]
-            )
+            norms = tuple(document.tokens[index].norm for index in indices)
             candidates = tuple(
                 candidate
                 for candidate in exact_index.get((unit.kind, unit.norm_hash), ())
@@ -382,10 +381,19 @@ class OriginEngine:
                 previous_consumed,
             )
             if selected is not None:
-                # The consumed unit is norm-identical to this one, so its
-                # tokens line up position by position with ours.
-                for offset, index in enumerate(indices):
-                    parents[index] = selected.start_token + offset
+                # The consumed unit is norm-identical to this one over prose,
+                # so its prose tokens line up position by position with ours
+                # -- apparatus is transparent and carries no alignment of
+                # its own.
+                previous_indices = prose_indices(
+                    cast(AnalyzedFile, previous).plain_tokens(),
+                    selected.start_token,
+                    selected.end_token,
+                )
+                for index, previous_index in zip(
+                    indices, previous_indices, strict=True
+                ):
+                    parents[index] = previous_index
             for offset, index in enumerate(indices):
                 origins = tuple(candidate.origins[offset] for candidate in candidates)
                 if len({origin.agent for origin in origins}) == 1:
@@ -416,8 +424,12 @@ class OriginEngine:
         previous_units = (
             previous.paragraphs if unit.kind == "paragraph" else previous.sentences
         )
+        previous_plain = previous.plain_tokens()
         current_norms = tuple(
-            token.norm for token in document.tokens[unit.start_token : unit.end_token]
+            document.tokens[index].norm
+            for index in prose_indices(
+                document.tokens, unit.start_token, unit.end_token
+            )
         )
         candidates: list[tuple[int, Unit]] = []
         for previous_position, previous_unit in enumerate(previous_units):
@@ -427,10 +439,10 @@ class OriginEngine:
             if previous_unit.norm_hash != unit.norm_hash:
                 continue
             previous_norms = tuple(
-                token.token.norm
-                for token in previous.tokens[
-                    previous_unit.start_token : previous_unit.end_token
-                ]
+                previous_plain[index].norm
+                for index in prose_indices(
+                    previous_plain, previous_unit.start_token, previous_unit.end_token
+                )
             )
             if previous_norms == current_norms:
                 candidates.append((previous_position, previous_unit))

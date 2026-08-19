@@ -275,6 +275,86 @@ def test_repeated_exact_unit_reserves_corresponding_previous_occurrence(tmp_vaul
     assert origins(file)[5].token_index == 5
 
 
+def test_origins_align_across_a_changed_inline_comment(tmp_vault):
+    """Two snapshots differing only in an inline comment inherit origins
+    position-for-position across the prose: the comment's own token-count
+    change must not slip the offsets of the surrounding sentence."""
+    path = "drafts/a.md"
+    cfg, ledger, _ = initialize(tmp_vault)
+    snapshot(cfg, ledger, path, "The whole precedes the part `? one`.\n", "claude")
+    snapshot(cfg, ledger, path, "The whole precedes the part `? two`.\n", "human")
+
+    file = analyzed_file(run_engine(cfg, ledger), path)
+    prose = [t for t in file.tokens if t.token.bucket == "body"]
+    assert {t.origin.agent for t in prose} == {"claude"}
+
+
+def test_duplicate_prose_with_colliding_comments_keeps_correct_token_agents(
+    tmp_vault,
+):
+    """Prose-only hashing (Task 3) makes two sentences with identical prose
+    but different inline comments hash identically -- reproduced here with
+    the collision from the design spec's own worked example (both sentences
+    hash to `47dbb7cc...`). Regardless of that collision, every prose token
+    of both copies must still read as the agent that actually wrote it: the
+    token layer is where INV-1 (agent presence never reads as clean) lives,
+    and it must hold even when unit-level identity is ambiguous."""
+    path = "drafts/a.md"
+    cfg, ledger, _ = initialize(tmp_vault)
+    snapshot(cfg, ledger, path, "The organism precedes its parts.\n", "claude")
+    snapshot(
+        cfg,
+        ledger,
+        path,
+        "The organism precedes its parts `? check A`.\n\n"
+        "The organism precedes its parts `? check B, totally different comment`.\n",
+        "human",
+    )
+
+    result = run_engine(cfg, ledger)
+    file = analyzed_file(result, path)
+    assert {u.norm_hash for u in file.sentences} == {"47dbb7ccba743d5f5b6458d4e0b4c168"}
+    prose = [t for t in file.tokens if t.token.bucket == "body"]
+    assert {t.origin.agent for t in prose} == {"claude"}
+    report = audit(result, (path,), False, hooked_agents=("claude", "codex"))
+    assert report.known_agent_tokens == 12
+
+
+@pytest.mark.xfail(strict=True, reason="spec section 12 open risk, not this task's scope")
+def test_duplicate_prose_with_colliding_comments_both_keep_their_lineage(tmp_vault):
+    """Pins design spec section 12's open risk: '_consume_previous_unit
+    consumes the single previous unit for one copy of a duplicated unit and
+    returns None for the other, so _parents returns () and the [lineage]
+    record vanishes.' The two sentences below are prose-identical (see the
+    sibling test for the shared hash) but only one same-path previous
+    occurrence exists to reserve, so the second copy's sentence gets no
+    parent and drops out of `result.lineages` entirely -- even though its
+    tokens are correctly attributed to claude (see the sibling test). This is
+    the masking Task 3 exposed, listed as pre-existing and out of scope for
+    this task; the matcher is not to be redesigned here."""
+    path = "drafts/a.md"
+    cfg, ledger, _ = initialize(tmp_vault)
+    claude = snapshot(cfg, ledger, path, "The organism precedes its parts.\n", "claude")
+    snapshot(
+        cfg,
+        ledger,
+        path,
+        "The organism precedes its parts `? check A`.\n\n"
+        "The organism precedes its parts `? check B, totally different comment`.\n",
+        "human",
+    )
+
+    result = run_engine(cfg, ledger)
+    lineages = {
+        lineage.sentence_index: lineage
+        for lineage in result.lineages
+        if lineage.path == path
+    }
+    assert set(lineages) == {0, 1}
+    for lineage in lineages.values():
+        assert [root.commit for root in lineage.roots] == [claude]
+
+
 def test_exact_paragraphs_then_remaining_sentences_precede_local_diff(tmp_vault):
     original = "First sentence. Second sentence."
     cfg, ledger, _ = initialize(tmp_vault)

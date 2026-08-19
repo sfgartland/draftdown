@@ -70,6 +70,10 @@ class AnalyzedFile:
     paragraphs: tuple[Unit, ...]
     content_sha256: str
 
+    def plain_tokens(self) -> tuple[Token, ...]:
+        """The underlying `Token`s, for helpers that read only the token layer."""
+        return tuple(attributed.token for attributed in self.tokens)
+
 
 @dataclass(frozen=True)
 class CommitInfo:

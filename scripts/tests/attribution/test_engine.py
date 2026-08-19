@@ -1,8 +1,10 @@
+import sqlite3
 from dataclasses import replace
 
 import pytest
 
 from attribution import engine as engine_module
+from attribution import store as store_module
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
@@ -1093,6 +1095,37 @@ def test_cache_reuse_force_rebuild_and_clear_are_deterministic(tmp_vault):
         store.clear()
         rebuilt = engine.analyze()
         assert rebuilt.to_json() == first.to_json()
+
+
+def test_analyze_rebuilds_a_pre_task_cache_with_a_legacy_files_table(tmp_vault):
+    """A cache DB written before this task lacks `files.content_sha256` entirely.
+
+    `_discard_incompatible_schema` must catch that drift on ANY owned table,
+    not just `cache_meta` -- otherwise `analyze()` misses cleanly on `load()`
+    (that path already tolerated it) but then crashes inside `replace()` with
+    `sqlite3.OperationalError: table files has no column named content_sha256`
+    instead of gracefully rebuilding, taking the whole report path down.
+    """
+    cfg, ledger, _ = initialize(tmp_vault, {"drafts/a.md": "Legacy cache prose.\n"})
+    cache_path = tmp_vault / ".attribution" / "cache" / "graph.sqlite"
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    legacy_schema = store_module._SCHEMA.replace(
+        "    content_sha256 TEXT NOT NULL DEFAULT '',\n", ""
+    )
+    assert legacy_schema != store_module._SCHEMA
+    with sqlite3.connect(cache_path) as connection:
+        connection.executescript(legacy_schema)
+        legacy_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(files)")
+        }
+    assert "content_sha256" not in legacy_columns
+
+    result = run_engine(cfg, ledger)
+
+    assert [file.path for file in result.files] == ["drafts/a.md"]
+    assert len(result.files[0].content_sha256) == 64
+    with GraphStore(cache_path) as store:
+        assert store.load(build_cache_key(cfg, ledger)) == result
 
 
 def test_analysis_replays_and_caches_the_tip_captured_before_main_advances(

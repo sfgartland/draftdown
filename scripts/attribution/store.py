@@ -204,16 +204,30 @@ _CACHE_TABLES = (
     "cache_integrity",
     "cache_meta",
 )
-_CACHE_META_COLUMNS = frozenset(
-    (
-        "id",
-        "ledger_tip",
-        "engine_version",
-        "source_hash",
-        "config_hash",
-        "result_ledger_tip",
-    )
-)
+
+
+def _expected_schema_columns() -> dict[str, frozenset[str]]:
+    """Derive every owned table's expected columns straight from `_SCHEMA`.
+
+    Data-driven rather than a second hand-maintained column list: a column
+    added to `_SCHEMA` (for any table, not just `cache_meta`) automatically
+    becomes part of what counts as "compatible" on open, with nothing else
+    to keep in sync.
+    """
+    scratch = sqlite3.connect(":memory:")
+    try:
+        scratch.executescript(_SCHEMA)
+        return {
+            table: frozenset(
+                row[1] for row in scratch.execute(f"PRAGMA table_info({table})")
+            )
+            for table in _CACHE_TABLES
+        }
+    finally:
+        scratch.close()
+
+
+_EXPECTED_COLUMNS = _expected_schema_columns()
 
 
 class GraphStore:
@@ -235,13 +249,23 @@ class GraphStore:
         """Drop a graph written under an older schema so a miss can evict it.
 
         The cache is disposable derived data, so discarding it is free; leaving
-        it in place would make `replace()` fail against columns that no longer
-        exist and take the whole report path down with it.
+        a stale table in place would make `replace()` fail against columns
+        that no longer exist and take the whole report path down with it.
+        Every owned table is checked against `_SCHEMA`, not just `cache_meta`
+        -- a column added anywhere (e.g. `files.content_sha256`) must evict a
+        pre-existing on-disk table exactly like a `cache_meta` change always
+        has, or a legacy cache crashes `replace()` on a miss instead of being
+        gracefully rebuilt.
         """
-        columns = {
-            row[1] for row in self.connection.execute("PRAGMA table_info(cache_meta)")
-        }
-        if not columns or columns == _CACHE_META_COLUMNS:
+        incompatible = False
+        for table, expected in _EXPECTED_COLUMNS.items():
+            columns = {
+                row[1] for row in self.connection.execute(f"PRAGMA table_info({table})")
+            }
+            if columns and columns != expected:
+                incompatible = True
+                break
+        if not incompatible:
             return
         with self.connection:
             for table in _CACHE_TABLES:

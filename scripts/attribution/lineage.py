@@ -42,6 +42,7 @@ from attribution.models import (
     TokenSequence,
     Unit,
 )
+from attribution.tokenizer import prose_indices
 
 
 def _signals_key(signals: DescentSignals) -> tuple[float, float, float]:
@@ -130,6 +131,30 @@ class _Sentence:
     ancestry: tuple[AncestorRef, ...]
 
 
+@dataclass(frozen=True)
+class CarriedLineage:
+    """One sentence's descent identity as it travels through the copy channel.
+
+    Built by `OriginEngine._publish` from `LineageTracker.state_for` and
+    attached to the exact-index candidate for that sentence (spec Part 3).
+    `observe` adopts it wholesale -- including any break already recorded in
+    `frontiers` -- when a unit has no local same-path parent but matched this
+    candidate exactly.
+
+    `descendant_offsets` are positions within the *source* unit's own
+    prose-index list, not absolute token indices of either file: the
+    candidate can still be matched long after the source file's own token
+    numbering has moved on (or the source path no longer exists), so only a
+    position relative to the unit's own prose tokens is portable. `observe`
+    remaps each offset through the destination unit's own prose-index list.
+    """
+
+    roots: tuple[TaintRoot, ...]
+    frontiers: tuple[tuple[DescentSignals, ...], ...]
+    descendant_offsets: tuple[frozenset[int], ...]
+    ancestry: tuple[AncestorRef, ...]
+
+
 class LineageTracker:
     """Accumulate sentence descent across a replay, one snapshot at a time.
 
@@ -161,6 +186,19 @@ class LineageTracker:
         self._flush_renames()
         self._state.pop(path, None)
 
+    def state_for(self, path: str, sentence_index: int) -> _Sentence | None:
+        """The carried state for one sentence, or `None` if untracked.
+
+        Read by `OriginEngine._publish` to attach a published candidate's
+        source lineage, so the engine never reaches into `_state` directly
+        (spec Part 3). Renames are flushed first, same as `observe`.
+        """
+        self._flush_renames()
+        sentences = self._state.get(path)
+        if sentences is None or not (0 <= sentence_index < len(sentences)):
+            return None
+        return sentences[sentence_index]
+
     def observe(
         self,
         path: str,
@@ -170,6 +208,7 @@ class LineageTracker:
         attributed_tokens: TokenSequence,
         parent_tokens: tuple[int | None, ...],
         previous_path: str | None,
+        carried: dict[int, CarriedLineage] | None = None,
     ) -> None:
         """Fold one analyzed snapshot of `path` into the carried state.
 
@@ -178,6 +217,12 @@ class LineageTracker:
         do; origins come from `attributed_tokens`.  `parent_tokens` is the
         engine's same-path predecessor index per token: `None` for a token
         authored here or inherited from another path.
+
+        `carried`, keyed by sentence index, is the copy-channel identity
+        (spec Part 3) the engine captured while resolving this same
+        snapshot's token origins: a sentence with no local same-path parent
+        that exactly matched one lineage-bearing global candidate. It is
+        adopted wholesale in place of minting fresh -- see the loop body.
         """
         self._flush_renames()
         previous = self._state.get(path)
@@ -190,30 +235,69 @@ class LineageTracker:
         for index, unit in enumerate(document.sentences):
             tokens = attributed_tokens[unit.start_token : unit.end_token]
             parents = self._parents(unit, parent_tokens, previous, previous_starts)
-            roots, frontiers, descendants, ancestry = self._inherit(previous, parents)
+            candidate = carried.get(index) if carried else None
 
-            # Advance each inherited root's descendant set into this
-            # snapshot's index space before measuring -- `_signals` needs
-            # current-space indices to compute the hull.
-            descendants = tuple(
-                self._advance(
-                    previous_descendants, parent_tokens, unit.start_token, unit.end_token
+            if not parents and candidate is not None:
+                # Carriage (spec Part 3): no local same-path continuity, but
+                # this sentence exactly matched one lineage-bearing global
+                # candidate -- adopt its roots, frontiers, descendants and
+                # ancestry wholesale rather than minting fresh, so a break
+                # already recorded on the source survives the copy. No new
+                # measurement is taken here: the destination's current norms
+                # equal the candidate's own by construction of the exact
+                # match, so any fresh point would be dominated by (at best
+                # tie, never beat) what the candidate already carries -- see
+                # the module docstring's `dominates`/`prune` contract.
+                roots = candidate.roots
+                frontiers = candidate.frontiers
+                ancestry = candidate.ancestry
+                destination = prose_indices(
+                    tuple(item.token for item in attributed_tokens),
+                    unit.start_token,
+                    unit.end_token,
                 )
-                for previous_descendants in descendants
-            )
-            frontiers = tuple(
-                prune(
-                    frontier,
-                    (
-                        self._signals(
-                            attributed_tokens, desc, root, unit.start_token, unit.end_token
+                descendants = tuple(
+                    frozenset(
+                        destination[offset]
+                        for offset in offsets
+                        if offset < len(destination)
+                    )
+                    for offsets in candidate.descendant_offsets
+                )
+            else:
+                roots, frontiers, descendants, ancestry = self._inherit(
+                    previous, parents
+                )
+
+                # Advance each inherited root's descendant set into this
+                # snapshot's index space before measuring -- `_signals` needs
+                # current-space indices to compute the hull.
+                descendants = tuple(
+                    self._advance(
+                        previous_descendants,
+                        parent_tokens,
+                        unit.start_token,
+                        unit.end_token,
+                    )
+                    for previous_descendants in descendants
+                )
+                frontiers = tuple(
+                    prune(
+                        frontier,
+                        (
+                            self._signals(
+                                attributed_tokens,
+                                desc,
+                                root,
+                                unit.start_token,
+                                unit.end_token,
+                            ),
                         ),
-                    ),
+                    )
+                    for root, frontier, desc in zip(
+                        roots, frontiers, descendants, strict=True
+                    )
                 )
-                for root, frontier, desc in zip(
-                    roots, frontiers, descendants, strict=True
-                )
-            )
 
             # Mint one root per origin group not already covered by an
             # inherited root (spec §4). INV-1: this partitions purely on

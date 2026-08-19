@@ -10,7 +10,7 @@ from typing import cast
 from attribution.config import Config
 from attribution.ledger import Ledger
 from attribution.ledger_reader import LedgerFormatError, LedgerReader, RevisionEvent
-from attribution.lineage import LineageTracker
+from attribution.lineage import CarriedLineage, LineageTracker
 from attribution.models import (
     AnalysisResult,
     AnalyzedFile,
@@ -31,6 +31,10 @@ from attribution.tokenizer import prose_indices, tokenize
 class _ExactCandidate:
     norms: tuple[str, ...]
     origins: tuple[OriginRef, ...]
+    # The source sentence's own descent state (spec Part 3), or `None` for a
+    # paragraph-kind candidate and for a sentence with no roots or ancestry
+    # to carry -- see `_publish`.
+    lineage: CarriedLineage | None = None
 
 
 _ExactIndex = dict[tuple[str, str], list[_ExactCandidate]]
@@ -160,7 +164,10 @@ class OriginEngine:
             for snapshot in event.files:
                 if snapshot.previous_path is not None:
                     tracker.rename(snapshot.previous_path, snapshot.path)
-            completed: list[tuple[AnalyzedFile, tuple[int | None, ...], str | None]] = []
+            completed: list[
+                tuple[AnalyzedFile, tuple[int | None, ...], str | None,
+                      dict[int, CarriedLineage]]
+            ] = []
             for snapshot in sorted(event.files, key=lambda item: item.path):
                 if snapshot.content is None:
                     current.pop(snapshot.path, None)
@@ -169,7 +176,9 @@ class OriginEngine:
                 previous = current.get(snapshot.path)
                 # `parent_tokens` is this snapshot's same-path predecessor index
                 # per token — replay-local state the descent overlay reads here.
-                file, parent_tokens = self._analyze_file(
+                # `carried` is the copy-channel lineage (spec Part 3) captured
+                # per sentence index while resolving this snapshot's origins.
+                file, parent_tokens, carried = self._analyze_file(
                     event,
                     snapshot.path,
                     snapshot.content,
@@ -179,13 +188,24 @@ class OriginEngine:
                     commit_order,
                 )
                 current[snapshot.path] = file
-                completed.append((file, parent_tokens, snapshot.previous_path))
+                completed.append(
+                    (file, parent_tokens, snapshot.previous_path, carried)
+                )
 
             # Publish only after every path in this event has used the same
-            # strictly-earlier view of the global index.
-            for file, parent_tokens, previous_path in completed:
-                self._publish(file, exact_index)
-                span_index.add(file.tokens, commit_order[event.commit])
+            # strictly-earlier view of the global index. `observe` runs
+            # before `_publish` for each file so a file's lineage exists
+            # before its units are published (spec Part 3) -- `observe`
+            # touches no index, so this is safe, and it lets `_publish` read
+            # this same file's own just-observed state via
+            # `tracker.state_for`. This does not let one file in this event
+            # see another file's same-event lineage: `carried` above was
+            # already fixed for every file before this loop began, since it
+            # comes from the exact-index lookups `_analyze_file` performed
+            # in the loop above, strictly before any publishing this event
+            # does at all (pinned by
+            # `test_a_same_event_copy_inherits_the_sources_lineage`).
+            for file, parent_tokens, previous_path, carried in completed:
                 tracker.observe(
                     file.path,
                     event.commit,
@@ -194,7 +214,10 @@ class OriginEngine:
                     file.tokens,
                     parent_tokens,
                     previous_path,
+                    carried,
                 )
+                self._publish(file, exact_index, tracker)
+                span_index.add(file.tokens, commit_order[event.commit])
 
         return AnalysisResult(
             ledger_tip,
@@ -267,18 +290,26 @@ class OriginEngine:
         exact_index: _ExactIndex,
         span_index: SpanIndex,
         commit_order: dict[str, int],
-    ) -> tuple[AnalyzedFile, tuple[int | None, ...]]:
-        """Return the attributed file and, per token, the index it descends from.
+    ) -> tuple[AnalyzedFile, tuple[int | None, ...], dict[int, CarriedLineage]]:
+        """Return the attributed file, its per-token parents, and carried lineage.
 
         The second element is the token's index in the *previous snapshot of
         this same path*, or `None` when the token is new here or was inherited
         from another path — a cross-file copy is provenance inheritance, not
-        local descent.
+        local descent. This is unchanged by carriage (spec Part 3): it still
+        answers "same-path descent", nothing else.
+
+        The third element, keyed by sentence index (into `document.sentences`),
+        is the source sentence's own descent state for every sentence that
+        exactly matched exactly one lineage-bearing global candidate --
+        independent of whether that sentence also has a same-path parent.
+        `LineageTracker.observe` decides whether to use it.
         """
         document = tokenize(content)
         assigned: list[OriginRef | None] = [None] * len(document.tokens)
         parents: list[int | None] = [None] * len(document.tokens)
         previous_consumed: set[int] = set()
+        carried_lineage: dict[int, CarriedLineage] = {}
 
         if event.capture == "baseline":
             # Known limitation: a *non-first* baseline capture (a rebuilt
@@ -302,6 +333,7 @@ class OriginEngine:
                 commit_order,
                 previous,
                 previous_consumed,
+                carried_lineage,
             )
             self._inherit_units(
                 document,
@@ -314,6 +346,7 @@ class OriginEngine:
                 commit_order,
                 previous,
                 previous_consumed,
+                carried_lineage,
             )
             self._inherit_local(
                 document, previous, assigned, parents, previous_consumed
@@ -345,6 +378,7 @@ class OriginEngine:
                 content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
             ),
             tuple(parents),
+            carried_lineage,
         )
 
     def _inherit_units(
@@ -359,6 +393,7 @@ class OriginEngine:
         commit_order: dict[str, int],
         previous: AnalyzedFile | None,
         previous_consumed: set[int],
+        carried_lineage: dict[int, CarriedLineage] | None = None,
     ) -> None:
         for unit_position, unit in enumerate(units):
             indices = prose_indices(
@@ -374,6 +409,27 @@ class OriginEngine:
             )
             if not candidates:
                 continue
+            # Carriage (spec Part 3): record the single unambiguous exact
+            # candidate's own lineage for `observe` to consider adopting --
+            # purely additive, and independent of the origin assignment
+            # below (an ambiguous match, more than one candidate, never
+            # carries; that case already falls through to the "unknown"
+            # branch below on its own terms).
+            if carried_lineage is not None:
+                if unit.kind == "sentence":
+                    if len(candidates) == 1 and candidates[0].lineage is not None:
+                        carried_lineage[unit_position] = candidates[0].lineage
+                else:
+                    # A match resolved at paragraph granularity never
+                    # queries the sentence-kind bucket, so a paragraph that
+                    # IS exactly one sentence (the common case: a short,
+                    # single-sentence paragraph) would otherwise never
+                    # carry even though its own sentence-level candidate
+                    # does. Probe that bucket directly for the coinciding
+                    # sentence, under the same single-candidate rule.
+                    self._carry_from_coinciding_sentence(
+                        document, unit, norms, exact_index, carried_lineage
+                    )
             selected = self._consume_previous_unit(
                 document,
                 unit,
@@ -410,6 +466,38 @@ class OriginEngine:
                         index,
                         self._candidate_refs(origins),
                     )
+
+    @staticmethod
+    def _carry_from_coinciding_sentence(
+        document: TokenizedDocument,
+        unit: Unit,
+        norms: tuple[str, ...],
+        exact_index: _ExactIndex,
+        carried_lineage: dict[int, CarriedLineage],
+    ) -> None:
+        """Carriage for a paragraph that is exactly one sentence.
+
+        `unit` (paragraph-kind) and the coinciding sentence share the same
+        token range, hence the same prose norms -- so `norms`, already
+        computed by the caller for `unit`, is valid for the sentence-kind
+        lookup too. At most one sentence can coincide (sentences partition
+        a paragraph's prose without overlap), so the first match found is
+        the only one possible.
+        """
+        for sentence_index, sentence_unit in enumerate(document.sentences):
+            if (sentence_unit.start_token, sentence_unit.end_token) != (
+                unit.start_token,
+                unit.end_token,
+            ):
+                continue
+            candidates = tuple(
+                candidate
+                for candidate in exact_index.get(("sentence", unit.norm_hash), ())
+                if candidate.norms == norms
+            )
+            if len(candidates) == 1 and candidates[0].lineage is not None:
+                carried_lineage[sentence_index] = candidates[0].lineage
+            return
 
     @staticmethod
     def _consume_previous_unit(
@@ -585,11 +673,16 @@ class OriginEngine:
             start = end
 
     @staticmethod
-    def _publish(file: AnalyzedFile, exact_index: _ExactIndex) -> None:
+    def _publish(
+        file: AnalyzedFile, exact_index: _ExactIndex, tracker: LineageTracker
+    ) -> None:
         plain = file.plain_tokens()
         origins = tuple(token.origin for token in file.tokens)
-        for units in (file.paragraphs, file.sentences):
-            for unit in units:
+        for units, is_sentences in (
+            (file.paragraphs, False),
+            (file.sentences, True),
+        ):
+            for position, unit in enumerate(units):
                 # Same prose_indices call `_inherit_units` uses to build its
                 # query -- one definition of a unit's norms, not two that
                 # must be kept in sync by hand. Apparatus is transparent to
@@ -598,9 +691,38 @@ class OriginEngine:
                 # covers, or the equality check on the query side can never
                 # hold for any unit that carries apparatus.
                 indices = prose_indices(plain, unit.start_token, unit.end_token)
+                # Carriage (spec Part 3): attach this sentence's own descent
+                # state, read via `tracker.state_for` (already up to date --
+                # `observe` for this same file has already run, per the
+                # reorder in `_replay`) so a later exact match anywhere else
+                # can carry it. Paragraph-kind candidates and sentences with
+                # no roots/ancestry carry nothing (`lineage=None`), leaving
+                # this identical to the pre-Task-10 candidate.
+                lineage = None
+                if is_sentences:
+                    state = tracker.state_for(file.path, position)
+                    if state is not None and (state.roots or state.ancestry):
+                        position_of = {
+                            absolute: offset
+                            for offset, absolute in enumerate(indices)
+                        }
+                        lineage = CarriedLineage(
+                            state.roots,
+                            state.frontiers,
+                            tuple(
+                                frozenset(
+                                    position_of[absolute]
+                                    for absolute in descendants
+                                    if absolute in position_of
+                                )
+                                for descendants in state.descendants
+                            ),
+                            state.ancestry,
+                        )
                 exact_index.setdefault((unit.kind, unit.norm_hash), []).append(
                     _ExactCandidate(
                         tuple(plain[index].norm for index in indices),
                         tuple(origins[index] for index in indices),
+                        lineage,
                     )
                 )

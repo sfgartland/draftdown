@@ -800,3 +800,126 @@ def test_descent_columns_are_present_only_where_phase_three_added_them(
     assert exit_code == 0
     assert entry.exists()
     assert "descen" in entry.read_text(encoding="utf-8").lower()
+
+
+# ---------------------------------------------------------------------------
+# Task 10: lineage survives moves and reintroduction
+# ---------------------------------------------------------------------------
+
+# 20 content words apiece, sharing none, so a rewrite from one to the other
+# is an unambiguous break under `THRESHOLDS`: zero survival, near-zero edit
+# similarity and zero vocabulary overlap.
+_AGENT_PARAGRAPH = (
+    "Intuition concept synthesis judgement receptivity spontaneity manifold "
+    "apperception schema reflection appearance condition faculty principle "
+    "ground limit unity diversity understanding cognition."
+)
+_REWRITTEN_PARAGRAPH = (
+    "Rabble poverty recognition estrangement corporation sovereignty "
+    "legislature monarch civil society ethical bureaucracy pauperism "
+    "alienation labour capital dialectic negation particularity universality."
+)
+
+
+def _commit_paths(cfg: Config, ledger: Ledger, paths: tuple[str, ...], agent: str) -> str:
+    """Commit several already-written paths together, as one ledger event.
+
+    Mirrors `test_engine.py`'s helper of the same shape: files must already
+    be written to disk (via plain `Path.write_text`, not `_snapshot`) before
+    calling this, since `git add -A` picks up whatever is on disk.
+    """
+    ledger._git("add", "-A", "--", *paths)
+    message = f"test event\n\nAttribution-Agent: {agent}\nAttribution-Capture: watcher"
+    ledger._git("commit", f"--author={cfg.agents[agent]}", "-m", message)
+    return ledger._git("rev-parse", "HEAD").stdout.strip()
+
+
+def test_a_break_survives_a_cross_file_move(tmp_path):
+    """Prose rewritten past the break stays broken when moved to a new file.
+
+    Without carriage, `b.md` mints a fresh root with an empty frontier --
+    reading as fully descended -- because `_analyze_file` sets `parents =
+    None` for cross-file inheritance and nothing else lets a root inherit.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, "drafts/moved-source.md", _AGENT_PARAGRAPH + "\n", "claude")
+    _snapshot(
+        cfg, ledger, "drafts/moved-source.md", _REWRITTEN_PARAGRAPH + "\n", "human"
+    )
+    _snapshot(
+        cfg, ledger, "drafts/moved-dest.md", _REWRITTEN_PARAGRAPH + "\n", "human"
+    )
+    _snapshot(cfg, ledger, "drafts/moved-source.md", "", "human")
+
+    result = _analyze(cfg, ledger)
+    moved = [item for item in result.lineages if item.path == "drafts/moved-dest.md"]
+    assert moved, "the moved prose must keep a lineage record"
+    assert all(is_broken(f, THRESHOLDS) for f in moved[0].frontiers)
+
+
+def test_a_break_survives_delete_and_reintroduce(tmp_path):
+    """A break recorded before a placeholder overwrite survives the
+    placeholder's later replacement by the original (broken) wording.
+
+    The placeholder overwrite severs local same-path continuity exactly as a
+    real delete-then-recreate would (`_parents` finds nothing either way);
+    reintroducing the rewritten paragraph must still find its break through
+    the global exact-index candidate, not through same-path history.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    path = "drafts/reintroduced.md"
+    _snapshot(cfg, ledger, path, _AGENT_PARAGRAPH + "\n", "claude")
+    _snapshot(cfg, ledger, path, _REWRITTEN_PARAGRAPH + "\n", "human")
+    _snapshot(cfg, ledger, path, "Nothing to see here today at all.\n", "human")
+    _snapshot(cfg, ledger, path, _REWRITTEN_PARAGRAPH + "\n", "human")
+
+    result = _analyze(cfg, ledger)
+    (lineage,) = [item for item in result.lineages if item.path == path]
+    assert all(is_broken(f, THRESHOLDS) for f in lineage.frontiers)
+
+
+def test_a_same_event_copy_inherits_the_sources_lineage(tmp_path):
+    """A same-commit copy carries the source's *pre-commit* lineage only.
+
+    Spec §12 flags that the `observe`/`_publish` reorder changes what is
+    visible within a single event, and asks for this to be pinned rather
+    than assumed benign. Here `source.md` gets an unrelated same-commit
+    edit (so it is genuinely reprocessed in the same event as the copy,
+    not just present from an earlier one) while `copy.md` is created
+    holding `source.md`'s *unchanged* first sentence. The copy still finds
+    only the commit that minted the root -- the reorder lets `_publish` see
+    a file's own just-observed state (needed so a file's own candidate is
+    never stale by one commit), but it does not let one file in an event
+    see another file's same-event state: `_analyze_file` resolves every
+    path's exact-index matches before any file in that event is published,
+    regardless of the observe/publish order within the later per-file loop.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    source = "drafts/source.md"
+    copy = "drafts/copy.md"
+    claude_commit = _snapshot(cfg, ledger, source, _AGENT_PARAGRAPH + "\n", "claude")
+
+    (cfg.vault / source).write_text(
+        _AGENT_PARAGRAPH + "\nSomething unrelated mentioned briefly today.\n",
+        encoding="utf-8",
+    )
+    (cfg.vault / copy).parent.mkdir(parents=True, exist_ok=True)
+    (cfg.vault / copy).write_text(_AGENT_PARAGRAPH + "\n", encoding="utf-8")
+    same_event = _commit_paths(cfg, ledger, (source, copy), "human")
+
+    result = _analyze(cfg, ledger)
+    assert same_event == result.ledger_tip
+    copied = [item for item in result.lineages if item.path == copy]
+    assert copied, "the same-event copy must keep a lineage record"
+    assert copied[0].roots[0].commit == claude_commit
+    assert copied[0].roots[0].commit != result.ledger_tip
+    # A root's `commit`/`agent` alone would not distinguish carriage from a
+    # fresh same-commit mint -- Task 8 already keys a fresh mint's group by
+    # the token's own origin, so a fresh mint here would *also* show
+    # `commit == claude_commit`. `path` is what tells them apart: a fresh
+    # mint is anchored at the copy's own home (`copy`); carriage reuses the
+    # source's own `TaintRoot` verbatim, `path` and all.
+    assert copied[0].roots[0].path == source

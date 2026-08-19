@@ -47,9 +47,12 @@ def capture_parents(monkeypatch):
     original = OriginEngine._analyze_file
 
     def spy(self, event, path, *args, **kwargs):
-        file, parents = original(self, event, path, *args, **kwargs)
-        captured.append((path, parents))
-        return file, parents
+        # `_analyze_file` also returns carried lineage (Task 10) as a third
+        # element; read positionally and pass the whole result through
+        # unchanged so the real caller still gets it, regardless of arity.
+        result = original(self, event, path, *args, **kwargs)
+        captured.append((path, result[1]))
+        return result
 
     monkeypatch.setattr(OriginEngine, "_analyze_file", spy)
     return captured

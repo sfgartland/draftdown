@@ -31,6 +31,28 @@ _DESCENT_ADVISORY_FOOTER = (
     "authoritative check on surviving tokens."
 )
 
+# D6: the `descended` tier is not just empirically empty on this vault's
+# corpus, it is nearly unreachable *by construction* -- say so where the
+# worklist is read, rather than presenting a dead tier as a working feature
+# (spec §6/D6). `_is_open_descent` requires zero agent tokens and zero
+# unknown tokens; verbatim-retyped machine prose exact-rematches in
+# `_inherit_units` and gets its agent origin back, which lands it in the
+# `tainted`/`mixed` tier instead. Reaching `descended` needs an alignment
+# accident -- an edit that destroys token-level identity while the root's
+# signals still hold -- not routine retyping. Build nothing on this tier
+# firing reliably.
+_WORKLIST_TIER_LEGEND = (
+    "TIERS: tainted/mixed (a known-agent token is present) rank above "
+    "unknown (no known-agent token, but an unresolved-origin token) rank "
+    "above descended (token-clean, yet a live taint root still measures "
+    "identity above threshold). The descended tier requires a sentence with "
+    "no agent token and no unknown token, which is nearly unreachable by "
+    "construction on a corpus that reads mostly unknown: verbatim-retyped "
+    "machine prose exact-rematches and lands in the tainted tier instead, "
+    "so reaching descended needs an alignment accident, not routine "
+    "retyping."
+)
+
 
 def _compact_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
@@ -396,12 +418,14 @@ class WorklistReport:
 
     @property
     def text(self) -> str:
-        return "\n".join(
+        lines = [
             f"{item.path}:{item.line_start}-{item.line_end}\t{item.status}\t"
             f"{item.agent_tokens}\t{item.unknown_tokens}\t{item.bucket}\t"
             f"{item.descent}\t{_format_signal(item.descent, item.max_signal)}"
             for item in self.items
-        )
+        ]
+        lines.append(_WORKLIST_TIER_LEGEND)
+        return "\n".join(lines)
 
 
 def _work_item(
@@ -852,8 +876,14 @@ def lineage(
     Agent presence (binding ruling #2): `agent_tokens` always comes from the
     token layer of the matched sentence, never from lineage presence or
     absence -- a sentence with surviving agent tokens but no lineage record
-    (e.g. a human commit that copied LLM prose into a new file) still reports
-    those tokens here, and the missing record is reported as exactly that.
+    still reports those tokens here, and the missing record is reported as
+    exactly that. Under spec Part 2/3 a copy of already-indexed agent prose
+    now mints or carries a root in the ordinary case (D3 is fixed), so what
+    remains to produce a real "no record" here is narrower: a group too
+    small to clear `root_min_tokens` (three surviving function words are not
+    a detectable pattern, so nothing is minted for them), or agent tokens
+    whose origin resolves to an agent this deployment does not track as
+    known. Neither is lineage *absence* standing in for "clean".
     """
     file = next((item for item in result.files if item.path == path), None)
     if file is None:
@@ -1014,7 +1044,18 @@ def _unit_rows(
     units = file.sentences if by == "sentence" else file.paragraphs
     rows: list[dict[str, object]] = []
     for index, unit in enumerate(units, start=1):
-        tokens = file.tokens[unit.start_token : unit.end_token]
+        # A paragraph's (or, for an inline apparatus run, a sentence's) span
+        # can reach into transparent apparatus -- e.g. `_merge_prose_free_ranges`
+        # folds a standalone fenced draftnote into the adjacent prose
+        # paragraph's span. Gate through `_included()` the way `audit()` and
+        # `worklist()` do so a draftnote's own tokens never count as this
+        # unit's taint; unlike those two, this report has no `submitted_only`
+        # toggle to thread through, so the prose-bucket filter always applies.
+        tokens = tuple(
+            attributed
+            for attributed in file.tokens[unit.start_token : unit.end_token]
+            if _included(attributed, True)
+        )
         if not tokens:
             continue
         agent_tokens = sum(token.origin.agent in known for token in tokens)

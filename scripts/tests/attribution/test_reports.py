@@ -486,6 +486,23 @@ def test_worklist_text_renders_an_empty_frontier_signal_as_na():
     assert "0.000" not in report.text
 
 
+def test_worklist_text_states_the_descended_tier_is_nearly_unreachable():
+    """D6: the tier legend must say why the `descended` tier is empty rather
+    than silently presenting an unreachable tier as a working feature (spec
+    §6/D6) -- verbatim-retyped machine prose exact-rematches and lands in
+    the tainted tier instead, so reaching `descended` needs an alignment
+    accident. Narrative belongs in `.text`, never in the JSON data shape."""
+    result = AnalysisResult("tip", (), (), ())
+    report = worklist(
+        result, None, False, hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+
+    assert report.items == ()
+    assert "descended" in report.text
+    assert "nearly unreachable" in report.text
+    assert "nearly unreachable" not in report.to_json()
+
+
 def test_lineage_report_text_renders_an_empty_frontier_signal_as_na():
     path = "drafts/g.md"
     tokens = (
@@ -664,6 +681,50 @@ def test_agent_report_default_by_paragraph_combines_multi_sentence_descent():
         thresholds=THRESHOLDS,
     )
     assert "0.900" in tsv
+
+
+def test_agent_report_paragraph_excludes_folded_in_apparatus_from_agent_counts():
+    """Step 6a (Task 3 fallout, review finding): `tokenizer._merge_prose_free_ranges`
+    folds a standalone apparatus-only paragraph -- a fenced draftnote -- into
+    the adjacent prose paragraph's span, so that paragraph's `end_token` now
+    reaches into the draftnote. `_unit_rows` computed `agent_tokens`/
+    `unknown_tokens` over the raw span with no submitted-bucket filter, unlike
+    `audit()`/`worklist()`, which gate every token through `_included()` --
+    so an LLM-authored draftnote token got counted as the paragraph's own
+    taint and a clean human paragraph next to LLM scratch notes reported as
+    tainted/mixed, in `agent_report`'s default `by="paragraph"` mode."""
+    entries = [
+        ("Human", "human", "body", "human"),
+        ("wrote", "human", "body", "human"),
+        ("this.", "human", "body", "human"),
+        ("scratch", "claude", "draftnote", "c1"),
+        ("note", "claude", "draftnote", "c1"),
+    ]
+    result = result_for(entries)  # one paragraph spans all five tokens
+
+    rows = agent_report(
+        result,
+        "drafts/a.md",
+        output="jsonl",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    ).splitlines()
+    assert len(rows) == 1  # the paragraph, body prose plus the folded-in draftnote
+    row = json.loads(rows[0])
+    assert row["agent_tokens"] == 0
+    assert row["unknown_tokens"] == 0
+    assert row["status"] == "human"
+
+    tsv = agent_report(
+        result,
+        "drafts/a.md",
+        output="tsv",
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+    )
+    columns = tsv.splitlines()[1].split("\t")
+    assert columns[3] == "0"  # agent_tokens column
+    assert columns[7] == "human"  # status column
 
 
 def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():

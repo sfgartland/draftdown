@@ -435,6 +435,39 @@ def test_an_empty_frontier_reports_descended_at_signal_zero(tmp_path):
     assert _open_descent_sentences(result, DRAFT) == [(0, False)]
 
 
+def test_lineage_and_agent_report_render_the_empty_frontier_as_na_end_to_end(
+    tmp_path, capsys
+):
+    """D4 residual: drive the real engine, not a hand-built `AnalysisResult`,
+    through both `attr lineage` and `attr report`'s actual default
+    (`by="paragraph"`) -- the two rendering paths named in spec §6/D4 --
+    and confirm the empty-frontier signal reaches the CLI as `n/a`, never
+    `0.000`, while the JSON/JSONL structs the same commands can emit keep
+    the raw `0.0` untouched.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, "Claude wrote this whole sentence itself.\n", "claude")
+    _analyze(cfg, ledger)
+
+    exit_code, lineage_json = _cli(capsys, tmp_path, ["lineage", DRAFT, "1"])
+    assert exit_code == 0
+    assert lineage_json["descended"] is True
+    assert lineage_json["max_signal"] == 0.0  # struct/JSON fidelity untouched
+
+    text_code = main(["lineage", DRAFT, "1"], vault=tmp_path)
+    captured = capsys.readouterr()
+    assert text_code == 0
+    assert "n/a" in captured.out
+    assert "0.000" not in captured.out
+
+    tsv_code = main(["report", DRAFT], vault=tmp_path)
+    report_out = capsys.readouterr().out
+    assert tsv_code == 0
+    assert "n/a" in report_out
+    assert "0.000" not in report_out
+
+
 # ---------------------------------------------------------------------------
 # The end-to-end story
 # ---------------------------------------------------------------------------
@@ -732,28 +765,17 @@ def test_audit_exit_codes_and_shape_are_unchanged_by_phase_three(tmp_path, capsy
     assert set(all_report) - {"warning", "drift"} == PRE_PHASE3_AUDIT_KEYS
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Task 8 inverts this defect: root minting is now keyed by each token's "
-        "own (agent, commit) origin group, not by the observing snapshot's "
-        "commit, so a copy resolved via the global exact-unit index mints a "
-        "root anchored at the source authorship instead of minting nothing. "
-        "Task 11 removes this xfail and replaces this test with the inverted "
-        "`test_an_agent_copy_of_indexed_prose_mints_a_taint_root`."
-    ),
-)
-def test_an_agent_copy_of_indexed_prose_mints_no_taint_root(tmp_path):
-    """DEFECT (found by this task, pinned as current behaviour, not endorsed).
-
-    `LineageTracker._retaints` asks whether any token in the sentence has
-    `origin.commit == <this commit>`.  When an agent writes a file whose
-    sentence is norm-identical to prose already in the global exact-unit index,
-    every token resolves to the *earlier* origin, so that test is False and no
-    taint root is minted -- even though the agent authored those bytes into
-    this path at this commit.  The token layer still reads `claude`, so `attr
-    audit` is unaffected; what is lost is the descent overlay, so a later human
-    revision of that copy can never be reported as descended.
+def test_an_agent_copy_of_indexed_prose_mints_a_taint_root(tmp_path):
+    """Inverted from the Phase 3 defect pin (D3): under per-origin-group
+    minting (spec Part 2), a root is minted per `(agent, commit)` origin
+    group not already covered by an inherited root -- keyed by each token's
+    own origin, never by the observing snapshot's commit. So when an agent
+    writes a file whose sentence is norm-identical to prose already in the
+    global exact-unit index, every token resolves to the *earlier* origin,
+    and that earlier `(agent, commit)` group is what gets minted: a root
+    anchored at the source authorship, not nothing. Drift is then measured
+    from where the prose was actually written, so a later human revision of
+    the copy can be reported as descended.
 
     Reproduction: the same sentence written by Claude into two paths.
     """
@@ -770,8 +792,12 @@ def test_an_agent_copy_of_indexed_prose_mints_no_taint_root(tmp_path):
     assert {token.origin.commit for token in copied.tokens} == {first_commit}
     assert second_commit != first_commit
 
-    # The descent layer records nothing at all for it.
-    assert [item.path for item in result.lineages] == [DRAFT]
+    # The descent layer now tracks it too -- anchored at the original
+    # authorship's commit, not the copy's own (second) commit.
+    assert {item.path for item in result.lineages} == {DRAFT, RETYPED}
+    copied_lineage = _lineage_for(result, RETYPED)
+    assert [root.agent for root in copied_lineage.roots] == ["claude"]
+    assert [root.commit for root in copied_lineage.roots] == [first_commit]
 
 
 @pytest.mark.parametrize("subcommand", ["worklist", "report", "view"])

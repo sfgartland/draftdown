@@ -115,15 +115,21 @@ class DescentSignals:
 
 @dataclass(frozen=True)
 class TaintRoot:
-    """One origin group's lexical tokens, anchored at the commit and agent
-    that authored them (spec §4).
+    """One `(agent, commit)` origin group's lexical tokens (spec §4) -- not a
+    snapshot of a sentence.
 
     `norms` is every lexical token of the group -- content and function words
     alike, since TER needs the function words to judge structure -- not the
-    whole containing sentence. `path` is the sentence's home at the moment the
-    root was minted; for a copied group it names where the copy landed, not
-    necessarily where the tokens were first authored, so it may name a state
-    that never existed verbatim at that path.
+    whole containing sentence. `commit` and `path` are anchored at wherever the
+    group was *minted or last carried*, not necessarily at the sentence that
+    now reports this root: a copy resolved via the global exact-unit index
+    mints a root at the source's own `(agent, commit)`, so `commit` may name a
+    commit at which the reporting `path` did not yet exist; and once carried
+    across a file move (spec Part 3), `path`/`commit`/`sentence_index` are
+    adopted wholesale from the source sentence, so they may name an entirely
+    different file than the one whose lineage now holds this root. Neither
+    field is safe to read as "the state of this sentence right now" -- only
+    `norms` and the resolved signals are.
     """
 
     commit: str

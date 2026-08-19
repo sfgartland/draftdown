@@ -437,8 +437,9 @@ def test_body_and_footnote_prose_stay_separate_units():
 
 def test_a_footnote_marker_does_not_mint_its_own_zero_prose_sentence():
     """The `[^a]:` marker, sandwiched between the closing period of the body
-    sentence and the footnote's own prose, has no prose of its own. It must
-    fold into a real sentence rather than becoming a third, phantom one."""
+    sentence and the footnote's own prose, has no prose of its own. Under
+    this system's vocabulary it is not a sentence, so it must not become a
+    third, phantom one -- it belongs to no sentence unit at all."""
     doc = tokenize("Body prose here.\n[^a]: Footnote prose here.\n")
     assert len(doc.sentences) == 2
     assert _prose_free_units(doc) == []
@@ -453,7 +454,21 @@ def test_a_trailing_comment_does_not_mint_its_own_zero_prose_sentence():
     assert _prose_free_units(doc) == []
 
 
-def test_editing_a_trailing_comment_leaves_the_merged_sentence_hash_unchanged():
+def test_a_trailing_comment_is_not_absorbed_into_the_preceding_sentence():
+    """Round-2 finding: folding a trailing apparatus-only leftover *backward*
+    into the sentence it trails would make every downstream consumer that
+    iterates that sentence's token range count the apparatus's tokens as the
+    sentence's own -- a clean human sentence next to an LLM-authored comment
+    would then read as "mixed". The comment must belong to no sentence unit,
+    not to this one."""
+    doc = tokenize("Body ends here. `? trailing comment`\n\nNext paragraph.\n")
+    first = doc.sentences[0]
+    spanned = doc.tokens[first.start_token : first.end_token]
+    assert [token.text for token in spanned] == ["Body", "ends", "here", "."]
+    assert {token.bucket for token in spanned} == {"body"}
+
+
+def test_editing_a_trailing_comment_leaves_the_sentence_hash_unchanged():
     before = tokenize("Body ends here. `? check this`\n\nNext paragraph.\n")
     after = tokenize("Body ends here. `? rewritten entirely`\n\nNext paragraph.\n")
     assert before.sentences[0].norm_hash == after.sentences[0].norm_hash
@@ -464,6 +479,28 @@ def test_a_standalone_draftnote_does_not_mint_its_own_zero_prose_paragraph():
         "First paragraph text.\n\n```draftnote\nscratch notes\n```\n\n"
         "Second paragraph text.\n"
     )
+    assert len(doc.paragraphs) == 2
+    assert _prose_free_units(doc) == []
+
+
+def test_a_standalone_draftnote_is_not_absorbed_into_the_preceding_sentence():
+    """The exact round-2 repro: a standalone fenced draftnote between two
+    blank-line-separated prose paragraphs must not widen the preceding
+    sentence's span to cover it, even though the paragraph-level merge (a
+    separate, still-correct mechanism) folds it into the *paragraph*."""
+    text = (
+        "First paragraph text.\n\n```draftnote\nscratch notes\n```\n\n"
+        "Second paragraph text.\n"
+    )
+    doc = tokenize(text)
+    assert len(doc.sentences) == 2
+
+    first = doc.sentences[0]
+    spanned = doc.tokens[first.start_token : first.end_token]
+    assert [token.text for token in spanned] == ["First", "paragraph", "text", "."]
+    assert {token.bucket for token in spanned} == {"body"}
+    assert {token.line for token in spanned} == {1}
+
     assert len(doc.paragraphs) == 2
     assert _prose_free_units(doc) == []
 

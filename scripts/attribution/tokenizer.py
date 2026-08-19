@@ -218,38 +218,30 @@ def _units(
                 sentence_start = end
                 if sentence_start < paragraph_end:
                     source_start = tokens[sentence_start].start
-        if sentence_start < paragraph_end:
-            if prose_indices(tokens, sentence_start, paragraph_end):
-                sentences.append(
-                    Unit(
-                        "sentence",
-                        sentence_start,
-                        paragraph_end,
-                        _hash_unit(tokens, sentence_start, paragraph_end),
-                    )
-                )
-            elif sentence_start > paragraph_start and sentences:
-                # Trailing apparatus with no prose of its own (e.g. a
-                # comment right after the closing period) is not a sentence
-                # under this system's vocabulary. Fold it into the sentence
-                # it trails instead of minting a zero-prose phantom whose
-                # hash would be the constant blake2b(b"") for every such
-                # fragment in the corpus. `sentence_start > paragraph_start`
-                # guarantees `sentences[-1]` was closed in *this* paragraph,
-                # not carried over from a previous one.
-                previous = sentences[-1]
-                sentences[-1] = Unit(
+        if sentence_start < paragraph_end and prose_indices(
+            tokens, sentence_start, paragraph_end
+        ):
+            sentences.append(
+                Unit(
                     "sentence",
-                    previous.start_token,
+                    sentence_start,
                     paragraph_end,
-                    _hash_unit(tokens, previous.start_token, paragraph_end),
+                    _hash_unit(tokens, sentence_start, paragraph_end),
                 )
-            # else: a paragraph-wide leftover with no prose at all and no
-            # earlier sentence to fold into cannot occur here --
-            # `_merge_prose_free_ranges` already guarantees every surviving
-            # paragraph range has at least one prose token -- but nothing
-            # is minted in that hypothetical case either, consistent with
-            # the same rule.
+            )
+        # else: trailing apparatus with no prose of its own (e.g. a
+        # standalone draftnote block, or a comment right after the closing
+        # period) is not a sentence under this system's vocabulary. Unlike
+        # paragraphs, sentences are not required to partition the token
+        # stream, so this is left covered by no sentence unit at all.
+        # Minting it as its own unit would produce a phantom with the
+        # constant blake2b(b"") hash; folding it backward into the
+        # preceding sentence's span would make every downstream consumer
+        # that iterates that sentence's token range (reports, viewer,
+        # blame) count the apparatus's tokens as the sentence's own -- a
+        # clean human sentence sitting next to an LLM-authored draftnote
+        # would then read as "mixed". Dropping it is the only option that
+        # keeps a sentence's span synonymous with what it actually says.
     return tuple(sentences), paragraphs
 
 

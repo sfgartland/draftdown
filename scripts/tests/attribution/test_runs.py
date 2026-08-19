@@ -167,6 +167,25 @@ def test_runs_break_on_commit_change_within_same_agent():
     ]
 
 
+def test_runs_break_on_path_change_within_same_agent_and_commit():
+    """A path change breaks a run even when agent and commit stay fixed.
+
+    `_file_runs` groups on the full `(origin.agent, origin.commit,
+    origin.path)` triple -- the two tests directly above cover the agent
+    and commit legs, but nothing exercised the path leg on its own (Task
+    14's review). The code is already correct; this only pins it. Uses
+    `_token` directly rather than `_spaced_tokens`, since the latter shares
+    one `origin_path` across every word it builds.
+    """
+    token_a = _token("a0", 0, "claude", "c1", "drafts/original.md", 0)
+    token_b = _token("a1", 3, "claude", "c1", "drafts/other.md", 1)
+    runs = agent_runs(_result((_file(_PATH, (token_a, token_b)),)))
+    assert [(r.origin_path, r.token_count) for r in runs] == [
+        ("drafts/original.md", 1),
+        ("drafts/other.md", 1),
+    ]
+
+
 def test_runs_exclude_human_and_unknown_tokens():
     words = [
         ("h0", "human", "human-1"),

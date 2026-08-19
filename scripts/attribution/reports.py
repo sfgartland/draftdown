@@ -725,9 +725,21 @@ def _broken_worklist(
     wording" -- and freshly broken spans are exactly where style residue
     would hide (spec Part 4). This is a pure report addition over lineage
     records already present; it selects independently of the token-layer
-    tiering the rest of `worklist()` does, since a broken sentence is by
-    definition token-clean already (nothing agent/unknown survives it) but
-    still worth a style pass.
+    tiering the rest of `worklist()` does.
+
+    A broken sentence is USUALLY token-clean, but that is not a guarantee
+    this function relies on or provides: `_all_roots_broken` asks only
+    whether every MINTED root (`record.roots`) has broken, and says nothing
+    about an origin group too small to have minted one at all --
+    `root_min_tokens` (spec Part 2) withholds minting from a content-word
+    group below its floor, so a small later agent insertion can survive at
+    the token layer (INV-1) inside a sentence whose only minted root has
+    already broken. When that happens the returned `WorkItem` still reports
+    it correctly: `_broken_work_item` computes `agent_tokens`/
+    `unknown_tokens` off the real token layer, not off the assumption that
+    they are zero here. (Pinned by
+    `test_broken_worklist_can_include_a_sentence_with_surviving_agent_tokens`
+    in `test_descent_integration.py`.)
     """
     items: list[WorkItem] = []
     for file in sorted(result.files, key=lambda item: item.path):

@@ -949,3 +949,264 @@ def test_a_same_event_copy_inherits_the_sources_lineage(tmp_path):
     # mint is anchored at the copy's own home (`copy`); carriage reuses the
     # source's own `TaintRoot` verbatim, `path` and all.
     assert copied[0].roots[0].path == source
+
+
+# ---------------------------------------------------------------------------
+# Task 16: property tests for the new invariants, plus three coverage gaps
+# routed here by earlier tasks' reviews
+# ---------------------------------------------------------------------------
+
+
+@settings(max_examples=25, deadline=None, suppress_health_check=[HealthCheck.too_slow])
+@given(script=_script)
+def test_survival_never_exceeds_one(tmp_path_factory, script):
+    """Every real `survival` value observed across arbitrary revision
+    histories lands in [0, 1].
+
+    The brief for this task specified this property over `_fold(history)`
+    for `history` drawn from `_history`/`_signals` (the strategy Properties
+    2-4 above reuse) -- but `_signals` already restricts every
+    `DescentSignals` field to `[0, 1]` via `_unit`
+    (`st.floats(min_value=0.0, max_value=1.0, ...)`) *before* `prune` ever
+    sees a value, and `prune` only ever selects among values already handed
+    to it -- it computes nothing. So that version cannot fail no matter what
+    `descent.survival` actually computes; it is a property about `prune`'s
+    output type, not about the bound the brief names ("survival is content
+    descendants over content root size, both bounded"). `descent.survival`
+    is `agent_token_count / total_token_count`, with NO upper clamp
+    (`descent.py`) -- the bound has to hold because the numerator is always
+    a subset-derived count (surviving content tokens are always drawn from
+    the root's own content tokens), not because the arithmetic enforces it.
+    Reusing `_script`/`_replay_script` (Property 1's machinery, further up
+    this file) drives the real computation over many generated edit
+    histories instead, so this actually exercises `lineage._signals`.
+
+    Manually sampling 25 scripts off this generator produced non-empty
+    frontiers in the overwhelming majority of examples (frontiers are only
+    empty for a lineage no revision has touched yet), so this is not
+    vacuous over the run as a whole even though any single example may
+    contribute zero triples.
+    """
+    root = tmp_path_factory.mktemp("survivalbound")
+    result = _replay_script(root, script)
+    for lineage in result.lineages:
+        for frontier in lineage.frontiers:
+            for triple in frontier:
+                assert 0.0 <= triple.survival <= 1.0
+
+
+# Every one of `_AGENT_PARAGRAPH`'s 20 content words survives untouched, in
+# order -- so every descendant token still links to its root token and
+# `survival` stays maximal -- but six short human clauses are interleaved
+# between them. Those insertions fall INSIDE the hull (`lineage.hull_indices`
+# bounds `[lo, hi]` over the lowest/highest surviving descendant index, in
+# CURRENT position), so `edit_similarity`, measured against the hull, must
+# fall while `survival` does not.
+_AGENT_PARAGRAPH_WITH_INSERTIONS = (
+    "Intuition concept synthesis judgement, one might add here quite "
+    "honestly, receptivity spontaneity manifold apperception, though this "
+    "reading admittedly needs revision, schema reflection appearance "
+    "condition, and here too something new appears, faculty principle "
+    "ground limit, as noted several times before, unity diversity "
+    "understanding cognition."
+)
+
+
+def test_signals_are_independent(tmp_path):
+    """editSim can fall while survival holds -- the property the contiguous
+    hull exists to preserve (spec §4.1), and the single most important
+    property in this task.
+
+    The parent chain links only norm-identical tokens (verified at all
+    three sites spec §4.1 names: `_consume_previous_unit`, `_inherit_local`,
+    `_inherit_partial`), so a root's surviving descendants are always an
+    order-preserving subsequence of the root with identical norms. If
+    `edit_similarity`/`vocabulary_overlap` were measured against that bare
+    subsequence instead of `lineage.hull_indices`'s contiguous hull, they
+    would be mathematically equal to `survival` -- the three-signal break
+    rule would silently collapse into one signal, every threshold the
+    author later tunes would be meaningless, and every other test in this
+    suite would still pass, because none of them independently re-derive
+    what the hull is supposed to contain.
+
+    Confirmed this can actually fail: temporarily rewriting
+    `LineageTracker._signals` to compare the bare sorted descendant
+    subsequence instead of the hull turns `latest.edit_similarity` into
+    exactly `latest.survival` (both computed as `|desc| / |root|`), which
+    fails the second assertion below. See the task report for that
+    demonstration's captured output.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _AGENT_PARAGRAPH + "\n", "claude")
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _AGENT_PARAGRAPH_WITH_INSERTIONS + "\n", "human")
+    result = _analyze(cfg, ledger)
+
+    lineage = _lineage_for(result, DRAFT)
+    latest = lineage.frontiers[0][-1]
+    assert latest.survival > 0.8
+    assert latest.edit_similarity < latest.survival
+
+
+def test_duplicate_sentences_in_one_file_keep_their_lineage(tmp_path):
+    """Two verbatim copies of one agent-authored sentence, in one file, both
+    keep a lineage record sharing the source root.
+
+    Spec §12 names a related fragility: `_consume_previous_unit` can claim
+    the single same-path previous unit for one copy and return `None` for
+    the other -- and that is exactly what happens here too, at the LOCAL
+    parent-chain layer: only `sentence_index` 0 gets `selected is not None`
+    from `_consume_previous_unit` (verified by instrumented run while
+    writing this test). What rescues `sentence_index` 1 is Part 3's
+    carriage (Task 10): both duplicate sentences query the SAME
+    `exact_index[("sentence", norm_hash)]` bucket, which holds exactly one
+    candidate carrying the claude root's lineage, so BOTH positions get
+    `carried_lineage[position] = candidates[0].lineage` in
+    `engine._inherit_units`, and `observe()`'s `if not parents and
+    candidate is not None:` branch adopts it for whichever position has no
+    local parent -- landing both at the same root.
+
+    This does NOT duplicate the pinned xfail
+    (`test_engine.py::test_duplicate_prose_with_colliding_comments_both_keep_their_lineage`,
+    spec §12): tracing that test while writing this one found its 5-word
+    sentence ("The organism precedes its parts") carries only 3
+    NON-STOPWORD tokens ("organism", "precedes", "parts"), one below
+    `root_min_tokens`'s default floor of 4 (spec Part 2) -- confirmed by
+    replaying that exact single first commit alone, with no duplication at
+    all, and finding `result.lineages` already empty. So that xfail's
+    CURRENT failure is the minting floor suppressing the root entirely, not
+    (or not only) the collision its own docstring names; it still fails
+    either way, so the pinned marker is correct to leave untouched, but the
+    stated reason may now be stale -- reported to the task owner rather
+    than changed here. `_AGENT_PARAGRAPH` (20 content words, far above the
+    floor) sidesteps that confound and isolates the collision/carriage
+    interaction the brief actually asked for.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    claude_commit = _snapshot(cfg, ledger, DRAFT, _AGENT_PARAGRAPH + "\n", "claude")
+    _snapshot(
+        cfg,
+        ledger,
+        DRAFT,
+        _AGENT_PARAGRAPH + "\n\n" + _AGENT_PARAGRAPH + "\n",
+        "human",
+    )
+    result = _analyze(cfg, ledger)
+
+    duplicated = [item for item in result.lineages if item.path == DRAFT]
+    assert len(duplicated) == 2
+    for lineage in duplicated:
+        assert [root.commit for root in lineage.roots] == [claude_commit]
+
+
+def test_a_break_survives_a_cross_file_move_at_a_different_token_offset(tmp_path):
+    """Carriage must remap through each unit's OWN prose-index list, not
+    through absolute token indices shared across files (Task 10 review
+    finding).
+
+    `engine._publish` encodes a candidate's `descendant_offsets` as
+    positions within the SOURCE unit's own prose-index list, and
+    `lineage.observe` decodes them via the DESTINATION unit's own
+    prose-index list (`CarriedLineage`'s docstring) -- so carriage is
+    supposed to work no matter where each sentence sits in its file. Every
+    carriage test committed so far, including this test's sibling
+    `test_a_break_survives_a_cross_file_move` right above, uses
+    single-paragraph, offset-0 files on both ends: the moved sentence
+    starts at token index 0 in both source and destination. A regression
+    that swapped `observe`'s remap back to reading `descendant_offsets` as
+    absolute indices would still pass every one of those tests, because
+    offset 0 relative to a unit's own tokens and offset 0 absolute are the
+    same number there.
+
+    Here the destination file carries a preamble paragraph the source never
+    had, so the moved sentence sits at token offset 33 in the destination
+    (confirmed below) versus offset 0 in the source -- exercising exactly
+    the case a reversion to absolute indices would get wrong.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    source = "drafts/offset-source.md"
+    dest = "drafts/offset-dest.md"
+    _snapshot(cfg, ledger, source, _AGENT_PARAGRAPH + "\n", "claude")
+    _snapshot(cfg, ledger, source, _REWRITTEN_PARAGRAPH + "\n", "human")
+    preamble = (
+        "This file opens with an unrelated paragraph that the source file "
+        "never had, so the moved sentence below starts at a different "
+        "token offset here than it did in its source.\n\n"
+    )
+    _snapshot(cfg, ledger, dest, preamble + _REWRITTEN_PARAGRAPH + "\n", "human")
+    _snapshot(cfg, ledger, source, "", "human")
+
+    result = _analyze(cfg, ledger)
+    dest_file = next(item for item in result.files if item.path == dest)
+    # The preamble is its own sentence at index 0; the moved sentence is
+    # index 1, starting well past token 0 -- confirms this test actually
+    # exercises the differing-offset case rather than accidentally landing
+    # at offset 0 again.
+    assert len(dest_file.sentences) == 2
+    assert dest_file.sentences[1].start_token > 0
+
+    moved = [item for item in result.lineages if item.path == dest]
+    assert moved, "the moved prose must keep a lineage record"
+    target = next(item for item in moved if item.sentence_index == 1)
+    assert target.roots, "carriage must still carry a root, not come up empty"
+    assert all(is_broken(f, THRESHOLDS) for f in target.frontiers)
+
+
+def test_broken_worklist_can_include_a_sentence_with_surviving_agent_tokens(tmp_path):
+    """Falsifies `_broken_worklist`'s former docstring claim that a broken
+    sentence is 'by definition token-clean already (nothing agent/unknown
+    survives it)' -- Task 13 review finding.
+
+    `_all_roots_broken` (reports.py) asks only whether every MINTED root a
+    sentence carries (`record.roots`) has broken; it says nothing about an
+    origin group too small to have minted one AT ALL. `root_min_tokens`
+    (default 4, spec Part 2) withholds minting from a content-word group
+    below that floor, so a small later agent insertion can survive at the
+    token layer (INV-1: origin comes from the token layer, never from
+    lineage) inside a sentence whose only minted root has already broken.
+
+    Construction: claude authors `_AGENT_PARAGRAPH` (root A, 20 content
+    words); a human rewrite to `_REWRITTEN_PARAGRAPH` shares no vocabulary
+    with it, breaking root A outright; claude then appends two content
+    words ("indeed truly") -- a group of 2, below the floor of 4, so it
+    mints no root of its own. The sentence's only root is broken, so
+    `worklist(..., broken=True)` selects it -- yet the token layer still
+    carries claude-origin tokens.
+
+    The behaviour itself is fine and needed no fix: `_broken_work_item`
+    computes `agent_tokens`/`unknown_tokens` off the actual token layer
+    (`reports.py`), so the returned `WorkItem` reports the surviving agent
+    tokens correctly and INV-1 holds. Only the docstring's confidence was
+    wrong; it has been softened in the same commit as this test to say what
+    is actually guaranteed, rather than pinning the false claim.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _AGENT_PARAGRAPH + "\n", "claude")
+    _snapshot(cfg, ledger, DRAFT, _REWRITTEN_PARAGRAPH + "\n", "human")
+    _snapshot(
+        cfg, ledger, DRAFT, _REWRITTEN_PARAGRAPH[:-1] + " indeed truly.\n", "claude"
+    )
+    result = _analyze(cfg, ledger)
+
+    file = next(item for item in result.files if item.path == DRAFT)
+    sentence = file.sentences[0]
+    tokens = file.tokens[sentence.start_token : sentence.end_token]
+    agent_tokens = sum(token.origin.agent in HOOKED_AGENTS for token in tokens)
+    assert agent_tokens > 0, "INV-1: the claude insertion must still read as agent"
+
+    report = worklist(
+        result,
+        None,
+        False,
+        hooked_agents=HOOKED_AGENTS,
+        thresholds=THRESHOLDS,
+        broken=True,
+    )
+    broken_item = next(item for item in report.items if item.path == DRAFT)
+    # The falsifying fact: this item is in the BROKEN view at all, and it is
+    # not token-clean.
+    assert broken_item.agent_tokens > 0

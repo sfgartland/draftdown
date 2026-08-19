@@ -43,10 +43,10 @@ def _compact_json(value: object) -> str:
 
 def _payload_digest(result: AnalysisResult) -> str:
     """Hash exactly the bytes `result.to_json()` would produce, without ever
-    materialising that ~270 MiB string in production. `to_json()` delegates
-    to `_compact_json`, so this streams the same canonical encoding
-    (`ensure_ascii=False`, `(",", ":")` separators, `sort_keys=True`) through
-    `iterencode` and feeds each chunk to the digest as it is produced."""
+    materialising that ~270 MiB string in production. This function streams
+    chunks through `iterencode` to the digest. Both this function and
+    `result.to_json()` use the same canonical encoding parameters
+    (`ensure_ascii=False`, `(",", ":")` separators, `sort_keys=True`)."""
     digest = hashlib.sha256()
     encoder = json.JSONEncoder(ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     for chunk in encoder.iterencode(result.to_dict()):
@@ -198,7 +198,7 @@ CREATE TABLE IF NOT EXISTS lineages (
     roots_json TEXT NOT NULL,
     frontiers_json TEXT NOT NULL,
     ancestry_json TEXT NOT NULL,
-    descendants_json TEXT NOT NULL,
+    descendants_json TEXT NOT NULL DEFAULT '[]',
     PRIMARY KEY (cache_id, lineage_index)
 );
 """

@@ -516,6 +516,10 @@ def test_store_round_trips_sentence_lineages(tmp_path):
                 ancestry=(
                     AncestorRef("c0", "claude", "drafts/original.md", ("prose",)),
                 ),
+                descendants=(
+                    (4, 2),
+                    (5, 3, 1),
+                ),
             ),
         ),
     )
@@ -526,5 +530,49 @@ def test_store_round_trips_sentence_lineages(tmp_path):
         loaded = store.load(key())
 
     assert loaded is not None
+    assert loaded == result
+    assert loaded.to_json() == result.to_json()
+
+
+def test_store_round_trips_descendants(tmp_path):
+    """Store and load an AnalysisResult with non-empty, multi-element descendants.
+
+    Must catch truncation, reordering, and dropping of the descendants encoding.
+    Includes two roots with different descendant sets to test both tuple structure
+    and individual element integrity.
+    """
+    path = tmp_path / "graph.sqlite"
+    result = replace(
+        sample_result(),
+        lineages=(
+            SentenceLineage(
+                path="drafts/current.md",
+                sentence_index=0,
+                roots=(
+                    TaintRoot("c1", "claude", "drafts/current.md", 0, ("origin",)),
+                    TaintRoot("c2", "codex", "drafts/other.md", 3, ("graph", "node")),
+                ),
+                frontiers=(
+                    (DescentSignals(1 / 12, 0.25, 0.75),),
+                    (DescentSignals(1.0, 0.0, 0.125), DescentSignals(0.0, 1.0, 0.5)),
+                ),
+                ancestry=(
+                    AncestorRef("c0", "claude", "drafts/original.md", ("prose",)),
+                ),
+                descendants=(
+                    (5, 2, 1),  # descendants from root 1 (non-ascending to catch sort regressions)
+                    (3, 0),      # descendants from root 2 (non-ascending to catch sort regressions)
+                ),
+            ),
+        ),
+    )
+    with GraphStore(path) as store:
+        store.replace(key(), result)
+
+    with GraphStore(path) as store:
+        loaded = store.load(key())
+
+    assert loaded is not None
+    assert loaded.lineages[0].descendants == ((5, 2, 1), (3, 0))
     assert loaded == result
     assert loaded.to_json() == result.to_json()

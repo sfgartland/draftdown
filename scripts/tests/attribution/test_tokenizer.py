@@ -13,7 +13,7 @@ from attribution.models import (
     Token,
     Unit,
 )
-from attribution.tokenizer import tokenize
+from attribution.tokenizer import PROSE_BUCKETS, tokenize
 from draftdown import classify_prose_spans
 
 
@@ -146,15 +146,27 @@ def test_terminal_citation_period_remains_a_sentence_boundary():
     assert len(doc.sentences) == 2
 
 
-def test_units_stop_at_bucket_and_blank_line_boundaries():
+def test_units_span_apparatus_but_stop_at_prose_bucket_and_blank_line_boundaries():
+    """The inline footnote is apparatus: spanned by the unit, not a boundary.
+
+    Only a change of *prose* bucket (body <-> proper_footnote) or a blank
+    line still splits a unit -- superseding the old invariant that every
+    unit was bucket-homogeneous, which was the fragmentation bug itself.
+    """
     doc = tokenize("Body ^[note words] tail.\n\nSecond paragraph.")
 
     for unit in (*doc.sentences, *doc.paragraphs):
-        buckets = {
-            token.bucket for token in doc.tokens[unit.start_token : unit.end_token]
-        }
-        assert len(buckets) == 1
-    assert len([unit for unit in doc.paragraphs if unit.kind == "paragraph"]) == 6
+        tokens = doc.tokens[unit.start_token : unit.end_token]
+        prose_buckets = {token.bucket for token in tokens if token.bucket in PROSE_BUCKETS}
+        assert len(prose_buckets) <= 1
+
+    assert any(
+        token.bucket == "inline_footnote"
+        for unit in doc.sentences
+        for token in doc.tokens[unit.start_token : unit.end_token]
+    )
+    assert len(doc.sentences) == 2
+    assert len([unit for unit in doc.paragraphs if unit.kind == "paragraph"]) == 2
 
 
 def test_bare_cr_blank_line_starts_a_new_paragraph():
@@ -381,3 +393,28 @@ def test_analysis_result_serialization_is_canonical():
         '"end":4,"lexical":true,"line":1,"norm":"word","start":0,'
         '"text":"Word"}}]}],"ledger_tip":"tip","lineages":[]}'
     )
+
+
+def test_an_inline_comment_does_not_split_a_sentence():
+    text = "The organism is prior to its parts `? check this` and so precedes them.\n"
+    doc = tokenize(text)
+    assert len(doc.sentences) == 1
+
+
+def test_editing_an_inline_comment_leaves_the_sentence_hash_unchanged():
+    before = tokenize("The organism is prior to its parts `? check this`.\n")
+    after = tokenize("The organism is prior to its parts `? rewritten entirely`.\n")
+    assert before.sentences[0].norm_hash == after.sentences[0].norm_hash
+
+
+def test_an_ellipsis_does_not_end_a_sentence():
+    doc = tokenize('He writes "the whole [...] precedes the part" here.\n')
+    assert len(doc.sentences) == 1
+    assert all(u.end_token - u.start_token > 1 for u in doc.sentences)
+
+
+def test_body_and_footnote_prose_stay_separate_units():
+    text = "Body prose here.\n[^a]: Footnote prose here.\n"
+    doc = tokenize(text)
+    buckets = {doc.tokens[u.start_token].bucket for u in doc.sentences}
+    assert "body" in buckets and "proper_footnote" in buckets

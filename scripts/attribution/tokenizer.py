@@ -24,9 +24,27 @@ _ABBREVIATION_RE = re.compile(
 )
 _INLINE_DRAFTNOTE_PREFIX_RE = re.compile(r"(?<!`)`draftnote(?=\s)", re.I)
 
+PROSE_BUCKETS: frozenset[str] = frozenset(("body", "proper_footnote"))
+
+
+def prose_indices(
+    tokens: tuple[Token, ...], start: int, end: int
+) -> tuple[int, ...]:
+    """The indices in `[start, end)` whose bucket is submitted prose.
+
+    Apparatus -- comments, draftnotes, inline footnotes, fences -- is transparent:
+    spanned by a unit but excluded from its identity, so editing a comment never
+    perturbs the enclosing sentence.
+    """
+    return tuple(
+        index for index in range(start, end) if tokens[index].bucket in PROSE_BUCKETS
+    )
+
 
 def _hash_unit(tokens: tuple[Token, ...], start: int, end: int) -> str:
-    normalized = "\x1f".join(token.norm for token in tokens[start:end])
+    normalized = "\x1f".join(
+        tokens[index].norm for index in prose_indices(tokens, start, end)
+    )
     return hashlib.blake2b(normalized.encode("utf-8"), digest_size=16).hexdigest()
 
 
@@ -69,6 +87,10 @@ def _ends_sentence(text: str, token: Token, sentence_start: int) -> bool:
         return False
     if token.text != ".":
         return True
+    if text[token.start : token.start + 2] == ".." or text[
+        max(token.start - 1, 0) : token.start + 1
+    ] == "..":
+        return False
     fragment = text[sentence_start : token.end].rstrip()
     # The first period in e.g./i.e. is internal even before the whole
     # abbreviation is visible to the left-hand guard.
@@ -88,14 +110,27 @@ def _units(
         return (), ()
     paragraph_ranges: list[tuple[int, int]] = []
     start = 0
+    # Tracked across any intervening apparatus, not just the immediately
+    # preceding token: apparatus is transparent, so a comment or footnote
+    # marker sitting between two prose runs must not hide a real bucket
+    # change (e.g. body directly abutting a `[^a]:` footnote with no blank
+    # line), and must not itself look like one (e.g. a comment inside a
+    # sentence, where the prose on both sides is the same bucket).
+    last_prose_bucket = tokens[0].bucket if tokens[0].bucket in PROSE_BUCKETS else None
     for index in range(1, len(tokens)):
         previous = tokens[index - 1]
         current = tokens[index]
-        if previous.bucket != current.bucket or _BLANK_LINE_RE.search(
-            text[previous.end : current.start]
-        ):
+        current_prose = current.bucket in PROSE_BUCKETS
+        changed_prose = (
+            current_prose
+            and last_prose_bucket is not None
+            and last_prose_bucket != current.bucket
+        )
+        if changed_prose or _BLANK_LINE_RE.search(text[previous.end : current.start]):
             paragraph_ranges.append((start, index))
             start = index
+        if current_prose:
+            last_prose_bucket = current.bucket
     paragraph_ranges.append((start, len(tokens)))
 
     paragraphs = tuple(
@@ -107,6 +142,8 @@ def _units(
         sentence_start = paragraph_start
         source_start = tokens[sentence_start].start
         for index in range(paragraph_start, paragraph_end):
+            if tokens[index].bucket not in PROSE_BUCKETS:
+                continue
             if _ends_sentence(text, tokens[index], source_start):
                 end = index + 1
                 sentences.append(

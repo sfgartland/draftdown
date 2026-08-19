@@ -139,6 +139,10 @@ class SentenceLineage:
     roots: tuple[TaintRoot, ...]
     frontiers: tuple[tuple[DescentSignals, ...], ...]
     ancestry: tuple[AncestorRef, ...]
+    # Last, with a default, so existing positional constructions keep working
+    # (mirrors `AnalysisResult.lineages`). Parallel to `roots`: the surviving
+    # current-token indices descending from each root's own tokens.
+    descendants: tuple[tuple[int, ...], ...] = ()
 
 
 @dataclass(frozen=True)

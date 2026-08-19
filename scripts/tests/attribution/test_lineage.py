@@ -1,5 +1,9 @@
 """Descent tracking: the predecessor token each surviving token came from."""
 
+from difflib import SequenceMatcher
+
+import pytest
+
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
@@ -358,3 +362,106 @@ def test_a_unit_with_no_lexical_tokens_mints_no_root():
     )
 
     assert tracker.result() == ()
+
+
+@pytest.fixture
+def _snapshot():
+    """Build `LineageTracker.observe` kwargs for one path across a series of
+    calls within a single test, computing `parent_tokens` by matching norms
+    against the *previous call's* snapshot of the same path.
+
+    This mirrors `engine._inherit_local`'s equal-opcode semantics: a flat
+    `SequenceMatcher` over token norms, `equal` opcodes recorded as parent
+    indices. It intentionally skips the engine's paragraph/sentence-level
+    pre-matching (`_inherit_units`) and cross-file/partial inheritance --
+    these tests drive a single path through a single local edit per call, so
+    there is nothing for those passes to do that the flat match would not
+    already produce. Every token's origin is stamped with the passed-in
+    commit/agent (not carried forward from a match), which is simpler than
+    the engine and immaterial here: none of these tests measure `_signals`
+    (survival), only the `parent_tokens`-driven descendant chase.
+
+    State is closed over per-fixture-instance (function-scoped, so fresh per
+    test) rather than being a bare module-level dict, because several tests
+    reuse the same path ("a.md") and a leftover previous-snapshot from an
+    earlier test would silently corrupt the next test's "no previous"
+    assumption on its first call.
+    """
+    previous_by_path: dict[str, tuple] = {}
+
+    def build(path: str, commit: str, agent: str, text: str) -> dict:
+        document = tokenize(text)
+        previous_tokens = previous_by_path.get(path)
+        parent_tokens: list[int | None] = [None] * len(document.tokens)
+        if previous_tokens is not None:
+            matcher = SequenceMatcher(
+                a=[token.norm for token in previous_tokens],
+                b=[token.norm for token in document.tokens],
+                autojunk=False,
+            )
+            for tag, old_start, old_end, new_start, new_end in matcher.get_opcodes():
+                if tag != "equal":
+                    continue
+                for old_index, new_index in zip(
+                    range(old_start, old_end), range(new_start, new_end), strict=True
+                ):
+                    parent_tokens[new_index] = old_index
+        attributed_tokens = tuple(
+            AttributedToken(token, OriginRef(agent, commit, path, index))
+            for index, token in enumerate(document.tokens)
+        )
+        previous_by_path[path] = document.tokens
+        return {
+            "path": path,
+            "commit": commit,
+            "agent": agent,
+            "document": document,
+            "attributed_tokens": attributed_tokens,
+            "parent_tokens": tuple(parent_tokens),
+            "previous_path": None,
+        }
+
+    return build
+
+
+def test_descendants_follow_the_parent_chain(_snapshot):
+    """A root's descendant set tracks its tokens forward across a revision."""
+    tracker = LineageTracker(frozenset({"claude"}))
+    tracker.observe(**_snapshot("a.md", "c1", "claude", "alpha beta gamma"))
+    tracker.observe(**_snapshot("a.md", "c2", "human", "alpha beta gamma delta"))
+    (lineage,) = tracker.result()
+    assert len(lineage.descendants[0]) == 3
+
+
+def test_deleting_root_tokens_shrinks_the_descendant_set(_snapshot):
+    """Every lexical token is replaced, but the trailing period is shared, so
+    the sentence link (and its root) survives while the root's own
+    descendant set -- which never counted the period -- empties out."""
+    tracker = LineageTracker(frozenset({"claude"}))
+    tracker.observe(**_snapshot("a.md", "c1", "claude", "alpha beta gamma."))
+    tracker.observe(**_snapshot("a.md", "c2", "human", "wholly different wording."))
+    (lineage,) = tracker.result()
+    assert lineage.roots[0].commit == "c1"
+    assert lineage.descendants[0] == ()
+
+
+def test_a_merge_unions_both_branches_descendants(_snapshot):
+    """A root inherited by two sentences after a split contributes the union
+    of both branches' surviving tokens when they re-merge -- never just one.
+
+    Deliberately three snapshots, not two: two *sentences* minted in the same
+    commit never share a root (each mints its own, keyed by its own sentence
+    index), so a same-commit two-sentence-to-one-sentence collapse would
+    carry two distinct roots forward rather than exercising the union branch
+    of `_inherit` at all. A genuine shared root requires one sentence to
+    split (both children inheriting the one prior root), so it can then
+    re-merge. Picking either branch alone here would keep the descendant set
+    at 2 tokens; only the union reaches all 4.
+    """
+    tracker = LineageTracker(frozenset({"claude"}))
+    tracker.observe(**_snapshot("a.md", "c1", "claude", "alpha beta gamma delta."))
+    tracker.observe(**_snapshot("a.md", "c2", "human", "alpha beta. gamma delta."))
+    tracker.observe(**_snapshot("a.md", "c3", "human", "alpha beta gamma delta."))
+    (lineage,) = tracker.result()
+    assert len(lineage.roots) == 1, "both branches must still carry the one shared root"
+    assert len(lineage.descendants[0]) == 4

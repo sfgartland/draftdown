@@ -84,6 +84,7 @@ class _Sentence:
     end_token: int
     roots: tuple[TaintRoot, ...]
     frontiers: tuple[tuple[DescentSignals, ...], ...]
+    descendants: tuple[frozenset[int], ...]
     ancestry: tuple[AncestorRef, ...]
 
 
@@ -147,7 +148,7 @@ class LineageTracker:
             tokens = attributed_tokens[unit.start_token : unit.end_token]
             lexical = tuple(token for token in tokens if token.token.lexical)
             parents = self._parents(unit, parent_tokens, previous, previous_starts)
-            roots, frontiers, ancestry = self._inherit(previous, parents)
+            roots, frontiers, descendants, ancestry = self._inherit(previous, parents)
             if self._retaints(agent, commit, lexical):
                 # Re-tainting starts a new root through the token layer: the
                 # agent's post-edit state becomes `a0` and the drift measured
@@ -163,13 +164,38 @@ class LineageTracker:
                     ),
                 )
                 frontiers = ((),)
+                # A freshly minted root's descendants are its own lexical
+                # tokens -- the same tokens that make up its `norms`.
+                descendants = (
+                    frozenset(
+                        unit.start_token + offset
+                        for offset, token in enumerate(tokens)
+                        if token.token.lexical
+                    ),
+                )
             else:
                 frontiers = tuple(
                     prune(frontier, (self._signals(lexical, root),))
                     for root, frontier in zip(roots, frontiers, strict=True)
                 )
+                descendants = tuple(
+                    self._advance(
+                        previous_descendants,
+                        parent_tokens,
+                        unit.start_token,
+                        unit.end_token,
+                    )
+                    for previous_descendants in descendants
+                )
             rebuilt.append(
-                _Sentence(unit.start_token, unit.end_token, roots, frontiers, ancestry)
+                _Sentence(
+                    unit.start_token,
+                    unit.end_token,
+                    roots,
+                    frontiers,
+                    descendants,
+                    ancestry,
+                )
             )
         self._state[path] = tuple(rebuilt)
 
@@ -188,6 +214,7 @@ class LineageTracker:
                 sentence.roots,
                 sentence.frontiers,
                 sentence.ancestry,
+                tuple(tuple(sorted(indices)) for indices in sentence.descendants),
             )
             for path, sentences in self._state.items()
             for index, sentence in enumerate(sentences)
@@ -244,28 +271,53 @@ class LineageTracker:
     ) -> tuple[
         tuple[TaintRoot, ...],
         tuple[tuple[DescentSignals, ...], ...],
+        tuple[frozenset[int], ...],
         tuple[AncestorRef, ...],
     ]:
-        """Union the parents' roots, frontiers and ancestry.
+        """Union the parents' roots, frontiers, descendants and ancestry.
 
         Two parents that share a root contribute one root whose frontier is the
-        Pareto-minimal set of both — a merge must not lose either branch's
-        evidence of drift.
+        Pareto-minimal set of both, and whose descendant set is the union of
+        both branches — a merge must not lose either branch's evidence of
+        drift, nor either branch's surviving tokens. The returned descendant
+        sets are still in the *previous* snapshot's token-index space; the
+        caller advances them through this snapshot's `parent_tokens`.
         """
         if not previous or not parents:
-            return (), (), ()
+            return (), (), (), ()
         merged: dict[TaintRoot, tuple[DescentSignals, ...]] = {}
+        merged_descendants: dict[TaintRoot, frozenset[int]] = {}
         ancestry: set[AncestorRef] = set()
         for parent in parents:
             state = previous[parent]
-            for root, frontier in zip(state.roots, state.frontiers, strict=True):
+            for root, frontier, descendants in zip(
+                state.roots, state.frontiers, state.descendants, strict=True
+            ):
                 merged[root] = prune(merged.get(root, ()), frontier)
+                merged_descendants[root] = (
+                    merged_descendants.get(root, frozenset()) | descendants
+                )
             ancestry.update(state.ancestry)
         roots = tuple(sorted(merged, key=_root_key))
         return (
             roots,
             tuple(merged[root] for root in roots),
+            tuple(merged_descendants[root] for root in roots),
             tuple(sorted(ancestry, key=_ancestor_key)),
+        )
+
+    @staticmethod
+    def _advance(
+        previous_descendants: frozenset[int],
+        parent_tokens: tuple[int | None, ...],
+        start: int,
+        end: int,
+    ) -> frozenset[int]:
+        """Carry a descendant set forward one snapshot through the parent chain."""
+        return frozenset(
+            index
+            for index in range(start, min(end, len(parent_tokens)))
+            if parent_tokens[index] in previous_descendants
         )
 
     @staticmethod

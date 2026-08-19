@@ -198,6 +198,7 @@ CREATE TABLE IF NOT EXISTS lineages (
     roots_json TEXT NOT NULL,
     frontiers_json TEXT NOT NULL,
     ancestry_json TEXT NOT NULL,
+    descendants_json TEXT NOT NULL,
     PRIMARY KEY (cache_id, lineage_index)
 );
 """
@@ -365,8 +366,8 @@ class GraphStore:
             """
             INSERT INTO lineages (
                 cache_id, lineage_index, path, sentence_index,
-                roots_json, frontiers_json, ancestry_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                roots_json, frontiers_json, ancestry_json, descendants_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 (
@@ -409,6 +410,9 @@ class GraphStore:
                             }
                             for ref in lineage.ancestry
                         ]
+                    ),
+                    _compact_json(
+                        [list(indices) for indices in lineage.descendants]
                     ),
                 )
                 for index, lineage in enumerate(lineages)
@@ -606,6 +610,9 @@ class GraphStore:
                     )
                     for ref in json.loads(ancestry_json)
                 ),
+                tuple(
+                    tuple(indices) for indices in json.loads(descendants_json)
+                ),
             )
             for (
                 path,
@@ -613,9 +620,11 @@ class GraphStore:
                 roots_json,
                 frontiers_json,
                 ancestry_json,
+                descendants_json,
             ) in self.connection.execute(
                 """
-                SELECT path, sentence_index, roots_json, frontiers_json, ancestry_json
+                SELECT path, sentence_index, roots_json, frontiers_json,
+                       ancestry_json, descendants_json
                 FROM lineages WHERE cache_id = ? ORDER BY lineage_index
                 """,
                 (cache_id,),

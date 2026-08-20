@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from attribution.claims import Claims
-from attribution.config import Config
+from attribution.config import RESERVED_AGENT_STATES, Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.reattribute import reattribute, select_commits
@@ -197,7 +197,7 @@ def _paths_for_command(
 
 def _hooked_agents(cfg: Config) -> tuple[str, ...]:
     return tuple(
-        sorted(agent for agent in cfg.agents if agent not in {"human", "unknown"})
+        sorted(agent for agent in cfg.agents if agent not in RESERVED_AGENT_STATES)
     )
 
 

@@ -6,6 +6,16 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
+# Agent keys that do not denote an agent having written something.
+#   unknown   -- pre-baseline history, reserved for the baseline commit
+#   human     -- the author
+#   uncertain -- the capture layer was broken over this range, so authorship was
+#                never established.  Distinct from `unknown` on purpose: the
+#                reader reserves that one for the baseline, and distinct from
+#                `human` because recording an unverified edit as the author's own
+#                writing is exactly the false claim this project exists to avoid.
+RESERVED_AGENT_STATES = frozenset(("human", "unknown", "uncertain"))
+
 DEFAULT_THRESHOLDS = {"surv": 0.20, "edit": 0.50, "vocab": 0.50}
 DEFAULT_MATCHING = {"copy_min_tokens": 12}
 

@@ -199,3 +199,47 @@ def test_edit_from_a_subdirectory_session_is_attributed_to_the_agent(
     assert hook_snapshot.run(payload_for(f), hook_snapshot.resolve_vault()) == 0
 
     assert ledger_authors(tmp_vault)[0] == "Claude"
+
+
+def test_sweep_ignores_a_dirty_file_the_command_never_names(tmp_vault):
+    """The exact 2026-08-20 incident, as a regression test.
+
+    A sweep fired by one session's unrelated Bash call must not claim a draft
+    that a different session is editing.
+    """
+    baseline(tmp_vault)
+    beat(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("another session is writing this\n")
+    before = ledger_authors(tmp_vault)
+
+    # The agent was editing something else entirely.
+    assert hook_snapshot.run(
+        bash_payload("python3 - <<'PY'\nopen('tray.py','w')\nPY"), tmp_vault
+    ) == 0
+
+    assert ledger_authors(tmp_vault) == before, "must not claim an unnamed file"
+    log = (tmp_vault / ".attribution" / hook_snapshot.SKIP_LOG).read_text()
+    assert "not named by the command" in log
+
+
+def test_sweep_still_claims_a_file_the_command_does_name(tmp_vault):
+    baseline(tmp_vault)
+    beat(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("the agent really did write this\n")
+
+    assert hook_snapshot.run(
+        bash_payload("cat > drafts/a.md <<'EOF'"), tmp_vault
+    ) == 0
+
+    assert ledger_authors(tmp_vault)[0] == "Claude"
+
+
+def test_paths_named_in_matches_full_path_or_basename():
+    dirty = ["projects/paper/draft.md", "projects/paper/notes.md"]
+    assert hook_snapshot.paths_named_in("sed -i s/a/b/ draft.md", dirty) == [
+        "projects/paper/draft.md"
+    ]
+    assert hook_snapshot.paths_named_in(
+        "tee 'projects/paper/notes.md'", dirty
+    ) == ["projects/paper/notes.md"]
+    assert hook_snapshot.paths_named_in("echo hi > unrelated.txt", dirty) == []

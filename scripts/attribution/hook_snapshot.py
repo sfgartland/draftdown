@@ -13,7 +13,7 @@ import json
 import os
 import sys
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # scripts/
 
@@ -51,6 +51,26 @@ def looks_like_a_write(command: str) -> bool:
         return True
     lowered = stripped.lower()
     return any(token in lowered for token in _WRITE_TOKENS)
+
+
+def paths_named_in(command: str, dirty: list[str]) -> list[str]:
+    """Narrow dirty paths to the ones the command actually refers to.
+
+    "Whatever is dirty" cannot tell *which* session dirtied it.  On 2026-08-20 a
+    sweep triggered by one session's unrelated Bash call claimed a draft that a
+    different session was editing, and recorded 130 words of it against the wrong
+    author.  A path the command never names was almost certainly not written by
+    that command.  Dropping it means falling back to `human`, which is merely the
+    old behaviour -- the safe direction -- whereas claiming it is a fresh lie.
+
+    A command that computes its filenames therefore attributes nothing.  That is
+    intended: silence beats a confident wrong answer here.
+    """
+    named = []
+    for rel in dirty:
+        if rel in command or PurePosixPath(rel).name in command:
+            named.append(rel)
+    return named
 
 
 def _note(vault: Path, message: str) -> None:
@@ -102,6 +122,15 @@ def run_bash_sweep(payload: dict, vault: Path) -> int:
         return 0
     if len(dirty) > MAX_SWEEP_FILES:
         _note(vault, f"skipped, {len(dirty)} files dirty: {command[:80]!r}")
+        return 0
+
+    unnamed = [rel for rel in dirty if rel not in paths_named_in(command, dirty)]
+    dirty = paths_named_in(command, dirty)
+    if unnamed:
+        # Left to the audit presumption rather than guessed at.  Worth recording:
+        # it marks a window where an agent edit may read as the author's.
+        _note(vault, f"left unclaimed, not named by the command: {unnamed}")
+    if not dirty:
         return 0
 
     session = payload.get("session_id")

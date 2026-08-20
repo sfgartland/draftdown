@@ -122,3 +122,41 @@ def test_select_filters_by_path_and_agent(tmp_vault):
     picked = select_commits(ledger, path="drafts/a.md", from_agent="human")
 
     assert picked == [a]
+
+
+def test_uncertain_is_readable_on_a_non_baseline_commit(tmp_vault):
+    """`unknown` is reserved for the baseline; `uncertain` must not be.
+
+    Marking a broken-capture window `unknown` would make the reader reject the
+    whole history -- readable-but-false replaced by unreadable. `uncertain` is
+    the state that says "authorship was never established" without that.
+    """
+    from attribution.ledger_reader import LedgerReader
+
+    cfg, ledger = seeded(tmp_vault)
+    bad = snap(cfg, ledger, "who wrote this is not known\n", agent="human")
+    reattribute(cfg, [bad], agent="uncertain", reason="capture was broken",
+                confirmed=True)
+
+    events = LedgerReader(ledger).events(tip="HEAD")
+
+    assert any(e.agent == "uncertain" for e in events), "reader must accept it"
+
+
+def test_unknown_would_make_the_history_unreadable(tmp_vault):
+    """Guards the reasoning above, so nobody 'simplifies' uncertain into unknown."""
+    from attribution.ledger_reader import LedgerFormatError, LedgerReader
+
+    cfg, ledger = seeded(tmp_vault)
+    bad = snap(cfg, ledger, "text\n", agent="human")
+    reattribute(cfg, [bad], agent="unknown", reason="wrong choice", confirmed=True)
+
+    with pytest.raises(LedgerFormatError, match="reserved for baseline"):
+        LedgerReader(ledger).events(tip="HEAD")
+
+
+def test_uncertain_does_not_count_as_agent_contribution(tmp_vault):
+    """Uncertain authorship must not inflate the reported LLM share."""
+    from attribution.config import RESERVED_AGENT_STATES
+
+    assert "uncertain" in RESERVED_AGENT_STATES

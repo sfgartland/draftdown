@@ -8,10 +8,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Iterable, Literal
 
+from attribution.config import RESERVED_AGENT_STATES
 from attribution.models import AnalysisResult, AnalyzedFile, AttributedToken, OriginRef
 
 _SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
-_RESERVED_STATES = frozenset(("human", "unknown"))
+_RESERVED_STATES = RESERVED_AGENT_STATES
 
 
 def _compact_json(value: object) -> str:

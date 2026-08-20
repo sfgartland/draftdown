@@ -420,3 +420,37 @@ def test_purely_human_text_is_still_human():
     )
     assert human.uncertain_tokens == 0
     assert human.exit_code == 0
+
+
+def test_isolated_agent_runs_are_reported_but_not_reclassified():
+    """Fragments are labelled, never moved out of the agent total.
+
+    `_inherit_local` inherits any SequenceMatcher equal-run, so a wholly
+    rewritten paragraph can leave stray "the"/"of" attributed to the agent.
+    Dropping those would move agent tokens into `human` -- the false-clean
+    direction -- so they are counted and flagged, not discounted.
+    """
+    entries = [
+        ("Alpha", "claude", "body", "c1"),   # isolated: run of 1
+        ("mine", "human", "body", "c2"),
+        ("Beta", "claude", "body", "c1"),    # isolated: run of 1
+        ("yours", "human", "body", "c2"),
+    ]
+    report = audit(result_for(entries), hooked_agents=HOOKED_AGENTS)
+
+    assert report.known_agent_tokens == 2, "still counted as agent tokens"
+    assert report.agent_fragment_tokens == 2
+    assert report.exit_code == 1, "a fragment must still fail the audit"
+    assert "isolated runs" in report.text
+    assert "not discounted" in report.text
+
+
+def test_a_long_contiguous_agent_run_is_not_called_a_fragment():
+    entries = [(w, "claude", "body", "c1") for w in
+               ("The", "categories", "of", "the", "understanding")]
+
+    report = audit(result_for(entries), hooked_agents=HOOKED_AGENTS)
+
+    assert report.known_agent_tokens == 5
+    assert report.agent_fragment_tokens == 0, "contiguous prose is not an artefact"
+    assert "isolated runs" not in report.text

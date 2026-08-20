@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Iterable, Literal
+from typing import Container, Iterable, Literal
 
 from attribution.config import RESERVED_AGENT_STATES
 from attribution.models import AnalysisResult, AnalyzedFile, AttributedToken, OriginRef
@@ -25,6 +25,42 @@ def _selected_paths(
     available = {file.path for file in result.files}
     requested = available if paths is None else set(paths)
     return tuple(sorted(available & requested))
+
+
+# A maximal run of this length or shorter is reported as a fragment. Isolated
+# one- and two-token agent runs are usually artefacts of `_inherit_local`, which
+# inherits any `SequenceMatcher` equal-run: replace a paragraph wholesale and the
+# stray "the"/"of" still align against the new prose. They are NOT reclassified,
+# because dropping them would move agent tokens into `human` -- the false-clean
+# direction, and the one error this tool must never make. They are only labelled,
+# so a failing audit can be read for whether it is substantive.
+_FRAGMENT_MAX_RUN = 2
+
+
+def _agent_fragment_tokens(
+    tokens: Iterable[AttributedToken], known: Container[str]
+) -> int:
+    """Count agent tokens sitting in isolated runs of `_FRAGMENT_MAX_RUN` or less."""
+    fragments = 0
+    run = 0
+    previous_key = None
+    for position, attributed in enumerate(tokens):
+        origin = attributed.origin
+        key = (
+            (origin.agent, origin.commit, origin.path, origin.token_index - position)
+            if origin.agent in known
+            else None
+        )
+        if key is not None and key == previous_key:
+            run += 1
+        else:
+            if previous_key is not None and run <= _FRAGMENT_MAX_RUN:
+                fragments += run
+            run = 1 if key is not None else 0
+        previous_key = key
+    if previous_key is not None and run <= _FRAGMENT_MAX_RUN:
+        fragments += run
+    return fragments
 
 
 def _known_agents(hooked_agents: Iterable[str]) -> tuple[str, ...]:
@@ -86,6 +122,7 @@ class AuditReport:
     submitted_unknown_tokens: int = 0
     uncertain_tokens: int = 0
     submitted_uncertain_tokens: int = 0
+    agent_fragment_tokens: int = 0
 
     @property
     def known_agent_tokens(self) -> int:
@@ -165,6 +202,7 @@ class AuditReport:
             "submitted_unknown_tokens": self.submitted_unknown_tokens,
             "submitted_uncertain_tokens": self.submitted_uncertain_tokens,
             "uncertain_tokens": self.uncertain_tokens,
+            "agent_fragment_tokens": self.agent_fragment_tokens,
             "unverified_tokens": self.unverified_tokens,
             "totals": self.totals,
             "unknown_tokens": self.unknown_tokens,
@@ -230,6 +268,14 @@ class AuditReport:
                 f"{self.submitted_unknown_tokens} unknown tokens"
                 f"{submitted_uncertain}."
             )
+        if self.agent_fragment_tokens:
+            lines.append(
+                f"NOTE: {self.agent_fragment_tokens} of {self.known_agent_tokens} "
+                f"known-agent tokens sit in isolated runs of "
+                f"{_FRAGMENT_MAX_RUN} tokens or fewer, which are usually diff "
+                "artefacts rather than surviving agent prose. They are counted "
+                "in the totals above, not discounted."
+            )
         for agent in self.hooked_agents:
             if self.totals.get(agent, 0):
                 lines.append(f"{agent}: {self.totals[agent]}")
@@ -255,9 +301,13 @@ def audit(
     submitted_unknown_tokens = 0
     uncertain_tokens = 0
     submitted_uncertain_tokens = 0
+    agent_fragment_tokens = 0
     for file in result.files:
         if file.path not in selected:
             continue
+        agent_fragment_tokens += _agent_fragment_tokens(
+            [t for t in file.tokens if _included(t, submitted_only)], known
+        )
         for attributed in file.tokens:
             if not _included(attributed, submitted_only):
                 continue
@@ -292,6 +342,7 @@ def audit(
         submitted_unknown_tokens,
         uncertain_tokens,
         submitted_uncertain_tokens,
+        agent_fragment_tokens,
     )
 
 

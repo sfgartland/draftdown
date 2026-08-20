@@ -14,6 +14,7 @@ from attribution.claims import Claims
 from attribution.config import Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
+from attribution.reattribute import reattribute, select_commits
 from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, stats, worklist
 from attribution.runtime_lock import WatcherActiveError
@@ -109,6 +110,33 @@ def cmd_recent(cfg: Config, ledger: Ledger, limit: int, as_json: bool) -> int:
             size = f"+{edit['added']} -{edit['removed']}"
         age = format_age(now - float(edit["epoch"]))
         print(f"{age:>4}  {edit['author']:<8} {size:>12}  {name}")
+    return 0
+
+
+def cmd_reattribute(cfg: Config, ledger: Ledger, commits: list[str],
+                    agent: str, reason: str, since: str | None,
+                    until: str | None, path: str | None, from_agent: str | None,
+                    confirmed: bool) -> int:
+    if not commits:
+        commits = select_commits(ledger, since=since, until=until, path=path,
+                                 from_agent=from_agent)
+    if not commits:
+        print("no matching commits")
+        return 0
+    try:
+        corrections, backup = reattribute(
+            cfg, commits, agent=agent, reason=reason, confirmed=confirmed
+        )
+    except (ValueError, WatcherActiveError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not corrections:
+        print("nothing to correct")
+        return 0
+    print(f"backup ref: {backup}")
+    for c in corrections:
+        print(f"  {c.commit[:7]} {c.old_agent} -> {c.new_agent}  {c.path}")
+    print(f"{len(corrections)} commit(s) reattributed")
     return 0
 
 
@@ -311,6 +339,17 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     p_recent = sub.add_parser("recent", help="most recent snapshots, newest first")
     p_recent.add_argument("--limit", type=int, default=5)
     p_recent.add_argument("--json", action="store_true")
+    p_reattr = sub.add_parser(
+        "reattribute", help="correct the agent recorded against ledger commits"
+    )
+    p_reattr.add_argument("commits", nargs="*", help="commits; else use filters")
+    p_reattr.add_argument("--agent", required=True)
+    p_reattr.add_argument("--reason", default="manual correction")
+    p_reattr.add_argument("--since")
+    p_reattr.add_argument("--until")
+    p_reattr.add_argument("--path")
+    p_reattr.add_argument("--from-agent", dest="from_agent")
+    p_reattr.add_argument("--yes", action="store_true")
     p_blame = sub.add_parser("blame", help="show sentence origin states")
     p_blame.add_argument("path")
     p_blame.add_argument("--json", action="store_true")
@@ -345,6 +384,11 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         )
     if args.command == "recent":
         return cmd_recent(cfg, ledger, args.limit, args.json)
+    if args.command == "reattribute":
+        return cmd_reattribute(
+            cfg, ledger, args.commits, args.agent, args.reason, args.since,
+            args.until, args.path, args.from_agent, args.yes,
+        )
     if args.command == "blame":
         return cmd_blame(cfg, ledger, args.path, args.json)
     if args.command == "stats":

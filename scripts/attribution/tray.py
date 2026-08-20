@@ -15,6 +15,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import threading
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -27,10 +28,15 @@ from gi.repository import AppIndicator3, GLib, Gtk, Notify  # noqa: E402
 
 UNIT = "palimpsest-watcher.service"
 ATTR = Path(__file__).resolve().parent.parent / "attr"
-# 15s polling cost ~5%% sustained CPU: every tick shells out to git via `attr`.
-# A capture-health light does not need that granularity, and this runs on a
-# laptop -- "Refresh now" covers the moments you actually want an instant answer.
+# `attr status` runs git across the vault and costs ~1.3s on this NTFS mount, so
+# polling it every tick burned CPU continuously for what is only a status light.
+# The failure that actually matters -- the watcher dead while systemd still says
+# `active` -- is detectable from the heartbeat in ~50ms, so that check runs every
+# tick and the expensive drift check runs every fifth.
 POLL_SECONDS = 60
+FULL_PROBE_EVERY = 5
+VAULT = Path(__file__).resolve().parents[2]
+HEARTBEAT_STALE = 15.0  # the watcher touches it every 0.5s
 # `attr status` shells out to git; bound it so a stalled vault mount degrades to
 # an "unknown" icon instead of wedging the poll thread forever.
 STATUS_TIMEOUT = 20
@@ -109,6 +115,26 @@ def _run(argv: list[str], timeout: int = 10) -> tuple[int, str]:
     # rstrip, not strip: `attr recent` right-aligns its first column, and a
     # leading strip would knock that row out of alignment with the others.
     return done.returncode, (done.stdout or done.returncode and done.stderr or "").rstrip()
+
+
+def quick_probe() -> tuple[str, list[str]] | None:
+    """Cheap liveness check, no git.
+
+    Returns a state only when something is visibly wrong; `None` means "nothing
+    broken that this can see", which is not the same as healthy -- only the full
+    probe detects drift. On `None` the display is deliberately left untouched.
+    """
+    active = _run(["systemctl", "--user", "is-active", UNIT])[1]
+    if active != "active":
+        return "error", [f"service: {active or 'unknown'}", "capture is stopped"]
+    try:
+        beat = (VAULT / ".attribution" / "watcher.heartbeat").stat().st_mtime
+    except OSError:
+        return "error", ["service: active", "no heartbeat - not capturing"]
+    age = time.time() - beat
+    if age > HEARTBEAT_STALE:
+        return "error", ["service: active", f"heartbeat stale ({int(age)}s)"]
+    return None
 
 
 def probe() -> tuple[str, list[str]]:
@@ -259,24 +285,32 @@ class Tray:
         self.menu.show_all()
         self.indicator.set_menu(self.menu)
 
+        self.ticks = 0
         self.refresh()
         GLib.timeout_add_seconds(POLL_SECONDS, self._on_timer)
 
     def _on_timer(self) -> bool:
-        self.refresh()
+        self.ticks += 1
+        self.refresh(full=self.ticks % FULL_PROBE_EVERY == 0)
         return True  # keep the timer alive
 
-    def refresh(self) -> None:
+    def refresh(self, full: bool = True) -> None:
         # Probing runs git, so keep it off the GTK main loop or the whole shell
         # menu stalls for the duration.
-        threading.Thread(target=self._probe_worker, daemon=True).start()
+        threading.Thread(target=self._probe_worker, args=(full,), daemon=True).start()
 
-    def _probe_worker(self) -> None:
-        state, detail = probe()
-        edits = recent_edits()
-        GLib.idle_add(self._apply, state, detail, edits)
+    def _probe_worker(self, full: bool) -> None:
+        if full:
+            state, detail = probe()
+            GLib.idle_add(self._apply, state, detail, recent_edits())
+            return
+        problem = quick_probe()
+        if problem is not None:
+            # `None` for edits leaves the feed alone: it is still accurate, and
+            # blanking it would make a service blip look like lost history.
+            GLib.idle_add(self._apply, problem[0], problem[1], None)
 
-    def _apply(self, state: str, detail: list[str], edits: list[str]) -> bool:
+    def _apply(self, state: str, detail: list[str], edits: list[str] | None) -> bool:
         self.notifier.update(state, detail)
         self.indicator.set_icon_full(ICONS[state], LABELS[state])
         self.header.set_label(f"Palimpsest — {LABELS[state]}")
@@ -284,6 +318,8 @@ class Tray:
             row.set_label(text)
             row.set_visible(bool(text))
 
+        if edits is None:
+            return False
         for (item, label), text in zip(self.feed, edits + [""] * len(self.feed)):
             label.set_markup(f"<tt>{GLib.markup_escape_text(text)}</tt>")
             item.set_visible(bool(text))

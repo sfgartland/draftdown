@@ -1,0 +1,18 @@
+[Unit]
+Description=Palimpsest attribution tray indicator
+# Bound to the graphical session, not default.target: this user has lingering
+# enabled, so a default.target unit would start at boot with no display and fail.
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+# System interpreter on purpose -- the tray needs PyGObject, which is packaged
+# for /usr/bin/python3 and not present in the project venv.  It therefore talks
+# to the ledger only through `scripts/attr`, never by import.
+ExecStart=/usr/bin/python3 @@VAULT@@/scripts/attribution/tray.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

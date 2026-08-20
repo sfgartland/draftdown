@@ -142,6 +142,24 @@ def inotify_works(vault: Path, timeout: float = 2.0) -> bool:
         obs.join()
 
 
+def _tick(core, capture_lock, heartbeat, now: float) -> list[str]:
+    """Run one supervision tick: capture whatever is due, then record liveness.
+
+    Never blocks on `capture_lock`.  Liveness must not be gated behind capture
+    work -- a long catch-up holding the lock would otherwise stall the heartbeat
+    and make `attr status` report a perfectly healthy watcher as dead.  Skipping
+    a tick costs nothing, since `flush_due` re-checks `pending` on the next one.
+    """
+    captured: list[str] = []
+    if capture_lock.acquire(blocking=False):
+        try:
+            captured = core.flush_due(now)
+        finally:
+            capture_lock.release()
+    heartbeat.touch()
+    return captured
+
+
 def main() -> int:
     vault = Path(sys.argv[1]) if len(sys.argv) > 1 \
         else Path(__file__).resolve().parents[2]
@@ -151,8 +169,6 @@ def main() -> int:
         ledger.init()
         if not ledger.has_baseline():
             raise RuntimeError("ledger has no unknown baseline")
-        if ledger.catchup(cfg):
-            print("watcher: catch-up snapshot committed", flush=True)
 
         claims = Claims(vault)
         core = WatcherCore(cfg, ledger, claims)
@@ -172,17 +188,35 @@ def main() -> int:
             roots.start()
             observer.start()
             started = True
+            # Ready means *watching*, and nothing more.  Catch-up is recoverable
+            # work that can happen after the fact, so holding readiness open for it
+            # only widens the window in which a startup kill can land mid-`git add`
+            # -- which is exactly how the ledger index.lock was orphaned.  See
+            # docs/superpowers/handoffs/2026-08-19-watcher-crashloop-diagnosis.md.
             sd_notify("READY=1")
+
+            def _catch_up() -> None:
+                # Shares `capture_lock` with the flush loop so staging never runs
+                # concurrently with a snapshot.  A failure here must not kill the
+                # watcher: watching without a catch-up still captures new edits,
+                # while exiting captures nothing at all.  `attr status` surfaces
+                # whatever drift is left behind.
+                try:
+                    with capture_lock:
+                        if ledger.catchup(cfg):
+                            print("watcher: catch-up snapshot committed", flush=True)
+                except Exception as exc:  # noqa: BLE001 - must not kill the watcher
+                    print(f"watcher: catch-up failed: {exc}", flush=True)
+
+            threading.Thread(target=_catch_up, name="catchup", daemon=True).start()
 
             heartbeat = vault / ".attribution" / "watcher.heartbeat"
             last_gc = 0.0
             while True:
                 time.sleep(TICK)
                 now = time.monotonic()
-                with capture_lock:
-                    for rel in core.flush_due(now):
-                        print(f"watcher: captured {rel}", flush=True)
-                heartbeat.touch()
+                for rel in _tick(core, capture_lock, heartbeat, now):
+                    print(f"watcher: captured {rel}", flush=True)
                 sd_notify("WATCHDOG=1")
                 if now - last_gc > GC_EVERY:
                     claims.gc()

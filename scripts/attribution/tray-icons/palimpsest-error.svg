@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <!-- Octagon + red: nothing is being captured right now. -->
+  <path d="M7.4 3h7.2L19 7.4v7.2L14.6 19H7.4L3 14.6V7.4z" fill="#e01b24"
+        stroke="#8f0d13" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M8.2 8.2l5.6 5.6M13.8 8.2l-5.6 5.6" fill="none" stroke="#ffffff"
+        stroke-width="2" stroke-linecap="round"/>
+</svg>

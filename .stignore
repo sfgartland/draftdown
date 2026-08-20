@@ -3,3 +3,9 @@ scripts
 .pytest_cache
 __pycache__
 .env
+
+// GitVersionsFS is a read-only FUSE view of git history mounted inside
+// .git/versions.  Scanning it blocks syncthing in uninterruptible sleep,
+// which makes the kernel unable to freeze it and aborts suspend -- 182
+// failed suspends in the week to 2026-08-20, every one of them this task.
+/.git/versions

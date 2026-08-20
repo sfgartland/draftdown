@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import time
 from pathlib import Path
 
 from attribution.config import Config
@@ -10,19 +11,68 @@ from attribution.config import Config
 LEDGER_DIR = ".attribution/ledger.git"
 _COMMITTER = ("-c", "user.name=Palimpsest", "-c", "user.email=ledger@attribution")
 
+# A git write killed mid-operation leaves `index.lock` behind with no holder, and
+# every later write then fails identically -- git cannot tell an abandoned lock
+# from a live one, so it refuses both.  On 2026-08-19 a suspend/resume thrash loop
+# froze the watcher through systemd's deadlines; one of the resulting kills landed
+# mid-`git add` and turned a transient power event into 17 hours of silent capture
+# loss and 5,815 identical crash-restarts.  See
+# docs/superpowers/handoffs/2026-08-19-watcher-crashloop-diagnosis.md.  Only a
+# lock older than any plausible in-flight operation is treated as abandoned.
+_INDEX_LOCK_STALE_SECONDS = 300
+
 
 class Ledger:
     def __init__(self, vault: Path):
         self.vault = vault.resolve()
         self.git_dir = self.vault / LEDGER_DIR
 
-    def _git(self, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    def _run_git(self, *args: str) -> subprocess.CompletedProcess[str]:
         env = {**os.environ, "LC_ALL": "C"}
         return subprocess.run(
             ["git", f"--git-dir={self.git_dir}", f"--work-tree={self.vault}",
              *_COMMITTER, *args],
-            capture_output=True, text=True, check=check, env=env,
+            # Anchor at the vault root: git resolves pathspecs against the cwd
+            # prefix, so scope globs silently match nothing when `attr` is run
+            # from a subdirectory of the vault.
+            cwd=self.vault,
+            capture_output=True, text=True, check=False, env=env,
         )
+
+    def clear_stale_index_lock(self) -> bool:
+        """Drop an abandoned `index.lock`; True when one was actually removed.
+
+        Deliberately age-gated rather than unconditional: a lock younger than
+        the threshold may belong to a git process that is still running, and
+        deleting that one would corrupt a live write.
+        """
+        lock = self.git_dir / "index.lock"
+        try:
+            age = time.time() - lock.stat().st_mtime
+        except OSError:
+            return False
+        if age < _INDEX_LOCK_STALE_SECONDS:
+            return False
+        try:
+            lock.unlink()
+        except OSError:
+            return False
+        print(f"ledger: cleared abandoned index.lock (age {age:.0f}s)", flush=True)
+        return True
+
+    def _git(self, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        result = self._run_git(*args)
+        if (
+            result.returncode != 0
+            and "index.lock" in result.stderr
+            and self.clear_stale_index_lock()
+        ):
+            result = self._run_git(*args)
+        if check and result.returncode != 0:
+            raise subprocess.CalledProcessError(
+                result.returncode, result.args, result.stdout, result.stderr
+            )
+        return result
 
     def init(self) -> None:
         if (self.git_dir / "HEAD").exists():
@@ -142,6 +192,63 @@ class Ledger:
         }
         current = {cfg.rel(path) for path in cfg.covered_files()}
         return sorted(changed | (current - tracked))
+
+    # Prose here lives one paragraph to a line, so git's line-based `--numstat`
+    # says almost nothing about an edit: rewording an entire paragraph reads as
+    # +1/-1.  Word-level counts are the unit the author actually works in.
+    # Commits touching more than this many files are summarised by file count
+    # instead -- a catch-up can span the whole scope, and word-diffing that on a
+    # tray poll would be gratuitous.
+    _WORD_COUNT_FILE_LIMIT = 5
+
+    def recent(self, limit: int = 5) -> list[dict[str, object]]:
+        """Most recent snapshots, newest first, with word-level edit sizes."""
+        fields = ("%H", "%at", "%an", "%(trailers:key=Attribution-Agent,valueonly)")
+        fmt = "%x01" + "%x1f".join(fields)
+        log = self._git("log", f"-{limit}", f"--format={fmt}", "--name-only",
+                        check=False)
+        if log.returncode != 0:
+            return []
+
+        edits: list[dict[str, object]] = []
+        for chunk in log.stdout.split("\x01"):
+            if not chunk.strip():
+                continue
+            head, _, rest = chunk.partition("\n")
+            parts = head.split("\x1f")
+            if len(parts) < 4:
+                continue
+            commit, epoch, author, agent = (p.strip() for p in parts[:4])
+            paths = [line for line in rest.splitlines() if line.strip()]
+            edit: dict[str, object] = {
+                "commit": commit,
+                "epoch": int(epoch) if epoch.isdigit() else 0,
+                "author": author,
+                "agent": agent or "unknown",
+                "paths": paths,
+            }
+            edit.update(self._word_delta(commit, paths))
+            edits.append(edit)
+        return edits
+
+    def _word_delta(self, commit: str, paths: list[str]) -> dict[str, object]:
+        if not paths or len(paths) > self._WORD_COUNT_FILE_LIMIT:
+            return {"added": None, "removed": None}
+        shown = self._git("show", "--word-diff=porcelain", "--unified=0",
+                          "--format=", commit, "--", *paths, check=False)
+        if shown.returncode != 0:
+            return {"added": None, "removed": None}
+        added = removed = 0
+        for line in shown.stdout.splitlines():
+            # Porcelain word-diff emits one line per changed *chunk*, not per
+            # word -- `+one careful and load-bearing` is a single line holding
+            # four words -- so the words within each chunk have to be counted.
+            # Everything else is diff furniture (`+++`, `---`, `@@`, `~`).
+            if line.startswith("+") and not line.startswith("+++"):
+                added += len(line[1:].split())
+            elif line.startswith("-") and not line.startswith("---"):
+                removed += len(line[1:].split())
+        return {"added": added, "removed": removed}
 
     def tip(self) -> tuple[str, str] | None:
         r = self._git("log", "-1", "--format=%H %cI", check=False)

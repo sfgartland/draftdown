@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -66,6 +67,40 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
     else:
         print("hook failures: none")
     return 0 if baseline else 2
+
+
+def format_age(seconds: float) -> str:
+    """Compact age: 45s, 12m, 3h, 5d -- three characters wherever possible."""
+    if seconds < 60:
+        return f"{int(seconds)}s"
+    if seconds < 3600:
+        return f"{int(seconds / 60)}m"
+    if seconds < 86400:
+        return f"{int(seconds / 3600)}h"
+    return f"{int(seconds / 86400)}d"
+
+
+def cmd_recent(cfg: Config, ledger: Ledger, limit: int, as_json: bool) -> int:
+    edits = ledger.recent(limit)
+    if as_json:
+        print(json.dumps(edits, indent=2))
+        return 0
+    if not edits:
+        print("no snapshots yet")
+        return 0
+    now = time.time()
+    for edit in edits:
+        paths = edit["paths"] or []
+        name = Path(paths[0]).name if paths else "?"
+        if len(paths) > 1:
+            name += f" (+{len(paths) - 1})"
+        if edit["added"] is None:
+            size = f"{len(paths)} files"
+        else:
+            size = f"+{edit['added']} -{edit['removed']}"
+        age = format_age(now - float(edit["epoch"]))
+        print(f"{age:>4}  {edit['author']:<8} {size:>12}  {name}")
+    return 0
 
 
 def cmd_rebuild(cfg: Config, confirmed: bool) -> int:
@@ -264,6 +299,9 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         report_parser.add_argument("--all", action="store_true")
         report_parser.add_argument("--submitted-only", action="store_true")
         report_parser.add_argument("--json", action="store_true")
+    p_recent = sub.add_parser("recent", help="most recent snapshots, newest first")
+    p_recent.add_argument("--limit", type=int, default=5)
+    p_recent.add_argument("--json", action="store_true")
     p_blame = sub.add_parser("blame", help="show sentence origin states")
     p_blame.add_argument("path")
     p_blame.add_argument("--json", action="store_true")
@@ -296,6 +334,8 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
         return cmd_worklist(
             cfg, ledger, args.path, args.all, args.submitted_only, args.json
         )
+    if args.command == "recent":
+        return cmd_recent(cfg, ledger, args.limit, args.json)
     if args.command == "blame":
         return cmd_blame(cfg, ledger, args.path, args.json)
     if args.command == "stats":

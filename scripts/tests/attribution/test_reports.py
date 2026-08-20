@@ -384,6 +384,9 @@ def test_audit_reports_uncertain_tokens_rather_than_passing_silently():
     assert report.unverified_tokens == 4
     assert "WARNING" in report.text
     assert "uncertain" in report.text.lower()
+    # The verdict line itself, not merely the warning above it.
+    verdict = next(ln for ln in report.text.splitlines() if ln.startswith("AUDIT:"))
+    assert "4 uncertain tokens" in verdict
     assert report.to_dict()["uncertain_tokens"] == 4
 
 

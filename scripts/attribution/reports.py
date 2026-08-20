@@ -204,18 +204,31 @@ class AuditReport:
                     f"CAVEAT: marker-mode Codex watcher commit {caveat['commit']} covers "
                     f"{paths}; concurrent human saves could be misattributed."
                 )
+        # The verdict line is what gets read; omitting uncertain here would leave
+        # the count visible only in a warning above it.
+        uncertain = (
+            f", {self.uncertain_tokens} uncertain tokens"
+            if self.uncertain_tokens
+            else ""
+        )
         lines.append(
             "AUDIT: "
             f"{self.known_agent_tokens} known-agent tokens, "
-            f"{self.unknown_tokens} unknown tokens."
+            f"{self.unknown_tokens} unknown tokens{uncertain}."
         )
         if not self.submitted_only:
             # Spec §5.1: the default audit shows both totals, so a failure says
             # whether the offending tokens reach the submitted paper.
+            submitted_uncertain = (
+                f", {self.submitted_uncertain_tokens} uncertain tokens"
+                if self.submitted_uncertain_tokens
+                else ""
+            )
             lines.append(
                 "SUBMITTED (body + proper footnotes): "
                 f"{self.submitted_known_agent_tokens} known-agent tokens, "
-                f"{self.submitted_unknown_tokens} unknown tokens."
+                f"{self.submitted_unknown_tokens} unknown tokens"
+                f"{submitted_uncertain}."
             )
         for agent in self.hooked_agents:
             if self.totals.get(agent, 0):

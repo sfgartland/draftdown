@@ -9,3 +9,10 @@ __pycache__
 // which makes the kernel unable to freeze it and aborts suspend -- 182
 // failed suspends in the week to 2026-08-20, every one of them this task.
 /.git/versions
+
+// Derived, rebuildable, and large: a 300 MB sqlite graph that is
+// rewritten wholesale on every rebuild. Each machine can and should
+// build its own; syncing it only ships churn and invites conflicts.
+// The ledger itself (.attribution/ledger.git) is NOT ignored -- that is
+// the source of truth and must keep syncing.
+/.attribution/cache

@@ -376,10 +376,13 @@ class OriginEngine:
         )
         candidates: list[tuple[int, Unit]] = []
         for previous_position, previous_unit in enumerate(previous_units):
+            # Hash first: it is a single comparison, whereas the `consumed` scan
+            # is O(unit length) and was being paid for every previous unit,
+            # including the overwhelming majority that cannot match anyway.
+            if previous_unit.norm_hash != unit.norm_hash:
+                continue
             previous_indices = range(previous_unit.start_token, previous_unit.end_token)
             if any(index in consumed for index in previous_indices):
-                continue
-            if previous_unit.norm_hash != unit.norm_hash:
                 continue
             previous_norms = tuple(
                 token.token.norm
@@ -529,9 +532,16 @@ class OriginEngine:
         origins = tuple(token.origin for token in file.tokens)
         for units in (file.paragraphs, file.sentences):
             for unit in units:
-                exact_index.setdefault((unit.kind, unit.norm_hash), []).append(
-                    _ExactCandidate(
-                        norms[unit.start_token : unit.end_token],
-                        origins[unit.start_token : unit.end_token],
-                    )
+                candidate = _ExactCandidate(
+                    norms[unit.start_token : unit.end_token],
+                    origins[unit.start_token : unit.end_token],
                 )
+                # A paragraph that survives untouched was previously appended once
+                # per save, so a stable unit accumulated one identical candidate
+                # per snapshot and every later lookup re-filtered them all. That
+                # duplication -- not file size -- is what made replay quadratic in
+                # snapshot count. The reductions downstream are order-independent,
+                # so dropping exact duplicates cannot change the result.
+                bucket = exact_index.setdefault((unit.kind, unit.norm_hash), [])
+                if candidate not in bucket:
+                    bucket.append(candidate)

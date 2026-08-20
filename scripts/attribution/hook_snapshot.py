@@ -151,9 +151,28 @@ def run(payload: dict, vault: Path) -> int:
         return 0
 
 
+def resolve_vault() -> Path:
+    """Find the vault, which is *not* necessarily CLAUDE_PROJECT_DIR.
+
+    A session started inside a subdirectory of the vault -- say the folder of the
+    paper being drafted -- gets its own project scope, so CLAUDE_PROJECT_DIR can
+    sit several levels below the ledger.  Trusting it blindly is what let every
+    agent edit made from a paper's own folder be recorded as the author's own
+    writing: the hook resolved a vault with no `.attribution`, failed, and the
+    watcher's audit presumption did the rest.  Walk up to the ledger instead, and
+    fall back to this file's own location, which is always inside the vault.
+    """
+    start = os.environ.get("CLAUDE_PROJECT_DIR")
+    if start:
+        here = Path(start).resolve()
+        for candidate in (here, *here.parents):
+            if (candidate / ".attribution").is_dir():
+                return candidate
+    return Path(__file__).resolve().parents[2]
+
+
 def main() -> int:
-    vault = Path(os.environ.get("CLAUDE_PROJECT_DIR")
-                 or Path(__file__).resolve().parents[2])
+    vault = resolve_vault()
     try:
         return run(json.load(sys.stdin), vault)
     except Exception as exc:  # noqa: BLE001 — never break the session

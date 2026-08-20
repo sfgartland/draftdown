@@ -164,3 +164,38 @@ def test_write_heuristic_ignores_null_redirection_but_catches_real_writes():
     assert hook_snapshot.looks_like_a_write("echo hi > drafts/a.md")
     assert hook_snapshot.looks_like_a_write("sed -i 's/a/b/' drafts/a.md")
     assert hook_snapshot.looks_like_a_write("python3 - <<'PY'")
+
+
+def test_resolve_vault_walks_up_from_a_subdirectory_session(tmp_vault, monkeypatch):
+    """A session rooted in a paper's own folder is not rooted at the vault.
+
+    CLAUDE_PROJECT_DIR then points below the ledger, and trusting it is what let
+    every agent edit made from that folder be recorded as the author's writing.
+    """
+    baseline(tmp_vault)
+    deep = tmp_vault / "drafts" / "nested" / "deeper"
+    deep.mkdir(parents=True)
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(deep))
+
+    assert hook_snapshot.resolve_vault() == tmp_vault
+
+
+def test_resolve_vault_falls_back_when_project_dir_has_no_ledger(tmp_path, monkeypatch):
+    """A user-level hook fires in unrelated projects too; it must not crash."""
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    # Falls back to the package location, which is always inside the real vault.
+    assert (hook_snapshot.resolve_vault() / "scripts" / "attribution").exists()
+
+
+def test_edit_from_a_subdirectory_session_is_attributed_to_the_agent(
+    tmp_vault, monkeypatch
+):
+    """The end-to-end case that was silently broken."""
+    baseline(tmp_vault)
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_vault / "drafts"))
+    f = tmp_vault / "drafts" / "a.md"
+    f.write_text("the agent wrote this from the paper's own folder\n")
+
+    assert hook_snapshot.run(payload_for(f), hook_snapshot.resolve_vault()) == 0
+
+    assert ledger_authors(tmp_vault)[0] == "Claude"

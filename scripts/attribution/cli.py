@@ -58,6 +58,15 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
 
     print(f"pending claims: {Claims(cfg.vault).pending_count()}")
 
+    skips = cfg.vault / ".attribution" / "bash-sweep-skips.log"
+    if skips.exists():
+        lines = skips.read_text(encoding="utf-8").splitlines()
+        # Not a failure, but a window where an agent's Bash edit may have been
+        # left to the audit presumption and recorded as the author's own prose.
+        print(f"declined bash sweeps: {len(lines)} (attribution may read as human)")
+        for line in lines[-3:]:
+            print(f"  {line}")
+
     beacon = cfg.vault / ".attribution" / "hook-failures.log"
     if beacon.exists():
         lines = beacon.read_text(encoding="utf-8").splitlines()

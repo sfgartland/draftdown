@@ -130,7 +130,9 @@ a silent default.
 - **The 17h window's per-edit granularity** is unrecoverable. Authorship is correct.
 - **Whether to ignore all of `.git`** in syncthing — see above; syncing a live `.git` between
   machines is a known corruption risk, but here it is also the only history transport.
-- **The capture hook has a Bash blind spot.** `.claude/settings.json` matches
-  `Edit|Write|MultiEdit|NotebookEdit` only, so an in-scope draft edited via heredoc or `sed`
-  files no claim and lands in the ledger as `human`. Scope is `projects/**/*.md`, so code and
-  docs are unaffected, but an assistant told to prefer Bash would silently mis-credit prose.
+- **The Bash sweep has a narrow race.** Fixed 2026-08-20: the matcher now includes `Bash`,
+  and `run_bash_sweep` claims in-scope files dirtied by a write-shaped Bash command. It relies
+  on the watcher holding drift at ~zero, and declines — logging to
+  `.attribution/bash-sweep-skips.log`, surfaced by `attr status` — when the heartbeat is stale
+  or more than 10 files are dirty. Both guards fail toward `human`. What remains: the author
+  typing in a draft during the exact window of an agent Bash call is credited to the agent.

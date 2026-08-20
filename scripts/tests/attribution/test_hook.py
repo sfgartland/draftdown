@@ -1,5 +1,6 @@
 import io
 import subprocess
+import time
 
 from attribution import hook_snapshot
 from attribution.claims import Claims, content_hash
@@ -79,3 +80,87 @@ def test_main_beacons_and_returns_zero_for_invalid_or_empty_stdin(
 def test_non_mapping_payload_beacons_and_returns_zero(tmp_vault):
     assert hook_snapshot.run([], tmp_vault) == 0
     assert (tmp_vault / ".attribution" / "hook-failures.log").exists()
+
+
+def bash_payload(command, session="sess-bash"):
+    return {"tool_name": "Bash", "session_id": session,
+            "tool_input": {"command": command}}
+
+
+def beat(tmp_vault, age=0.0):
+    """Make the watcher look alive (or stale), which gates the sweep."""
+    hb = tmp_vault / ".attribution" / "watcher.heartbeat"
+    hb.parent.mkdir(parents=True, exist_ok=True)
+    hb.touch()
+    if age:
+        import os
+        stamp = time.time() - age
+        os.utime(hb, (stamp, stamp))
+    return hb
+
+
+def ledger_authors(tmp_vault, count=1):
+    led = Ledger(tmp_vault)
+    out = subprocess.run(
+        ["git", f"--git-dir={led.git_dir}", "log", f"-{count}", "--format=%an"],
+        capture_output=True, text=True, check=True,
+    ).stdout.split()
+    return out
+
+
+def test_bash_write_claims_the_edit_for_the_agent(tmp_vault):
+    """A heredoc edit names no file, so without this it lands as the author's."""
+    baseline(tmp_vault)
+    beat(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("prose the agent wrote\n")
+
+    assert hook_snapshot.run(bash_payload("cat > drafts/a.md <<'EOF'"), tmp_vault) == 0
+
+    assert ledger_authors(tmp_vault)[0] == "Claude"
+    assert Claims(tmp_vault).pending_count() == 1
+
+
+def test_read_only_bash_does_not_sweep(tmp_vault):
+    baseline(tmp_vault)
+    beat(tmp_vault)
+    before = ledger_authors(tmp_vault)
+    (tmp_vault / "drafts" / "a.md").write_text("the author's own prose\n")
+
+    assert hook_snapshot.run(bash_payload("grep -rn foo . 2>/dev/null"), tmp_vault) == 0
+
+    assert ledger_authors(tmp_vault) == before, "a read-only call must claim nothing"
+
+
+def test_sweep_declines_when_the_watcher_is_not_running(tmp_vault):
+    """Without the watcher, dirt may be a backlog of the author's own work."""
+    baseline(tmp_vault)
+    beat(tmp_vault, age=hook_snapshot.HEARTBEAT_STALE + 60)
+    (tmp_vault / "drafts" / "a.md").write_text("could be anyone's\n")
+    before = ledger_authors(tmp_vault)
+
+    assert hook_snapshot.run(bash_payload("sed -i s/x/y/ drafts/a.md"), tmp_vault) == 0
+
+    assert ledger_authors(tmp_vault) == before
+    log = tmp_vault / ".attribution" / hook_snapshot.SKIP_LOG
+    assert "watcher not running" in log.read_text()
+
+
+def test_sweep_declines_an_implausible_number_of_dirty_files(tmp_vault):
+    baseline(tmp_vault)
+    beat(tmp_vault)
+    for i in range(hook_snapshot.MAX_SWEEP_FILES + 1):
+        (tmp_vault / "drafts" / f"f{i}.md").write_text(f"draft {i}\n")
+    before = ledger_authors(tmp_vault)
+
+    assert hook_snapshot.run(bash_payload("python3 rewrite_everything.py"), tmp_vault) == 0
+
+    assert ledger_authors(tmp_vault) == before, "a backlog must never become one claim"
+    assert "files dirty" in (tmp_vault / ".attribution" / hook_snapshot.SKIP_LOG).read_text()
+
+
+def test_write_heuristic_ignores_null_redirection_but_catches_real_writes():
+    assert not hook_snapshot.looks_like_a_write("ls -la 2>/dev/null")
+    assert not hook_snapshot.looks_like_a_write("git log --oneline")
+    assert hook_snapshot.looks_like_a_write("echo hi > drafts/a.md")
+    assert hook_snapshot.looks_like_a_write("sed -i 's/a/b/' drafts/a.md")
+    assert hook_snapshot.looks_like_a_write("python3 - <<'PY'")

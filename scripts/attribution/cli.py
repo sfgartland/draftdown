@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -14,6 +15,7 @@ from attribution.claims import Claims
 from attribution.config import RESERVED_AGENT_STATES, Config
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
+from attribution.observer.spool import Spool
 from attribution.reattribute import reattribute, select_commits
 from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, stats, worklist
@@ -58,6 +60,27 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
         print(f"  {p}")
 
     print(f"pending claims: {Claims(cfg.vault).pending_count()}")
+
+    observer_unit = subprocess.run(
+        ["systemctl", "is-active", "palimpsest-observer"],
+        capture_output=True, text=True, check=False,
+    ).stdout.strip()
+    spool = Spool(cfg.vault)
+    if observer_unit == "active":
+        print(f"observer: running (spool {spool.size_bytes() / 1024:.0f} KB)")
+    else:
+        # Not an error: attribution degrades to hook/presumed and says so per
+        # event. Worth stating plainly, because that degradation is invisible
+        # in any single commit.
+        print(f"observer: {observer_unit or 'not installed'} "
+              "(new events will be hook/presumed)")
+
+    mismatches = cfg.vault / ".attribution" / "observer-mismatches.log"
+    if mismatches.exists():
+        lines = mismatches.read_text(encoding="utf-8").splitlines()
+        print(f"observer mismatches: {len(lines)} (kernel disagreed with a claim)")
+        for line in lines[-3:]:
+            print(f"  {line}")
 
     skips = cfg.vault / ".attribution" / "bash-sweep-skips.log"
     if skips.exists():
@@ -109,7 +132,10 @@ def cmd_recent(cfg: Config, ledger: Ledger, limit: int, as_json: bool) -> int:
         else:
             size = f"+{edit['added']} -{edit['removed']}"
         age = format_age(now - float(edit["epoch"]))
-        print(f"{age:>4}  {edit['author']:<8} {size:>12}  {name}")
+        # One letter, because the column exists to be scanned: o)bserved by the
+        # kernel, h)ook claim only, p)resumed by the audit rule.
+        mark = str(edit.get("evidence", "presumed"))[:1]
+        print(f"{age:>4}  {mark}  {edit['author']:<9} {size:>12}  {name}")
     return 0
 
 

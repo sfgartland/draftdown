@@ -85,15 +85,20 @@ class Ledger:
                   "-m", "ledger init")
 
     def _message(self, title: str, agent_key: str, capture: str,
-                 session: str | None) -> str:
+                 session: str | None, evidence: str = "presumed") -> str:
+        # Evidence records how the attribution was established, not what it is.
+        # Degradation then shows up in the data instead of only in a log, which
+        # is the difference between the 2026-08-19 outage being noticed and not.
         msg = (f"{title}\n\nAttribution-Agent: {agent_key}\n"
-               f"Attribution-Capture: {capture}")
+               f"Attribution-Capture: {capture}\n"
+               f"Attribution-Evidence: {evidence}")
         if session:
             msg += f"\nAttribution-Session: {session}"
         return msg
 
     def snapshot(self, cfg: Config, rel_path: str, agent_key: str, author: str,
-                 capture: str, session: str | None = None) -> str | None:
+                 capture: str, session: str | None = None,
+                 evidence: str = "presumed") -> str | None:
         if not self.has_baseline():
             raise RuntimeError("ledger has no unknown baseline")
         if not cfg.in_scope(cfg.vault / rel_path):
@@ -104,7 +109,8 @@ class Ledger:
         add = self._git(*args, "--", rel_path, check=False)
         if add.returncode != 0:
             return None
-        msg = self._message(f"snapshot: {rel_path}", agent_key, capture, session)
+        msg = self._message(f"snapshot: {rel_path}", agent_key, capture, session,
+                            evidence)
         commit = self._git("commit", f"--author={author}", "-m", msg,
                            "--", rel_path, check=False)
         if commit.returncode != 0:
@@ -203,7 +209,11 @@ class Ledger:
 
     def recent(self, limit: int = 5) -> list[dict[str, object]]:
         """Most recent snapshots, newest first, with word-level edit sizes."""
-        fields = ("%H", "%at", "%an", "%(trailers:key=Attribution-Agent,valueonly)")
+        # `separator=` suppresses the newline git otherwise appends to each
+        # trailer value, which would split the header line mid-record.
+        fields = ("%H", "%at", "%an",
+                  "%(trailers:key=Attribution-Agent,valueonly,separator=)",
+                  "%(trailers:key=Attribution-Evidence,valueonly,separator=)")
         fmt = "%x01" + "%x1f".join(fields)
         log = self._git("log", f"-{limit}", f"--format={fmt}", "--name-only",
                         check=False)
@@ -216,15 +226,16 @@ class Ledger:
                 continue
             head, _, rest = chunk.partition("\n")
             parts = head.split("\x1f")
-            if len(parts) < 4:
+            if len(parts) < 5:
                 continue
-            commit, epoch, author, agent = (p.strip() for p in parts[:4])
+            commit, epoch, author, agent, evidence = (p.strip() for p in parts[:5])
             paths = [line for line in rest.splitlines() if line.strip()]
             edit: dict[str, object] = {
                 "commit": commit,
                 "epoch": int(epoch) if epoch.isdigit() else 0,
                 "author": author,
                 "agent": agent or "unknown",
+                "evidence": evidence or "presumed",
                 "paths": paths,
             }
             edit.update(self._word_delta(commit, paths))

@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # scripts/
 from attribution.claims import Claims, content_hash
 from attribution.config import Config
 from attribution.ledger import Ledger
+from attribution.observer.correlate import attribute
 
 AGENT = "claude"
 HEARTBEAT_STALE = 10.0  # seconds; watcher touches every TICK=0.5s
@@ -28,6 +29,7 @@ HEARTBEAT_STALE = 10.0  # seconds; watcher touches every TICK=0.5s
 # the agent is the exact failure this hook exists to prevent -- so decline, loudly.
 MAX_SWEEP_FILES = 10
 SKIP_LOG = "bash-sweep-skips.log"
+MISMATCH_LOG = "observer-mismatches.log"
 
 # A Bash call can write to an in-scope draft without ever naming a file the hook
 # can see: a heredoc, `sed -i`, a `python3 - <<PY` script.  Those edits file no
@@ -73,17 +75,17 @@ def paths_named_in(command: str, dirty: list[str]) -> list[str]:
     return named
 
 
-def _note(vault: Path, message: str) -> None:
+def _note(vault: Path, message: str, log: str = SKIP_LOG) -> None:
     """Record a declined sweep.
 
     Kept out of hook-failures.log on purpose: nothing broke, so counting these
     as failures would inflate the number the audit reads as lost confidence.
     """
     try:
-        log = vault / ".attribution" / SKIP_LOG
-        log.parent.mkdir(parents=True, exist_ok=True)
+        target = vault / ".attribution" / log
+        target.parent.mkdir(parents=True, exist_ok=True)
         stamp = datetime.datetime.now().isoformat(timespec="seconds")
-        with log.open("a", encoding="utf-8") as fh:
+        with target.open("a", encoding="utf-8") as fh:
             fh.write(f"{stamp} {message}\n")
     except Exception:
         pass
@@ -137,9 +139,13 @@ def run_bash_sweep(payload: dict, vault: Path) -> int:
     claims = Claims(vault)
     for rel in dirty:
         path = cfg.vault / rel
+        decided = attribute(cfg, rel, claimed_agent=AGENT)
+        if decided.mismatch:
+            _note(vault, decided.mismatch, log=MISMATCH_LOG)
         if path.exists():
-            claims.write(rel, content_hash(path.read_bytes()), AGENT, session)
-        ledger.snapshot(cfg, rel, AGENT, cfg.agents[AGENT], "hook-bash", session)
+            claims.write(rel, content_hash(path.read_bytes()), decided.agent, session)
+        ledger.snapshot(cfg, rel, decided.agent, cfg.agents[decided.agent],
+                        "hook-bash", session, evidence=decided.evidence)
     return 0
 
 
@@ -172,8 +178,16 @@ def run(payload: dict, vault: Path) -> int:
         ledger = Ledger(vault)
         if not ledger.has_baseline():
             raise RuntimeError("ledger has no unknown baseline")
-        Claims(vault).write(rel, digest, AGENT, session)
-        ledger.snapshot(cfg, rel, AGENT, cfg.agents[AGENT], "hook", session)
+        # The hook knows the session and the tool; only the kernel knows who
+        # actually wrote. Where both spoke, observation decides and the claim
+        # enriches -- and where they disagree, that disagreement is the single
+        # most valuable thing this system can tell you, so it is recorded.
+        decided = attribute(cfg, rel, claimed_agent=AGENT)
+        if decided.mismatch:
+            _note(vault, decided.mismatch, log=MISMATCH_LOG)
+        Claims(vault).write(rel, digest, decided.agent, session)
+        ledger.snapshot(cfg, rel, decided.agent, cfg.agents[decided.agent],
+                        "hook", session, evidence=decided.evidence)
         return 0
     except Exception as exc:  # noqa: BLE001 — never break the session
         _beacon(vault, payload, exc)

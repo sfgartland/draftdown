@@ -107,6 +107,14 @@ item 1.
 
 ## Tasks
 
+> **Execution status 2026-08-19:** T0–T8 executed (commits `6f2b7af` T1,
+> `146846b` T2, `3e2c3a9` T3, `d15f411` T4, `fe3ede3` T5, `e40a1fc`
+> T6+T7+roadmap); T9 zettels created (4 in `main/`). Two Opus adversary
+> passes launched over the full edit surface; their verified findings are
+> applied on top. Remaining reserves if further cutting is wanted: Sturma
+> (§0 ¶1, ~−50 + bib), the [269] quote's analogy half (~−25), §0 ¶2
+> compression (§0 grew to 751 in this pass).
+
 ### T0 — checkpoint
 - [ ] Checkpoint-commit the current state; baseline wordcount + lint.
 

@@ -84,6 +84,8 @@ class AuditReport:
     drift_paths: tuple[str, ...] = ()
     submitted_totals: dict[str, int] | None = None
     submitted_unknown_tokens: int = 0
+    uncertain_tokens: int = 0
+    submitted_uncertain_tokens: int = 0
 
     @property
     def known_agent_tokens(self) -> int:
@@ -99,11 +101,30 @@ class AuditReport:
         return self.baseline_unknown_tokens + self.conflict_unknown_tokens
 
     @property
+    def unverified_tokens(self) -> int:
+        """Tokens whose origin was never established, by either route.
+
+        `unknown` is pre-baseline or conflicting history -- a limit of what was
+        ever knowable. `uncertain` is a capture-layer outage: the system was
+        supposed to be watching and was not. Both mean the same thing for an
+        integrity claim, and neither may be reported as the author's writing.
+        """
+        return self.unknown_tokens + self.uncertain_tokens
+
+    @property
     def warning(self) -> str:
         return (
             f"{self.unknown_tokens} unknown tokens; origin is inconclusive "
             f"({self.baseline_unknown_tokens} pre-baseline, "
             f"{self.conflict_unknown_tokens} conflicting-history)"
+        )
+
+    @property
+    def uncertain_warning(self) -> str:
+        return (
+            f"{self.uncertain_tokens} uncertain tokens; captured during a "
+            "capture-layer outage, so authorship was never established and "
+            "cannot be claimed as the author's own writing"
         )
 
     @property
@@ -142,6 +163,9 @@ class AuditReport:
             "submitted_known_agent_tokens": self.submitted_known_agent_tokens,
             "submitted_only": self.submitted_only,
             "submitted_unknown_tokens": self.submitted_unknown_tokens,
+            "submitted_uncertain_tokens": self.submitted_uncertain_tokens,
+            "uncertain_tokens": self.uncertain_tokens,
+            "unverified_tokens": self.unverified_tokens,
             "totals": self.totals,
             "unknown_tokens": self.unknown_tokens,
         }
@@ -161,6 +185,8 @@ class AuditReport:
             lines.append(f"DRIFT: {self.drift}")
         if self.unknown_tokens:
             lines.append(f"WARNING: {self.warning}")
+        if self.uncertain_tokens:
+            lines.append(f"WARNING: {self.uncertain_warning}")
         lines.append(
             f"GUARANTEE SCOPE: ledger tip={self.ledger_tip}; covered paths="
             f"{', '.join(self.paths) or '(none)'}; hooked agents="
@@ -214,6 +240,8 @@ def audit(
     baseline_unknown_tokens = 0
     conflict_unknown_tokens = 0
     submitted_unknown_tokens = 0
+    uncertain_tokens = 0
+    submitted_uncertain_tokens = 0
     for file in result.files:
         if file.path not in selected:
             continue
@@ -225,6 +253,10 @@ def audit(
             buckets[attributed.token.bucket] += 1
             if submitted:
                 submitted_counts[attributed.origin.agent] += 1
+            if attributed.origin.agent == "uncertain":
+                uncertain_tokens += 1
+                if submitted:
+                    submitted_uncertain_tokens += 1
             if attributed.origin.agent == "unknown":
                 if attributed.origin.candidates:
                     conflict_unknown_tokens += 1
@@ -245,6 +277,8 @@ def audit(
         tuple(sorted(drift_paths)),
         dict(sorted(submitted_counts.items())),
         submitted_unknown_tokens,
+        uncertain_tokens,
+        submitted_uncertain_tokens,
     )
 
 
@@ -366,9 +400,11 @@ def worklist(
         for sentence in file.sentences:
             group: list[AttributedToken] = []
             for attributed in file.tokens[sentence.start_token : sentence.end_token]:
+                # Uncertain text needs rewriting for the same reason unknown
+                # text does: it cannot be claimed as the author's own.
                 flagged = (
                     attributed.origin.agent in known
-                    or attributed.origin.agent == "unknown"
+                    or attributed.origin.agent in ("unknown", "uncertain")
                 )
                 contiguous = (
                     not group or group[-1].token.bucket == attributed.token.bucket
@@ -533,15 +569,25 @@ def _unit_rows(
             continue
         agent_tokens = sum(token.origin.agent in known for token in tokens)
         unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
-        if only_flagged and not agent_tokens and not unknown_tokens:
+        uncertain_tokens = sum(
+            token.origin.agent == "uncertain" for token in tokens
+        )
+        if only_flagged and not agent_tokens and not unknown_tokens \
+                and not uncertain_tokens:
             continue
+        # A unit of purely uncertain text has no agent tokens and no unknown
+        # tokens, so before this it fell through to `human` -- reporting an
+        # outage window as the author's own writing, which is the exact false
+        # claim R2 exists to prevent.
         status = (
             "mixed"
-            if agent_tokens and unknown_tokens
+            if agent_tokens and (unknown_tokens or uncertain_tokens)
             else "tainted"
             if agent_tokens
             else "unknown"
             if unknown_tokens
+            else "uncertain"
+            if uncertain_tokens
             else "human"
         )
         refs = tuple(
@@ -556,6 +602,7 @@ def _unit_rows(
         rows.append(
             {
                 "agent_tokens": agent_tokens,
+                "uncertain_tokens": uncertain_tokens,
                 "descent": None,
                 "line_end": tokens[-1].token.line,
                 "line_start": tokens[0].token.line,
@@ -597,6 +644,7 @@ def agent_report(
         "tokens",
         "agent_tokens",
         "unknown_tokens",
+        "uncertain_tokens",
         "descent",
         "max_signal",
         "status",
@@ -611,6 +659,7 @@ def agent_report(
                     str(row["tokens"]),
                     str(row["agent_tokens"]),
                     str(row["unknown_tokens"]),
+                    str(row["uncertain_tokens"]),
                     "",
                     "",
                     str(row["status"]),

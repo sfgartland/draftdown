@@ -359,3 +359,61 @@ def test_reports_require_explicit_configured_agent_keys():
         "claude",
         "codex",
     ]
+
+
+# --- uncertain must never be reported as the author's own writing ----------
+
+UNCERTAIN_ENTRIES = [
+    ("Prose", "uncertain", "body", "c1"),
+    ("from", "uncertain", "body", "c1"),
+    ("the", "uncertain", "body", "c1"),
+    ("outage", "uncertain", "body", "c1"),
+]
+
+
+def test_audit_reports_uncertain_tokens_rather_than_passing_silently():
+    """A capture outage must never audit as clean without saying so.
+
+    Uncertain text has no known-agent tokens and is not literally `unknown`, so
+    before this it was counted nowhere and the audit printed nothing about it --
+    while `attr report` called it human.
+    """
+    report = audit(result_for(UNCERTAIN_ENTRIES), hooked_agents=HOOKED_AGENTS)
+
+    assert report.uncertain_tokens == 4
+    assert report.unverified_tokens == 4
+    assert "WARNING" in report.text
+    assert "uncertain" in report.text.lower()
+    assert report.to_dict()["uncertain_tokens"] == 4
+
+
+def test_a_unit_of_uncertain_text_is_not_labelled_human():
+    """The exact false claim R2 exists to prevent."""
+    out = agent_report(
+        result_for(UNCERTAIN_ENTRIES), "drafts/a.md", by="paragraph",
+        output="tsv", hooked_agents=HOOKED_AGENTS,
+    )
+    header, row = (line.split("\t") for line in out.splitlines()[:2])
+
+    assert len(header) == len(row), "header and row must not misalign"
+    fields = dict(zip(header, row))
+    assert fields["status"] == "uncertain"
+    assert fields["uncertain_tokens"] == "4"
+
+
+def test_worklist_offers_uncertain_text_for_rewriting():
+    report = worklist(
+        result_for(UNCERTAIN_ENTRIES), ("drafts/a.md",), False,
+        hooked_agents=HOOKED_AGENTS,
+    )
+
+    assert report.items, "uncertain text cannot be claimed, so it must be listed"
+
+
+def test_purely_human_text_is_still_human():
+    """Guard the fix: this must not make everything uncertain."""
+    human = audit(
+        result_for([("Mine", "human", "body", "c1")]), hooked_agents=HOOKED_AGENTS
+    )
+    assert human.uncertain_tokens == 0
+    assert human.exit_code == 0

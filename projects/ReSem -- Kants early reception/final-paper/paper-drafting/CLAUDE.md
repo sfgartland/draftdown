@@ -47,12 +47,12 @@ that script gains a generically-useful fix, consider porting it here too.
 ## Canonical works: the `classic` shorthand system
 
 Schelling's and Kant's primary texts are cited by shorthand and canonical locator
-— `(FO, SW III [229–30])`, `(KdU, 5:375)` — not author-date. This uses CSL's
+— `(FO, SW III [229–30])`, `(CPJ, 5:375)` — not author-date. This uses CSL's
 `classic` item type (CMOS18 14.143–14.147). Three parts, ported from the
 Philosophy of God paper:
 
 1. **`references.bib`** flags a canonical text with `keywords = {classic}` and a
-   `shorttitle` (the shorthand). Current set: `FO`, `IO`, `STI`, `Ideas`, `KdU`.
+   `shorttitle` (the shorthand). Current set: `FO`, `IO`, `STI`, `Ideas`, `CPJ`.
 2. **`build_csl_json()`** in `generate_draft.py` converts the `.bib` to
    `references.json` on every build and rewrites those entries to `type: classic`
    — BibTeX has no entry type pandoc maps to `classic`, so the promotion happens

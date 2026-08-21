@@ -112,3 +112,49 @@ prose instead).
 Also trimmed: the [269] quote's intellectual-world half (now paraphrased
 with "original restrictedness" kept verbatim); the §0 nerve-sentence's
 Barton/Berger clauses.
+
+---
+
+## Plan-5 execution cuts (2026-08-21, examiner-audit)
+
+### §4 possible/actual sentence (audit ranked item 1 — carried the dangling "§1's regulativity note")
+
+**Why cut:** the regulativity reference pointed at a footnote that exists only
+inside §1's parked draftnote; deleting the whole sentence removed the breakage
+and ~55 words at once. **Future use:** the [172–73] act-quote is banked in the
+quote-report; the KdU §76 modality point survives in the parked regulative
+footnote (§1 draftnote) and partly in [^degrees].
+
+> The organic self-relation's being is accordingly act, "not an actual being but rather a continual being-reproduced" [@schelling-fo, SW III [172--73]] -- and the possible/actual pair itself arises only with reflection, holding of products, not of their condition: so §1's regulativity note, and Schelling himself at [@schelling-sti, SW III 515--16].
+
+### §4 epigenesis miniature (ledger 1.ii)
+
+**Why cut:** third telling of the anti-Beiser point in one paragraph; the
+two-axes argument does the work. **Future use:** the thesis — epigenesis vs
+preformation as the modal heart of the potency doctrine.
+
+> Schelling's embryology makes the point in miniature: preformation, the stored-potentiality picture, is exactly what he rejects for epigenesis [@schelling-fo, SW III [104]n] -- were potency stored possibility, the highest potency would indeed wait at the end of a development; as a degree of one actual activity, it does not.
+
+### §3a middle-point sentence (ledger 6 / dissent §7)
+
+**Why cut:** flagged independently by the cold audit and an in-session read as
+an assertion nothing later uses. Its slot now holds the natura-naturans clause.
+**RESTORED 2026-08-21:** the self-consumption revision of §3b made it
+load-bearing (the contrast paragraph calls back to it); reinstated in §3a
+beside the natura-naturans clause.
+
+> Nature exists in the middle point of internality and externality to itself.
+
+### §4 methodological-retreat Grant quote (ledger 2)
+
+**Why cut:** the paper's third occurrence of Grant p. 162; §4 now back-references
+§1. Kept here because the framing clause was compact.
+
+> Grant himself calls nature, not the subject, transcendental -- "nature is transcendental with regard to the production and producing of intelligence" [@grant2006, p. 162] -- so both sides use the word substantively
+
+### Smaller phrases
+
+- §1 [275]: "the original causes of motion in Nature" (ledger 9; "nonobjective" kept).
+- §3b/§0: "space and time at least; nothing requires that they exhaust formhood" (ledger 10).
+- §3a [182–83] middle chain: "must fall outside the sphere of the organism itself" / "just as little fall within the sphere of mechanism" (ledger 5, paraphrased).
+- §3b: "a real force, and at the same time that without which nothing is a fixed product at all" (ledger 8 doubling).

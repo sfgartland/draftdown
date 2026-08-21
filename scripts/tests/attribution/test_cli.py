@@ -469,7 +469,12 @@ def test_disclose_states_the_limits_for_a_file_with_a_story(tmp_vault, capsys):
     assert "ideation_boundary" in payload["limits"]
 
 
-def test_disclose_is_empty_for_a_purely_human_file(tmp_vault, capsys):
+def test_disclose_still_states_its_limits_for_a_purely_human_file(tmp_vault, capsys):
+    """A file with no captured agent contribution is the paste-gap scenario
+    itself, so this is the one case where printing nothing would read as
+    "no undisclosed machine text here" (final review, item 3). Spec §11
+    requires both limits in the OUTPUT; assert they reach stdout.
+    """
     ledger = baseline(tmp_vault)
     cfg = Config.load(tmp_vault)
     (tmp_vault / "drafts" / "human.md").write_text("Entirely human prose.\n")
@@ -478,7 +483,11 @@ def test_disclose_is_empty_for_a_purely_human_file(tmp_vault, capsys):
     )
 
     assert main(["disclose", "drafts/human.md"], vault=tmp_vault) == 0
-    assert capsys.readouterr().out == "\n"
+    out = capsys.readouterr().out
+    assert "drafts/human.md" in out
+    assert "No hooked-agent contribution is recorded" in out
+    assert "pasted" in out.lower()
+    assert "ideation" in out.lower()
 
     assert main(["disclose", "drafts/human.md", "--json"], vault=tmp_vault) == 0
     payload = json.loads(capsys.readouterr().out)

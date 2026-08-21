@@ -23,6 +23,7 @@ from hypothesis import strategies as st
 from attribution.breakrule import is_broken, resolve
 from attribution.cli import main
 from attribution.config import Config
+from attribution.disclose import disclose
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.lineage import prune
@@ -1247,3 +1248,155 @@ def test_broken_worklist_can_include_a_sentence_with_surviving_agent_tokens(tmp_
     # The falsifying fact: this item is in the BROKEN view at all, and it is
     # not token-clean.
     assert broken_item.agent_tokens > 0
+
+
+# The prose half is identical in both strings (the tokenizer's prose buckets
+# see "The organism ... nature ." either way), so the parent chain links the
+# sentence across the two snapshots and the ONLY thing the agent commit adds
+# is an inline `? ...` draftnote -- transparent apparatus under
+# `tokenizer.PROSE_BUCKETS`, never submitted.
+_HUMAN_SENTENCE = (
+    "The organism precedes its constituent parts in the order of nature."
+)
+_HUMAN_SENTENCE_WITH_AGENT_COMMENT = (
+    "The organism precedes its constituent parts in the order of nature "
+    "`? consider whether intussusception genuinely licenses this inference "
+    "about organic priority`."
+)
+# A reference footnote body: `proper_footnote` bucket, the OTHER member of
+# `PROSE_BUCKETS`. Submitted prose, so it must still mint.
+_AGENT_PROPER_FOOTNOTE = (
+    "Growth proceeds by intussusception rather than accretion.[^1]\n\n"
+    "[^1]: Kant distinguishes mechanical accretion from genuinely organic "
+    "intussusceptive growth throughout the third Critique."
+)
+
+
+def test_an_agent_comment_on_human_prose_mints_no_root(tmp_path):
+    """Transparent apparatus must not mint a taint root (final review, item 4).
+
+    `lineage.observe`'s mint loop used to partition every LEXICAL token in
+    the unit span, which includes the `draftnote`/`apparatus`/
+    `inline_footnote` buckets that `tokenizer.prose_indices` exists to
+    exclude. On this vault's comment-heavy drafts an agent leaving an inline
+    `? ...` note on a human sentence is routine, and it minted a real root
+    whose norms were the COMMENT's words, over a sentence whose submitted
+    prose the agent never touched -- `attr lineage` then reported
+    `descended=True` with a hull spanning the comment.
+
+    It was also internally inconsistent: `engine._publish` encodes carried
+    descendant offsets prose-relative and silently drops non-prose
+    descendants, so such a root loses its survivors the moment it crosses a
+    copy, which then drives a spurious break.
+
+    INV-1 is untouched: the comment's tokens still read `claude` at the token
+    layer (asserted below), which is where agent presence lives. Only the
+    Layer 2 wording-descent claim is withheld.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _HUMAN_SENTENCE + "\n", "human")
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _HUMAN_SENTENCE_WITH_AGENT_COMMENT + "\n", "claude")
+    result = _analyze(cfg, ledger)
+
+    file = next(item for item in result.files if item.path == DRAFT)
+    comment_tokens = [
+        token
+        for token in file.tokens
+        if token.token.bucket == "draftnote" and token.token.lexical
+    ]
+    assert comment_tokens, "the fixture must actually produce draftnote tokens"
+    assert {token.origin.agent for token in comment_tokens} == {"claude"}
+    prose_tokens = [
+        token
+        for token in file.tokens
+        if token.token.bucket == "body" and token.token.lexical
+    ]
+    assert {token.origin.agent for token in prose_tokens} == {"human"}
+
+    assert [item for item in result.lineages if item.path == DRAFT] == []
+
+
+def test_an_agent_authored_proper_footnote_still_mints_a_root(tmp_path):
+    """The guard on the fix above: `PROSE_BUCKETS` is `{body,
+    proper_footnote}`, and a proper footnote is submitted prose. Restricting
+    the mint to prose must not cost the `proper_footnote` half.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    claude_commit = _snapshot(
+        cfg, ledger, DRAFT, _AGENT_PROPER_FOOTNOTE + "\n", "claude"
+    )
+    result = _analyze(cfg, ledger)
+
+    file = next(item for item in result.files if item.path == DRAFT)
+    footnote_index = next(
+        index
+        for index, unit in enumerate(file.sentences)
+        if file.tokens[unit.start_token].token.bucket == "proper_footnote"
+    )
+    lineage = _lineage_for(result, DRAFT, footnote_index)
+    assert [root.commit for root in lineage.roots] == [claude_commit]
+    assert "intussusceptive" in lineage.roots[0].norms
+
+
+def test_a_bare_sentence_split_breaks_the_tail_over_unmodified_machine_wording(
+    tmp_path,
+):
+    """KNOWN LIMITATION, recorded in spec §4.1's split caveat (final review,
+    item 2) -- pinned here so the deferred calibration pass cannot change it
+    without also updating the caveat, and so the harm it can do at Layer 3
+    stays covered.
+
+    Mechanism: `LineageTracker._advance` restricts a root's surviving
+    descendant set to the CURRENT sentence's token range, while `survival`'s
+    denominator is the whole root's content size. So each child of a split
+    measures its own share against the ENTIRE root. Splitting the last word
+    of a 20-content-word agent paragraph into its own sentence -- changing no
+    word, only adding a period -- leaves the head live at (0.95, 0.95, 0.95)
+    and the tail BROKEN at (0.05, 0.05, 0.05), over verbatim machine text.
+
+    No threshold set fixes it: a split is a deletion-only edit from each
+    child's point of view, so the hull equals the descendant subsequence and
+    all three signals collapse to one fraction -- visible in the equal
+    triples below. The controller ruled the measurement is not to be changed
+    here; the caveat plus Critical 1's presentational fix is what ships.
+
+    The second half of this test is that fix, end to end: the tail lands in
+    `attr disclose`'s REWRITTEN section, and the section must not present it
+    as wording that no longer counts as machine-authored while two claude
+    tokens are still sitting in it.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, _AGENT_PARAGRAPH + "\n", "claude")
+    _analyze(cfg, ledger)
+    words = _AGENT_PARAGRAPH.rstrip(".").split()
+    split = " ".join(words[:-1]) + ". " + words[-1].capitalize() + ".\n"
+    _snapshot(cfg, ledger, DRAFT, split, "human")
+    result = _analyze(cfg, ledger)
+
+    head = _lineage_for(result, DRAFT, 0)
+    tail = _lineage_for(result, DRAFT, 1)
+    assert head.roots == tail.roots, "both children carry the same one root"
+    assert not is_broken(head.frontiers[0], THRESHOLDS)
+    assert is_broken(tail.frontiers[0], THRESHOLDS)
+    tail_signals = tail.frontiers[0][-1]
+    # All three collapse to the same fraction -- why no retune helps.
+    assert tail_signals.survival == pytest.approx(0.05)
+    assert tail_signals.edit_similarity == pytest.approx(0.05)
+    assert tail_signals.vocabulary == pytest.approx(0.05)
+
+    file = next(item for item in result.files if item.path == DRAFT)
+    unit = file.sentences[1]
+    span = file.tokens[unit.start_token : unit.end_token]
+    surviving = sum(token.origin.agent in HOOKED_AGENTS for token in span)
+    assert surviving == 2, "the broken tail is verbatim claude text"
+
+    report = disclose(
+        result, (DRAFT,), hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS
+    )
+    text = report.text
+    assert "no longer counts as machine-authored" not in text
+    assert "2 agent tokens still present" in text

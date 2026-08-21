@@ -18,8 +18,15 @@ from attribution.models import (
     SentenceLineage,
     Unit,
 )
+from attribution.tokenizer import PROSE_BUCKETS
 
-_SUBMITTED_BUCKETS = frozenset(("body", "proper_footnote"))
+# The ONE prose vocabulary (plan Global Constraint: do not introduce a second
+# bucket vocabulary). This was an independently written
+# `frozenset(("body", "proper_footnote"))` until the final review (item 6);
+# an alias costs nothing and removes the drift risk between what `audit
+# --submitted-only` counts and what `tokenizer.prose_indices` treats as
+# submitted prose.
+_SUBMITTED_BUCKETS = PROSE_BUCKETS
 _RESERVED_STATES = frozenset(("human", "unknown"))
 
 # Fix round 3 (final review, item 3): on the real draft, 15 of 20

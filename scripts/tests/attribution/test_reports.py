@@ -17,9 +17,10 @@ from attribution.models import (
     Token,
     Unit,
 )
-from attribution.reports import agent_report, audit, blame
+from attribution.reports import _SUBMITTED_BUCKETS, agent_report, audit, blame
 from attribution.reports import lineage as lineage_report
 from attribution.reports import stats, worklist
+from attribution.tokenizer import PROSE_BUCKETS
 
 
 HOOKED_AGENTS = ("claude", "codex")
@@ -1180,3 +1181,19 @@ def test_reports_require_explicit_configured_agent_keys():
         "claude",
         "codex",
     ]
+
+
+def test_submitted_buckets_is_the_single_prose_vocabulary():
+    """Plan Global Constraint: one bucket vocabulary, not two.
+
+    `reports._SUBMITTED_BUCKETS` and `tokenizer.PROSE_BUCKETS` were
+    independently written `frozenset(("body", "proper_footnote"))` (final
+    review, item 6). Two literals that must stay equal will eventually
+    disagree, and the two answer the same question -- what counts as
+    submitted prose -- for `audit --submitted-only` and for
+    `tokenizer.prose_indices`/`lineage`'s minting alike. Identity, not
+    equality, is what this asserts: a re-divergence would have to be
+    deliberate.
+    """
+    assert _SUBMITTED_BUCKETS is PROSE_BUCKETS
+    assert _SUBMITTED_BUCKETS == frozenset(("body", "proper_footnote"))

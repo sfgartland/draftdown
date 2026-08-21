@@ -6,6 +6,7 @@ import pytest
 from attribution import engine as engine_module
 from attribution import store as store_module
 from attribution.config import Config
+from attribution.descent import content_norms
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.ledger_reader import (
@@ -320,27 +321,54 @@ def test_duplicate_prose_with_colliding_comments_keeps_correct_token_agents(
     assert report.known_agent_tokens == 12
 
 
-@pytest.mark.xfail(strict=True, reason="spec section 12 open risk, not this task's scope")
 def test_duplicate_prose_with_colliding_comments_both_keep_their_lineage(tmp_vault):
-    """Pins design spec section 12's open risk: '_consume_previous_unit
-    consumes the single previous unit for one copy of a duplicated unit and
-    returns None for the other, so _parents returns () and the [lineage]
-    record vanishes.' The two sentences below are prose-identical (see the
-    sibling test for the shared hash) but only one same-path previous
-    occurrence exists to reserve, so the second copy's sentence gets no
-    parent and drops out of `result.lineages` entirely -- even though its
-    tokens are correctly attributed to claude (see the sibling test). This is
-    the masking Task 3 exposed, listed as pre-existing and out of scope for
-    this task; the matcher is not to be redesigned here."""
+    """Design spec section 12's open risk, now actually pinned.
+
+    The risk: '_consume_previous_unit consumes the single previous unit for
+    one copy of a duplicated unit and returns None for the other, so _parents
+    returns () and the [lineage] record vanishes.' The two sentences below
+    are prose-identical (the sibling test above pins the shared hash), so
+    only one same-path previous occurrence exists to reserve and exactly one
+    copy comes back with `parents == ()`.
+
+    What rescues it is Part 3's carriage: both duplicates query the same
+    `exact_index[("sentence", norm_hash)]` bucket, which holds one candidate
+    carrying the claude root, so `observe()`'s `if not parents and candidate
+    is not None:` branch adopts it for whichever copy has no local parent
+    (instrumented while writing this test: `sent#0 parents=(0,)`, `sent#1
+    parents=() carried=True`). Both land on the SAME root, and section 12's
+    loss does not occur.
+
+    The `sentence_index == 0` assertion is what gives this test teeth.
+    Root PRESENCE alone would not: the second copy is verbatim, so it
+    exact-rematches back to claude at the token layer, and with carriage
+    disabled the mint loop simply anchors a FRESH root at `sentence_index=1`
+    -- same commit, same agent, so a commit-only assertion passes either
+    way. Verified by stubbing out the carriage branch: the run then yields
+    `roots=[TaintRoot(..., sentence_index=1, ...)]` for the second copy and
+    this test fails.
+
+    This test previously carried `xfail(strict=True)` naming section 12 as
+    its reason, but the reason was stale (final review, item 5): its prose
+    ("The organism precedes its parts") carries three NON-STOPWORD tokens
+    against `root_min_tokens`'s default floor of 4, so the FIRST commit
+    minted no root at all and `result.lineages` was empty before duplication
+    entered the picture. Replaying it at floors 3 and 2 made it XPASS --
+    which, being strict, would have turned the suite red the moment Task 17's
+    deferred 2/3/4/6/8 floor sweep ran. The prose here is widened to five
+    content words so the floor is clear of the question, and the assertions
+    now pin carriage's real behaviour instead of an accident of the floor.
+    """
     path = "drafts/a.md"
     cfg, ledger, _ = initialize(tmp_vault)
-    claude = snapshot(cfg, ledger, path, "The organism precedes its parts.\n", "claude")
+    sentence = "The organism genuinely precedes its constituent parts"
+    claude = snapshot(cfg, ledger, path, sentence + ".\n", "claude")
     snapshot(
         cfg,
         ledger,
         path,
-        "The organism precedes its parts `? check A`.\n\n"
-        "The organism precedes its parts `? check B, totally different comment`.\n",
+        f"{sentence} `? check A`.\n\n"
+        f"{sentence} `? check B, totally different comment`.\n",
         "human",
     )
 
@@ -353,6 +381,17 @@ def test_duplicate_prose_with_colliding_comments_both_keep_their_lineage(tmp_vau
     assert set(lineages) == {0, 1}
     for lineage in lineages.values():
         assert [root.commit for root in lineage.roots] == [claude]
+        # Both copies share the ONE root minted where the machine text was
+        # actually authored -- claude's own sentence 0 -- not a fresh root
+        # re-anchored at the copy's own position.
+        assert [root.sentence_index for root in lineage.roots] == [0]
+        assert content_norms(lineage.roots[0].norms) == (
+            "organism",
+            "genuinely",
+            "precedes",
+            "constituent",
+            "parts",
+        )
 
 
 def test_exact_paragraphs_then_remaining_sentences_precede_local_diff(tmp_vault):

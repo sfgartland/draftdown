@@ -165,10 +165,27 @@ def test_disclosure_gate_fires_on_agent_tokens_even_when_not_open_descent():
     assert report.agent_totals == {"claude": 2}
 
 
-def test_disclosure_is_empty_for_a_file_with_no_story():
+def test_disclosure_with_no_story_still_states_the_scope_and_the_limits():
+    """Spec §11 requires the paste gap and the ideation boundary to appear IN
+    THE OUTPUT, and `has_story=False` is precisely the paste-gap scenario:
+    prose pasted out of a chat window is captured and recorded HUMAN, so no
+    root is minted and the token layer reads clean. Printing nothing at all
+    there is the one rendering a reader can only take one way -- "this draft
+    contains no undisclosed machine text" -- which is the inference §11
+    exists to block (final review, item 3).
+
+    `to_json()` was always correct (it carries `limits` and `has_story`
+    unconditionally); only the text renderer was silent.
+    """
     report = disclose(_result_with_no_agent_tokens())
     assert report.has_story is False
-    assert report.text == ""
+    text = report.text
+    assert text != ""
+    assert _PATH in text
+    assert "tip" in text
+    assert "no hooked-agent contribution is recorded" in text.lower()
+    assert "pasted" in text.lower()
+    assert "ideation" in text.lower()
 
 
 def test_disclosure_scopes_per_file_and_per_project():
@@ -179,7 +196,12 @@ def test_disclosure_scopes_per_file_and_per_project():
 
     file_report = disclose(result, (_OTHER_PATH,))
     assert file_report.has_story is False
-    assert file_report.text == ""
+    # Scoped to the clean file, the no-story rendering names THAT file, not
+    # the storied one -- the scope line is what makes the statement readable
+    # as being about a particular draft.
+    assert _OTHER_PATH in file_report.text
+    assert _PATH not in file_report.text
+    assert "no hooked-agent contribution is recorded" in file_report.text.lower()
 
     project_report = disclose(result, None)
     assert project_report.has_story is True
@@ -327,3 +349,98 @@ def test_disclosure_capture_gaps_header_shows_none_when_absent():
     lines = report.text.splitlines()
     header = lines.index("CAPTURE GAPS:")
     assert lines[header + 1] == "  none"
+
+
+def _result_with_a_broken_root_over_surviving_agent_tokens():
+    """The unsafe shape Critical 1 names: every minted root has broken, so
+    the sentence is selected by `worklist(broken=True)` and lands in the
+    REWRITTEN section -- yet claude bytes still survive it at the token
+    layer, alongside an unresolved-origin one.
+
+    Two ordinary routes reach this in the real engine: a sub-floor agent
+    insertion into an already-broken sentence (pinned end-to-end by
+    `test_descent_integration.py::test_broken_worklist_can_include_a_sentence
+    _with_surviving_agent_tokens`), and a bare sentence split, which breaks
+    the tail clause's lineage against a root-sized denominator without one
+    word of its wording changing (spec §4.1's recorded split caveat).
+    """
+    tokens = (
+        _token("Verbatim", 0, "claude", "c1", index=0),
+        _token("machine", 9, "claude", "c1", index=1),
+        _token("prose", 17, "unknown", "base", index=2),
+    )
+    lineage = SentenceLineage(
+        _PATH,
+        0,
+        (TaintRoot("c1", "claude", _PATH, 0, ("verbatim", "machine", "prose")),),
+        # every signal at/under threshold: broken.
+        ((DescentSignals(0.20, 0.50, 0.50),),),
+        (),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (), (lineage,))
+
+
+def test_rewritten_section_never_presents_surviving_machine_bytes_as_rewritten():
+    """`attr disclose` is the one output whose whole purpose is to be read as
+    a statement about the author's text. A broken root is a claim about
+    WORDING, not a guarantee the span is token-clean, so the section must not
+    make the positive claim "no longer machine-authored" over a span that
+    still holds verbatim machine bytes (final review, item 1).
+
+    `attr worklist --broken` survives the same fact because its rows carry an
+    `agent_tokens` column; `disclose` dropped it, hiding surviving agent
+    tokens at exactly the layer meant for a supervisor. Over-attribution is
+    the safe error here; silence about surviving bytes is the unsafe one.
+    """
+    report = disclose(_result_with_a_broken_root_over_surviving_agent_tokens())
+    assert len(report.broken_spans) == 1
+    item = report.broken_spans[0]
+    assert item.agent_tokens == 2 and item.unknown_tokens == 1
+
+    text = report.text
+    # The false claim must be gone...
+    assert "no longer counts as machine-authored" not in text
+    # ...and the surviving bytes must be visible on the row itself.
+    assert "2 agent tokens still present" in text
+    assert "1 unresolved-origin token" in text
+
+
+def test_rewritten_rows_stay_bare_when_nothing_survives_them():
+    """The counterpart: a genuinely token-clean broken span carries no
+    annotation, so the annotation means something when it appears."""
+    report = disclose(_result_with_only_broken_roots())
+    assert report.broken_spans[0].agent_tokens == 0
+    text = report.text
+    assert f"\n  {_PATH}:0-15\n" in text
+    assert "tokens still present" not in text
+
+
+def _result_with_a_live_root_that_has_measured_nothing():
+    """A token-clean sentence whose live root has no recorded descendants --
+    a freshly minted root that has measured nothing yet, or a hand-built
+    `SentenceLineage` predating descendant tracking (`descendants` carries a
+    default of `()` for exactly that reason). `_sentence_hull` answers
+    `(None, None)` here, by design."""
+    tokens = (
+        _token("Rewritten", 0, "human", "h1", index=0),
+        _token("prose", 10, "human", "h1", index=1),
+    )
+    lineage = SentenceLineage(
+        _PATH,
+        0,
+        (TaintRoot("c1", "claude", _PATH, 0, ("rewritten", "prose")),),
+        ((DescentSignals(0.10, 0.30, 0.90),),),
+        (),
+    )
+    return AnalysisResult("tip", (_file(_PATH, tokens),), (), (), (lineage,))
+
+
+def test_a_live_span_with_no_measured_hull_renders_as_none_not_as_zero():
+    """`(None, None)` interpolated raw reads as the literal text
+    `drafts/a.md:None-None`. `reports._format_hull` exists for exactly this
+    case and every other text renderer already routes through it (final
+    review, item 7)."""
+    report = disclose(_result_with_a_live_root_that_has_measured_nothing())
+    assert report.live_spans and report.live_spans[0].hull_start is None
+    assert f"{_PATH}:(none)" in report.text
+    assert "None-None" not in report.text

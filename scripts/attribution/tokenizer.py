@@ -138,8 +138,9 @@ def _merge_prose_free_ranges(
 
     A unit with no prose content -- e.g. a standalone fenced draftnote
     between two blank-line-separated paragraphs -- is not a sentence or
-    paragraph under this system's own vocabulary (`PROSE_BUCKETS`, which
-    mirrors `reports._SUBMITTED_BUCKETS`): nothing in it is ever submitted,
+    paragraph under this system's own vocabulary (`PROSE_BUCKETS`, the one
+    definition -- `reports._SUBMITTED_BUCKETS` is an alias for it): nothing
+    in it is ever submitted,
     so it must never be minted as its own unit with a constant empty-string
     hash. It is folded into the range it trails (extending that range's
     end); apparatus with no preceding prose-bearing range yet (i.e. leading

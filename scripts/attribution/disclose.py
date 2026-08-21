@@ -44,6 +44,7 @@ from attribution.reports import (
     _RESERVED_STATES,
     _caveat_dicts,
     _compact_json,
+    _format_hull,
     _known_agents,
     _selected_paths,
     WorkItem,
@@ -114,6 +115,37 @@ class AgentSession:
         }
 
 
+def _surviving(item: WorkItem) -> str:
+    """The " (N agent tokens still present)" annotation for a REWRITTEN row.
+
+    A broken root is a Layer 2 claim about WORDING; it says nothing about
+    whether the span is token-clean, and the branch already knows this (see
+    `test_descent_integration.py::test_broken_worklist_can_include_a_sentence
+    _with_surviving_agent_tokens`, and spec §4.1's recorded split caveat,
+    where a bare sentence split breaks a lineage over wording no word of
+    which changed). `attr worklist --broken` survives the mismatch because
+    its rows carry an `agent_tokens` column; `disclose` dropped it, so
+    verbatim machine bytes became invisible under a header that positively
+    claimed the span was rewritten -- at exactly the layer meant for a
+    supervisor (final review, item 1). Unresolved-origin tokens are named
+    too: `unknown` is not evidence either way, but it is likewise not
+    evidence of a rewrite.
+
+    Presentational only. Nothing here changes which spans `worklist(broken=
+    True)` selects, or any measurement behind them.
+    """
+    surviving = []
+    if item.agent_tokens:
+        plural = "s" if item.agent_tokens != 1 else ""
+        surviving.append(f"{item.agent_tokens} agent token{plural} still present")
+    if item.unknown_tokens:
+        plural = "s" if item.unknown_tokens != 1 else ""
+        surviving.append(
+            f"{item.unknown_tokens} unresolved-origin token{plural} still present"
+        )
+    return f" ({'; '.join(surviving)})" if surviving else ""
+
+
 @dataclass(frozen=True)
 class DisclosureReport:
     paths: tuple[str, ...]
@@ -147,14 +179,36 @@ class DisclosureReport:
 
     @property
     def text(self) -> str:
-        # A disclosure that overstates its own completeness is worse than no
-        # disclosure (task brief) -- but the converse failure is silence
-        # reading as a claim too. Where there is nothing to disclose at all,
-        # say nothing, rather than manufacture a clean-looking report for a
-        # file this system never saw an agent token in.
-        if not self.has_story:
-            return ""
         scope = ", ".join(self.paths) if self.paths else "(no files)"
+        # A disclosure that overstates its own completeness is worse than no
+        # disclosure (task brief) -- but silence is a claim too, and printing
+        # the empty string was the one rendering a reader could only take one
+        # way: "this draft contains no undisclosed machine text" (final
+        # review, item 3). That is exactly the inference spec §11 exists to
+        # block, and `has_story=False` is exactly the paste-gap scenario --
+        # prose pasted out of a chat window is captured and recorded HUMAN
+        # (§4.6's presumption), so no root is minted and the token layer
+        # reads clean. So say what was and was not found, in scope, and then
+        # state the two limits, rather than manufacture either a
+        # clean-looking report or a silence that reads as one.
+        if not self.has_story:
+            return "\n".join(
+                [
+                    f"DISCLOSURE: {scope} (ledger tip={self.ledger_tip})",
+                    "",
+                    f"No hooked-agent contribution is recorded for {scope} at "
+                    f"ledger tip {self.ledger_tip}: no known-agent token "
+                    "survives in this scope, and no taint root -- live or "
+                    "broken -- is measured in it. That is a statement about "
+                    "what capture saw, not a clean bill of health. Read it "
+                    "against the limits below, which say what this silence "
+                    "can and cannot rule out.",
+                    "",
+                    "LIMITS OF THIS DISCLOSURE:",
+                    _PASTE_GAP,
+                    _IDEATION_BOUNDARY,
+                ]
+            )
         lines = [f"DISCLOSURE: {scope} (ledger tip={self.ledger_tip})", ""]
         lines.append("TOKEN TOTALS (current, token layer, no threshold):")
         lines.append(f"  known-agent: {self.known_agent_tokens}")
@@ -187,18 +241,25 @@ class DisclosureReport:
         )
         if self.live_spans:
             for item in self.live_spans:
-                lines.append(f"  {item.path}:{item.hull_start}-{item.hull_end}")
+                # `_format_hull`, never raw interpolation: a root that has
+                # measured nothing carries `(None, None)`, which prints as
+                # the literal `path:None-None` otherwise (final review,
+                # item 7).
+                lines.append(
+                    f"  {item.path}:{_format_hull(item.hull_start, item.hull_end)}"
+                )
         else:
             lines.append("  none currently measured")
         lines.append("")
         lines.append(
-            "REWRITTEN (every taint root broken -- wording no longer counts "
-            "as machine-authored; style check advised, see `attr worklist "
-            "--broken`):"
+            "REWRITTEN (every measured taint root broken; surviving agent "
+            "tokens, where noted, are still counted above -- a break is a "
+            "claim about WORDING, not a guarantee the span is token-clean; "
+            "style check advised, see `attr worklist --broken`):"
         )
         if self.broken_spans:
             for item in self.broken_spans:
-                lines.append(f"  {item.path}:{item.start}-{item.end}")
+                lines.append(f"  {item.path}:{item.start}-{item.end}{_surviving(item)}")
         else:
             lines.append("  none")
         lines.append("")

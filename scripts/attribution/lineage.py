@@ -231,9 +231,14 @@ class LineageTracker:
             previous = self._state.get(previous_path)
         previous_starts = tuple(sentence.start_token for sentence in previous or ())
 
+        # The bare `Token` view of this snapshot, hoisted out of the sentence
+        # loop: `prose_indices` needs one per unit -- for the mint partition
+        # and for carriage decoding alike -- and rebuilding this tuple per
+        # sentence would be quadratic in the file's token count.
+        plain = tuple(item.token for item in attributed_tokens)
+
         rebuilt: list[_Sentence] = []
         for index, unit in enumerate(document.sentences):
-            tokens = attributed_tokens[unit.start_token : unit.end_token]
             parents = self._parents(unit, parent_tokens, previous, previous_starts)
             candidate = carried.get(index) if carried else None
 
@@ -252,9 +257,7 @@ class LineageTracker:
                 frontiers = candidate.frontiers
                 ancestry = candidate.ancestry
                 destination = prose_indices(
-                    tuple(item.token for item in attributed_tokens),
-                    unit.start_token,
-                    unit.end_token,
+                    plain, unit.start_token, unit.end_token
                 )
                 descendants = tuple(
                     frozenset(
@@ -304,15 +307,27 @@ class LineageTracker:
             # each token's own origin, never on this snapshot's observing
             # `agent`/`commit` -- a copied group is anchored where it was
             # actually authored, not where it happens to be read.
+            #
+            # The partition runs over `prose_indices`, not the raw unit span
+            # (final review, item 4). Apparatus -- inline `? ...` draftnotes,
+            # fences, inline footnotes -- is transparent by the same rule that
+            # keeps it out of `_hash_unit`'s identity and out of `_publish`'s
+            # carried descendant offsets, so an agent leaving a comment on a
+            # human sentence must not mint a root whose norms are the
+            # comment's words. Minting over prose only is what makes mint,
+            # unit identity and carriage agree on what prose is. INV-1 is
+            # untouched: the comment's tokens still read as agent-authored at
+            # the token layer, which is where agent presence is decided.
             groups: dict[tuple[str, str], list[int]] = {}
-            for offset, token in enumerate(tokens):
+            for token_index in prose_indices(plain, unit.start_token, unit.end_token):
+                token = attributed_tokens[token_index]
                 if token.origin.agent not in self.known_agents:
                     continue
                 if not token.token.lexical:
                     continue
                 groups.setdefault(
                     (token.origin.agent, token.origin.commit), []
-                ).append(unit.start_token + offset)
+                ).append(token_index)
 
             covered = {(root.agent, root.commit) for root in roots}
             for (group_agent, group_commit), token_indices in sorted(groups.items()):

@@ -216,6 +216,42 @@ Definitions, binding:
   high, and the hull excludes the untouched human remainder of the sentence, so
   the §5 whole-sentence false positive does not come back.
 
+  Recorded caveat: a **pure sentence split** breaks the lineage of whichever
+  child keeps the smaller share, over wording no word of which changed.
+  `LineageTracker._advance` restricts a root's surviving descendant set to the
+  current sentence's token range, while `survival`'s denominator is the whole
+  root's content size — so each child of a split measures its own share against
+  the *entire* root. Measured against the engine on a 20-content-word agent
+  paragraph with nothing edited but an added period: splitting the last word
+  off leaves the head at (0.95, 0.95, 0.95) and the tail at (0.05, 0.05, 0.05),
+  broken, while the tail is verbatim machine text; splitting the same paragraph
+  four ways leaves all four children at (0.25, 0.25, 0.25) and none broken.
+
+  No threshold set fixes it. A split is a deletion-only edit from each child's
+  point of view, so the hull equals the descendant subsequence and all three
+  signals collapse to the same fraction — visible in both figures above — and
+  any threshold that breaks one breaks all three; a floor low enough to spare
+  the tail spares real rewrites too. It is also sticky, by the break rule's
+  own design: the frontier is a Pareto-minimal record of every triple ever
+  measured, so once the tail has broken no later revision restores it, and no
+  fresh root is minted for it either, because no agent touched it. This is
+  structural, not a threshold choice, so it is **not** covered by the
+  deferred-calibration carve-out; the
+  calibration pass should treat a break in a short sentence adjacent to a live
+  one as a possible split artefact rather than a rewrite, and should not read
+  the resulting break counts as a measurement of how much machine wording was
+  revised away.
+
+  Two measurement-level answers were considered and deliberately not taken —
+  union-measuring a root's children as a single unit, and carrying the parent's
+  verdict to the child holding the majority of the root — because both change
+  the measurement itself, and calibration is already deferred. What ships
+  instead is presentational, and it removes the visible harm: §7b's REWRITTEN
+  section no longer claims a broken span's wording "no longer counts as
+  machine-authored", and annotates every row that still carries agent or
+  unresolved-origin tokens with the count, so a split artefact cannot be read
+  as a clean verdict.
+
 **Merge semantics.** `LineageTracker._inherit` merges frontiers by root when two
 parents share one. The new per-root descendant sets must be **unioned in the same
 place**; taking either parent's set drops the other branch's survivors and

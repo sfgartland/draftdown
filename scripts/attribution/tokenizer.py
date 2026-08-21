@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from bisect import bisect_right
+
 import hashlib
 import re
 
@@ -258,21 +260,48 @@ def tokenize(text: str) -> TokenizedDocument:
     for span in spans:
         buckets[span.start : span.end] = [span.bucket] * (span.end - span.start)
 
+    # Bucket runs, so the common token -- wholly inside one run -- resolves by
+    # bisect instead of scanning its own character span.
+    segment_starts: list[int] = []
+    segment_buckets: list[str] = []
+    previous_bucket = None
+    for index, bucket in enumerate(buckets):
+        if bucket != previous_bucket:
+            segment_starts.append(index)
+            segment_buckets.append(bucket)
+            previous_bucket = bucket
+    segment_ends = segment_starts[1:] + [len(text)]
+
     functional_words = _functional_word_spans(text)
     token_records: list[Token] = []
+    line = 1
+    counted_to = 0
     for match in _TOKEN_RE.finditer(text):
         token_text = match.group(0)
+        start, end = match.span()
         lexical = bool(_WORD_RE.fullmatch(token_text)) and (
-            match.span() not in functional_words
+            (start, end) not in functional_words
+        )
+        # Count newlines forward from the previous token rather than from the
+        # start of the file. Counting from zero each time made line numbering
+        # quadratic in document length, which cost 39% of tokenize on the real
+        # corpus; tokens are produced in order, so the running count is exact.
+        line += text.count("\n", counted_to, start)
+        counted_to = start
+        segment = bisect_right(segment_starts, start) - 1
+        bucket = (
+            segment_buckets[segment]
+            if end <= segment_ends[segment]
+            else _token_bucket(start, end, buckets)
         )
         token_records.append(
             Token(
                 text=token_text,
                 norm=token_text.casefold() if lexical else token_text,
-                start=match.start(),
-                end=match.end(),
-                line=text.count("\n", 0, match.start()) + 1,
-                bucket=_token_bucket(match.start(), match.end(), buckets),
+                start=start,
+                end=end,
+                line=line,
+                bucket=bucket,
                 lexical=lexical,
             )
         )

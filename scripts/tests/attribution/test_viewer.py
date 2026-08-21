@@ -513,3 +513,60 @@ def test_viewer_open_descent_gate_is_the_shared_reports_helper():
     from attribution.reports import _is_open_descent
 
     assert viewer_module._is_open_descent is _is_open_descent
+
+
+def test_uncertain_prose_is_never_rendered_as_the_author_s_own(tmp_path):
+    """`uncertain` must not look like human prose in the reading pane.
+
+    `config.RESERVED_AGENT_STATES` gained a third state for capture outages.
+    `_origin_class` gives it its own class, but a class with no rule inherits
+    nothing and renders identically to the author's own writing -- a false
+    clean in the one view that is read as prose rather than as a report.
+    """
+    tokens = (
+        _tok(0, "Written", 0, 7, "uncertain", "c-gap", 1),
+        _tok(1, "during", 8, 14, "uncertain", "c-gap", 1),
+        _tok(2, "an", 15, 17, "uncertain", "c-gap", 1),
+        _tok(3, "outage", 18, 24, "uncertain", "c-gap", 1),
+        _tok(4, ".", 24, 25, "uncertain", "c-gap", 1),
+    )
+    file = AnalyzedFile(
+        PATH,
+        "c-gap",
+        tokens,
+        (Unit("sentence", 0, 5, "s0"),),
+        (Unit("paragraph", 0, 5, "pA"),),
+        "hash",
+    )
+    result = AnalysisResult(
+        "c-gap",
+        (file,),
+        (CommitInfo("c-gap", "2026-01-01T00:00:00Z", "uncertain", "watcher"),),
+        (),
+    )
+    html = render(result, PATH, THRESHOLDS, HOOKED_AGENTS)
+
+    assert 'class="origin-uncertain"' in html
+    stylesheet = html.split("<style>")[1].split("</style>")[0]
+    rule = re.search(
+        r"\.reading-pane span\.origin-uncertain\s*\{([^}]*)\}", stylesheet
+    )
+    assert rule is not None, "an uncertain span must carry a visible treatment"
+    assert "background" in rule.group(1) or "border" in rule.group(1)
+    # And the legend must say what the treatment means.
+    assert "legend-swatch origin-uncertain" in html
+
+
+def test_an_unstyled_origin_class_still_gets_a_visible_treatment(sample_result):
+    """A catch-all keeps a newly configured agent from rendering as clean.
+
+    Over-marking is the safe direction; a class the stylesheet has never heard
+    of must not fall through to looking like the author's own prose.
+    """
+    html = render(sample_result, PATH, THRESHOLDS, HOOKED_AGENTS)
+    stylesheet = html.split("<style>")[1].split("</style>")[0]
+
+    assert re.search(
+        r"\.reading-pane span\[data-index\](?::not\(\.origin-[a-z]+\))+\s*\{",
+        stylesheet,
+    )

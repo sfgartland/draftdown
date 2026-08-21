@@ -5,6 +5,8 @@ include_ignored = true
 
 [agents]
 unknown = "Unknown <unknown@attribution>"
+# Authorship never established: the capture layer was broken over the range.
+uncertain = "Uncertain <uncertain@attribution>"
 human = "Severin <human@attribution>"
 claude = "Claude <claude@attribution>"
 codex = "Codex <codex@attribution>"

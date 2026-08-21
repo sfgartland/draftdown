@@ -6,9 +6,10 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Iterable, Literal
+from typing import Container, Iterable, Literal
 
 from attribution.breakrule import is_broken, resolve
+from attribution.config import RESERVED_AGENT_STATES
 from attribution.lineage import hull_indices
 from attribution.models import (
     AnalysisResult,
@@ -27,7 +28,10 @@ from attribution.tokenizer import PROSE_BUCKETS
 # --submitted-only` counts and what `tokenizer.prose_indices` treats as
 # submitted prose.
 _SUBMITTED_BUCKETS = PROSE_BUCKETS
-_RESERVED_STATES = frozenset(("human", "unknown"))
+# The ONE agent-state vocabulary too: `uncertain` joined `human`/`unknown` as a
+# reserved state, so a hardcoded pair here would silently promote a capture
+# outage to a known agent.
+_RESERVED_STATES = RESERVED_AGENT_STATES
 
 # Fix round 3 (final review, item 3): on the real draft, 15 of 20
 # `descended=False` verdicts were artefacts of the descent overlay itself
@@ -81,6 +85,42 @@ def _selected_paths(
     available = {file.path for file in result.files}
     requested = available if paths is None else set(paths)
     return tuple(sorted(available & requested))
+
+
+# A maximal run of this length or shorter is reported as a fragment. Isolated
+# one- and two-token agent runs are usually artefacts of `_inherit_local`, which
+# inherits any `SequenceMatcher` equal-run: replace a paragraph wholesale and the
+# stray "the"/"of" still align against the new prose. They are NOT reclassified,
+# because dropping them would move agent tokens into `human` -- the false-clean
+# direction, and the one error this tool must never make. They are only labelled,
+# so a failing audit can be read for whether it is substantive.
+_FRAGMENT_MAX_RUN = 2
+
+
+def _agent_fragment_tokens(
+    tokens: Iterable[AttributedToken], known: Container[str]
+) -> int:
+    """Count agent tokens sitting in isolated runs of `_FRAGMENT_MAX_RUN` or less."""
+    fragments = 0
+    run = 0
+    previous_key = None
+    for position, attributed in enumerate(tokens):
+        origin = attributed.origin
+        key = (
+            (origin.agent, origin.commit, origin.path, origin.token_index - position)
+            if origin.agent in known
+            else None
+        )
+        if key is not None and key == previous_key:
+            run += 1
+        else:
+            if previous_key is not None and run <= _FRAGMENT_MAX_RUN:
+                fragments += run
+            run = 1 if key is not None else 0
+        previous_key = key
+    if previous_key is not None and run <= _FRAGMENT_MAX_RUN:
+        fragments += run
+    return fragments
 
 
 def _known_agents(hooked_agents: Iterable[str]) -> tuple[str, ...]:
@@ -309,6 +349,9 @@ class AuditReport:
     drift_paths: tuple[str, ...] = ()
     submitted_totals: dict[str, int] | None = None
     submitted_unknown_tokens: int = 0
+    uncertain_tokens: int = 0
+    submitted_uncertain_tokens: int = 0
+    agent_fragment_tokens: int = 0
 
     @property
     def known_agent_tokens(self) -> int:
@@ -324,11 +367,30 @@ class AuditReport:
         return self.baseline_unknown_tokens + self.conflict_unknown_tokens
 
     @property
+    def unverified_tokens(self) -> int:
+        """Tokens whose origin was never established, by either route.
+
+        `unknown` is pre-baseline or conflicting history -- a limit of what was
+        ever knowable. `uncertain` is a capture-layer outage: the system was
+        supposed to be watching and was not. Both mean the same thing for an
+        integrity claim, and neither may be reported as the author's writing.
+        """
+        return self.unknown_tokens + self.uncertain_tokens
+
+    @property
     def warning(self) -> str:
         return (
             f"{self.unknown_tokens} unknown tokens; origin is inconclusive "
             f"({self.baseline_unknown_tokens} pre-baseline, "
             f"{self.conflict_unknown_tokens} conflicting-history)"
+        )
+
+    @property
+    def uncertain_warning(self) -> str:
+        return (
+            f"{self.uncertain_tokens} uncertain tokens; captured during a "
+            "capture-layer outage, so authorship was never established and "
+            "cannot be claimed as the author's own writing"
         )
 
     @property
@@ -367,6 +429,10 @@ class AuditReport:
             "submitted_known_agent_tokens": self.submitted_known_agent_tokens,
             "submitted_only": self.submitted_only,
             "submitted_unknown_tokens": self.submitted_unknown_tokens,
+            "submitted_uncertain_tokens": self.submitted_uncertain_tokens,
+            "uncertain_tokens": self.uncertain_tokens,
+            "agent_fragment_tokens": self.agent_fragment_tokens,
+            "unverified_tokens": self.unverified_tokens,
             "totals": self.totals,
             "unknown_tokens": self.unknown_tokens,
         }
@@ -386,6 +452,8 @@ class AuditReport:
             lines.append(f"DRIFT: {self.drift}")
         if self.unknown_tokens:
             lines.append(f"WARNING: {self.warning}")
+        if self.uncertain_tokens:
+            lines.append(f"WARNING: {self.uncertain_warning}")
         lines.append(
             f"GUARANTEE SCOPE: ledger tip={self.ledger_tip}; covered paths="
             f"{', '.join(self.paths) or '(none)'}; hooked agents="
@@ -403,18 +471,39 @@ class AuditReport:
                     f"CAVEAT: marker-mode Codex watcher commit {caveat['commit']} covers "
                     f"{paths}; concurrent human saves could be misattributed."
                 )
+        # The verdict line is what gets read; omitting uncertain here would leave
+        # the count visible only in a warning above it.
+        uncertain = (
+            f", {self.uncertain_tokens} uncertain tokens"
+            if self.uncertain_tokens
+            else ""
+        )
         lines.append(
             "AUDIT: "
             f"{self.known_agent_tokens} known-agent tokens, "
-            f"{self.unknown_tokens} unknown tokens."
+            f"{self.unknown_tokens} unknown tokens{uncertain}."
         )
         if not self.submitted_only:
             # Spec §5.1: the default audit shows both totals, so a failure says
             # whether the offending tokens reach the submitted paper.
+            submitted_uncertain = (
+                f", {self.submitted_uncertain_tokens} uncertain tokens"
+                if self.submitted_uncertain_tokens
+                else ""
+            )
             lines.append(
                 "SUBMITTED (body + proper footnotes): "
                 f"{self.submitted_known_agent_tokens} known-agent tokens, "
-                f"{self.submitted_unknown_tokens} unknown tokens."
+                f"{self.submitted_unknown_tokens} unknown tokens"
+                f"{submitted_uncertain}."
+            )
+        if self.agent_fragment_tokens:
+            lines.append(
+                f"NOTE: {self.agent_fragment_tokens} of {self.known_agent_tokens} "
+                f"known-agent tokens sit in isolated runs of "
+                f"{_FRAGMENT_MAX_RUN} tokens or fewer, which are usually diff "
+                "artefacts rather than surviving agent prose. They are counted "
+                "in the totals above, not discounted."
             )
         for agent in self.hooked_agents:
             if self.totals.get(agent, 0):
@@ -439,9 +528,15 @@ def audit(
     baseline_unknown_tokens = 0
     conflict_unknown_tokens = 0
     submitted_unknown_tokens = 0
+    uncertain_tokens = 0
+    submitted_uncertain_tokens = 0
+    agent_fragment_tokens = 0
     for file in result.files:
         if file.path not in selected:
             continue
+        agent_fragment_tokens += _agent_fragment_tokens(
+            [t for t in file.tokens if _included(t, submitted_only)], known
+        )
         for attributed in file.tokens:
             if not _included(attributed, submitted_only):
                 continue
@@ -450,6 +545,10 @@ def audit(
             buckets[attributed.token.bucket] += 1
             if submitted:
                 submitted_counts[attributed.origin.agent] += 1
+            if attributed.origin.agent == "uncertain":
+                uncertain_tokens += 1
+                if submitted:
+                    submitted_uncertain_tokens += 1
             if attributed.origin.agent == "unknown":
                 if attributed.origin.candidates:
                     conflict_unknown_tokens += 1
@@ -470,6 +569,9 @@ def audit(
         tuple(sorted(drift_paths)),
         dict(sorted(submitted_counts.items())),
         submitted_unknown_tokens,
+        uncertain_tokens,
+        submitted_uncertain_tokens,
+        agent_fragment_tokens,
     )
 
 
@@ -805,9 +907,11 @@ def worklist(
             group: list[AttributedToken] = []
             sentence_has_flagged = False
             for attributed in sentence_tokens:
+                # Uncertain text needs rewriting for the same reason unknown
+                # text does: it cannot be claimed as the author's own.
                 flagged = (
                     attributed.origin.agent in known
-                    or attributed.origin.agent == "unknown"
+                    or attributed.origin.agent in ("unknown", "uncertain")
                 )
                 contiguous = (
                     not group or group[-1].token.bucket == attributed.token.bucket
@@ -1303,20 +1407,38 @@ def _unit_rows(
             continue
         agent_tokens = sum(token.origin.agent in known for token in tokens)
         unknown_tokens = sum(token.origin.agent == "unknown" for token in tokens)
+        uncertain_tokens = sum(
+            token.origin.agent == "uncertain" for token in tokens
+        )
         descended, max_signal = _resolve_descent(
             by_sentence,
             _sentence_indices(file, unit.start_token, unit.end_token),
             thresholds,
         )
-        if only_flagged and not agent_tokens and not unknown_tokens and not descended:
+        if (
+            only_flagged
+            and not agent_tokens
+            and not unknown_tokens
+            and not uncertain_tokens
+            and not descended
+        ):
             continue
+        # A unit of purely uncertain text has no agent tokens and no unknown
+        # tokens, so before this it fell through to `human` -- reporting an
+        # outage window as the author's own writing, which is the exact false
+        # claim R2 exists to prevent.
         status = (
             "mixed"
-            if agent_tokens and unknown_tokens
+            if agent_tokens and (unknown_tokens or uncertain_tokens)
             else "tainted"
             if agent_tokens
             else "unknown"
             if unknown_tokens
+            else "uncertain"
+            if uncertain_tokens
+            # The token layer decides first: `descended` is the overlay's
+            # verdict and only ever fills the gap the token layer leaves
+            # (INV-2), so it sits last, immediately before `human`.
             else "descended"
             if descended
             else "human"
@@ -1333,6 +1455,7 @@ def _unit_rows(
         rows.append(
             {
                 "agent_tokens": agent_tokens,
+                "uncertain_tokens": uncertain_tokens,
                 "descent": descended,
                 "line_end": tokens[-1].token.line,
                 "line_start": tokens[0].token.line,
@@ -1375,6 +1498,7 @@ def agent_report(
         "tokens",
         "agent_tokens",
         "unknown_tokens",
+        "uncertain_tokens",
         "descent",
         "max_signal",
         "status",
@@ -1389,6 +1513,7 @@ def agent_report(
                     str(row["tokens"]),
                     str(row["agent_tokens"]),
                     str(row["unknown_tokens"]),
+                    str(row["uncertain_tokens"]),
                     str(row["descent"]),
                     _format_signal(row["descent"], row["max_signal"]),
                     str(row["status"]),

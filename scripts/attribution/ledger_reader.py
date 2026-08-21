@@ -11,6 +11,10 @@ from attribution.config import Config
 from attribution.ledger import Ledger
 
 
+# Ordered strongest to weakest; `attr audit --strict` accepts only the first.
+EVIDENCE_LEVELS = ("observed", "hook", "presumed")
+
+
 class LedgerFormatError(ValueError):
     """Raised when a ledger commit cannot provide attribution metadata."""
 
@@ -31,6 +35,7 @@ class RevisionEvent:
     capture: str
     session: str | None
     files: tuple[FileSnapshot, ...]
+    evidence: str = "presumed"
 
 
 @dataclass(frozen=True)
@@ -111,7 +116,8 @@ class LedgerReader:
             )
         return tuple(commits)
 
-    def _trailers(self, commit: str, block: bytes) -> tuple[str, str, str | None]:
+    def _trailers(self, commit: str, block: bytes
+                  ) -> tuple[str, str, str | None, str]:
         parsed = block.decode("utf-8")
         trailers: dict[str, list[str]] = {}
         for line in parsed.splitlines():
@@ -135,7 +141,15 @@ class LedgerReader:
             raise LedgerFormatError(f"{commit}: invalid Attribution-Session")
         if capture == "baseline" and agent != "unknown":
             raise LedgerFormatError(f"{commit}: baseline must be unknown")
-        return agent, capture, sessions[0] if sessions else None
+        # Absent means `presumed`: every commit written before evidence levels
+        # existed was, by definition, a presumption.
+        evidence_values = trailers.get("Attribution-Evidence", [])
+        evidence = evidence_values[0] if evidence_values else "presumed"
+        if evidence not in EVIDENCE_LEVELS:
+            raise LedgerFormatError(
+                f"{commit}: unknown Attribution-Evidence {evidence!r}"
+            )
+        return agent, capture, sessions[0] if sessions else None, evidence
 
     def _validate_history(self, commits: tuple[_CommitMetadata, ...]) -> None:
         for metadata in commits:
@@ -305,7 +319,9 @@ class LedgerReader:
             files = self._files(
                 metadata.commit, changes.get(metadata.commit, ()), contents
             )
-            agent, capture, session = self._trailers(metadata.commit, metadata.trailers)
+            agent, capture, session, evidence = self._trailers(
+                metadata.commit, metadata.trailers
+            )
             if not saw_baseline:
                 if agent != "unknown" or capture != "baseline":
                     reason = (
@@ -334,6 +350,7 @@ class LedgerReader:
                     capture,
                     session,
                     files,
+                    evidence=evidence,
                 )
             )
         return tuple(events)

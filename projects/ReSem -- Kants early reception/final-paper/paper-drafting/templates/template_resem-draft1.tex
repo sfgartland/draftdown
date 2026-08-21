@@ -1,0 +1,290 @@
+%regex:<!--(.+)-->,\\marginpar{\g<1>}
+\documentclass[
+  12pt
+  ]{article}
+\usepackage{titling}
+\usepackage[utf8]{inputenc}
+% Arrows used in the draft's notes and prose. Under pdflatex+inputenc an
+% undeclared Unicode character is a FATAL error, which aborts the run before the
+% TOC and bibliography are written. Declared against amssymb, loaded below.
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+
+\usepackage{geometry}
+\geometry{
+ a4paper,
+ left=25.4mm,
+ right=25.4mm,
+ top=25.4mm,
+ bottom=25.4mm
+}
+
+\usepackage{graphicx}
+\usepackage{color}
+
+
+\usepackage[german,american,bidi=default]{babel}
+
+\usepackage{csquotes}
+
+\usepackage{noindentafter}
+\NoIndentAfterEnv{quote}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{quote}{\small}
+
+\usepackage{hyperref} % Needed for Pandoc sections, also hides the colorboxes on citations
+
+\hypersetup{
+      pdftitle={$title$},
+                  hidelinks,
+        pdfcreator={LaTeX via pandoc}
+}
+
+% Citeproc emits DOIs as \url{...}, which hyperref sets in typewriter by
+% default -- a monospace slab in the middle of a roman reference list. Set them
+% in the surrounding font instead; line-breaking at punctuation is unaffected.
+\urlstyle{same}
+
+\usepackage[normalem]{ulem} % strikeout support
+
+\usepackage{amssymb} % Adds div symbols like \square
+
+\setcounter{secnumdepth}{0} %disables the section numbering
+
+% Selects spacing
+\usepackage{setspace}
+\onehalfspacing
+\setstretch{1.5} % For Microsoft Word like spacing
+
+\usepackage[skip=0pt, indent=20pt]{parskip} % Sets the spacing between paragraphs
+
+% Gap before the closing word-count statement, emitted by generate_draft.py in
+% place of a bare \vfill. The statement drops to the foot of the page, but no
+% further than \wcgapmax below the last line: when the final section ends high,
+% a plain \vfill strands it at the bottom of a mostly empty page. Glue cannot
+% express "stretch, but only this far" -- infinite stretch always takes whatever
+% is left -- so the remaining space is measured and the branch chosen. The
+% \baselineskip allowance keeps the statement off a page of its own when the
+% space left is only just over the cap.
+\newlength{\wcgapmax}
+\setlength{\wcgapmax}{3cm}
+\newcommand{\wordcountgap}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax>\wcgapmax
+    \vspace{\wcgapmax}%
+  \else
+    \vfill
+  \fi}
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+\definecolor{mediumgray}{gray}{0.6}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{%  the preset of fancyhdr
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[R]{\thepage}
+    \fancyhead[R]{\theauthor}
+$if(final)$
+    % --final: the draft timestamps are build scaffolding; the left header
+    % carries the course name for submission instead.
+    \fancyhead[L]{$course$}
+$else$
+    \fancyhead[L]{{\scriptsize\color{mediumgray} Created: $created_date$ \ | \ Edited: $last_edited$}}
+$endif$
+}
+
+\pagestyle{plain}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Citations and the bibliography are rendered by citeproc (CSL) before LaTeX
+% ever runs -- the same engine and the same .csl file the md and docx builds
+% use, so all three outputs agree. No biblatex, no biber pass to lose.
+% These definitions are pandoc's own (see `pandoc -s -o x.tex --citeproc`);
+% pandoc emits \citeproc calls and a CSLReferences list that need them.
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ \let\@cite@ofmt\@firstofone      % allow citations to break across lines
+ \def\@biblabel#1{}               % no bracketed labels in the reference list
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\usepackage{fancyvrb}
+% \VerbatimFootnotes is intentionally NOT enabled: it rewrites footnote catcode
+% handling and breaks any footnote whose body contains \colorbox/\parbox (i.e.
+% every draft note). Pandoc renders inline `code` as \texttt{}, so verbatim
+% footnotes are not needed here.
+
+\usepackage{csquotes}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep}
+\setlist[enumerate]{nosep}
+
+\usepackage[breakable, skins]{tcolorbox}
+\usepackage{comment}
+
+\newtcolorbox{draftnote}{
+  enhanced,
+  colback=black!3,       % Very light gray background
+  colframe=black!3,      % Border color matches background
+  boxrule=0pt,           % No outline
+  arc=2pt,               % Slight rounded corners
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{black!20}, % Sleek left bar
+  enlarge left by=0.5cm, % Custom indent
+  width=\linewidth-0.5cm,% Adjust width to prevent overflow
+  breakable,             % Allow page breaks
+  fontupper=\small\color{black!75}, % Slightly smaller and lighter text
+  top=4pt, bottom=4pt, left=8pt, right=8pt % Inner padding
+}
+
+\newtcolorbox{keepnote}{
+  enhanced,
+  colback=black!3,
+  colframe=black!3,
+  boxrule=0pt,
+  arc=2pt,
+  outer arc=2pt,
+  borderline west={3pt}{0pt}{blue!35}, % Blue left bar — distinguishes from draftnote
+  enlarge left by=0.5cm,
+  width=\linewidth-0.5cm,
+  breakable,
+  fontupper=\small\color{black!75},
+  top=4pt, bottom=4pt, left=8pt, right=8pt
+}
+
+% Light background shared by all draft notes (= the black!3 box tint)
+\definecolor{draftbg}{gray}{0.97}
+
+% Draft notes carry their own D-counter, independent of the main footnote series.
+\newcounter{draftnotecounter}
+
+% Standalone inline draft note -> a real footnote marked "D#". We renew \thefootnote
+% locally so the mark and the footnote text agree, then roll the main footnote
+% counter back so ordinary footnotes keep their sequential numbering.
+\newcommand{\draftfootnote}[1]{%
+  \stepcounter{draftnotecounter}%
+  \begingroup
+  \renewcommand{\thefootnote}{\textbf{\color{mediumgray}D\arabic{draftnotecounter}}}%
+  \footnote{%
+    \colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{black!75}#1%
+    }}%
+  }%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% Draft note that already sits inside a footnote: a nested footnote is impossible,
+% so render it as a small shaded block kept inside the parent note. Uses the same
+% \colorbox+\parbox construction as \draftfootnote, which (unlike soul's \hl)
+% survives citations and other markup in #1. It renders as a wrapping shaded box
+% rather than flowing inline.
+\newcommand{\draftinline}[1]{%
+  \stepcounter{draftnotecounter}%
+  \par\addvspace{3pt}%
+  \noindent\colorbox{draftbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\color{mediumgray}D\arabic{draftnotecounter}:}~\color{black!75}#1}}%
+  \par\addvspace{3pt}%
+}
+
+\usepackage{microtype} % Added for letter spacing
+
+% Pandoc emits \begin{Shaded}/\begin{Highlighting} for fenced code blocks. Without
+% these macros an undefined-environment error aborts the LaTeX run (which silently
+% drops the bibliography, since latexmk stops before biber finishes).
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+% CriticMarkup rendering commands (used by div-to-env.lua Span handler)
+\definecolor{criticgreen}{rgb}{0, 0.5, 0}
+\definecolor{criticred}{rgb}{0.7, 0, 0}
+\definecolor{criticyellow}{rgb}{1, 0.95, 0.55}
+\newcommand{\criticIns}[1]{\textcolor{criticgreen}{\uline{#1}}}
+\newcommand{\criticDel}[1]{\textcolor{criticred}{\sout{#1}}}
+\newcommand{\criticHighlight}[1]{\colorbox{criticyellow}{#1}}
+\newcommand{\criticComment}[1]{\marginpar{\scriptsize\itshape\raggedright #1}}
+
+\begin{document}
+
+% Cover page carrying the name and the title, then a table of contents, then
+% the text. Both front pages stay unnumbered and outside the running head;
+% arabic numbering starts with the introduction, so the page numbers match the
+% text as counted.
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+% The cover sets the title's second half a size down. Unlike the Philosophy of
+% God template this does NOT split the title at its colon with the xstring
+% package: this paper's title contains markup (\emph{First Outline}), and that
+% package scans character by character, so it chokes on the braces. The break
+% point comes from the draft's own `subtitle:` frontmatter field instead, which
+% pandoc parses as markdown -- so italics in either half survive.
+% Held to a narrower measure than the text block, and set tighter than the
+% body's 1.5 spacing, so a long title breaks into balanced lines.
+\begin{minipage}{0.85\textwidth}
+\centering
+\setstretch{1.2}
+{\LARGE $title$ \par}
+$if(subtitle)$
+\vspace{0.55cm}
+{\Large $subtitle$ \par}
+$endif$
+\end{minipage}
+\vfill
+{\large \theauthor \par}
+$if(course)$
+\vspace{0.4cm}
+{\large $course$$if(institution)$ -- $institution$$endif$ \par}
+$endif$
+$if(term)$
+\vspace{0.25cm}
+{\large $term$ \par}
+$endif$
+\vspace{2cm}
+\end{titlepage}
+
+\tableofcontents
+\thispagestyle{empty}
+
+\clearpage
+
+\pagenumbering{arabic}
+
+% The bibliography is part of the body below -- citeproc places it at the
+% `#refs` div that draft.md ends with, under its own heading. (Do not write
+% template variables in these comments: pandoc expands them regardless.)
+$body$
+
+\IfFileExists{git-history.tex}{\input{git-history.tex}}{}
+
+\end{document}

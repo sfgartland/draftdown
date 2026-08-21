@@ -5,6 +5,7 @@ from __future__ import annotations
 from attribution.claims import Claims, content_hash
 from attribution.config import Config
 from attribution.ledger import Ledger
+from attribution.observer.correlate import attribute
 
 DEBOUNCE = 2.0
 CODEX_MARKER = ".attribution/agent-active-codex"
@@ -35,10 +36,11 @@ class WatcherCore:
             digest = content_hash(path.read_bytes())
             if self.claims.consume(digest):
                 return False  # this exact content was hook-captured already
-        if (self.cfg.vault / CODEX_MARKER).exists():
-            agent = "codex"
-        else:
-            agent = "human"
+        presumed = "codex" if (self.cfg.vault / CODEX_MARKER).exists() else "human"
+        # No claim was consumed above, so there is no hook to enrich this one:
+        # either the kernel saw who wrote it, or we are back to presuming.
+        decided = attribute(self.cfg, rel, presumed_agent=presumed)
         return self.ledger.snapshot(
-            self.cfg, rel, agent, self.cfg.agents[agent], "watcher"
+            self.cfg, rel, decided.agent, self.cfg.agents[decided.agent],
+            "watcher", evidence=decided.evidence,
         ) is not None

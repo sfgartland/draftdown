@@ -13,6 +13,7 @@ include_ignored = true
 
 [agents]
 unknown = "Unknown <unknown@attribution>"
+uncertain = "Uncertain <uncertain@attribution>"
 human  = "Severin <human@attribution>"
 claude = "Claude <claude@attribution>"
 codex  = "Codex <codex@attribution>"

@@ -888,9 +888,13 @@ def test_agent_report_paragraph_excludes_folded_in_apparatus_from_agent_counts()
         hooked_agents=HOOKED_AGENTS,
         thresholds=THRESHOLDS,
     )
-    columns = tsv.splitlines()[1].split("\t")
-    assert columns[3] == "0"  # agent_tokens column
-    assert columns[7] == "human"  # status column
+    # Read by header name, not by position: the merge with master's
+    # correctness pass inserted an `uncertain_tokens` column and shifted every
+    # index after it.
+    header, row_fields = (line.split("\t") for line in tsv.splitlines()[:2])
+    fields = dict(zip(header, row_fields))
+    assert fields["agent_tokens"] == "0"
+    assert fields["status"] == "human"
 
 
 def test_blame_stats_and_agent_report_use_token_origins_and_since_filtering():
@@ -1197,3 +1201,98 @@ def test_submitted_buckets_is_the_single_prose_vocabulary():
     """
     assert _SUBMITTED_BUCKETS is PROSE_BUCKETS
     assert _SUBMITTED_BUCKETS == frozenset(("body", "proper_footnote"))
+
+
+# --- uncertain must never be reported as the author's own writing ----------
+
+UNCERTAIN_ENTRIES = [
+    ("Prose", "uncertain", "body", "c1"),
+    ("from", "uncertain", "body", "c1"),
+    ("the", "uncertain", "body", "c1"),
+    ("outage", "uncertain", "body", "c1"),
+]
+
+
+def test_audit_reports_uncertain_tokens_rather_than_passing_silently():
+    """A capture outage must never audit as clean without saying so.
+
+    Uncertain text has no known-agent tokens and is not literally `unknown`, so
+    before this it was counted nowhere and the audit printed nothing about it --
+    while `attr report` called it human.
+    """
+    report = audit(result_for(UNCERTAIN_ENTRIES), hooked_agents=HOOKED_AGENTS)
+
+    assert report.uncertain_tokens == 4
+    assert report.unverified_tokens == 4
+    assert "WARNING" in report.text
+    assert "uncertain" in report.text.lower()
+    # The verdict line itself, not merely the warning above it.
+    verdict = next(ln for ln in report.text.splitlines() if ln.startswith("AUDIT:"))
+    assert "4 uncertain tokens" in verdict
+    assert report.to_dict()["uncertain_tokens"] == 4
+
+
+def test_a_unit_of_uncertain_text_is_not_labelled_human():
+    """The exact false claim R2 exists to prevent."""
+    out = agent_report(
+        result_for(UNCERTAIN_ENTRIES), "drafts/a.md", by="paragraph",
+        output="tsv", hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS,
+    )
+    header, row = (line.split("\t") for line in out.splitlines()[:2])
+
+    assert len(header) == len(row), "header and row must not misalign"
+    fields = dict(zip(header, row))
+    assert fields["status"] == "uncertain"
+    assert fields["uncertain_tokens"] == "4"
+
+
+def test_worklist_offers_uncertain_text_for_rewriting():
+    report = worklist(
+        result_for(UNCERTAIN_ENTRIES), ("drafts/a.md",), False,
+        hooked_agents=HOOKED_AGENTS, thresholds=THRESHOLDS,
+    )
+
+    assert report.items, "uncertain text cannot be claimed, so it must be listed"
+
+
+def test_purely_human_text_is_still_human():
+    """Guard the fix: this must not make everything uncertain."""
+    human = audit(
+        result_for([("Mine", "human", "body", "c1")]), hooked_agents=HOOKED_AGENTS
+    )
+    assert human.uncertain_tokens == 0
+    assert human.exit_code == 0
+
+
+def test_isolated_agent_runs_are_reported_but_not_reclassified():
+    """Fragments are labelled, never moved out of the agent total.
+
+    `_inherit_local` inherits any SequenceMatcher equal-run, so a wholly
+    rewritten paragraph can leave stray "the"/"of" attributed to the agent.
+    Dropping those would move agent tokens into `human` -- the false-clean
+    direction -- so they are counted and flagged, not discounted.
+    """
+    entries = [
+        ("Alpha", "claude", "body", "c1"),   # isolated: run of 1
+        ("mine", "human", "body", "c2"),
+        ("Beta", "claude", "body", "c1"),    # isolated: run of 1
+        ("yours", "human", "body", "c2"),
+    ]
+    report = audit(result_for(entries), hooked_agents=HOOKED_AGENTS)
+
+    assert report.known_agent_tokens == 2, "still counted as agent tokens"
+    assert report.agent_fragment_tokens == 2
+    assert report.exit_code == 1, "a fragment must still fail the audit"
+    assert "isolated runs" in report.text
+    assert "not discounted" in report.text
+
+
+def test_a_long_contiguous_agent_run_is_not_called_a_fragment():
+    entries = [(w, "claude", "body", "c1") for w in
+               ("The", "categories", "of", "the", "understanding")]
+
+    report = audit(result_for(entries), hooked_agents=HOOKED_AGENTS)
+
+    assert report.known_agent_tokens == 5
+    assert report.agent_fragment_tokens == 0, "contiguous prose is not an artefact"
+    assert "isolated runs" not in report.text

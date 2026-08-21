@@ -146,3 +146,42 @@ User comments, verbatim (all open, travelling with this paragraph):
 > but that is a big if.
 
 > ? I should expand on what I mean here!
+
+---
+
+## Cut 2026-08-19 — T1 (revision-plan-4, R2 flag 1: intussusception wholesale)
+
+The intussusception paragraph (§3a P3), cut with its embedded draftnote
+("should my argument be that the self-construction of matter is organic in
+organic_1?" — answered affirmatively by the new Grant-Potenz sentence in P5):
+
+> What kind of act is this taking-within? Schelling gives a taking-within its name below the organism, in the theory of the chemical process: _intussusception_, the passage of two heterogeneous bodies "into one identical occupation of space" [@schelling-fo, SW III [261]], a real interpenetration that is "simply mechanically impossible" [@schelling-fo, SW III [246--47]]. Its scope is restricted in Schelling's own voice -- "Intussusception exists only in the chemical process" [@schelling-fo, SW III [159--60]] -- and the restriction is the point: a real taking-within operates below the organism, in the anorganic itself, no hidden life of matter. When two bodies interpenetrate, "the individuality of each individual is absolutely canceled and a new body is formed as common product" [@schelling-fo, SW III [247]].
+
+Also dropped from [^indifference] (chemical anchor): "the cancellation is
+productive ('a new body is formed as common product,' FO p. 173)". Also cut
+from P5: the §3b forward-guard clause "what §3b supplies for the whole is
+the correspondence of its form-construction with the forms of intuition,
+not a vital organization writ large" (#18, fifth floor-guard instance);
+from the handoff: "what the philosophy of nature exhibits there -- nature's
+own conditioning activity -- is, in §1's substantive sense, transcendental"
+(#17, verbatim pre-claim of §3b P1's conclusion). The locality-contrast
+idea (intussusception local vs organic_1 non-local vs organic_2 closed)
+goes to a zettel (T9).
+
+## Cut 2026-08-19 — T2 (§3b rebuild)
+
+- Old P3 (parallelism ¶) folded into P2; dropped from the [78]n quote: "In
+  philosophy of nature objective being is as little something originary as
+  in transcendental philosophy" (kept in the quote bank; the ideality work
+  is done by P2's datelessness sentence).
+- Floor statements deduped (#3): "however that ultimate unity is decided"
+  and "and the argument needs no more" cut; one floor statement survives
+  ("the argument here runs on the documented correspondence alone").
+- Old P5 tail cut (#5 pre-use): "already the self-objectifying activity by
+  which nature comes to be 'object to itself,' the deep reason why the
+  transcendental is no latecomer" — the payoff now lands only in the
+  operative/transparent paragraphs.
+- P1: "in the substantive sense fixed in §1" dropped from S2 (kept at S6);
+  S1 meta-frame "§3a left a question it could not answer" dropped (#19);
+  S7's asserted correspondence ("answers to the form of outer intuition")
+  softened to the open question.

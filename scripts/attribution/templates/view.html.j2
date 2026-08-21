@@ -21,6 +21,9 @@
   --mixed-border: #a1406a;
   --mixed-bg-a: var(--claude-bg);
   --mixed-bg-b: var(--codex-bg);
+  --uncertain-border: #b04a1f;
+  --uncertain-bg-a: #fbe3d5;
+  --uncertain-bg-b: #f5d0bb;
   --accent: #1d1a15;
   --active-bg: #1d1a15;
   --active-fg: #faf8f3;
@@ -44,6 +47,9 @@
     --mixed-border: #e69bbb;
     --mixed-bg-a: var(--claude-bg);
     --mixed-bg-b: var(--codex-bg);
+    --uncertain-border: #f0a07a;
+    --uncertain-bg-a: #40200f;
+    --uncertain-bg-b: #33190b;
     --accent: #ece7db;
     --active-bg: #ece7db;
     --active-fg: #17140f;
@@ -144,6 +150,24 @@ main {
   border-left: 3px dotted var(--mixed-border);
   padding-left: 0.3em;
 }
+/* `uncertain` is a capture-layer outage, not the author's own writing, so it
+   MUST carry a visible treatment.  Without a rule here it inherits nothing and
+   renders identically to human prose -- a false clean in the reading pane,
+   which is the one error this tool exists to prevent. */
+.reading-pane span.origin-uncertain {
+  background: repeating-linear-gradient(45deg, var(--uncertain-bg-a), var(--uncertain-bg-a) 6px, var(--uncertain-bg-b) 6px, var(--uncertain-bg-b) 12px);
+  border-left: 3px dotted var(--uncertain-border);
+  padding-left: 0.3em;
+}
+/* Catch-all for any origin class the stylesheet has no dedicated treatment for
+   -- a newly configured agent key, or a future reserved state.  Anything that
+   is not explicitly the author's own must look like something, never like
+   nothing; over-marking is the safe direction. */
+.reading-pane span[data-index]:not(.origin-human):not(.origin-claude):not(.origin-codex):not(.origin-unknown):not(.origin-mixed):not(.origin-uncertain) {
+  background: var(--uncertain-bg-a);
+  border-left: 3px solid var(--uncertain-border);
+  padding-left: 0.3em;
+}
 .reading-pane span.origin-human { background: none; border-left: 3px solid transparent; }
 .reading-pane span.descended {
   text-decoration-line: underline;
@@ -183,6 +207,7 @@ aside h2, .legend-print h2 { font-size: 0.78rem; text-transform: uppercase; lett
 .legend-swatch.origin-codex { background: var(--codex-bg); border-left: 3px double var(--codex-border); }
 .legend-swatch.origin-unknown { background: repeating-linear-gradient(135deg, var(--unknown-bg-a), var(--unknown-bg-a) 4px, var(--unknown-bg-b) 4px, var(--unknown-bg-b) 8px); border-left: 3px dashed var(--unknown-border); }
 .legend-swatch.origin-mixed { background: linear-gradient(90deg, var(--mixed-bg-a), var(--mixed-bg-b)); border-left: 3px dotted var(--mixed-border); }
+.legend-swatch.origin-uncertain { background: repeating-linear-gradient(45deg, var(--uncertain-bg-a), var(--uncertain-bg-a) 4px, var(--uncertain-bg-b) 4px, var(--uncertain-bg-b) 8px); border-left: 3px dotted var(--uncertain-border); }
 .legend-swatch.origin-human { background: none; border-left: 3px solid var(--border); }
 .legend-swatch.descended { background: none; border-left: none; border-bottom: 2px dotted var(--accent); height: 0; align-self: center; }
 .legend-swatch.hull { background: var(--hull-bg); box-shadow: inset 0 0 0 1px var(--hull-border); border-left: none; border-radius: 0.15rem; }

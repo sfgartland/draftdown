@@ -197,6 +197,25 @@ def test_runs_exclude_human_and_unknown_tokens():
     assert runs[0].origin_agent == "claude"
 
 
+def test_runs_exclude_uncertain_tokens():
+    """`uncertain` is a capture outage, not an agent that wrote something.
+
+    Emitting it as an `origin_agent` span would contradict this module's own
+    docstring and the watermark framing built on it: there is no provider and
+    no output to test for a watermark.  `_NON_AGENT_STATES` is
+    `config.RESERVED_AGENT_STATES`, so the third state was covered the moment
+    it was added rather than needing a second edit here.
+    """
+    words = [
+        ("h0", "human", "human-1"),
+        ("x0", "uncertain", "gap-1"),
+        ("x1", "uncertain", "gap-1"),
+        ("c0", "claude", "claude-1"),
+    ]
+    runs = agent_runs(_result((_file(_PATH, _spaced_tokens(words)),)))
+    assert [run.origin_agent for run in runs] == ["claude"]
+
+
 def test_runs_empty_when_no_agent_tokens():
     words = [("h0", "human", "human-1"), ("u0", "unknown", "baseline")]
     runs = agent_runs(_result((_file(_PATH, _spaced_tokens(words)),)))

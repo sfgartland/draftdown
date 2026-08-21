@@ -1,0 +1,580 @@
+[
+ {
+  "ISBN": "978-0-8264-7902-0",
+  "author": [
+   {
+    "family": "Grant",
+    "given": "Iain Hamilton"
+   }
+  ],
+  "collection-title": "Transversals",
+  "id": "grant2006",
+  "issued": {
+   "date-parts": [
+    [
+     2006
+    ]
+   ]
+  },
+  "publisher": "Continuum",
+  "publisher-place": "London ; New York",
+  "title": "Philosophies of nature after schelling",
+  "type": "book"
+ },
+ {
+  "ISBN": "978-0-674-00769-7",
+  "author": [
+   {
+    "family": "Beiser",
+    "given": "Frederick C."
+   }
+  ],
+  "id": "beiser2002",
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "publisher": "Harvard University Press",
+  "publisher-place": "Cambridge, MA",
+  "title": "German idealism: The struggle against subjectivism, 1781\u20131801",
+  "title-short": "German idealism",
+  "type": "book"
+ },
+ {
+  "DOI": "10.1515/jtph-2021-0028",
+  "author": [
+   {
+    "family": "Barton",
+    "given": "Jason"
+   }
+  ],
+  "container-title": "Journal of Transcendental Philosophy",
+  "id": "barton2021",
+  "issue": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "page": "283-302",
+  "title": "The transcendental parameters of \u201cnature as universal organism\u201d in schelling\u2019s Naturphilosophie",
+  "type": "article-journal",
+  "volume": "2"
+ },
+ {
+  "DOI": "10.1080/09608788.2018.1471661",
+  "author": [
+   {
+    "family": "Gardner",
+    "given": "Sebastian"
+   }
+  ],
+  "container-title": "British Journal for the History of Philosophy",
+  "id": "gardner2019",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "page": "271-292",
+  "title": "Schelling\u2019s substantive reinterpretation of the transcendental turn: Beyond method",
+  "title-short": "Schelling\u2019s substantive reinterpretation of the transcendental turn",
+  "type": "article-journal",
+  "volume": "27"
+ },
+ {
+  "ISBN": "978-0-19-872490-7",
+  "author": [
+   {
+    "family": "Gardner",
+    "given": "Sebastian"
+   }
+  ],
+  "container-title": "The transcendental turn",
+  "editor": [
+   {
+    "family": "Gardner",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Grist",
+    "given": "Matthew"
+   }
+  ],
+  "id": "gardner2015",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "page": "1-19",
+  "publisher": "Oxford University Press",
+  "publisher-place": "Oxford",
+  "title": "Introduction: The transcendental turn",
+  "title-short": "Introduction",
+  "type": "chapter"
+ },
+ {
+  "ISBN": "978-0-19-872490-7",
+  "author": [
+   {
+    "family": "Allison",
+    "given": "Henry E."
+   }
+  ],
+  "container-title": "The transcendental turn",
+  "editor": [
+   {
+    "family": "Gardner",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Grist",
+    "given": "Matthew"
+   }
+  ],
+  "id": "allison2015",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "page": "20-34",
+  "publisher": "Oxford University Press",
+  "publisher-place": "Oxford",
+  "title": "From transcendental realism to transcendental idealism: The nature and significance of kant\u2019s \u201ctranscendental turn\u201d",
+  "title-short": "From transcendental realism to transcendental idealism",
+  "type": "chapter"
+ },
+ {
+  "DOI": "10.1017/9781108897983",
+  "ISBN": "978-1-108-84217-4",
+  "author": [
+   {
+    "family": "De Boer",
+    "given": "Karin"
+   }
+  ],
+  "id": "deboer2020",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "title": "Kant\u2019s reform of metaphysics: The critique of pure reason reconsidered",
+  "title-short": "Kant\u2019s reform of metaphysics",
+  "type": "book"
+ },
+ {
+  "author": [
+   {
+    "family": "Di Giovanni",
+    "given": "George"
+   }
+  ],
+  "container-title": "Journal of the History of Philosophy",
+  "id": "digiovanni1979",
+  "issue": "2",
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "page": "197-215",
+  "title": "Kant\u2019s metaphysics of nature and schelling\u2019s ideas for a philosophy of nature",
+  "type": "article-journal",
+  "volume": "17"
+ },
+ {
+  "DOI": "10.1515/agph-2021-0127",
+  "author": [
+   {
+    "family": "Garcia",
+    "given": "Luis Fellipe"
+   }
+  ],
+  "container-title": "Archiv f\u00fcr Geschichte der Philosophie",
+  "id": "garcia2024",
+  "issue": "1",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "page": "79-105",
+  "title": "The importance of kant\u2019s schematism for schelling\u2019s project of a philosophy of nature",
+  "type": "article-journal",
+  "volume": "106"
+ },
+ {
+  "author": [
+   {
+    "family": "Berger",
+    "given": "Benjamin"
+   }
+  ],
+  "id": "berger2024",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "publisher": "Routledge",
+  "publisher-place": "New York",
+  "title": "Schelling, hegel, and the philosophy of nature: From matter to spirit",
+  "title-short": "Schelling, hegel, and the philosophy of nature",
+  "type": "book"
+ },
+ {
+  "author": [
+   {
+    "family": "Sturma",
+    "given": "Dieter"
+   }
+  ],
+  "container-title": "The reception of kant\u2019s critical philosophy: Fichte, schelling, and hegel",
+  "editor": [
+   {
+    "family": "Sedgwick",
+    "given": "Sally"
+   }
+  ],
+  "id": "sturma2000",
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "page": "216-231",
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "title": "The nature of subjectivity: The critical and systematic function of schelling\u2019s philosophy of nature",
+  "title-short": "The nature of subjectivity",
+  "type": "chapter"
+ },
+ {
+  "author": [
+   {
+    "family": "F\u00f6rster",
+    "given": "Eckart"
+   }
+  ],
+  "id": "forster2012",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "publisher": "Harvard University Press",
+  "publisher-place": "Cambridge, MA",
+  "title": "The twenty-five years of philosophy: A systematic reconstruction",
+  "title-short": "The twenty-five years of philosophy",
+  "translator": [
+   {
+    "family": "Bowman",
+    "given": "Brady"
+   }
+  ],
+  "type": "book"
+ },
+ {
+  "DOI": "10.2307/44985505",
+  "author": [
+   {
+    "family": "Fisher",
+    "given": "Naomi"
+   }
+  ],
+  "container-title": "History of Philosophy Quarterly",
+  "id": "fisher2017",
+  "issue": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "page": "271-290",
+  "title": "The epistemology of schelling\u2019s philosophy of nature",
+  "type": "article-journal",
+  "volume": "34"
+ },
+ {
+  "author": [
+   {
+    "family": "Kant",
+    "given": "Immanuel"
+   }
+  ],
+  "collection-title": "The cambridge edition of the works of immanuel kant",
+  "editor": [
+   {
+    "family": "Guyer",
+    "given": "Paul"
+   }
+  ],
+  "id": "kant2000",
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1790
+    ]
+   ]
+  },
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "title": "Critique of the power of judgment",
+  "title-short": "KdU",
+  "translator": [
+   {
+    "family": "Guyer",
+    "given": "Paul"
+   },
+   {
+    "family": "Matthews",
+    "given": "Eric"
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "family": "Meillassoux",
+    "given": "Quentin"
+   }
+  ],
+  "id": "meillassoux2008",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "publisher": "Continuum",
+  "publisher-place": "London",
+  "title": "After finitude: An essay on the necessity of contingency",
+  "title-short": "After finitude",
+  "translator": [
+   {
+    "family": "Brassier",
+    "given": "Ray"
+   }
+  ],
+  "type": "book"
+ },
+ {
+  "author": [
+   {
+    "dropping-particle": "von",
+    "family": "Schelling",
+    "given": "Friedrich Wilhelm Joseph"
+   }
+  ],
+  "collection-title": "SUNY series in contemporary continental philosophy",
+  "id": "schelling-fo",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1799
+    ]
+   ]
+  },
+  "publisher": "State University of New York Press",
+  "publisher-place": "Albany",
+  "title": "First outline of a system of the philosophy of nature",
+  "title-short": "FO",
+  "translator": [
+   {
+    "family": "Peterson",
+    "given": "Keith R."
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "dropping-particle": "von",
+    "family": "Schelling",
+    "given": "Friedrich Wilhelm Joseph"
+   }
+  ],
+  "container-title": "First outline of a system of the philosophy of nature",
+  "editor": [
+   {
+    "family": "Peterson",
+    "given": "Keith R."
+   }
+  ],
+  "id": "schelling-io",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1799
+    ]
+   ]
+  },
+  "page": "193-232",
+  "publisher": "State University of New York Press",
+  "publisher-place": "Albany",
+  "title": "Introduction to the outline of a system of the philosophy of nature",
+  "title-short": "IO",
+  "translator": [
+   {
+    "family": "Peterson",
+    "given": "Keith R."
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "dropping-particle": "von",
+    "family": "Schelling",
+    "given": "Friedrich Wilhelm Joseph"
+   }
+  ],
+  "id": "schelling-sti",
+  "issued": {
+   "date-parts": [
+    [
+     1978
+    ]
+   ]
+  },
+  "original-date": {
+   "date-parts": [
+    [
+     1800
+    ]
+   ]
+  },
+  "publisher": "University Press of Virginia",
+  "publisher-place": "Charlottesville",
+  "title": "System of transcendental idealism (1800)",
+  "title-short": "STI",
+  "translator": [
+   {
+    "family": "Heath",
+    "given": "Peter"
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "dropping-particle": "von",
+    "family": "Schelling",
+    "given": "Friedrich Wilhelm Joseph"
+   }
+  ],
+  "id": "schelling-ideas",
+  "issued": {
+   "date-parts": [
+    [
+     1988
+    ]
+   ]
+  },
+  "original-date": {
+   "literal": "1797/1803"
+  },
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "title": "Ideas for a philosophy of nature",
+  "title-short": "Ideas",
+  "translator": [
+   {
+    "family": "Harris",
+    "given": "Errol E."
+   },
+   {
+    "family": "Heath",
+    "given": "Peter"
+   }
+  ],
+  "type": "classic"
+ },
+ {
+  "author": [
+   {
+    "dropping-particle": "von",
+    "family": "Schelling",
+    "given": "Friedrich Wilhelm Joseph"
+   }
+  ],
+  "editor": [
+   {
+    "family": "Schelling",
+    "given": "Karl Friedrich August"
+   }
+  ],
+  "id": "schelling-sw",
+  "issued": {
+   "date-parts": [
+    [
+     1856
+    ],
+    [
+     1861
+    ]
+   ]
+  },
+  "publisher": "Cotta",
+  "publisher-place": "Stuttgart",
+  "title": "S\u00e4mmtliche werke",
+  "type": "book"
+ }
+]

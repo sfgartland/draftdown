@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING, Iterable
 import jinja2
 
 from attribution.breakrule import resolve
+from attribution.config import RESERVED_AGENT_STATES
 from attribution.models import AnalysisResult, AnalyzedFile, SentenceLineage, Unit
 from attribution.reports import (
     _RESERVED_STATES,
@@ -51,7 +52,8 @@ if TYPE_CHECKING:
     from attribution.config import Config
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-_RESERVED_FOR_HOOKED = frozenset(("human", "unknown"))
+# Shared with `config`, never a local copy -- see `runs._NON_AGENT_STATES`.
+_RESERVED_FOR_HOOKED = RESERVED_AGENT_STATES
 
 
 def _environment() -> jinja2.Environment:
@@ -94,6 +96,10 @@ def _origin_class(states: Iterable[str]) -> str:
             return "origin-human"
         if agent == "unknown":
             return "origin-unknown"
+        # Every other state -- a configured agent, or a reserved state such as
+        # `uncertain` -- gets its own class.  The stylesheet carries a
+        # catch-all rule so a class it has no dedicated treatment for can never
+        # render as unmarked prose (a false clean in the reading pane).
         return f"origin-{agent}"
     return "origin-mixed"
 
@@ -364,6 +370,16 @@ def _legend_entries(known_agents: tuple[str, ...]) -> tuple[dict[str, str], ...]
             "class": "origin-unknown",
             "label": "unknown",
             "note": "pre-baseline or conflicting-history — origin is inconclusive",
+        }
+    )
+    entries.append(
+        {
+            "class": "origin-uncertain",
+            "label": "uncertain",
+            "note": (
+                "written while the capture layer was down -- authorship was "
+                "never established and cannot be claimed as the author's own"
+            ),
         }
     )
     entries.append(

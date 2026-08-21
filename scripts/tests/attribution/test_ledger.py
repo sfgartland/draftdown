@@ -1,4 +1,6 @@
+import os
 import subprocess
+import time
 
 import pytest
 
@@ -230,3 +232,93 @@ def test_catchup_surfaces_index_failure(tmp_vault):
         assert "index.lock" in str(exc)
     else:
         raise AssertionError("catchup should surface git add failure")
+
+
+def _write_index_lock(ledger, age_seconds: float):
+    """Plant an index.lock with no holder, aged `age_seconds` into the past."""
+    lock = ledger.git_dir / "index.lock"
+    lock.write_text("")
+    stamp = time.time() - age_seconds
+    os.utime(lock, (stamp, stamp))
+    return lock
+
+
+def test_an_abandoned_index_lock_is_cleared_and_the_write_retried(tmp_vault):
+    """A lock left by a killed git process must not wedge the ledger forever.
+
+    One SIGTERM mid-`git add` previously cost 17 hours of silent capture loss:
+    every later write failed identically because git cannot distinguish an
+    abandoned lock from a live one.
+    """
+    cfg, ledger = initialized_ledger(tmp_vault)
+    lock = _write_index_lock(ledger, age_seconds=3600)
+
+    (tmp_vault / "drafts" / "a.md").write_text("Fresh human prose.\n")
+    head = ledger.snapshot(
+        cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher"
+    )
+
+    assert head is not None, "the write should succeed once the stale lock is cleared"
+    assert not lock.exists()
+
+
+def test_a_fresh_index_lock_is_left_alone(tmp_vault):
+    """A young lock may belong to a running git process; deleting it corrupts it."""
+    cfg, ledger = initialized_ledger(tmp_vault)
+    lock = _write_index_lock(ledger, age_seconds=1)
+
+    assert ledger.clear_stale_index_lock() is False
+    assert lock.exists(), "a lock young enough to be live must survive"
+
+
+def test_clearing_reports_whether_it_removed_anything(tmp_vault):
+    _, ledger = initialized_ledger(tmp_vault)
+    assert ledger.clear_stale_index_lock() is False, "no lock present"
+    _write_index_lock(ledger, age_seconds=3600)
+    assert ledger.clear_stale_index_lock() is True
+    assert ledger.clear_stale_index_lock() is False, "already cleared"
+
+
+def test_recent_reports_word_level_edit_sizes(tmp_vault):
+    """Line counts are useless here -- a reworded paragraph is one line.
+
+    So `recent` must report words, and must attribute each snapshot to the agent
+    that made it rather than to whoever committed last.
+    """
+    cfg, ledger = initialized_ledger(tmp_vault)
+    target = tmp_vault / "drafts" / "a.md"
+
+    target.write_text("The argument turns on a single distinction.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "human", cfg.agents["human"], "watcher")
+    target.write_text("The argument turns on one careful and load-bearing distinction.\n")
+    ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    edits = ledger.recent(2)
+
+    assert [e["agent"] for e in edits] == ["claude", "human"], "newest first"
+    newest = edits[0]
+    assert newest["paths"] == ["drafts/a.md"]
+    # "a single" -> "one careful and load-bearing": a one-line change, but the
+    # whole point is that it must not be reported as a one-word change.
+    assert newest["added"] > 1
+    assert newest["removed"] > 0
+    assert newest["epoch"] > 0
+
+
+def test_recent_skips_word_counting_for_sprawling_commits(tmp_vault):
+    """A catch-up can span the whole scope; word-diffing that on a poll is waste."""
+    cfg, ledger = initialized_ledger(tmp_vault)
+    for i in range(ledger._WORD_COUNT_FILE_LIMIT + 1):
+        (tmp_vault / "drafts" / f"f{i}.md").write_text(f"draft number {i}\n")
+    ledger.catchup(cfg)
+
+    newest = ledger.recent(1)[0]
+
+    assert len(newest["paths"]) > ledger._WORD_COUNT_FILE_LIMIT
+    assert newest["added"] is None, "oversized commits report file counts, not words"
+    assert newest["removed"] is None
+
+
+def test_recent_is_empty_on_a_fresh_ledger(tmp_vault):
+    ledger = Ledger(tmp_vault)
+    assert ledger.recent(5) == []

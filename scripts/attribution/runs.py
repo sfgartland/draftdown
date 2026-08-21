@@ -18,12 +18,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from attribution.config import RESERVED_AGENT_STATES
 from attribution.models import AnalysisResult, AnalyzedFile, TokenSequence
 
-# Mirrors `reports._RESERVED_STATES`, kept as a local copy deliberately:
-# Layer 1 takes no `Config` and must decide "is this an agent" from the
-# token layer alone.
-_NON_AGENT_STATES = frozenset(("human", "unknown"))
+# The one agent-state vocabulary (`config.RESERVED_AGENT_STATES`), not a local
+# copy: Layer 1 still takes no `Config` instance and still decides "is this an
+# agent" from the token layer alone, but the *list* of states that are not an
+# agent has to be shared or it drifts.  It already did: `uncertain` was added
+# as a third reserved state and a hardcoded pair here would have emitted
+# `origin_agent="uncertain"` runs, contradicting this module's own docstring
+# and the watermark framing it is built on.
+_NON_AGENT_STATES = RESERVED_AGENT_STATES
 
 WATERMARK_CAVEATS = (
     "watermark detection is a statistical test over a RUN of tokens (order "

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import cast
 
-from attribution.config import Config
+from attribution.config import RESERVED_AGENT_STATES, Config
 from attribution.ledger import Ledger
 from attribution.ledger_reader import LedgerFormatError, LedgerReader, RevisionEvent
 from attribution.lineage import CarriedLineage, LineageTracker
@@ -136,7 +136,7 @@ class OriginEngine:
         commit_order = {event.commit: index for index, event in enumerate(events)}
         caveats: list[CaptureCaveat] = []
         tracker = LineageTracker(
-            frozenset(self.cfg.agents) - {"human", "unknown"},
+            frozenset(self.cfg.agents) - RESERVED_AGENT_STATES,
             self.cfg.matching["root_min_tokens"],
         )
 
@@ -522,10 +522,13 @@ class OriginEngine:
         )
         candidates: list[tuple[int, Unit]] = []
         for previous_position, previous_unit in enumerate(previous_units):
+            # Hash first: it is a single comparison, whereas the `consumed` scan
+            # is O(unit length) and was being paid for every previous unit,
+            # including the overwhelming majority that cannot match anyway.
+            if previous_unit.norm_hash != unit.norm_hash:
+                continue
             previous_indices = range(previous_unit.start_token, previous_unit.end_token)
             if any(index in consumed for index in previous_indices):
-                continue
-            if previous_unit.norm_hash != unit.norm_hash:
                 continue
             previous_norms = tuple(
                 previous_plain[index].norm
@@ -719,10 +722,20 @@ class OriginEngine:
                             ),
                             state.ancestry,
                         )
-                exact_index.setdefault((unit.kind, unit.norm_hash), []).append(
-                    _ExactCandidate(
-                        tuple(plain[index].norm for index in indices),
-                        tuple(origins[index] for index in indices),
-                        lineage,
-                    )
+                candidate = _ExactCandidate(
+                    tuple(plain[index].norm for index in indices),
+                    tuple(origins[index] for index in indices),
+                    lineage,
                 )
+                # A paragraph that survives untouched was previously appended once
+                # per save, so a stable unit accumulated one identical candidate
+                # per snapshot and every later lookup re-filtered them all. That
+                # duplication -- not file size -- is what made replay quadratic in
+                # snapshot count. The reductions downstream are order-independent,
+                # so dropping exact duplicates cannot change the result.  Sentence
+                # candidates now also carry their descent state, so two otherwise
+                # identical candidates whose lineage differs stay distinct -- the
+                # dedup can only ever collapse a genuinely identical publication.
+                bucket = exact_index.setdefault((unit.kind, unit.norm_hash), [])
+                if candidate not in bucket:
+                    bucket.append(candidate)

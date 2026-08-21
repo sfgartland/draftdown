@@ -1,11 +1,24 @@
 [Unit]
 Description=Palimpsest attribution watcher
+# This machine suspends, and a suspended process is frozen while the wall clock
+# keeps running.  On 2026-08-19 a suspend/resume thrash loop (79 failed suspends
+# between 01:53 and 04:41, each "Device or resource busy") froze the watcher
+# straight through systemd's deadlines, and the resulting kills cost 17 hours of
+# capture.  Every deadline below is therefore wall-clock generous by design.  See
+# docs/superpowers/handoffs/2026-08-19-watcher-crashloop-diagnosis.md.
+StartLimitIntervalSec=1h
+StartLimitBurst=20
 
 [Service]
 Type=notify
 NotifyAccess=main
 ExecStart=@@VAULT@@/scripts/.venv/bin/python @@VAULT@@/scripts/attribution/watcher.py @@VAULT@@
-WatchdogSec=30
+# Deliberately no WatchdogSec.  The watcher idles in a 0.5s sleep loop, so a missed
+# ping never meant a hang here -- it meant the process was frozen by suspend.  The
+# watchdog's only remedy is to kill, and one such kill landing mid-`git add` is what
+# orphaned the ledger index.lock.  Liveness is tracked by
+# .attribution/watcher.heartbeat and reported by `attr status`.
+TimeoutStartSec=300
 Restart=on-failure
 RestartSec=5
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 import webbrowser
@@ -12,10 +13,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from attribution.claims import Claims
-from attribution.config import Config
+from attribution.config import RESERVED_AGENT_STATES, Config
 from attribution.disclose import disclose
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
+from attribution.observer.spool import Spool
+from attribution.reattribute import reattribute, select_commits
 from attribution.rebuild import rebuild_unknown_baseline
 from attribution.reports import agent_report, audit, blame, lineage, stats, worklist
 from attribution.runs import WATERMARK_CAVEATS, agent_runs
@@ -62,6 +65,36 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
 
     print(f"pending claims: {Claims(cfg.vault).pending_count()}")
 
+    observer_unit = subprocess.run(
+        ["systemctl", "is-active", "palimpsest-observer"],
+        capture_output=True, text=True, check=False,
+    ).stdout.strip()
+    spool = Spool(cfg.vault)
+    if observer_unit == "active":
+        print(f"observer: running (spool {spool.size_bytes() / 1024:.0f} KB)")
+    else:
+        # Not an error: attribution degrades to hook/presumed and says so per
+        # event. Worth stating plainly, because that degradation is invisible
+        # in any single commit.
+        print(f"observer: {observer_unit or 'not installed'} "
+              "(new events will be hook/presumed)")
+
+    mismatches = cfg.vault / ".attribution" / "observer-mismatches.log"
+    if mismatches.exists():
+        lines = mismatches.read_text(encoding="utf-8").splitlines()
+        print(f"observer mismatches: {len(lines)} (kernel disagreed with a claim)")
+        for line in lines[-3:]:
+            print(f"  {line}")
+
+    skips = cfg.vault / ".attribution" / "bash-sweep-skips.log"
+    if skips.exists():
+        lines = skips.read_text(encoding="utf-8").splitlines()
+        # Not a failure, but a window where an agent's Bash edit may have been
+        # left to the audit presumption and recorded as the author's own prose.
+        print(f"declined bash sweeps: {len(lines)} (attribution may read as human)")
+        for line in lines[-3:]:
+            print(f"  {line}")
+
     beacon = cfg.vault / ".attribution" / "hook-failures.log"
     if beacon.exists():
         lines = beacon.read_text(encoding="utf-8").splitlines()
@@ -71,6 +104,70 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
     else:
         print("hook failures: none")
     return 0 if baseline else 2
+
+
+def format_age(seconds: float) -> str:
+    """Compact age: 45s, 12m, 3h, 5d -- three characters wherever possible."""
+    if seconds < 60:
+        return f"{int(seconds)}s"
+    if seconds < 3600:
+        return f"{int(seconds / 60)}m"
+    if seconds < 86400:
+        return f"{int(seconds / 3600)}h"
+    return f"{int(seconds / 86400)}d"
+
+
+def cmd_recent(cfg: Config, ledger: Ledger, limit: int, as_json: bool) -> int:
+    edits = ledger.recent(limit)
+    if as_json:
+        print(json.dumps(edits, indent=2))
+        return 0
+    if not edits:
+        print("no snapshots yet")
+        return 0
+    now = time.time()
+    for edit in edits:
+        paths = edit["paths"] or []
+        name = Path(paths[0]).name if paths else "?"
+        if len(paths) > 1:
+            name += f" (+{len(paths) - 1})"
+        if edit["added"] is None:
+            size = f"{len(paths)} files"
+        else:
+            size = f"+{edit['added']} -{edit['removed']}"
+        age = format_age(now - float(edit["epoch"]))
+        # One letter, because the column exists to be scanned: o)bserved by the
+        # kernel, h)ook claim only, p)resumed by the audit rule.
+        mark = str(edit.get("evidence", "presumed"))[:1]
+        print(f"{age:>4}  {mark}  {edit['author']:<9} {size:>12}  {name}")
+    return 0
+
+
+def cmd_reattribute(cfg: Config, ledger: Ledger, commits: list[str],
+                    agent: str, reason: str, since: str | None,
+                    until: str | None, path: str | None, from_agent: str | None,
+                    confirmed: bool) -> int:
+    if not commits:
+        commits = select_commits(ledger, since=since, until=until, path=path,
+                                 from_agent=from_agent)
+    if not commits:
+        print("no matching commits")
+        return 0
+    try:
+        corrections, backup = reattribute(
+            cfg, commits, agent=agent, reason=reason, confirmed=confirmed
+        )
+    except (ValueError, WatcherActiveError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not corrections:
+        print("nothing to correct")
+        return 0
+    print(f"backup ref: {backup}")
+    for c in corrections:
+        print(f"  {c.commit[:7]} {c.old_agent} -> {c.new_agent}  {c.path}")
+    print(f"{len(corrections)} commit(s) reattributed")
+    return 0
 
 
 def cmd_rebuild(cfg: Config, confirmed: bool) -> int:
@@ -130,7 +227,7 @@ def _paths_for_command(
 
 def _hooked_agents(cfg: Config) -> tuple[str, ...]:
     return tuple(
-        sorted(agent for agent in cfg.agents if agent not in {"human", "unknown"})
+        sorted(agent for agent in cfg.agents if agent not in RESERVED_AGENT_STATES)
     )
 
 
@@ -391,6 +488,20 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
                     "style-check handoff, never a provenance verdict"
                 ),
             )
+    p_recent = sub.add_parser("recent", help="most recent snapshots, newest first")
+    p_recent.add_argument("--limit", type=int, default=5)
+    p_recent.add_argument("--json", action="store_true")
+    p_reattr = sub.add_parser(
+        "reattribute", help="correct the agent recorded against ledger commits"
+    )
+    p_reattr.add_argument("commits", nargs="*", help="commits; else use filters")
+    p_reattr.add_argument("--agent", required=True)
+    p_reattr.add_argument("--reason", default="manual correction")
+    p_reattr.add_argument("--since")
+    p_reattr.add_argument("--until")
+    p_reattr.add_argument("--path")
+    p_reattr.add_argument("--from-agent", dest="from_agent")
+    p_reattr.add_argument("--yes", action="store_true")
     p_blame = sub.add_parser("blame", help="show sentence origin states")
     p_blame.add_argument("path")
     p_blame.add_argument("--json", action="store_true")
@@ -459,6 +570,13 @@ def main(argv: list[str] | None = None, vault: Path | None = None) -> int:
     if args.command == "worklist":
         return cmd_worklist(
             cfg, ledger, args.path, args.all, args.submitted_only, args.json, args.broken
+        )
+    if args.command == "recent":
+        return cmd_recent(cfg, ledger, args.limit, args.json)
+    if args.command == "reattribute":
+        return cmd_reattribute(
+            cfg, ledger, args.commits, args.agent, args.reason, args.since,
+            args.until, args.path, args.from_agent, args.yes,
         )
     if args.command == "blame":
         return cmd_blame(cfg, ledger, args.path, args.json)

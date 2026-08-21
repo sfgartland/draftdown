@@ -1,0 +1,30 @@
+[Unit]
+Description=Palimpsest attribution process observer
+Documentation=file://@@VAULT@@/docs/superpowers/specs/2026-08-20-palimpsest-process-observation-design.md
+After=local-fs.target
+
+[Service]
+Type=simple
+# A *system* unit, unlike the watcher and tray: fanotify needs CAP_SYS_ADMIN,
+# because inotify cannot report which process wrote and every interface that can
+# is privileged. The daemon is kept deliberately dumb to earn that privilege --
+# it resolves a path and a pid and appends a line, and makes no attribution
+# decision, so a bug here loses records rather than mislabelling anyone.
+ExecStart=/usr/bin/python3 @@VAULT@@/scripts/attribution/observer/daemon.py @@VAULT@@
+Restart=on-failure
+RestartSec=5
+
+# Privilege is scoped as tightly as fanotify allows.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+PrivateTmp=yes
+# The spool is the only thing it may write.
+ReadWritePaths=@@VAULT@@/.attribution
+
+[Install]
+WantedBy=multi-user.target

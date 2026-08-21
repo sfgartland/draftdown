@@ -707,7 +707,7 @@ def test_worklist_ranks_agent_above_unknown_above_descended(tmp_path, capsys):
 # added descent to worklist/report/lineage/view and to nothing else; an audit
 # that grew a descent field would change the meaning of a number the author
 # submits with a paper.
-PRE_PHASE3_AUDIT_KEYS = frozenset(
+_PINNED_PRE_PHASE3_AUDIT_KEYS = frozenset(
     (
         "baseline_unknown_tokens",
         "by_bucket",
@@ -725,6 +725,23 @@ PRE_PHASE3_AUDIT_KEYS = frozenset(
         "unknown_tokens",
     )
 )
+
+# Keys the audit gained after that set was pinned, from the correctness pass
+# that ran on `master` in parallel with Phase 3: the third `uncertain` agent
+# state (config.RESERVED_AGENT_STATES) and the isolated-agent-run note.  They
+# are listed separately, and never merged into the pinned literal above, so
+# this file keeps stating the thing it exists to state -- the descent overlay
+# contributes NO audit key, and any future addition has to be justified here
+# by name rather than absorbed silently.
+_NON_DESCENT_AUDIT_KEYS = frozenset(
+    (
+        "agent_fragment_tokens",
+        "submitted_uncertain_tokens",
+        "uncertain_tokens",
+        "unverified_tokens",
+    )
+)
+PRE_PHASE3_AUDIT_KEYS = _PINNED_PRE_PHASE3_AUDIT_KEYS | _NON_DESCENT_AUDIT_KEYS
 
 
 def test_audit_exit_codes_and_shape_are_unchanged_by_phase_three(tmp_path, capsys):
@@ -1400,3 +1417,41 @@ def test_a_bare_sentence_split_breaks_the_tail_over_unmodified_machine_wording(
     text = report.text
     assert "no longer counts as machine-authored" not in text
     assert "2 agent tokens still present" in text
+
+
+def test_uncertain_is_never_a_known_agent_to_the_descent_overlay(tmp_path):
+    """A capture outage must not mint taint roots or claim an agent.
+
+    `config.RESERVED_AGENT_STATES` gained `uncertain`, and the live vault's
+    `[agents]` table lists it, so `frozenset(cfg.agents) - {"human","unknown"}`
+    would hand it to `LineageTracker` as a writing agent: outage text would
+    mint roots, and `TaintRoot.agent == "uncertain"` would flow into
+    `attr lineage` and into disclose's sessions and `_infer_agents`.  Nothing
+    in the overlay's own output shows that, which is why it is pinned here.
+    """
+    cfg, ledger = _make_vault(tmp_path)
+    (tmp_path / ".attribution" / "config.toml").write_text(
+        CONFIG_TOML.replace(
+            "\n[thresholds]",
+            '\nuncertain = "Uncertain <uncertain@attribution>"\n\n[thresholds]',
+        ),
+        encoding="utf-8",
+    )
+    cfg = Config.load(tmp_path)
+    assert "uncertain" in cfg.agents, "the fixture must reproduce the live config"
+    _analyze(cfg, ledger)
+    _snapshot(cfg, ledger, DRAFT, CLAUDE_SENTENCE + "\n", "uncertain")
+    result = _analyze(cfg, ledger)
+
+    assert [
+        root.agent for lineage in result.lineages for root in lineage.roots
+    ] == []
+    assert [
+        ancestor.agent
+        for lineage in result.lineages
+        for ancestor in lineage.ancestry
+    ] == []
+    # The token layer still records it, so nothing is being hidden -- it is
+    # only the *descent* overlay that must not read it as an agent.
+    file = next(item for item in result.files if item.path == DRAFT)
+    assert {token.origin.agent for token in file.tokens} == {"uncertain"}

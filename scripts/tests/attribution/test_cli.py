@@ -494,6 +494,37 @@ def test_disclose_still_states_its_limits_for_a_purely_human_file(tmp_vault, cap
     assert payload["has_story"] is False
 
 
+def test_disclose_reads_the_decline_log_from_the_vault(tmp_vault, capsys):
+    """`attr status` already reads `.attribution/bash-sweep-skips.log`; the
+    disclosure has to read the same file, which means `cmd_disclose` must hand
+    the vault path down. Each decline is a window where an agent's Bash edit
+    went unclaimed and the audit presumption reads it as the author's own.
+    """
+    ledger = baseline(tmp_vault)
+    cfg = Config.load(tmp_vault)
+    path = tmp_vault / "drafts" / "a.md"
+    path.write_text("Claude wrote this careful opening sentence.\n", encoding="utf-8")
+    assert ledger.snapshot(cfg, "drafts/a.md", "claude", cfg.agents["claude"], "hook")
+
+    log = tmp_vault / ".attribution" / "bash-sweep-skips.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(
+        "2026-08-20T16:54:52 left unclaimed, not named by the command: "
+        "['drafts/a.md']\n",
+        encoding="utf-8",
+    )
+
+    assert main(["disclose", "drafts/a.md"], vault=tmp_vault) == 0
+    out = capsys.readouterr().out
+    assert "declined bash sweeps: 1 recorded" in out
+    assert "1 names a path inside this disclosed scope" in out
+
+    assert main(["disclose", "drafts/a.md", "--json"], vault=tmp_vault) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["declined_bash_sweeps"]["count"] == 1
+    assert payload["declined_bash_sweeps"]["in_scope_paths"] == {"drafts/a.md": 1}
+
+
 def test_disclose_rejects_missing_path_and_validates_scope(tmp_vault, capsys):
     baseline(tmp_vault)
     assert main(["disclose"], vault=tmp_vault) == 2

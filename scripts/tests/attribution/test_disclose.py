@@ -186,6 +186,14 @@ def test_disclosure_with_no_story_still_states_the_scope_and_the_limits():
     assert "no hooked-agent contribution is recorded" in text.lower()
     assert "pasted" in text.lower()
     assert "ideation" in text.lower()
+    # The silence has to be quantified as well as stated: how many tokens the
+    # scope holds, how many of them capture established anything about, when
+    # observation began, and whether the decline log was consulted. Without
+    # those, "nothing was found" still reads as "there is nothing."
+    assert "TOKEN COMPOSITION" in text
+    assert "ORIGIN COVERAGE" in text
+    assert "CAPTURE START:" in text
+    assert "declined bash sweeps:" in text
 
 
 def test_disclosure_scopes_per_file_and_per_project():
@@ -337,18 +345,29 @@ def test_disclosure_renders_capture_gaps_when_present():
     assert report.caveats  # sanity: the caveat was actually picked up
     text = report.text
     assert "CAPTURE GAPS:" in text
-    assert "watcher commit cw1 (codex) covers drafts/a.md" in text
+    assert "  ledger caveats (commits whose capture confidence is reduced):" in text
+    assert "    watcher commit cw1 (codex) covers drafts/a.md" in text
 
 
 def test_disclosure_capture_gaps_header_shows_none_when_absent():
     """A reader must be able to tell "no gaps" from "this statement doesn't
     check for gaps" -- the header always prints, with an explicit placeholder
-    when there is nothing to report, matching the other two body sections."""
+    when there is nothing to report, matching the other two body sections.
+
+    The placeholder names which source is empty. The section now carries two
+    of them (ledger caveats, declined bash sweeps), and a bare "none" directly
+    under the header, with a decline count on the very next line, is the one
+    arrangement a reader can take for "no capture gaps" while gaps are being
+    named immediately below it.
+    """
     report = disclose(_result_with_agent_tokens())
     assert report.caveats == ()
     lines = report.text.splitlines()
     header = lines.index("CAPTURE GAPS:")
-    assert lines[header + 1] == "  none"
+    assert lines[header + 1] == (
+        "  ledger caveats (commits whose capture confidence is reduced): none"
+    )
+    assert lines[header + 2].startswith("  declined bash sweeps: ")
 
 
 def _result_with_a_broken_root_over_surviving_agent_tokens():
@@ -444,3 +463,222 @@ def test_a_live_span_with_no_measured_hull_renders_as_none_not_as_zero():
     assert report.live_spans and report.live_spans[0].hull_start is None
     assert f"{_PATH}:(none)" in report.text
     assert "None-None" not in report.text
+
+
+def _result_with_a_mixed_corpus():
+    """The shape a real disclosure has to survive: machine, human, uncertain
+    and unresolved tokens together, spread over two files, with a baseline
+    commit dating the start of observation.
+
+    Every earlier fixture in this file is single-state (all claude, all human)
+    and carries no baseline commit, which is why a renderer that printed
+    known-agent counts alone, with no denominator and no capture-start date,
+    passed all of them.
+    """
+    a = _file(
+        _PATH,
+        (
+            _token("Claude", 0, "claude", "c1", index=0),
+            _token("wrote", 7, "claude", "c1", index=1),
+            _token("this", 13, "human", "h1", index=2),
+            _token("line", 18, "unknown", "base", index=3),
+        ),
+    )
+    b = _file(
+        _OTHER_PATH,
+        (
+            _token("Older", 0, "unknown", "base", index=0, path=_OTHER_PATH),
+            _token("prose", 6, "uncertain", "u1", index=1, path=_OTHER_PATH),
+            _token("here", 12, "human", "h1", index=2, path=_OTHER_PATH),
+            _token("still", 17, "human", "h1", index=3, path=_OTHER_PATH),
+        ),
+    )
+    commits = (
+        CommitInfo("base", "2026-01-05T09:00:00Z", "unknown", "baseline"),
+        CommitInfo("c1", "2026-02-01T00:00:00Z", "claude", "hook"),
+    )
+    return AnalysisResult("tip", (a, b), commits, ())
+
+
+def test_disclosure_gives_the_scope_composition_a_denominator():
+    """Counts with no denominator invite a reader to supply their own, and
+    the flattering denominator is always available. Print the whole
+    composition -- machine, human, uncertain, unresolved -- as counts AND as
+    shares of one stated total, so no arithmetic is left to the reader.
+
+    The human total in particular was omitted entirely, and omitting it
+    flatters: without it there is nothing for the machine figure to be
+    compared against.
+    """
+    text = disclose(_result_with_a_mixed_corpus()).text
+    lines = text.splitlines()
+    assert "  total tokens in scope: 8" in lines
+    assert "  known-agent: 2 (25.0%)" in lines
+    assert "    claude: 2 (25.0%)" in lines
+    assert "  human: 3 (37.5%)" in lines
+    assert any(line.startswith("  uncertain: 1 (12.5%)") for line in lines)
+    assert any(line.startswith("  unresolved origin: 2 (25.0%)") for line in lines)
+
+
+def test_disclosure_gives_each_artifact_its_own_composition():
+    """A project-wide statement over several drafts averages them; an
+    examiner reads one submitted artifact. Each file gets its own line."""
+    text = disclose(_result_with_a_mixed_corpus()).text
+    lines = text.splitlines()
+    assert (
+        "  drafts/a.md: 4 tokens -- known-agent 2 (50.0%), human 1 (25.0%), "
+        "uncertain 0 (0.0%), unresolved origin 1 (25.0%); established origin "
+        "3 (75.0%)" in lines
+    )
+    assert (
+        "  drafts/b.md: 4 tokens -- known-agent 0 (0.0%), human 2 (50.0%), "
+        "uncertain 1 (25.0%), unresolved origin 1 (25.0%); established origin "
+        "2 (50.0%)" in lines
+    )
+
+
+def test_disclosure_states_coverage_and_the_machine_share_within_it():
+    """Two different fractions, both needed: how much of the scope capture
+    established anything about at all, and -- of that part -- how the writing
+    divides. The second is the comparison the omitted human total blocked."""
+    text = disclose(_result_with_a_mixed_corpus()).text
+    lines = text.splitlines()
+    assert "  established origin (known-agent + human): 5 of 8 (62.5%)" in lines
+    assert "  unestablished (unresolved origin + uncertain): 3 of 8 (37.5%)" in lines
+    assert (
+        "  of the 5 tokens with an established origin: known-agent 2 (40.0%), "
+        "human 3 (60.0%)" in lines
+    )
+
+
+def test_disclosure_states_that_the_machine_figure_is_a_floor():
+    """Every known capture failure hides machine text and none hides human
+    text, so the recorded machine figure is a lower bound. Say that in prose,
+    or the percentages above read as an estimate of total contribution."""
+    text = disclose(_result_with_a_mixed_corpus()).text
+    assert "FLOOR" in text
+    assert "floor, not an estimate" in text
+    assert "can only be higher than the recorded figure, never lower" in text
+    assert "no failure moves human text into the known-agent column" in text
+
+
+def test_disclosure_names_the_date_capture_started():
+    """Text older than the ledger baseline is unresolved for a reason that
+    has nothing to do with who wrote it. A reader cannot weigh the
+    unestablished share without knowing when observation began."""
+    text = disclose(_result_with_a_mixed_corpus()).text
+    assert "CAPTURE START: 2026-01-05T09:00:00Z (baseline commit base)" in text
+    assert disclose(_result_with_a_mixed_corpus()).capture_start == (
+        "base",
+        "2026-01-05T09:00:00Z",
+    )
+
+
+def test_disclosure_says_when_the_capture_start_is_not_recorded():
+    """Absence of the baseline commit from the replayed history is reported
+    as absence, never rendered as a date the statement does not have."""
+    text = disclose(_result_with_agent_tokens()).text
+    assert "CAPTURE START: not recorded in this analysis" in text
+
+
+def test_disclosure_surfaces_declined_bash_sweeps_under_capture_gaps(tmp_path):
+    """`attr status` counts these; the disclosure never mentioned them. Each
+    decline is a window where an agent's Bash edit went unclaimed and the
+    audit presumption records it as the author's own writing -- exactly the
+    under-report this statement exists to prevent."""
+    log = tmp_path / ".attribution" / "bash-sweep-skips.log"
+    log.parent.mkdir(parents=True)
+    log.write_text(
+        "2026-08-20T16:54:52 skipped, watcher not running: 'sed -i s/a/b/ notes'\n"
+        "2026-08-21T16:24:20 left unclaimed, not named by the command: "
+        "['drafts/a.md']\n",
+        encoding="utf-8",
+    )
+    report = disclose(_result_with_a_mixed_corpus(), vault=tmp_path)
+    text = report.text
+    gaps = text.index("CAPTURE GAPS:")
+    limits = text.index("LIMITS OF THIS DISCLOSURE:")
+    declines = text.index("declined bash sweeps: 2 recorded")
+    assert gaps < declines < limits
+    assert "2026-08-20T16:54:52" in text and "2026-08-21T16:24:20" in text
+    assert "1 names a path inside this disclosed scope" in text
+    assert "drafts/a.md (1)" in text
+    assert report.declines["in_scope_paths"] == {"drafts/a.md": 1}
+
+
+def test_disclosure_never_renders_a_missing_decline_log_as_zero(tmp_path):
+    """Absence of evidence must not render as evidence of absence: a log that
+    is not there may mean nothing was ever declined, or that it was moved,
+    deleted or never written. The statement may not choose between those."""
+    report = disclose(_result_with_a_mixed_corpus(), vault=tmp_path)
+    text = report.text
+    assert "declined bash sweeps: no log" in text
+    assert "cannot be told apart from here" in text
+    assert report.declines["read"] is False
+
+
+def test_disclosure_does_not_claim_zero_declines_when_it_never_looked():
+    """A caller that hands over no vault path gets "not inspected", not the
+    silence a reader would take for a clean answer."""
+    report = disclose(_result_with_a_mixed_corpus())
+    assert "declined bash sweeps: not inspected" in report.text
+    assert report.declines["read"] is False
+
+
+def test_disclosure_reports_an_empty_decline_log_as_empty(tmp_path):
+    """The one case where zero may be asserted: the log is present, readable
+    and holds nothing."""
+    log = tmp_path / ".attribution" / "bash-sweep-skips.log"
+    log.parent.mkdir(parents=True)
+    log.write_text("", encoding="utf-8")
+    text = disclose(_result_with_a_mixed_corpus(), vault=tmp_path).text
+    assert "declined bash sweeps: none recorded" in text
+
+
+def test_disclosure_json_carries_the_same_numbers_the_text_asserts():
+    """The text and `--json` are two renderings of one report; a coverage
+    fraction asserted in prose must be recoverable, identically, from JSON."""
+    report = disclose(_result_with_a_mixed_corpus())
+    payload = json.loads(report.to_json())
+
+    composition = payload["composition"]
+    assert composition["total_tokens"] == 8
+    assert composition["known_agent_tokens"] == 2
+    assert composition["human_tokens"] == 3
+    assert composition["uncertain_tokens"] == 1
+    assert composition["unknown_tokens"] == 2
+    assert composition["known_agent_share"] == 25.0
+    assert composition["human_share"] == 37.5
+
+    coverage = payload["coverage"]
+    assert coverage["established_tokens"] == 5
+    assert coverage["established_share"] == 62.5
+    assert coverage["unestablished_tokens"] == 3
+    assert coverage["unestablished_share"] == 37.5
+    assert coverage["known_agent_share_of_established"] == 40.0
+    assert coverage["human_share_of_established"] == 60.0
+
+    assert [item["path"] for item in payload["per_artifact"]] == [_PATH, _OTHER_PATH]
+    assert payload["per_artifact"][0]["known_agent_share"] == 50.0
+    assert payload["capture_start"] == {
+        "commit": "base",
+        "authored_at": "2026-01-05T09:00:00Z",
+    }
+    assert payload["declined_bash_sweeps"]["read"] is False
+    assert "machine_figure_is_a_floor" in payload["limits"]
+
+
+def test_disclosure_with_no_story_still_reports_the_full_composition():
+    """`has_story=False` is the paste-gap scenario itself, and it is the one
+    output a reader is most likely to take for a clean bill of health. It
+    therefore needs the denominators, the coverage fraction, the capture-start
+    date and the decline log at least as much as the storied case does."""
+    text = disclose(_result_with_no_agent_tokens()).text
+    lines = text.splitlines()
+    assert "  total tokens in scope: 2" in lines
+    assert "  known-agent: 0 (0.0%)" in lines
+    assert "  human: 2 (100.0%)" in lines
+    assert "  established origin (known-agent + human): 2 of 2 (100.0%)" in lines
+    assert "CAPTURE START: not recorded in this analysis" in text
+    assert "declined bash sweeps: not inspected" in text
+    assert "floor, not an estimate" in text

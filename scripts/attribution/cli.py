@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from attribution.claims import Claims
 from attribution.config import RESERVED_AGENT_STATES, Config
-from attribution.disclose import disclose
+from attribution.disclose import SKIP_LOG_RELATIVE, disclose
 from attribution.engine import OriginEngine
 from attribution.ledger import Ledger
 from attribution.observer.spool import Spool
@@ -86,7 +86,7 @@ def cmd_status(cfg: Config, ledger: Ledger) -> int:
         for line in lines[-3:]:
             print(f"  {line}")
 
-    skips = cfg.vault / ".attribution" / "bash-sweep-skips.log"
+    skips = cfg.vault / SKIP_LOG_RELATIVE
     if skips.exists():
         lines = skips.read_text(encoding="utf-8").splitlines()
         # Not a failure, but a window where an agent's Bash edit may have been
@@ -430,6 +430,10 @@ def cmd_disclose(
             None if all_paths else paths,
             hooked_agents=_hooked_agents(cfg),
             thresholds=cfg.thresholds,
+            # The decline log lives on disk, not in the ledger, so the report
+            # needs the vault to read it. Without this it renders "not
+            # inspected" -- honest, but the CLI can do better.
+            vault=cfg.vault,
         )
     except (RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -158,3 +158,49 @@ beside the natura-naturans clause.
 - §3b/§0: "space and time at least; nothing requires that they exhaust formhood" (ledger 10).
 - §3a [182–83] middle chain: "must fall outside the sphere of the organism itself" / "just as little fall within the sphere of mechanism" (ledger 5, paraphrased).
 - §3b: "a real force, and at the same time that without which nothing is a fixed product at all" (ledger 8 doubling).
+
+---
+
+## Seam + indifference cuts (2026-08-21, post-handoff session)
+
+### §3b seam draftnote (handoff item 2, author ruling executed)
+
+**Why parked:** the author ruled the seam argument to the conclusion; §3b keeps
+only the one-line hook ("Locating such a transcendental operation in nature
+itself raises a question about the necessity of transcendental philosophy"),
+now restored as §3b's close. **Future use:** §4's seam introduction (item 7),
+to be voiced with the author's limitation-framing (necessity = no determination
+outside the forms; physical proof exhibits genesis but cannot limit nature to
+it — the Spinozism-of-physics point, IO §2 ~[273], verified in the extraction).
+The [141]n concession and the [276] standard are already live in §4's result ¶.
+
+> -- while conceding that such proofs are not its own to give: the synthetic proof "is found in the _System of Transcendental Idealism_"; the philosophy of nature "gives no such transcendental proofs" [@schelling-fo, SW III [141]n] -- a seam internal to the FO itself.
+
+> Because exhibition is not certification. The FO's knowing runs on principles of possibility [@schelling-io, SW III [276]]; its proofs are physical; the necessity of the forms -- time's derivation as form among them, which the FO gives only in symbol -- can be proved from the other side alone. The conclusion cashes this as the first dependency of the two sciences.
+
+### [^indifference] (handoff item 3, author ruled: cut)
+
+**Why cut:** orphaned since the §3b rebuild (would vanish from builds anyway);
+condensed past the point of self-sufficiency once its surrounding Berger
+material (pp. 70, 90, 95) exited; the body pre-empts the worry ("strives
+towards this indifference but never attains it" + [229--30]); Berger keeps
+three live engagements (§0, [^degrees], §4). Banks ~55 words. **Future use:**
+the p. 95 natura-naturans concession is the sharpest Berger-agrees-with-me
+citation the paper had; a candidate if §4's Berger sentence ever needs support.
+
+> [^indifference]: Berger reads the tendency as a worry: gravity drives _toward_ indifference, the dissolution the organism refuses [@berger2024, pp. 70, 90] -- the binding force would model assimilation on its opposite. But indifference is dissolution only where there is an outside to dissolve into; organic~universal~ is _natura naturans_ and has none, as Berger grants [@berger2024, p. 95].
+>
+> (Author's open comment, travelled with the cut: "Is this footnote carried anywhere or can I cut it?" -- answered 2026-08-21: cut.)
+
+### [^degrees] (cut-plan-3 item 1, option B ruled 2026-08-21)
+
+**Why cut:** §0 no longer wields the Berger levels-to-degrees charge, so the
+footnote lost its reason to exist; its Kant guard (5:394 living-matter clause)
+was promoted into §3a's body per option B. **Future use:** the degrees-of-one-
+activity / direction-reversal formulation, if the charge ever needs answering.
+
+> [^degrees]: Not the reduction Berger charges Beiser with -- nature's ontologically distinct levels collapsed into degrees of _life_ [@berger2024, pp. 86--87]. The potencies here are degrees of one _activity_, and the direction is the reverse: the finite organism is the contraction of the universal structure, not its model. Kant marks the same boundary from his side: the concept of living matter "contains a contradiction" [@kant2000, 5:394] -- and the universal organism is no living _matter_; it is a relational structure of productivity.
+
+### §0 Berger charge (same ruling)
+
+> -- a reading that, as Berger charges, reduces nature's ontologically distinct levels to degrees of life [@berger2024, pp. 86--87]

@@ -997,7 +997,7 @@ def test_survival_never_exceeds_one(tmp_path_factory, script):
 
 # Every one of `_AGENT_PARAGRAPH`'s 20 content words survives untouched, in
 # order -- so every descendant token still links to its root token and
-# `survival` stays maximal -- but six short human clauses are interleaved
+# `survival` stays maximal -- but four short human clauses are interleaved
 # between them. Those insertions fall INSIDE the hull (`lineage.hull_indices`
 # bounds `[lo, hi]` over the lowest/highest surviving descendant index, in
 # CURRENT position), so `edit_similarity`, measured against the hull, must
@@ -1101,6 +1101,22 @@ def test_duplicate_sentences_in_one_file_keep_their_lineage(tmp_path):
         assert [root.commit for root in lineage.roots] == [claude_commit]
 
 
+# `_REWRITTEN_PARAGRAPH` shares no vocabulary at all with `_AGENT_PARAGRAPH`,
+# which is exactly why it is useless for this test: a full replacement drives
+# `descendant_offsets` empty at the source (no root token survives to carry),
+# so the decode line under test (`destination[offset] for offset in offsets`)
+# never runs its body -- the offset-remap bug and its fix produce identical
+# (empty) output either way. Keeping the first two content words in place
+# gives the carried candidate two real offsets to remap, so the destination's
+# far-from-zero token position actually matters.
+_PARTIALLY_REWRITTEN_PARAGRAPH = (
+    "Intuition concept rabble poverty recognition estrangement corporation "
+    "sovereignty legislature monarch civil society ethical bureaucracy "
+    "pauperism alienation labour capital dialectic negation particularity "
+    "universality."
+)
+
+
 def test_a_break_survives_a_cross_file_move_at_a_different_token_offset(tmp_path):
     """Carriage must remap through each unit's OWN prose-index list, not
     through absolute token indices shared across files (Task 10 review
@@ -1122,21 +1138,34 @@ def test_a_break_survives_a_cross_file_move_at_a_different_token_offset(tmp_path
 
     Here the destination file carries a preamble paragraph the source never
     had, so the moved sentence sits at token offset 33 in the destination
-    (confirmed below) versus offset 0 in the source -- exercising exactly
-    the case a reversion to absolute indices would get wrong.
+    (confirmed below) versus offset 0 in the source. The source rewrite
+    keeps its first two content words ("Intuition concept") in place and
+    replaces the rest, so the carried candidate's `descendant_offsets` are
+    the SOURCE-relative positions `{0, 1}` -- non-empty, so the decode this
+    test targets actually executes. Correctly remapped through the
+    destination's own prose-index list, those become the destination's
+    absolute token indices `start_token, start_token + 1`; misread as
+    already-absolute (the regression under test), they would stay `{0, 1}`
+    -- indices that fall inside the PREAMBLE sentence, not this one. Both
+    readings pass `target.roots`/`is_broken` unchanged (Task 16 review
+    finding: `roots`/`frontiers` are copied wholesale from the candidate in
+    the carriage branch, untouched by this decode), so only an assertion on
+    `target.descendants` itself distinguishes the two.
     """
     cfg, ledger = _make_vault(tmp_path)
     _analyze(cfg, ledger)
     source = "drafts/offset-source.md"
     dest = "drafts/offset-dest.md"
     _snapshot(cfg, ledger, source, _AGENT_PARAGRAPH + "\n", "claude")
-    _snapshot(cfg, ledger, source, _REWRITTEN_PARAGRAPH + "\n", "human")
+    _snapshot(cfg, ledger, source, _PARTIALLY_REWRITTEN_PARAGRAPH + "\n", "human")
     preamble = (
         "This file opens with an unrelated paragraph that the source file "
         "never had, so the moved sentence below starts at a different "
         "token offset here than it did in its source.\n\n"
     )
-    _snapshot(cfg, ledger, dest, preamble + _REWRITTEN_PARAGRAPH + "\n", "human")
+    _snapshot(
+        cfg, ledger, dest, preamble + _PARTIALLY_REWRITTEN_PARAGRAPH + "\n", "human"
+    )
     _snapshot(cfg, ledger, source, "", "human")
 
     result = _analyze(cfg, ledger)
@@ -1153,6 +1182,14 @@ def test_a_break_survives_a_cross_file_move_at_a_different_token_offset(tmp_path
     target = next(item for item in moved if item.sentence_index == 1)
     assert target.roots, "carriage must still carry a root, not come up empty"
     assert all(is_broken(f, THRESHOLDS) for f in target.frontiers)
+
+    # The only field this decode touches: "Intuition concept" are the
+    # source's first two prose tokens (offsets 0, 1), so correctly remapped
+    # through the destination's own prose-index list they must land at this
+    # sentence's first two absolute token positions -- not at literal 0/1,
+    # which would place them in the preamble sentence instead.
+    start = dest_file.sentences[1].start_token
+    assert target.descendants == ((start, start + 1),)
 
 
 def test_broken_worklist_can_include_a_sentence_with_surviving_agent_tokens(tmp_path):

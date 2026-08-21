@@ -29,7 +29,7 @@ from attribution.models import (
 )
 from attribution.tokenizer import tokenize
 
-ENGINE_VERSION = "origin-v4"
+ENGINE_VERSION = "origin-v5"
 
 
 @dataclass(frozen=True)

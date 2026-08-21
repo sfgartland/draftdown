@@ -208,3 +208,79 @@ def test_hash_hits_are_verified_against_the_normalized_token_sequence(monkeypatc
     )
 
     assert index.matches(different) == ()
+
+
+def test_windows_are_built_over_prose_positions_and_span_apparatus():
+    """Apparatus is transparent to the index, not a break in it.
+
+    The source carries a footnote marker in the middle of a twelve-word run.
+    That marker is `apparatus` and non-lexical, so it never counted toward the
+    minimum -- but it used to sit inside the anchor's token range, so every
+    window crossing it hashed differently from the same prose without it, and
+    the two six-word halves were each far too short to anchor on their own.
+    Selecting window positions over submitted-prose positions makes the prose
+    either side of it contiguous in window space, so one window covers the
+    whole run.
+
+    `dest_indices` names the destination positions the match actually covers,
+    aligned one-for-one with the candidate's origins; `dest_start`/`dest_end`
+    merely bound the region they occupy.
+    """
+    index = SpanIndex(min_lexical_tokens=12)
+    index.add(
+        attributed(f"{' '.join(WORDS[:6])}[^kant] {' '.join(WORDS[6:12])}"),
+        commit_order=0,
+    )
+
+    destination = attributed(
+        " ".join(WORDS[:12]),
+        agent="human",
+        commit="destination-commit",
+        path="drafts/destination.md",
+    )
+    match = index.matches(destination)
+
+    assert len(match) == 1
+    assert match[0].dest_indices == tuple(range(12))
+    assert (match[0].dest_start, match[0].dest_end) == (0, 12)
+    assert [origin.agent for origin in match[0].candidates[0].origins] == [
+        "claude"
+    ] * 12
+    # The marker sits at source index 6, so the second half's origins keep
+    # their real token indices: the projection drops apparatus, it does not
+    # renumber prose.
+    assert tuple(
+        origin.token_index for origin in match[0].candidates[0].origins
+    ) == (0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12)
+
+
+def test_a_destination_comment_does_not_break_a_matching_run():
+    """The destination side of the same rule.
+
+    The comment's own tokens are `draftnote` and `apparatus`; they are skipped
+    when the window positions are chosen, so the prose either side of them is
+    one run. The comment is spanned by the match without being covered by it --
+    `dest_indices` never names its positions.
+    """
+    index = SpanIndex(min_lexical_tokens=12)
+    index.add(attributed(" ".join(WORDS[:12])), commit_order=0)
+
+    destination = attributed(
+        f"{' '.join(WORDS[:6])} `? check this` {' '.join(WORDS[6:12])}",
+        agent="human",
+        commit="destination-commit",
+        path="drafts/destination.md",
+    )
+    match = index.matches(destination)
+    comment = {
+        index
+        for index, item in enumerate(destination)
+        if item.token.bucket not in ("body", "proper_footnote")
+    }
+
+    assert len(match) == 1
+    assert len(match[0].dest_indices) == 12
+    assert not comment & set(match[0].dest_indices)
+    assert [
+        destination[position].token.text for position in match[0].dest_indices
+    ] == list(WORDS[:12])

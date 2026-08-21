@@ -190,7 +190,7 @@ break(s) ⟺ surv ≤ 0.20 ∧ editSim ≤ 0.50 ∧ vocab ≤ 0.50     (defaults
 - **Sticky:** once broken, a lineage stays broken. Re-tainting happens only via new agent-origin tokens, which start a new root through the token layer.
 - **Multiple roots** (merges): evaluated per root; identity persists if any root holds it.
 - Thresholds live in the report layer only — changing them relabels lineage instantly, no rebuild.
-- **Optional fourth signal** (off by default, behind config flag): embedding cosine similarity to a₀ for semantic-paraphrase strictness; adds an ML dependency, so excluded from the core.
+- **No fourth signal:** embedding cosine similarity to a₀ was considered for semantic-paraphrase strictness and struck, not deferred — it measures idea-descent, and idea-descent is out of scope per the author's standard. This system's claim is about wording that descends from machine text, not about where an idea came from.
 - **Audit mode ignores all of this:** any surviving known-agent-origin token fails the audit, thresholds notwithstanding. Unknown tokens warn but do not fail. Descent/break governs only lineage display and the worklist's "still descended" tier.
 
 ### 6.4 Calibration

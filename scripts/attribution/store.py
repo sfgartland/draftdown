@@ -26,7 +26,7 @@ from attribution.models import (
     Unit,
 )
 
-ENGINE_VERSION = "origin-v3"
+ENGINE_VERSION = "origin-v4"
 
 
 @dataclass(frozen=True)

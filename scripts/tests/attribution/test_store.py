@@ -312,7 +312,7 @@ def test_current_engine_key_rejects_and_replaces_same_input_origin_v1_cache(
         ).fetchone()[0]
 
     assert stale_hit is None
-    assert current_key.engine_version == "origin-v3"
+    assert current_key.engine_version == store_module.ENGINE_VERSION
     assert preview_after_replace is None
     assert current_after_replace is not None
     assert current_after_replace.to_json() == current_result.to_json()
@@ -393,7 +393,7 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
     ledger.init()
     original = build_cache_key(cfg, ledger)
 
-    assert original.engine_version == "origin-v3"
+    assert original.engine_version == store_module.ENGINE_VERSION
     assert original.ledger_tip == ledger.tip()[0]
     assert original == build_cache_key(cfg, ledger)
     for changed in (

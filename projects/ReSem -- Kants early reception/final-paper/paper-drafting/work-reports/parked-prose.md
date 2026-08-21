@@ -204,3 +204,116 @@ activity / direction-reversal formulation, if the charge ever needs answering.
 ### §0 Berger charge (same ruling)
 
 > -- a reading that, as Berger charges, reduces nature's ontologically distinct levels to degrees of life [@berger2024, pp. 86--87]
+
+---
+
+## §4 rebuild cuts (2026-08-21, section-4-brief execution)
+
+### ¶2 organismality sentence (finding 16 + both cut lists)
+
+**Why cut:** answered an interlocutor (Barton's topical claim) who no longer
+appears in live prose. **Future use:** if organismality-confinement ever
+re-enters the field map.
+
+> Nor is the topic in question organismality: what is at issue is the condition of there being organisms, or any determinate region, at all.
+
+### ¶2 Grant tail + pp. 88--89 (findings 8/14)
+
+**Why cut:** "that mode" convicted Grant of failing to house the operative
+mode, which by the paper's own doctrine needs no product to house it; and
+Berger's pp. 88--89 charge names both camps (verified: "Grant's
+anti-organicist reading is similar to the organicist readings of Snow and
+Beiser"), so citing it against Grant alone invited a tu quoque. **Future
+use:** the both-camps quote, WITH the acknowledgement, if Berger's presence
+needs rebuilding.
+
+> while Grant, denying nature a highest product at all -- as Berger reads him [@berger2024, pp. 88–89] -- has nowhere to house that mode and keeps neither
+
+### §4 misparse casualties (finding 6, verified)
+
+**Why cut:** Grant "does not merely entail" concedes the all-the-way-down
+organicism in some form; what he rejects is the downstream projection, and
+"biocentrism" is Bernouilli and Kern's term. The old clause rested on a
+misparse.
+
+> not the "organicism applied all the way down" he disavows by that very name [@grant2006, p. 11]
+
+---
+
+## §4 A+B cut round (2026-08-21, author consent after readthrough; author comments preserved inline)
+
+### ¶1 cuts (five sentences, ~-128)
+
+> The slide from the first sense to the second is the error. `? A bit unclear`
+
+> Nor is a methodological retreat open, making "transcendental" merely epistemic: both sides use the word substantively (§1), and the dispute is over its direction. `? THis method vs substane thing can be deleted or made more substnative and novel??`
+
+> That direction §3b settles: what Grant means to regionalize, Schelling's account distributes through nature. `? Can also be removed, restatement`
+
+> The ground Grant calls physical -- the Potenz of matter's self-construction quoted in §1 -- is what §3b derived `? Unclear what is meant here`: alone, neither force yields a real determination; the condition is their mutual determination, and that relation, returning upon itself, is not a further force acting among the things it relates (§1). `? Also unclear, could it be cut as repetition?`
+
+**RESTORE CANDIDATE (one-sentence rewrite of the pair, if the cold read finds
+¶3's reductio too thin as §4's only direct anti-Grant engagement):**
+> But the ground is not physical in Grant's sense: what §3b found beneath matter's self-construction is the reflexive relation between the forces -- and a relation that returns upon itself is no further force among the things it relates.
+
+> Nor is that reading the "projection of organicism 'downstream' in the scale of nature" Grant rejects [@grant2006, p. 11]: organic~finite~ is organic~universal~ at its greatest contraction (§3a), not its source. `? Could also be deleted perhaps`
+
+### ¶2 cuts
+
+> -- and the temporal climb is itself only how the whole's priority appears within the series (§2) `? Seems inaccruate and could be cut` (the "only" overclaimed; §2's restored sentence says priority appears as direction, not that the climb is nothing but that appearing)
+
+> Nor does the construction of the forms give the function a date: ... (§3b; cf. @berger2024 [p. 69], for whom the construction of matter is no historical process), so a condition operative with the very first determinate product concedes nothing to the lateness of nature's highest products `? Alright point, but I think it should be introducted in a way that motivates it a bit better. Also could be a cut or re-place candidate.` -- SUPERSEDED by the [322] body fold (author's proposal).
+
+> [^origination]: One passage appears to resist the dateless reading -- the construction grounding the temporal series rather than occurring within it (§3b): "an inorganic nature generally will appear as having been from all eternity, organic nature as having originated" [@schelling-io, SW III [322]]. But what originated is a class of products, organic nature; the operative condition did not originate, since it was already the condition of there being determinate inorganic nature to call eternal. -- FOLDED into ¶2's body per the author's comment; the objection-frame ("appears to resist") dropped with the footnote.
+
+### ¶3 cut
+
+> And if "regional" is meant as scope rather than place -- the conditions holding in some regions and not others -- the boundary between those regions would itself be a determination, and a determination on both sides at once -- under conditions common to both regions and confined to neither. `? I feel like this point could be deleted...` (scope = ¶1's authority claim in different dress; ¶1's §3b universality is the answer)
+
+### ¶4 cuts
+
+> The result returns §3b's question: if the transcendental operation is nature's own, what is transcendental philosophy still for? `? Remove recap of question`
+
+> such proofs are not the philosophy of nature's to give, (echoed §3b's [141]n quote)
+
+> The step from concession to dependency is this paper's to own, but it runs through the IO's own standard. `? Unclear, cut this sentence?` ("reads out of a concession" carries the ownership marker)
+
+### Gardner additions (same session)
+
+¶5: p. 280 harmony credit ("a harmony established within the compound
+'subject-cognizing-object'"). [^identity]: the differentiation footnote
+(p. 283 unconditioned-precedes-both-parts; the paper's scope-claim).
+Reserves NOT spent: p. 281 (Schelling's critique of Kant's regulativity
+tactic -- the answer if an examiner presses the KdU-regulative objection);
+p. 273 (Schelling inside the Kant--Fichte--Hegel sequence; author marked
+"could argue against in a footnote").
+
+---
+
+## Hedge round, first batch (2026-08-22, author-approved items 2/6/9/11)
+
+### §2 equilibrium side-point (item 9)
+
+**Why cut:** side-excursion nothing downstream uses; §3b re-enters the
+indifference theme via [229--30]. **Future use:** the [183] pair ("cease to
+be its own object" / "lose itself in itself") stays banked in quote-report.
+
+> And the exchange is more than a struggle for survival: left in equilibrium the organism would "cease to be its own object" and "lose itself in itself" [@schelling-fo, SW III [183]], collapsing into the very indifference it lives by resisting.
+
+### §3a Schweben splice remnant (item 11)
+
+> between relating to itself as itself or its own other
+
+(doctrinal color -- self-relation as self or other; restorable in voicing)
+
+### §1 unlimited-pair original (item 6; replaced by the compressed version + [81--82] citation)
+
+> Both must be posited as unlimited, Schelling argues, so as not to assume any third explanatory element: were either force limited, its limit would itself demand explaining, and the explanation would have to come from outside the pair.
+
+### Pin note (new)
+
+**[81--82] for the unlimited-pair sentence — VERIFIED in the extraction:**
+[81] autarchy ("Whatever happens in Nature must also be explained from the
+active and motive principles which lie in it"); [82] "Let one force be
+thought, originally infinite in itself... unless an energetic activity
+opposing (retarding) its expansion did not give it a finite velocity."

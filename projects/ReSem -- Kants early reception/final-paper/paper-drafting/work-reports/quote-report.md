@@ -303,3 +303,18 @@ Only the **Einleitung** German PDF is local (`Readings/Schelling_2004_Einleitung
 - STI time/space reciprocity = **Heath p. 104, SW III 467–68** — draft says "SW III ~467"; the old "PDF p. 142" is the PDF page, not the book page.
 - STI "The self is nothing else but a producing that becomes an object to itself, that is, an intellectual intuition" = **Heath p. 28 (SW III ~370)** — draft cites bare "(STI)".
 - KU locators for the J4 footnote: §65 natural end regulative (trans. p. 247); §73 living matter a contradiction (**5:394**: "the possibility of a living matter (the concept of which contains a contradiction, because lifelessness, _inertia_, constitutes its essential characteristic), cannot even be conceived"); §76 modal pair subjective (**5:402**: "the distinction of possible from actual things is one that is merely subjectively valid for the human understanding"); §77 synthetic universal (**5:407**: an intuitive understanding "goes from the synthetically universal (of the intuition of a whole as such) to the particular, i.e., from the whole to the parts"); Spinoza/subsistence (**5:393–94**, trans. p. 264).
+
+## Gardner additions pin (2026-08-21, against the article PDF)
+
+Both quotes placed in §4's ¶5/[^identity] this session — **VERIFIED verbatim**
+against `For Final Paper/Secondary/To be reviewed/Gardner_2019_...pdf`
+(extraction in scratchpad `gardner2019.txt`):
+
+- **p. 280** (¶5 credit): "a harmony established within the compound
+  'subject-cognizing-object', i.e. one which by virtue of its internality
+  avoids all appeal to external anchoring" — draft quotes the first clause,
+  paraphrases the anchoring clause.
+- **p. 283** ([^identity]): "an unconditioned which precedes both
+  system-parts and to which we return once it has been seen how they
+  conjoin" — full string verbatim; context: "it is present in STI in the
+  notion of…", so "the STI already contains" is licensed.

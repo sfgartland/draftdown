@@ -17,6 +17,17 @@ passage broke the window run in two, and whichever side fell under
 failure only ever ran one way -- toward reading machine prose as the author's
 own -- which is why the rule changed. Spec: "Apparatus and the copy channel".
 
+Selecting windows over prose also narrows `min_lexical_tokens` itself, from a
+count over every lexical token to a count over lexical *prose* tokens: a
+comment's words no longer help a short passage reach the minimum. Prose under
+the minimum that used to anchor on borrowed apparatus mass therefore no longer
+anchors, which is the one band where this rule reports less agent authorship
+than the old one. It is deliberate -- that anchor held only while the comment
+survived the copy byte-identically, and blind counting could reach twelve on a
+single word of prose beside an eleven-word comment, which is less prose
+evidence than the minimum exists to require. Pinned by
+`test_the_minimum_counts_prose_words_and_not_a_comment_s_lexical_mass`.
+
 Transparency is not inheritance. Apparatus is spanned by a match without
 belonging to it, exactly as `engine._inherit_units` assigns only
 `prose_indices` and leaves the apparatus inside an exactly-matched unit to the
@@ -164,7 +175,16 @@ def _in_token_coordinates(
     aligned with the candidates' origins because both sides were projected the
     same way. `dest_start`/`dest_end` bound the region those positions occupy,
     which is wider than the match wherever apparatus sits inside it.
+
+    A proposal is never empty, and the assertion says so rather than leaving
+    the contract to `indices[0]`. Every proposal descends from a minimal
+    window, which spans at least `min_lexical_tokens >= 1` lexical prose
+    positions; the partition step then cuts those spans at strictly increasing
+    boundaries and keeps only the slices that carry candidates. There is no
+    path on which an empty range reaches here, and the caller has none to
+    offer.
     """
+    assert match.dest_end > match.dest_start, "a proposal covers at least one token"
     indices = tuple(
         dest_positions[position]
         for position in range(match.dest_start, match.dest_end)
@@ -285,9 +305,13 @@ class SpanIndex:
                 )
 
         # Order in prose coordinates -- longest *prose* match first -- and only
-        # then translate back to real token positions. Sorting after the
-        # translation would rank a match by how much apparatus it happened to
-        # span, which is not a fact about the copied prose.
+        # then translate back to real token positions. This is a determinism
+        # choice, not a correctness one: the partitions are disjoint,
+        # `engine._inherit_partial` applies every match, and its per-token
+        # reduction is order-independent, so nothing downstream can observe
+        # the ordering. Prose length is simply the sensible key -- ranking by
+        # token span would rank a match by how much apparatus it happened to
+        # cross, which is not a fact about the copied prose.
         ordered = sorted(
             partitioned,
             key=lambda match: (

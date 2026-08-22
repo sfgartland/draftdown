@@ -19,6 +19,15 @@ the span index is the one place that never received it.
 Each test below records its measured pre-fix number in its docstring, so a
 regression that reinstates the barrier is legible as such rather than as a
 mysterious drop.
+
+The last three tests are not about the barrier. Two pin the *narrowing* that
+comes with transparency -- counting the minimum over prose alone means a
+comment's words no longer help short prose reach it -- which is the one band
+where this rule reports less agent authorship than the bucket-blind one, and
+is recorded here so that it reads as a decision rather than as a side effect.
+The third pins the engine's half of the rule: runs are segmented over prose,
+so a comment already settled by an earlier save does not break the paste
+around it.
 """
 
 from collections import Counter
@@ -45,6 +54,12 @@ FIRST_TWELVE = " ".join(PASSAGE_WORDS[:12])
 LAST_TEN = " ".join(PASSAGE_WORDS[12:])
 FIRST_ELEVEN = " ".join(PASSAGE_WORDS[:11])
 LAST_ELEVEN = " ".join(PASSAGE_WORDS[11:])
+
+# Eight words: prose too short to anchor on its own against a `copy_min_tokens`
+# of 12, but which reaches 12 once a four-word comment's lexical tokens are
+# counted alongside it. The band the minimum's narrowing moves.
+EIGHT_WORDS = " ".join(PASSAGE_WORDS[:8])
+SHORT_COMMENT = "`? verify this against Allison`"
 
 # Sixteen words that appear in no source at all: the over-attribution probe's
 # denominator.
@@ -277,3 +292,129 @@ def test_a_fenced_draftnote_between_paragraphs_is_transparent_too(tmp_vault):
     )
 
     assert agents_over(dest.tokens) == Counter({"claude": 22})
+
+
+def test_the_minimum_counts_prose_words_and_not_a_comment_s_lexical_mass(
+    tmp_vault,
+):
+    """The narrowing that comes with transparency, pinned deliberately.
+
+    Selecting windows over prose positions also redefines `copy_min_tokens`
+    from twelve lexical tokens to twelve lexical *prose* tokens: the lexical
+    flags the minimum counts are now read off the prose projection, so a
+    comment's words no longer help a passage reach the threshold. Here eight
+    body words carry an attached four-word comment. Blind counting reached
+    twelve and anchored; prose-only counting reaches eight and does not.
+
+    Measured before the fix: claude 8 of 8. After: human 8 of 8. This is the
+    one band in which the change reports *less* machine authorship, and it is
+    accepted rather than worked around. The old anchor was real only while the
+    comment survived the copy byte-identically -- shift a word inside it, or
+    renumber it, and the same eight words read human again. Attribution that
+    turns on whether an annotation was carried along is the arbitrariness the
+    rest of this change exists to remove; keeping it for the under-twelve
+    prose-word band would mean holding the barrier rule and the transparency
+    rule at once -- apparatus transparent when window positions are chosen and
+    load-bearing when window size is measured. Twelve words of prose is what
+    the minimum was always meant to name. Spec: "Apparatus and the copy
+    channel".
+    """
+    _, dest = splice(
+        tmp_vault,
+        f"{EIGHT_WORDS} {SHORT_COMMENT}",
+        source_body=f"{EIGHT_WORDS} {SHORT_COMMENT}",
+    )
+
+    assert agents_over(dest.tokens, PASSAGE_WORDS[:8]) == Counter({"human": 8})
+
+
+def test_twelve_prose_words_still_anchor_beside_the_same_comment(tmp_vault):
+    """The other side of the band, so the narrowing reads as a boundary.
+
+    Identical shape, four words longer: the prose alone now reaches the
+    minimum, so the comment beside it is neither help nor hindrance. What the
+    narrowing removed is the comment's contribution to the count, not the
+    ability of annotated prose to anchor.
+    """
+    _, dest = splice(
+        tmp_vault,
+        f"{FIRST_TWELVE} {SHORT_COMMENT}",
+        source_body=f"{FIRST_TWELVE} {SHORT_COMMENT}",
+    )
+
+    assert agents_over(dest.tokens, PASSAGE_WORDS[:12]) == Counter({"claude": 12})
+
+
+def test_a_comment_already_in_the_file_does_not_split_the_paste_around_it(
+    tmp_vault,
+):
+    """The engine-side half: apparatus is skipped whether or not it is new.
+
+    `_inherit_partial` builds its runs from `prose_indices`, so what breaks a
+    run is a non-provisional *prose* token and nothing else. The distinction
+    matters because a comment inside a paste is often not new: here the human
+    writes the annotation first, in a file of its own, and only then pastes the
+    agent's passage around it. On that save `_inherit_local` matches the
+    comment against the previous revision of the same path, so it is settled
+    before the span index is consulted -- non-provisional apparatus sitting in
+    the middle of provisional prose.
+
+    Runs of provisional *tokens* would break at that comment, leaving eleven
+    words each side, both under `copy_min_tokens`, and the whole
+    twenty-two-word agent passage minted to the human who saved the paste --
+    a total false clean. Runs of provisional *prose* skip the comment, and the
+    passage stays one searchable run.
+
+    Reverting `prose_indices` to `range(len(document.tokens))` in
+    `_inherit_partial` yields `Counter({'human': 22})` here and leaves every
+    other test in the suite green; as written it yields
+    `Counter({'claude': 22})`. That one line is the whole of this test.
+    """
+    cfg, ledger, _ = initialize(tmp_vault)
+    source_commit = snapshot(
+        cfg,
+        ledger,
+        "drafts/source.md",
+        SOURCE_FRAME.format(body=PASSAGE),
+        "claude",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/dest.md",
+        DESTINATION_FRAME.format(body="`? check Allison here`"),
+        "human",
+    )
+    snapshot(
+        cfg,
+        ledger,
+        "drafts/dest.md",
+        DESTINATION_FRAME.format(
+            body=f"{FIRST_ELEVEN} `? check Allison here` {LAST_ELEVEN}"
+        ),
+        "human",
+    )
+
+    dest = analyzed_file(run_engine(cfg, ledger), "drafts/dest.md")
+    comment = [
+        attributed
+        for attributed in dest.tokens
+        if attributed.token.bucket == "draftnote"
+    ]
+
+    # The comment really was settled by `_inherit_local`, not left provisional:
+    # it still carries the human's own earlier save, so the run it sits in was
+    # a run of provisional prose interrupted by non-provisional apparatus.
+    assert [attributed.token.text for attributed in comment] == [
+        "check",
+        "Allison",
+        "here",
+    ]
+    assert {attributed.origin.agent for attributed in comment} == {"human"}
+
+    assert agents_over(dest.tokens) == Counter({"claude": 22})
+    assert all(
+        attributed.origin.commit == source_commit
+        for attributed in dest.tokens
+        if attributed.token.text in PASSAGE_WORDS
+    )

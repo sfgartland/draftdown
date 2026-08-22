@@ -261,6 +261,13 @@ def test_a_destination_comment_does_not_break_a_matching_run():
     when the window positions are chosen, so the prose either side of them is
     one run. The comment is spanned by the match without being covered by it --
     `dest_indices` never names its positions.
+
+    This is also where `dest_start`/`dest_end` are pinned. They are the only
+    fields that must be *translated* back out of prose coordinates, and this
+    is the only fixture where the two coordinate systems differ: twelve
+    covered prose positions occupy a seventeen-token region, because the
+    comment's five tokens sit inside it. Left untranslated they would read
+    `(0, 12)`, which names a region ending in the middle of the comment.
     """
     index = SpanIndex(min_lexical_tokens=12)
     index.add(attributed(" ".join(WORDS[:12])), commit_order=0)
@@ -280,6 +287,8 @@ def test_a_destination_comment_does_not_break_a_matching_run():
 
     assert len(match) == 1
     assert len(match[0].dest_indices) == 12
+    assert (match[0].dest_start, match[0].dest_end) == (0, len(destination))
+    assert (match[0].dest_start, match[0].dest_end) == (0, 17)
     assert not comment & set(match[0].dest_indices)
     assert [
         destination[position].token.text for position in match[0].dest_indices

@@ -392,6 +392,25 @@ def test_cache_key_covers_engine_code_ledger_and_analysis_configuration(tmp_vaul
         assert build_cache_key(changed, ledger).config_hash != original.config_hash
 
 
+def test_the_declared_engine_generation_is_the_one_the_spec_names():
+    """`ENGINE_VERSION` is a declaration, so something must hold it to a value.
+
+    Correctness does not depend on it: `_source_hash` digests `engine.py` and
+    `span_match.py`, so a change to the matching rules invalidates every
+    cached graph whether or not anyone remembers to bump the version. What the
+    version carries is the *statement* that the generation changed -- spec
+    §5.3 cites `origin-v4` -> `origin-v5` as the declaration that apparatus
+    became transparent to the copy channel, and a cache built under the old
+    rule is not to be mixed with results built under the new one. Every other
+    assertion in this file compares the key's version against the constant, so
+    the pair could drift together and stay green. This one names the value.
+
+    Changing it is not forbidden -- a later semantic generation should -- but
+    it must be a deliberate edit that updates §5.3 alongside, not a revert.
+    """
+    assert store_module.ENGINE_VERSION == "origin-v5"
+
+
 def test_source_hash_covers_every_module_that_decides_attribution():
     """A semantic engine edit must invalidate the cache without a manual bump.
 

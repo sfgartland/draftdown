@@ -4,7 +4,7 @@ title: "Draft: Scarred Recollection: Nachstiftung and the Concept Instituted by 
 author: Severin Gartland
 tags: ["#ReMA/coursework/continental-philosophy"]
 upstream:
-  - "[[../../final-paper/abstract-and-plan]] (abstract v5 + consolidated outline — pipeline input)"
+  - "[[../abstract-and-plan]] (abstract v6 FINAL + consolidated outline — pipeline input)"
   - "[[paper-plan]] (Stage 3 paragraph plan — pending)"
 bibliography: references.bib
 ---

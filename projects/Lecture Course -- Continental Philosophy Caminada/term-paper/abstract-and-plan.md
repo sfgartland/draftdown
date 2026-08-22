@@ -5,9 +5,9 @@ created: 2026-08-22
 updated:
 tags: []
 upstream:
-  - "[[working-reports/revised-plan-and-conceptual-deepening]] (Stage 4 — full apparatus, rationale, and decision record behind this consolidation)"
-  - "[[working-reports/problem-narrowing-rooted-in-course-literature]] (Stage 1 — page-verified problem)"
-  - "[[working-reports/bojanic-close-reading-argument-and-interlocutors]] (evidence base)"
+  - "[[planning/revised-plan-and-conceptual-deepening]] (Stage 4 — full apparatus, rationale, and decision record behind this consolidation)"
+  - "[[planning/problem-narrowing-rooted-in-course-literature]] (Stage 1 — page-verified problem)"
+  - "[[planning/bojanic-close-reading-argument-and-interlocutors]] (evidence base)"
 provenance: "Consolidated with Claude (Fable), 2026-08-22, from the Stage 1–4 working reports. This note is the paper-pipeline input (abstract + thesis + outline). Word band PROVISIONAL pending assignment confirmation."
 ---
 
@@ -21,7 +21,7 @@ provenance: "Consolidated with Claude (Fable), 2026-08-22, from the Stage 1–4 
 
 > Some events institute concepts while destroying the very means by which they could be preserved: the archive, the testimony, the language for them. Concepts instituted in response to catastrophe — paradigmatically "genocide" — must therefore retain what cannot be directly retained. They pose, at its hardest, the paradox of retention that the phenomenology of institution names: a founding present in no later act, yet operative in every one — "how does every Stiftung renew and repeat Urstiftung?" Bojanić's recent institutional theory quotes this question and sets it aside, leaving its own term, Nachstiftung, undeveloped; and each mechanism his theory offers instead is blocked by precisely the catastrophic case. Husserl's reactivation of originary evidence fails where the crime destroys its own archive and discredits its own testimony. Documents preserve the institution but not its claim — the charter, Bojanić concedes, "integrates rather than obligates." Renewal by those who newly join faces only forward, never back toward the origin whose force is in question. Where transmission breaks down, its mechanism becomes visible. I argue for scarred recollection, drawn from Hegel's account of concepts as embodied second nature and read against his own guarantee that the wounds of spirit heal without scars: the concept preserves the unsayable not by making it present but by holding its absence in determinate shape — the loss kept at work as a negative instituting act. Where sedimented tradition forgets even its own forgetting, the scarred concept remembers precisely what it cannot remember. Each legitimate revision of such a concept cancels a prior determination while re-answering its point. For such a concept the distinction between validity and origin collapses: its Geltung is its origin's sustained operativeness; it is, in this sense, a singular universal. This satisfies Adorno's stricture against extracting meaning from suffering — and explains why the concept's unfinished revisability is its fidelity, not its failure.
 
-_Abstract versions v1–v5 with their inline discussions are archived in [[working-reports/revised-plan-and-conceptual-deepening]] §8 and in git history. Chronology-scoping default (per recommendation, overridable at Gate 2): the 1933→Akayesu chain stays in §3 of the paper body as criterion-data, and stays out of the abstract._
+_Abstract versions v1–v5 with their inline discussions are archived in [[planning/revised-plan-and-conceptual-deepening]] §8 and in git history. Chronology-scoping default (per recommendation, overridable at Gate 2): the 1933→Akayesu chain stays in §3 of the paper body as criterion-data, and stays out of the abstract._
 
 ## Thesis
 

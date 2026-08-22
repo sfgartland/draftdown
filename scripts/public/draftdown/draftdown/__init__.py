@@ -29,3 +29,17 @@ from draftdown.transform import (  # noqa: F401,E402
     prepare_for_pandoc, strip_frontmatter, strip_inline_footnotes,
     transform_criticmarkup,
 )
+
+
+def asset_path(name: str):
+    """Absolute path to a bundled render asset, e.g. "div-to-env.lua".
+
+    The Pandoc filter ships with the package so a build never depends on a
+    file sitting somewhere else in the caller's tree.
+    """
+    from pathlib import Path as _Path
+
+    path = _Path(__file__).resolve().parent / "assets" / name
+    if not path.is_file():
+        raise FileNotFoundError(f"no bundled asset named {name!r}")
+    return path

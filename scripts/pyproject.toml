@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "draftdown",
     "bibtexparser>=2.0.0b1",
     "iterfzf>=1.9.0.67.0",
     "openai>=2.21.0",
@@ -24,3 +25,9 @@ dev = [
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.15.1",
 ]
+
+# DraftDown lives in public/ and is published as its own repository; the vault
+# consumes it as a local path dependency so `import draftdown` needs no
+# sys.path manipulation, and every test run exercises the real packaging.
+[tool.uv.sources]
+draftdown = { path = "public/draftdown", editable = true }

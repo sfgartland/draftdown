@@ -27,10 +27,9 @@ def test_pandoc_lua_filter_integration():
     
     processed = draftdown.prepare_for_pandoc(raw_md)
     
-    # We must run this test in the drafts directory so it can find div-to-env.lua
-    scripts_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    drafts_dir = os.path.abspath(os.path.join(scripts_dir, "..", "projects", "Research Paper", "drafts"))
-    lua_filter = os.path.join(drafts_dir, "templates", "div-to-env.lua")
+    # The filter ships with the package, so this test is self-contained and
+    # works in a fresh clone of the public repo.
+    lua_filter = str(draftdown.asset_path("div-to-env.lua"))
     
     # Write to a temp file
     with tempfile.NamedTemporaryFile(mode='w', suffix='.md', delete=False, encoding='utf-8') as f:

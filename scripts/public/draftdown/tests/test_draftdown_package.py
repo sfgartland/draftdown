@@ -134,7 +134,7 @@ def test_package_declares_no_runtime_dependencies():
     import tomllib
     from pathlib import Path
 
-    pyproject = Path(__file__).resolve().parents[1] / "draftdown" / "pyproject.toml"
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
     data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     assert data["project"]["dependencies"] == []
     assert data["project"]["requires-python"] == ">=3.10"

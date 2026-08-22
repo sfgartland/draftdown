@@ -34,8 +34,12 @@ from lsprotocol.types import (
 # Add relevant directories to sys.path for imports
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPTS_DIR)
+# DraftDown lives in scripts/public/ and is published separately.
+sys.path.insert(0, os.path.join(SCRIPTS_DIR, 'public', 'draftdown'))
 
-# Dynamically add the research paper drafts folder for lint_draft
+# Dynamically add the research paper drafts folder for lint_draft.
+# TODO: drop this once the linter moves into public/draftdown (P3) -- the
+# LSP should not depend on one paper's folder existing.
 ZETTEL_ROOT = os.path.dirname(SCRIPTS_DIR)
 RESEARCH_DRAFTS_DIR = os.path.join(ZETTEL_ROOT, "projects", "Research Paper", "drafts")
 sys.path.insert(0, RESEARCH_DRAFTS_DIR)

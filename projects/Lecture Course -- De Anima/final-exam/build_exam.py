@@ -24,6 +24,8 @@ SCRIPTS_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '..', '..', '..', 'scripts')
 )
 sys.path.insert(0, SCRIPTS_DIR)
+# DraftDown lives in scripts/public/ and is published separately.
+sys.path.insert(0, os.path.join(SCRIPTS_DIR, 'public', 'draftdown'))
 import draftdown
 
 SOURCE_FILE = 'aristotle-submission.md'

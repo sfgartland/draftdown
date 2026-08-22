@@ -83,3 +83,33 @@ def test_count_words_tuple_is_body_plus_proper_footnotes_then_everything():
     breakdown = counting.compute_breakdown(text)
     assert filtered == breakdown["body"] + breakdown["proper_footnotes"]
     assert unfiltered == sum(breakdown.values())
+
+
+def test_spans_module_owns_classification():
+    from draftdown import spans
+    result = spans.classify_prose_spans("plain body prose")
+    assert result
+    assert all(isinstance(s, spans.ProseSpan) for s in result)
+    assert {s.bucket for s in result} == {"body"}
+
+
+def test_span_buckets_use_the_singular_vocabulary():
+    """Palimpsest's PROSE_BUCKETS is frozenset(('body', 'proper_footnote')).
+    These names are load-bearing; renaming them changes attribution."""
+    from draftdown import spans
+    assert "proper_footnote" in spans.SPAN_BUCKETS
+    assert "apparatus" in spans.SPAN_BUCKETS
+    assert "proper_footnotes" not in spans.SPAN_BUCKETS
+
+
+def test_fenced_regions_public_alias_is_the_same_object():
+    from draftdown import spans, _fenced_regions
+    assert _fenced_regions is spans.fenced_regions
+
+
+def test_apparatus_is_classified_apart_from_body():
+    from draftdown import spans
+    text = "body words `? a note` more body"
+    buckets = {s.bucket for s in spans.classify_prose_spans(text)}
+    assert "body" in buckets
+    assert buckets - {"body"}, "the inline note must not be classified as body"

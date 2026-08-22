@@ -27,3 +27,6 @@ from draftdown.dialect import WORD_RE  # noqa: F401,E402
 from draftdown import transform  # noqa: F401,E402
 
 from draftdown import counting  # noqa: F401,E402
+
+from draftdown import spans  # noqa: F401,E402
+from draftdown.spans import SPAN_BUCKETS, fenced_regions  # noqa: F401,E402

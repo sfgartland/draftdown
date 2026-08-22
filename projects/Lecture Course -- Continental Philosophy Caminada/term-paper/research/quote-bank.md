@@ -426,8 +426,8 @@ context: The accident cannot be re-appropriated by speech or recollection — no
 
 1. Destruction is formative: a new identity can be born of the cut (pp. 2, 4).
 2. But this form inherits nothing: no past determines it, no recollection re-appropriates the accident (pp. 2, 29).
-3. It is "a plasticity without recompense or scar" (p. 6) — the cut leaves no legible mark in the resulting form.
-4. For the paper: destructive plasticity names the pole the crime aims at (form without determining inheritance); the scarred concept is the refusal of exactly this — the cut kept legible, the loss kept determining. The scar is what destructive plasticity lacks, on her own definition.
+3. It is "a plasticity without recompense or scar" (p. 6) — in her idiom the scar marks completed repair; what the destructive pole lacks is inheritance and re-appropriation (p. 29), not legibility (the cut is maximally legible: p. 2 "a deep cut," p. 4 "a smashed-up face is still a face").
+4. For the paper: destructive plasticity names the pole the crime aims at (form without determining inheritance); the paper's scar is a THIRD term her pair lacks — neither her healed-over mark (repair completed) nor her scarless cut (no determining past): the mark that does not close, determining inheritance of a wound held open. State in a terminological fn (with FoH p. 9's lesion-line assigned to the formative pole).
 
 ## @magriSedimentation2021
 source: Magrì, Elisa. "Sedimentation, Memory, and Self in Hegel and Merleau-Ponty." In _The Palgrave Handbook of German Idealism and Phenomenology_, 361–383. Cham: Palgrave Macmillan, 2021.

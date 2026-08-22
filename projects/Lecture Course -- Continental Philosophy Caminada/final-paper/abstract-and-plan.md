@@ -1,0 +1,52 @@
+---
+id: 202608221800
+title: "Abstract and Plan — Scarred Recollection (pipeline input)"
+created: 2026-08-22
+updated:
+tags: []
+upstream:
+  - "[[working-reports/revised-plan-and-conceptual-deepening]] (Stage 4 — full apparatus, rationale, and decision record behind this consolidation)"
+  - "[[working-reports/problem-narrowing-rooted-in-course-literature]] (Stage 1 — page-verified problem)"
+  - "[[working-reports/bojanic-close-reading-argument-and-interlocutors]] (evidence base)"
+provenance: "Consolidated with Claude (Fable), 2026-08-22, from the Stage 1–4 working reports. This note is the paper-pipeline input (abstract + thesis + outline). Word band PROVISIONAL pending assignment confirmation."
+---
+
+# Abstract and Plan — Scarred Recollection
+
+**Working title:** Scarred Recollection: Nachstiftung and the Concept Instituted by Catastrophe
+
+**Word band:** 4,000–5,000, target 4,500 — PROVISIONAL (no requirement found in syllabus; confirm with course).
+
+## Abstract (v5 — mechanism-first)
+
+> Instituted concepts pose a paradox of retention: their founding is present in no later act, yet operative in every one — "how does every Stiftung renew and repeat Urstiftung?" This paper treats the paradox, quoted and abandoned by Bojanić's recent institutional theory, as the central open question in the theory of concept formation, and answers it at its hardest point. The going resolutions each name a mechanism: reactivation of originary evidence (Husserl), sedimented transmission, serial documentation, and renewal by those who newly join (Bojanić — who poses the question verbatim and leaves its own term, Nachstiftung, undeveloped). Concepts instituted in response to catastrophe — paradigmatically "genocide" — are the limit case in which every mechanism is blocked at once: the crime destroys its own archive and discredits its own testimony; documents, Bojanić concedes, integrate rather than obligate; and renewal by newcomers faces only forward, never back toward the origin whose force is in question. Where transmission breaks down, its mechanism becomes visible. I argue for scarred recollection, drawn from Hegel's account of concepts as embodied second nature and read against his own guarantee that the wounds of spirit heal without scars: the concept preserves the unsayable not by making it present but by holding its absence in determinate shape — the loss kept at work as a negative instituting act. Where sedimented tradition forgets even its own forgetting, the scarred concept remembers precisely what it cannot remember. Each legitimate revision — the 1948 Convention, Akayesu — cancels a prior determination while re-answering the point of the concept coined in 1944. For such a concept the distinction between validity and origin collapses: its Geltung is its origin's sustained operativeness; it is, in this sense, a singular universal. This satisfies Adorno's stricture against extracting meaning from suffering — and explains why the concept's unfinished revisability is its fidelity, not its failure.
+
+## Thesis
+
+Nothing transmits the origin's force. A catastrophe-instituted concept binds because the origin's loss is held in determinate shape: scarred determinate negation — retention _of_ the loss, not of the lost — keeps the loss at work as a negative instituting act, collapsing the distinction between the concept's validity and its origin (the singular universal).
+
+## Section outline (plan v3 + Stage 4 §10 impacts)
+
+| § | Section | Budget | Core content |
+|---|---------|--------|--------------|
+| 1 | Introduction: The Paradox of Retention | 600 | Adorno hook (unsayable → obligatory naming → commensuration); the _leistend_ paradox announced as the paper's question; genocide introduced as limit case (breakdown discloses mechanism); course-theme + deep-stake sentences; promise: the antinomy returns as habit's tension. |
+| 2 | Bojanić's Fork: Institution-Theory's Answers | 900 | II.2's three visions; the paradox quoted at the fork (p. 116); MP raised-and-declined; passivity chosen — different question; his real answers: serial documentation (+ internal tensions pp. 139/151/152) and accessional renewal (p. 345) — wrong shape; anti-conversion as shared ground (2 sentences); passivity-critique promissory; exit: retention triad. |
+| 3 | The Limit Case | 450 | Blocking facts (archive/testimony — Lemkin Ch. IX); crime as engineered abstract negation; chronology as criterion-data (1933 genesis without Geltung → 1944 → 1948 → Akayesu); wresting determinacy; Boghossian + originalism dispatched briefly; methodology sentence. Politics + ascription jurisprudence → footnotes. |
+| 4 | Scarred Recollection: The Mechanism | 1,300 | Determinate negation as the logic of Nachstiftung; retention-mode typology (reactivation/sedimentation/documentation/scar); subtraction as removing the totality-insurance → determinate loss; de-conversion framing (subtraction does inside Hegel what Bojanić demands from outside); habit-materiality (scar as inassimilable habit; §410 inversion; antinomy re-derived); quotational feature (mention-not-use of perpetrator categories); Malabou juncture (two plasticities; bounded plasticity); technization objection staged + answered; scale-indifference passage (individual level as second instantiation). Honneth entry-warrant fn. |
+| 5 | Geltung: The Validity of a Scarred Concept | 800 | Four Geltung-structures scrambled (evidence / discourse / pedigree / genealogy); collapse thesis (Geltung = sustained operativeness — the paradox cashed normatively); two validities; destroyed-interlocutor limit + Levinas ¶; genealogy-proofness; laterality/subject-form as validity-as-practice; _Frevel_ objection paired; executes Caminada's Nachstiftung definition step two. |
+| 6 | Conclusion: Fidelity, Freedom, and the Singular Universal | 450 | Third mode of retention as the general payoff; inverted success conditions + perverse mirror; freedom as anti-conversion payoff (bounded plasticity, 2–3 sentences); fidelity as task; singular universal (lateral-universality course-tie); scale gesture (individual case deferred; mourning/melancholia fn). |
+
+**Author roles:** Adorno — hook + constraint · Bojanić — theory + all rival-rows (channel for Husserl, MP, Ricœur) · Lemkin — limit-case facts · Hegel/Malabou — the mechanism · Levinas — validity-remainder · MP/Diagne — lateral constraint. Channels: Derrida (bound idealities pp. 94–95, via Bojanić n. 232; p. 141 optional), Ricœur (in II.2 exposition), Honneth (§4 warrant fn). Descent fns: rabble paper (bad habit, limit-gesture), BA thesis (negation trichotomy, habit).
+
+**Rivals (dispatched):** documents (summons ≠ transmission) · accessional renewal (faces only forward) · originalism (re-answering the point ≠ converging on intention) · Boghossian's stipulation (fresh baptism = form without retention) · Adorno's somatic imperative (scarred habit registers without justifying; surplus = identity-logic). Egological pattern stated once in §5.
+
+**Objections the account answers:** technization/dead sedimentation (Husserl — §4: forgetting-of-forgetting vs. remembering-the-unrememberable; vitality relocated to point-re-answering) · _Frevel_ (Adorno — §5).
+
+## Verification / acquisition (carried from Stage 4 §7)
+
+- Word band: confirm with course — PROVISIONAL 4,000–5,000.
+- All Bojanić/Lemkin/Adorno quotes re-verified against PDFs at drafting (quote-bank discipline).
+- Derrida _Introduction_ pp. 94–95, 141 — verified 2026-08-22.
+- PR §5R / §149 loci; subjective group-definition jurisprudence (ICTY/ICTR) — verify before use.
+- Optional acquisitions: Honneth, _Suffering from Indeterminacy_; Malabou, _Ontology of the Accident_; Adorno, _Erziehung nach Auschwitz_ (only if §5 wants the imperative from the pedagogical text).
+- PDFs on hand: Bojanić + Lemkin (~/Downloads), Adorno _Der Paragraph_ (.docx in course-readings), Derrida _Introduction_ (Zotero), Comay/Ricci/Malabou-Butler (Zotero `For Paper`).

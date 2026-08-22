@@ -1,0 +1,33 @@
+---
+title: "Pipeline State — Scarred Recollection"
+updated: 2026-08-22
+---
+
+# Pipeline State
+
+**Paper:** Scarred Recollection: Nachstiftung and the Concept Instituted by Catastrophe
+**Abstract:** ../final-paper/abstract-and-plan.md (abstract v5, mechanism-first)
+**Word band:** 4,000–5,000 (target 4,500) — PROVISIONAL: no requirement in syllabus; confirm with course before Gate 2.
+
+## Current
+- stage: 0 (intake) — complete
+- status: stage 1 pending
+- next action: Stage 1 — corpus assembly + discovery (fixed track from abstract-and-plan.md author roles; discovery track incl. novelty check on "scarred recollection / determinate negation / Nachstiftung / catastrophe-concept"), then Gate 1.
+
+## Section word budgets
+| § | Section | Budget |
+|---|---------|--------|
+| 1 | Introduction: The Paradox of Retention | 600 |
+| 2 | Bojanić's Fork: Institution-Theory's Answers | 900 |
+| 3 | The Limit Case | 450 |
+| 4 | Scarred Recollection: The Mechanism | 1,300 |
+| 5 | Geltung: The Validity of a Scarred Concept | 800 |
+| 6 | Conclusion: Fidelity, Freedom, and the Singular Universal | 450 |
+|   | **Total** | **4,500** |
+
+## Decision log
+- 2026-08-22 — Mechanism-first rebalance adopted (user: focus on mechanisms of concept formation/retention; genocide as limit case). Section plan v3; Geltung as §5 theme. (Stage 4 report §9.)
+- 2026-08-22 — Anti-conversion knot adopted: three positions on violence/institution; subtraction as de-conversion of Hegel; freedom as anti-conversion payoff; perpetrator-ontology generalized as quotational feature; singular-universal thesis (user formulation). (Stage 4 report §10.)
+- 2026-08-22 — Abstract v5 (mechanism-first) drafted as pipeline input; v2–v4 + user's inline comments archived in Stage 4 report §8. User has approved direction through v4-feedback + rebalance confirmation; v5 itself NOT yet explicitly ruled on — confirm at or before Gate 1.
+- 2026-08-22 — Word band PROVISIONAL 4,000–5,000 (target 4,500): syllabus silent; user to confirm.
+- 2026-08-22 — Stage 0 complete: workspace scaffolded at course level (term-paper/ — required for draftdown import depth); build cloned from ReSem, output prefix `caminada-`; prior planning archaeology remains in final-paper/working-reports/ (Stages 1–4 reports).

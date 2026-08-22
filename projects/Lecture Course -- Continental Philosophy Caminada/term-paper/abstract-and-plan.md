@@ -15,7 +15,7 @@ provenance: "Consolidated with Claude (Fable), 2026-08-22, from the Stage 1–4 
 
 **Working title:** Scarred Recollection: Nachstiftung and the Concept Instituted by Catastrophe
 
-**Word band:** 4,000–5,000, target 4,500 — PROVISIONAL (no requirement found in syllabus; confirm with course).
+**Word band:** 4,000–5,000, target 4,500 — CONFIRMED by user 2026-08-22.
 
 ## Abstract (v6 — FINAL, approved 2026-08-22)
 
@@ -52,6 +52,5 @@ Nothing transmits the origin's force in the case of traumatic or catastrophic me
 - PR §5R / §149 loci; subjective group-definition jurisprudence (ICTY/ICTR) — verify before use.
 - **Availability audit (2026-08-22, pre-Stage-1):**
   - ON HAND: Bojanić + Lemkin (~/Downloads) · Adorno _Der Paragraph_ (.docx) · Derrida _Introduction_ (Zotero) · Comay/Ricci/Malabou-Butler (Zotero `For Paper`) · Hegel _Philosophy of Right_ (zotfile/Oxford UP/1821) · Hegel _Philosophy of Mind_ 2007 (Enc. §§409–410; rabble-paper folder) · Malabou _Future of Hegel_ (Bachelor folder) · Malabou _Ontology of the Accident_ (For Paper + Downloads) · Malabou _Plasticity at the Dusk of Writing_ (Downloads) · Honneth _Freedom's Right_ (Fall 2025 folder — does the §4 warrant job; De Boer counterweight also on hand) · Ruda, Novakovic, Zambrana ("Bad Habits: Habit, Idleness, and Race in Hegel" — relevant to §4's bad-habit passage) via rabble-paper bib.
-  - **MISSING, must-get:** Hegel, _Phenomenology of Spirit_ (¶669 — the paper's central quoted sentence; Miller or Pinkard) · Adorno, _Negative Dialectics_ (ND 356 somatic imperative + _Frevel_; Ashton trans. and/or GS 6).
-  - **MISSING, should-get:** Boghossian, "The Concept of Genocide" (_Journal of Genocide Research_, 2010 — dispatching a rival via the opponent's footnote alone is thin) · _Akayesu_ judgment (ICTR-96-4-T, 2 Sept 1998 — public UN document, rape-as-genocide paras).
+  - **ACQUIRED 2026-08-22 (all in `drafting/literature/`):** Hegel, _Phenomenology of Spirit_ (Pinkard/CUP 2018, **epub** — extract via pandoc; verify ¶669 numbering against this edition) · Adorno, _Negative Dialectics_ (**Redmond trans. 2001** — locate the ND 356 / GS 6 passage and fix cited pagination in the quote bank) · Boghossian, "The Concept of Genocide" (2010; bibkey `boghossianConceptGenocide2010`) · _Akayesu_ Trial Judgement (ICTR-96-4-T, 191 pp., UN site). **Corpus complete — no sources outstanding.**
   - **Optional:** Honneth, _The Pathologies of Individual Freedom_ (Princeton 2010 — the retitled English version of _Suffering from Indeterminacy_; only for the title-resonance fn) · Adorno, "Education After Auschwitz" (_Erziehung nach Auschwitz_, 1966; English in _Critical Models_, trans. Pickford — only if §5 wants the imperative from the pedagogical text; it is on the syllabus's suggested list, so possibly on the course platform) · MP, _Institution and Passivity_ (Northwestern 2010 — only if the re-institution quote should be cited direct rather than via Bojanić pp. 114–115).

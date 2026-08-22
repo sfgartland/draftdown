@@ -60,6 +60,13 @@ tags: ["#meta/overview"]
 
 ---
 
+## Final Paper
+
+- Working title: _Scarred Recollection: Nachstiftung and the Concept Instituted by Catastrophe_
+- [Abstract and plan](<term-paper/abstract-and-plan.md>) (v6, final)
+- [Pipeline state](<term-paper/pipeline-state.md>) — stage 1 pending (corpus complete)
+- [Planning reports](<term-paper/planning/>) (problem/solution narrowing, Bojanić close reading, Stage 3–4)
+
 ## Research Materials
 
 - [In-class notes (Mar 18)](<inbox/caminada-seminar-2026-03-18.md>)

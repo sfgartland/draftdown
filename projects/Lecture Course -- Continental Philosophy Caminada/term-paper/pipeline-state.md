@@ -7,7 +7,7 @@ updated: 2026-08-22
 
 **Paper:** Scarred Recollection: Nachstiftung and the Concept Instituted by Catastrophe
 **Abstract:** abstract-and-plan.md (abstract v6 FINAL, mechanism-first)
-**Word band:** 4,000–5,000 (target 4,500) — PROVISIONAL: no requirement in syllabus; confirm with course before Gate 2.
+**Word band:** 4,000–5,000 (target 4,500) — CONFIRMED by user 2026-08-22.
 
 ## Current
 - stage: 0 (intake) — complete

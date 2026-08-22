@@ -635,26 +635,46 @@ class OriginEngine:
         path: str,
         commit_order: dict[str, int],
     ) -> None:
-        start = 0
-        while start < len(provisional):
-            if not provisional[start]:
-                start += 1
+        """Attribute what is left over by matching it against prior revisions.
+
+        The runs handed to the index are runs of provisional *prose*.
+        Apparatus is skipped, neither breaking a run nor joining one: a comment
+        or a footnote marker sitting inside a copied passage leaves that
+        passage a single searchable run, whether or not the comment's own
+        tokens happen to be provisional themselves. This is the projection
+        `_inherit_units` and `_hash_unit` already work in -- one bucket
+        vocabulary, one treatment of apparatus -- and it is what stops a
+        one-word annotation from splitting a copy into two fragments too short
+        to anchor, which minted machine prose to whoever saved the file.
+
+        Skipping apparatus also means the index never assigns it an origin, in
+        exact parallel with `_inherit_units`, which assigns only
+        `prose_indices` and leaves the apparatus inside an exactly-matched unit
+        to the current editor.
+        """
+        prose = prose_indices(document.tokens, 0, len(document.tokens))
+        cursor = 0
+        while cursor < len(prose):
+            if not provisional[prose[cursor]]:
+                cursor += 1
                 continue
-            end = start + 1
-            while end < len(provisional) and provisional[end]:
-                end += 1
+            stop = cursor + 1
+            while stop < len(prose) and provisional[prose[stop]]:
+                stop += 1
+            run = prose[cursor:stop]
 
             destination = tuple(
                 AttributedToken(
                     document.tokens[index], cast(OriginRef, assigned[index])
                 )
-                for index in range(start, end)
+                for index in run
             )
             for match in span_index.matches(destination):
-                for offset, destination_offset in enumerate(
-                    range(match.dest_start, match.dest_end)
-                ):
-                    index = start + destination_offset
+                # `dest_indices` are positions in `destination`, which is
+                # already prose-only, so they index straight back through
+                # `run` to real token indices.
+                for offset, destination_offset in enumerate(match.dest_indices):
+                    index = run[destination_offset]
                     origins = tuple(
                         candidate.origins[offset] for candidate in match.candidates
                     )
@@ -673,7 +693,7 @@ class OriginEngine:
                             index,
                             self._candidate_refs(origins),
                         )
-            start = end
+            cursor = stop
 
     @staticmethod
     def _publish(

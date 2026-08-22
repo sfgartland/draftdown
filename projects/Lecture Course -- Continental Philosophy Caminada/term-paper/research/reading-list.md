@@ -182,11 +182,11 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - pdf: LIT/Ruda - Hegel's Rabble (2013).pdf
 
 ### Malabou & Butler, "You Be My Body for Me" (2011)
-- bibkey: @malabouButlerBody2011
-- role: support (optional)
-- why: plasticity/habit/body in the PhG — bridges Malabou juncture and habit-materiality if §4 wants one more voice.
-- parts: the habit/plasticity sections.
-- pdf: **MISSING — both local copies (LIT/for-paper-secondary/ and the zotfile original) are 0 bytes: the original download failed at source. Needs fresh acquisition: chapter in _A Companion to Hegel_ (Wiley 2011), DOI 10.1002/9781444397161.ch30; bibkey exists as `malabouYouBeMy2011`**
+- bibkey: @malabouYouBeMy2011
+- role: **CUT (user ruling 2026-08-22)**
+- why: was optional support for §4's Malabou juncture; the juncture is fully carried by _Future of Hegel_ + _Ontology of the Accident_, habit-materiality by Enc. §§409–410 + Novakovic + Zambrana + Magrì. All local copies 0 bytes; not re-acquired.
+- parts: none.
+- pdf: skipped
 
 ### Malabou, _Plasticity at the Dusk of Writing_ (2010)
 - bibkey: @malabouPlasticityDusk2010
@@ -236,10 +236,10 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 
 ### Schabas, "Commentary on Paul Boghossian, 'The concept of genocide'" + Boghossian, "Response to my critics" (JGR 12(1–2), 2010)
 - bibkey: @schabasCommentary2010 / @boghossianResponse2010
-- role: background (fn)
-- why: the Boghossian dispatch (§3) should signal awareness that his target article had a symposium; Schabas supplies the legal-scholarly corrective the paper's own line can lean on.
-- parts: skim; fn-level.
-- pdf: MISSING (Boghossian target article on hand; Schabas commentary DOI 10.1080/14623528.2010.515404 and the "Response to my critics" not local)
+- role: **CUT (user ruling 2026-08-22)**
+- why: was fn-level symposium-awareness only; §3 dispatches Boghossian 2010 directly and does not gesture at the replies (quote-bank discipline: no citing what we don't hold).
+- parts: none.
+- pdf: skipped
 
 ### Nuzzo, _Memory, History, Justice in Hegel_ (2012)
 - bibkey: @nuzzoMemoryHistory2012

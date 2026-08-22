@@ -955,3 +955,8 @@ context: Same session — the Urstiftung gloss.
 > In contemporary continental thought, two senses of urstiftung is conflated. On one hand we have genesis which is the oriign. And then we have Geltung which means validity.
 
 context: Same session (verbatim from notes, typos as written) — the genesis/Geltung distinction as Caminada's Habermas-associated gloss; §5 executes its second step.
+
+## @gartlandBadHabits2026
+source: Gartland, Severin. "Habit's Bad Habits: The Rabble as the Limit of Hegelian Ethical Life." Unpublished seminar paper, Lecture Course: Rousseau, Marx, Hegel on Social Stability, KU Leuven, January 2026.
+
+_Self-citation stub (descent footnote, §4) — added at user's direction post-Gate-3; no quote entries needed (cited whole, no page-claims)._

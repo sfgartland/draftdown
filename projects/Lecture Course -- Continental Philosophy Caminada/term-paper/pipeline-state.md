@@ -10,9 +10,9 @@ updated: 2026-08-22
 **Word band:** 4,000–5,000 (target 4,500) — CONFIRMED by user 2026-08-22.
 
 ## Current
-- stage: 0 (intake) — complete
-- status: stage 1 pending
-- next action: Stage 1 — corpus assembly + discovery (fixed track from abstract-and-plan.md author roles; discovery track incl. novelty check on "scarred recollection / determinate negation / Nachstiftung / catastrophe-concept"), then Gate 1.
+- stage: 1 (corpus assembly + discovery) — complete
+- status: **at gate 1**
+- next action: await Gate 1 rulings (reading-list keep/cut; acquisition of Magrì 2021, Niel 2017, Card 2003, Caminada 2019, Schabas/Boghossian-response 2010; nlit yes/no; Malabou–Butler re-export) → then Stage 2 (verified deep reading → quote bank), starting with the three differentiation reads (Magrì, Niel, Comay).
 
 ## Section word budgets
 | § | Section | Budget |
@@ -37,4 +37,5 @@ updated: 2026-08-22
 - 2026-08-22 — On-hand corpus copied to `drafting/literature/` (15 top-level files, clean names + `for-paper-secondary/` with 16 curated PDFs; 91MB, deliberately NOT committed — user to decide on tracking PDFs). Still being obtained by user: Hegel _Phenomenology of Spirit_, Adorno _Negative Dialectics_ (must); Boghossian 2010, _Akayesu_ judgment (should) — drop them into `drafting/literature/` when acquired. Stage 1 should treat this folder as the local corpus and the availability audit in abstract-and-plan.md as its pre-run.
 - 2026-08-22 — Acquired and filed in `drafting/literature/`: Adorno, _Negative Dialectics_ (**Redmond translation, 2001** — Stage 2 must locate the ND 356 / GS 6 passage in this edition and record which pagination the paper cites); Hegel, _Phenomenology of Spirit_ (**Pinkard/CUP 2018, epub** — extraction via pandoc, not pdftotext; ¶669 numbering follows Miller-style paragraph numbers, Pinkard edition has its own — verify locus). **Still missing:** Boghossian, "The Concept of Genocide" (2010); _Akayesu_ judgment (free UN document). Gate 1 should list both if still absent.
 - 2026-08-22 — **Corpus complete.** Boghossian 2010 located via Zotero (user filed it; bibkey `boghossianConceptGenocide2010`, DOI on record) and copied to `drafting/literature/`; _Akayesu_ Trial Judgement (ICTR-96-4-T, 191 pp.) downloaded from the UN site (user-authorized) into `drafting/literature/`. No sources outstanding; optional items only (Pathologies of Individual Freedom, Education After Auschwitz, MP Institution and Passivity).
+- 2026-08-22 — **Stage 1 complete; at Gate 1.** `research/reading-list.md` written (fixed track: 24 on-hand entries with parts; discovery track: 8 candidates, 4 recommended acquisitions). Novelty check: thesis appears novel on all five probed combinations; nearest neighbours to differentiate at Stage 2 = Magrì 2021, Niel 2017, Comay 2010. Missing PDFs (find-source, no downloads): Magrì 2021, Niel 2017, Card 2003, Caminada 2019, Schabas + Boghossian-response 2010, (optional) Erziehung nach Auschwitz; Malabou–Butler 2011 local copy is 0 bytes (re-export from Zotero). Gate report: `work-reports/gate-1-2026-08-22.md`.
 - 2026-08-22 — **Folder merge (user directive):** `final-paper/` merged into `term-paper/`. Mapping: `final-paper/working-reports/` → `term-paper/planning/` (Stage 1–4 planning reports + Bojanić close reading); `final-paper/course-readings/` → `term-paper/course-readings/`; `final-paper/abstract-and-plan.md` → `term-paper/abstract-and-plan.md`. All cross-links updated (this file's Abstract path, draft.md upstream, abstract-and-plan upstream, stage-0 work-report). `final-paper/` retains only a stub README pointer. Historical log lines above referring to final-paper paths read via this mapping.

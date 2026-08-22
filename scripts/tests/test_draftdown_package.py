@@ -1,0 +1,37 @@
+"""Guards the package boundary: the flat public surface must survive the split."""
+import pytest
+
+import draftdown
+
+PUBLIC_SURFACE = [
+    # transform
+    "strip_frontmatter", "transform_criticmarkup", "prepare_for_pandoc",
+    "strip_inline_footnotes",
+    # counting
+    "compute_breakdown", "count_words",
+    # spans
+    "ProseSpan", "classify_prose_spans",
+    # document
+    "Section", "parse_markdown",
+    # dialect constants used directly by consumers
+    "RE_CRITIC_ADD", "RE_CRITIC_DEL", "RE_CRITIC_SUB", "RE_CRITIC_HL",
+    "RE_CRITIC_COM", "RE_FENCED_BLOCK", "RE_FENCED_DRAFTNOTE",
+    "RE_FENCED_KEEPNOTE", "RE_DIV_DRAFTNOTE", "RE_DIV_KEEPNOTE",
+    "RE_INLINE_DRAFTNOTE", "RE_INLINE_FOOTNOTE", "RE_REF_FOOTNOTE_DEF",
+    "RE_HEADING",
+]
+
+
+def test_every_public_name_is_exported():
+    missing = [name for name in PUBLIC_SURFACE if not hasattr(draftdown, name)]
+    assert missing == [], f"package dropped public names: {missing}"
+
+
+def test_semantic_version_is_declared():
+    assert isinstance(draftdown.SEMANTIC_VERSION, str)
+    assert draftdown.SEMANTIC_VERSION
+
+
+def test_palimpsest_private_symbols_still_importable():
+    """Palimpsest imports these today; 1.x keeps them working."""
+    from draftdown import _WORD_RE, _fenced_regions, classify_prose_spans  # noqa: F401

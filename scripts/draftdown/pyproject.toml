@@ -1,0 +1,16 @@
+[project]
+name = "draftdown"
+version = "0.1.0"
+description = "A Markdown dialect that distinguishes submitted prose from editorial apparatus"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["markdown", "pandoc", "academic-writing", "word-count", "criticmarkup"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

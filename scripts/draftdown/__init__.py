@@ -1,0 +1,31 @@
+"""DraftDown: a Markdown dialect for academic revision.
+
+Markdown that distinguishes an author's submitted prose from the apparatus
+around it -- editorial notes, revision marks, comments -- so word counts,
+linting and rendering can each treat the two differently.
+"""
+
+# SEMANTIC_VERSION is a stability promise to downstream analysis tools
+# (notably Palimpsest, which folds it into its attribution cache key).
+# Bump it ONLY when classify_prose_spans can produce different output for
+# the same input. Docstring fixes, refactors and new APIs do not bump it.
+SEMANTIC_VERSION = "1"
+
+from draftdown import counting, dialect, document, spans, transform  # noqa: F401,E402
+from draftdown.counting import (  # noqa: F401,E402
+    BODY_ONLY, COUNT_BUCKETS, EVERYTHING, JOURNAL, CountPolicy,
+    _wc, compute_breakdown, count_words,
+)
+from draftdown.dialect import *  # noqa: F401,F403,E402
+from draftdown.dialect import WORD_RE, _WORD_RE  # noqa: F401,E402
+from draftdown.document import (  # noqa: F401,E402
+    Document, Section, parse, parse_markdown,
+)
+from draftdown.spans import (  # noqa: F401,E402
+    SPAN_BUCKETS, ProseSpan, classify_prose_spans, fenced_regions,
+    _fenced_regions,
+)
+from draftdown.transform import (  # noqa: F401,E402
+    prepare_for_pandoc, strip_frontmatter, strip_inline_footnotes,
+    transform_criticmarkup,
+)

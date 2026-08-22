@@ -211,14 +211,14 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - role: support + **novelty-adjacent (must differentiate)**
 - why: the nearest published neighbour found — Hegel + MP-institution + sedimentation + "a non-egoic modality of retention" (≈ the paper's retention-without-a-retainer clause). Examiner-expected bridge between the paper's two literatures; Stage 2 reads it with an explicit does-this-preempt brief (expected differentia: no catastrophe/limit-case, no determinate-loss/scar mechanism, aims at critical thinking not normative bindingness).
 - parts: complete chapter (Palgrave Handbook of German Idealism and Phenomenology, pp. 361–383).
-- pdf: MISSING (not in bib/Downloads/vault)
+- pdf: LIT/Magri - Sedimentation, Memory, and Self in Hegel and Merleau-Ponty (2021).pdf (acquired by user 2026-08-22, via zotfile For Paper)
 
 ### Niel, "Husserl's Concept of Urstiftung: From Passivity to History" (2017)
 - bibkey: @nielUrstiftung2017
 - role: support (Nachstiftung secondary) + novelty-adjacent
 - why: the dedicated secondary treatment of the Stiftung family incl. Nachstiftung (Phaenomenologica 222, pp. 137–161) — an examiner in phenomenology expects the paper to know it; also confirms-or-complicates the claim that Nachstiftung is underdeveloped in the literature Bojanić inherits.
 - parts: complete chapter, esp. the Nachstiftung/Neustiftung/Endstiftung sections.
-- pdf: MISSING (not in bib/Downloads/vault)
+- pdf: LIT/Niel - Husserl's Concept of Urstiftung, From Passivity to History (2017).pdf (acquired by user 2026-08-22, via zotfile For Paper)
 
 ### Card, "Genocide and Social Death" (2003)
 - bibkey: @cardGenocideSocialDeath2003
@@ -232,7 +232,7 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - role: support (phenomenological warrant)
 - why: the instructor's systematic account of habitus/habitualization as the carrier of shared spirit — phenomenological legitimacy for §4's habit-materiality and the scale-indifference passage (second nature at collective scale), from within the examiner's own framework.
 - parts: targeted — the habitus-concept chapters (Gemeingeist → Habitus arc); fn + 1–2 cites, not a reading project. German.
-- pdf: MISSING (not in bib/Downloads/vault)
+- pdf: LIT/Caminada - Vom Gemeingeist zum Habitus (2019).pdf (full book, 384 pp.; acquired by user 2026-08-22; now also in Zotero bib with file path)
 
 ### Schabas, "Commentary on Paul Boghossian, 'The concept of genocide'" + Boghossian, "Response to my critics" (JGR 12(1–2), 2010)
 - bibkey: @schabasCommentary2010 / @boghossianResponse2010

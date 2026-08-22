@@ -1,11 +1,12 @@
 """DraftDown documents: the section tree and the primary Document API."""
 
 from dataclasses import dataclass, field
-from typing import List
+from functools import cached_property
+from typing import Dict, List, Optional, Tuple
 
-from draftdown.counting import _wc, count_words
+from draftdown.counting import _wc, compute_breakdown, count_words
 from draftdown.dialect import RE_HEADING
-from draftdown.spans import _mask_toc_hidden_regions
+from draftdown.spans import ProseSpan, _mask_toc_hidden_regions, classify_prose_spans
 from draftdown.transform import strip_frontmatter
 
 
@@ -73,3 +74,45 @@ def parse_markdown(text: str) -> Section:
             stack[-1].content_lines.append(line)
             
     return root
+
+
+class Document:
+    """A parsed DraftDown source.
+
+    The primary entry point. Holds the source bytes unchanged and computes
+    each derived view lazily, so a caller who only wants a word count never
+    pays for span classification.
+    """
+
+    def __init__(self, text: str) -> None:
+        self._text = text
+
+    @property
+    def text(self) -> str:
+        """The original source, byte-identical."""
+        return self._text
+
+    @cached_property
+    def body(self) -> str:
+        """The source with any leading YAML frontmatter removed."""
+        return strip_frontmatter(self._text)
+
+    @cached_property
+    def spans(self) -> Tuple[ProseSpan, ...]:
+        """Offset-preserving classification of every source character."""
+        return classify_prose_spans(self._text)
+
+    @cached_property
+    def breakdown(self) -> Dict[str, int]:
+        """Disjoint word counts per COUNT_BUCKETS bucket."""
+        return compute_breakdown(self._text)
+
+    @cached_property
+    def sections(self) -> Section:
+        """The heading hierarchy as a Section tree."""
+        return parse_markdown(self._text)
+
+
+def parse(text: str) -> Document:
+    """Parse DraftDown source into a Document."""
+    return Document(text)

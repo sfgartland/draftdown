@@ -17,7 +17,9 @@ from draftdown.counting import (  # noqa: F401,E402
 )
 from draftdown.dialect import *  # noqa: F401,F403,E402
 from draftdown.dialect import WORD_RE, _WORD_RE  # noqa: F401,E402
-from draftdown.document import Section, parse_markdown  # noqa: F401,E402
+from draftdown.document import (  # noqa: F401,E402
+    Document, Section, parse, parse_markdown,
+)
 from draftdown.spans import (  # noqa: F401,E402
     SPAN_BUCKETS, ProseSpan, classify_prose_spans, fenced_regions,
     _fenced_regions,

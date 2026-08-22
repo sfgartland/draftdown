@@ -330,7 +330,11 @@ def test_transform_module_owns_the_rewrites():
     assert transform.transform_criticmarkup("{++a++}", mode="strip") == "a"
     assert transform.transform_criticmarkup("{--a--}", mode="strip") == ""
     assert "criticIns" in transform.transform_criticmarkup("{++a++}")
-    assert transform.strip_frontmatter("---\nk: v\n---\nbody") == "body"
+    # Frontmatter is blanked, not deleted, so body line numbers survive
+    # (see test_frontmatter_stripping_preserves_body_line_number).
+    stripped = transform.strip_frontmatter("---\nk: v\n---\nbody")
+    assert stripped.strip() == "body"
+    assert stripped.count("\n") == 3
 ```
 
 - [ ] **Step 2: Run test to verify it fails**

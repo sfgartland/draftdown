@@ -51,3 +51,14 @@ def test_word_re_public_alias_is_the_same_object():
     from draftdown import dialect, WORD_RE, _WORD_RE
     assert WORD_RE is dialect.WORD_RE
     assert _WORD_RE is dialect.WORD_RE
+
+
+def test_transform_module_owns_the_rewrites():
+    from draftdown import transform
+    assert transform.transform_criticmarkup("{++a++}", mode="strip") == "a"
+    assert transform.transform_criticmarkup("{--a--}", mode="strip") == ""
+    assert "criticIns" in transform.transform_criticmarkup("{++a++}")
+    # Frontmatter is blanked, not deleted, so body line numbers survive.
+    stripped = transform.strip_frontmatter("---\nk: v\n---\nbody")
+    assert stripped.strip() == "body"
+    assert stripped.count("\n") == 3

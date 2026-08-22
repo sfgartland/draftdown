@@ -23,3 +23,5 @@ from draftdown._legacy import (  # noqa: F401,E402
 
 from draftdown import dialect  # noqa: F401,E402
 from draftdown.dialect import WORD_RE  # noqa: F401,E402
+
+from draftdown import transform  # noqa: F401,E402

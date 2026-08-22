@@ -35,3 +35,19 @@ def test_semantic_version_is_declared():
 def test_palimpsest_private_symbols_still_importable():
     """Palimpsest imports these today; 1.x keeps them working."""
     from draftdown import _WORD_RE, _fenced_regions, classify_prose_spans  # noqa: F401
+
+
+def test_dialect_module_owns_the_syntax():
+    from draftdown import dialect
+    assert dialect.RE_CRITIC_ADD.search("{++x++}")
+    assert dialect.RE_INLINE_DRAFTNOTE.search("a `? note` b")
+    assert dialect.WORD_RE.fullmatch("state-of-the-art")
+    assert dialect.WORD_RE.fullmatch("don't")
+
+
+def test_word_re_public_alias_is_the_same_object():
+    """The promotion must be an alias, not a copy -- Palimpsest embeds
+    WORD_RE.pattern in its own tokenizer regex."""
+    from draftdown import dialect, WORD_RE, _WORD_RE
+    assert WORD_RE is dialect.WORD_RE
+    assert _WORD_RE is dialect.WORD_RE

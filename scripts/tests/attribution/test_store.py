@@ -419,8 +419,9 @@ def test_source_hash_covers_every_module_that_decides_attribution():
     must not force a rebuild.  `descent.py` and `lineage.py` stay, since their
     outputs ARE stored.
     """
-    assert {path.name for path in store_module._hashed_sources()} == {
-        "draftdown.py",
+    paths = store_module._hashed_sources()
+
+    assert {path.name for path in paths if path.parent.name == "attribution"} == {
         "descent.py",
         "engine.py",
         "lineage.py",
@@ -428,6 +429,11 @@ def test_source_hash_covers_every_module_that_decides_attribution():
         "span_match.py",
         "tokenizer.py",
     }
+
+    # DraftDown's prose classification decides bucket assignment, so its
+    # sources are hashed too.  It is a package rather than a flat module now,
+    # so this asserts coverage of the package rather than one filename.
+    assert [path for path in paths if path.parent.name == "draftdown"]
 
 
 def test_source_hash_changes_when_any_hashed_source_changes(tmp_path, monkeypatch):

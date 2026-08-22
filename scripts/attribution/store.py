@@ -64,10 +64,19 @@ def _hashed_sources() -> tuple[Path, ...]:
     evicts a cache written under an older format.
     """
     package = Path(__file__).resolve().parent
+    # DraftDown may be a flat module or a package; hash whichever is present.
+    # Reorganising it changes this digest and so invalidates the cache -- which
+    # is correct, since its prose classification is part of the analysis.
+    draftdown_dir = package.parent / "draftdown"
+    draftdown_sources = (
+        tuple(sorted(draftdown_dir.glob("*.py")))
+        if draftdown_dir.is_dir()
+        else (package.parent / "draftdown.py",)
+    )
     return tuple(
         sorted(
-            (
-                package.parent / "draftdown.py",
+            draftdown_sources
+            + (
                 package / "descent.py",
                 package / "engine.py",
                 package / "lineage.py",

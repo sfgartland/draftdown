@@ -20,3 +20,6 @@ from draftdown._legacy import (  # noqa: F401,E402
     _fenced_regions,
     _wc,
 )
+
+from draftdown import dialect  # noqa: F401,E402
+from draftdown.dialect import WORD_RE  # noqa: F401,E402

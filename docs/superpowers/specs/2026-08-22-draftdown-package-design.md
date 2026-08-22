@@ -45,7 +45,7 @@ each leaving the vault in a working state:
 | **P2 — policy** | §5 `CountPolicy`, `Section.count` | `JOURNAL`/`EVERYTHING` reproduce today's tuple exactly |
 | **P3 — lint** | §6 rules moved, `lint_draft.py` ×4 deleted | `draftdown lint` reproduces each project's current output |
 | **P4 — render** | §7 assets, incl. the authored `reference.docx`, `build` CLI | golden-file tests pass; all six docx styles resolve |
-| **P5 — seam** | §8 public names, `SEMANTIC_VERSION`, `origin-v5` | Palimpsest's suite green; vault replays once |
+| **P5 — seam** | §8 public names, `SEMANTIC_VERSION`, `origin-v6` | Palimpsest's suite green; vault replays once |
 
 P1–P2 are pure refactor with no behaviour change and can land before any decision
 about publishing is final. P4 contains the only genuinely new authorship
@@ -257,8 +257,9 @@ SEMANTIC_VERSION = "1"   # bumped only when classification output can change
 constant's contract is documented in DraftDown's own README as a stability
 promise to downstream analysis tools, not an internal detail.
 
-**This is a cache-invalidating change.** Palimpsest bumps to `origin-v5` in the
-same commit, and the vault replays once.
+**This is a cache-invalidating change.** Palimpsest bumps to `origin-v6` in the
+same commit, and the vault replays once. (`origin-v5` is already in use — it was
+taken by the apparatus-transparency change.)
 
 **Constraint carried into 2.0 (§10):** if a `Dialect` object ever becomes
 configurable, its identity must enter `build_cache_key` too, or two users with the

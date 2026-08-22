@@ -6,6 +6,7 @@ of them its word band actually counts.
 """
 
 import re
+from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
 from draftdown.dialect import (
@@ -268,3 +269,44 @@ def count_words(text: str) -> Tuple[int, int]:
     unfiltered = sum(breakdown.values())
     return filtered, unfiltered
 
+
+
+# The counting vocabulary: the keys compute_breakdown returns. Plural by
+# history. Distinct from spans.SPAN_BUCKETS, which is singular and carries
+# an extra 'apparatus' member. The two are deliberately not unified --
+# the singular names are load-bearing for downstream attribution tools.
+COUNT_BUCKETS: frozenset = frozenset(
+    ("body", "proper_footnotes", "inline_footnotes", "draftnotes", "keepnotes")
+)
+
+
+@dataclass(frozen=True)
+class CountPolicy:
+    """Which buckets total toward a word count.
+
+    The default, JOURNAL, counts body prose and named footnotes -- the
+    convention most word bands use. Journals that exclude footnotes want
+    BODY_ONLY; EVERYTHING totals all prose including editorial notes.
+    """
+
+    counted: frozenset
+    count_headings: bool = True
+
+    def __post_init__(self) -> None:
+        unknown = set(self.counted) - COUNT_BUCKETS
+        if unknown:
+            raise ValueError(
+                f"unknown count bucket(s): {sorted(unknown)}. "
+                f"Valid buckets are {sorted(COUNT_BUCKETS)}. "
+                "Note that span buckets (singular, e.g. 'proper_footnote') "
+                "belong to draftdown.spans and are not countable."
+            )
+
+    def total(self, breakdown: Dict[str, int]) -> int:
+        """Sum the buckets this policy counts from a compute_breakdown result."""
+        return sum(breakdown[name] for name in self.counted)
+
+
+JOURNAL = CountPolicy(frozenset({"body", "proper_footnotes"}))
+BODY_ONLY = CountPolicy(frozenset({"body"}))
+EVERYTHING = CountPolicy(COUNT_BUCKETS)

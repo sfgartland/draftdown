@@ -13,6 +13,7 @@ SEMANTIC_VERSION = "1"
 
 from draftdown import counting, dialect, document, spans, transform  # noqa: F401,E402
 from draftdown.counting import (  # noqa: F401,E402
+    BODY_ONLY, COUNT_BUCKETS, EVERYTHING, JOURNAL, CountPolicy,
     _wc, compute_breakdown, count_words,
 )
 from draftdown.dialect import *  # noqa: F401,F403,E402

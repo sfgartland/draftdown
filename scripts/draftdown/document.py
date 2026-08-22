@@ -4,7 +4,9 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Dict, List, Optional, Tuple
 
-from draftdown.counting import _wc, compute_breakdown, count_words
+from draftdown.counting import (
+    JOURNAL, CountPolicy, _wc, compute_breakdown, count_words,
+)
 from draftdown.dialect import RE_HEADING
 from draftdown.spans import ProseSpan, _mask_toc_hidden_regions, classify_prose_spans
 from draftdown.transform import strip_frontmatter
@@ -111,6 +113,12 @@ class Document:
     def sections(self) -> Section:
         """The heading hierarchy as a Section tree."""
         return parse_markdown(self._text)
+
+    def count(self, policy: Optional[CountPolicy] = None) -> int:
+        """Total the buckets `policy` counts. Defaults to JOURNAL."""
+        if policy is None:
+            policy = JOURNAL
+        return policy.total(self.breakdown)
 
 
 def parse(text: str) -> Document:

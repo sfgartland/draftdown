@@ -186,7 +186,7 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - role: support (optional)
 - why: plasticity/habit/body in the PhG — bridges Malabou juncture and habit-materiality if §4 wants one more voice.
 - parts: the habit/plasticity sections.
-- pdf: **MISSING — the copy in LIT/for-paper-secondary/ is 0 bytes (corrupt); re-export from Zotero (`For Paper` collection per availability audit)**
+- pdf: **MISSING — both local copies (LIT/for-paper-secondary/ and the zotfile original) are 0 bytes: the original download failed at source. Needs fresh acquisition: chapter in _A Companion to Hegel_ (Wiley 2011), DOI 10.1002/9781444397161.ch30; bibkey exists as `malabouYouBeMy2011`**
 
 ### Malabou, _Plasticity at the Dusk of Writing_ (2010)
 - bibkey: @malabouPlasticityDusk2010
@@ -225,7 +225,7 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - role: support (fn)
 - why: "social death" is the plan's own gloss for what group-protection protects (second nature, not group-essences — Stage 4 §9); Bojanić attacks Card's sourcing (pp. 249–250), so citing her directly, not through him, is due diligence for the §3 ascription footnote.
 - parts: complete article (Hypatia 18(1): 63–79).
-- pdf: MISSING (not in bib/Downloads/vault; openly hosted copies exist, e.g. mit.edu mirror)
+- pdf: LIT/Card - Genocide and Social Death (2003).pdf (acquired 2026-08-22, open mit.edu mirror)
 
 ### Caminada, _Vom Gemeingeist zum Habitus: Husserls Ideen II_ (2019)
 - bibkey: @caminadaGemeingeistHabitus2019

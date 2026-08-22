@@ -45,3 +45,32 @@ def test_policy_rejects_an_unknown_bucket():
 def test_buckets_are_disjoint_so_policies_compose():
     doc = draftdown.parse(SAMPLE)
     assert sum(doc.breakdown.values()) == doc.count(draftdown.EVERYTHING)
+
+
+NESTED = "# A\n\nalpha beta\n\n## B\n\ngamma\n\n[^n]: delta\n"
+
+
+def test_section_count_matches_the_legacy_properties():
+    root = draftdown.parse_markdown(NESTED)
+    section_a = root.children[0]
+    assert section_a.count(draftdown.JOURNAL) == section_a.own_word_count
+    assert (
+        section_a.count(draftdown.EVERYTHING)
+        == section_a.own_unfiltered_word_count
+    )
+
+
+def test_section_recursive_count_includes_children():
+    root = draftdown.parse_markdown(NESTED)
+    section_a = root.children[0]
+    recursive = section_a.count(draftdown.JOURNAL, recursive=True)
+    assert recursive == section_a.total_word_count
+    assert recursive > section_a.count(draftdown.JOURNAL)
+
+
+def test_section_body_only_policy_excludes_the_footnote():
+    root = draftdown.parse_markdown(NESTED)
+    section_b = root.children[0].children[0]
+    assert section_b.count(draftdown.BODY_ONLY) < section_b.count(
+        draftdown.JOURNAL
+    )

@@ -41,6 +41,26 @@ class Section:
             return count_words(self.source_text)[0]
         return self.own_word_count + sum(c.total_word_count for c in self.children)
 
+    def count(
+        self, policy: Optional[CountPolicy] = None, recursive: bool = False
+    ) -> int:
+        """Total this section under `policy`.
+
+        `recursive=True` includes all descendant sections. The heading's own
+        words count when policy.count_headings is set and this is not the
+        synthetic root.
+        """
+        if policy is None:
+            policy = JOURNAL
+        own = policy.total(compute_breakdown("\n".join(self.content_lines)))
+        if policy.count_headings and self.level > 0:
+            own += _wc(self.title)
+        if not recursive:
+            return own
+        return own + sum(
+            child.count(policy, recursive=True) for child in self.children
+        )
+
     @property
     def total_unfiltered_word_count(self) -> int:
         """Count ALL words (including draftnotes, keepnotes, inline footnotes)."""

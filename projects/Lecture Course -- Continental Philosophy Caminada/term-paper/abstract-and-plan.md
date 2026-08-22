@@ -25,7 +25,11 @@ _Abstract versions v1–v5 with their inline discussions are archived in [[plann
 
 ## Thesis
 
-Nothing transmits the origin's force in the case of traumatic or catastrophic memory. A catastrophe-instituted concept binds because the origin's loss is held in determinate shape: scarred determinate negation — retention _of_ the loss, not of the lost — keeps the loss at work as a negative instituting act, collapsing the distinction between the concept's validity and its origin (the singular universal).
+_(v3 — instated at Gate 2, 2026-08-22; v2 in git history)_
+
+In the case of traumatic or catastrophic memory, the apparatus of memory remains incapable of sedimenting and reactivating its own origin. Yet the concept binds — because the origin's loss is held in determinate shape: scarred determinate negation — retention _of_ the loss, not of the lost — keeps the loss at work as a negative instituting act, collapsing the distinction between the concept's validity and its origin (the singular universal).
+
+_Drafting guards bound to this wording: (1) "its own origin" is the object-restriction — the concept's SENSE sediments (technization risk stands); the ORIGIN'S EVIDENCE was never laid down as a reactivable acquisition; one §4 sentence keeps the two apart. (2) §3's instituting-evidence vs. juridical-record distinction blocks the Akayesu-¶516 counterexample reading. (3) The thesis does not itself deny documents/accession — those eliminations are §2's argued work._
 
 ## Section outline (plan v3 + Stage 4 §10 impacts)
 

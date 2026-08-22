@@ -62,3 +62,24 @@ def test_transform_module_owns_the_rewrites():
     stripped = transform.strip_frontmatter("---\nk: v\n---\nbody")
     assert stripped.strip() == "body"
     assert stripped.count("\n") == 3
+
+
+BREAKDOWN_KEYS = {
+    "body", "proper_footnotes", "inline_footnotes", "draftnotes", "keepnotes",
+}
+
+
+def test_counting_module_owns_the_totals():
+    from draftdown import counting
+    breakdown = counting.compute_breakdown("one two three")
+    assert set(breakdown) == BREAKDOWN_KEYS
+    assert breakdown["body"] == 3
+
+
+def test_count_words_tuple_is_body_plus_proper_footnotes_then_everything():
+    from draftdown import counting
+    text = "body words here\n\n[^a]: footnote words\n\n```draftnote\nnote words\n```\n"
+    filtered, unfiltered = counting.count_words(text)
+    breakdown = counting.compute_breakdown(text)
+    assert filtered == breakdown["body"] + breakdown["proper_footnotes"]
+    assert unfiltered == sum(breakdown.values())

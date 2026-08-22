@@ -448,6 +448,7 @@ from draftdown.dialect import (
     _FENCE_CLOSE_RE, _FENCE_OPEN_RE,
     _FOOTNOTE_BLOCK_CONTINUATION_RE, _FOOTNOTE_IMMEDIATE_CONTINUATION_RE,
     _HEADING_COUNT_RE, _HIDE_CLOSE, _HIDE_OPEN, _INLINE_NOTE_CAP,
+    _INLINE_NOTE_RE,
     _NOTE_MARK, _REF_FOOTNOTE_START_RE, _REFERENCE_MARKER_RE,
 )
 from draftdown.transform import _extract_inline_notes, strip_frontmatter

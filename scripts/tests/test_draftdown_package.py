@@ -113,3 +113,17 @@ def test_apparatus_is_classified_apart_from_body():
     buckets = {s.bucket for s in spans.classify_prose_spans(text)}
     assert "body" in buckets
     assert buckets - {"body"}, "the inline note must not be classified as body"
+
+
+def test_legacy_module_is_gone():
+    import importlib
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module("draftdown._legacy")
+
+
+def test_document_module_owns_the_section_tree():
+    from draftdown import document
+    root = document.parse_markdown("# A\n\nword word\n\n## B\n\nword\n")
+    assert root.level == 0
+    assert [c.title for c in root.children] == ["A"]
+    assert [c.title for c in root.children[0].children] == ["B"]

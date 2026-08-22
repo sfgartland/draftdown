@@ -58,8 +58,8 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - bibkey: @hegelPhilosophyRight
 - role: primary (mechanism: freedom-form; second nature)
 - why: §5R (fury of destruction = abstract freedom — the crime's freedom-form); §149 (duty as liberation — boundness as freedom's form); §151 (second nature; "only thus does the substance of spirit begin to exist as spirit").
-- parts: §§4–7 (esp. §5R), §§148–151. **Verify §5R/§149 loci before quoting** (carried from Stage 4 §7). Edition in LIT is the 1821-keyed PDF; vault also has _Elements of the Philosophy of Right_ (2012) — fix cited edition at Stage 2.
-- pdf: LIT/Hegel - Philosophy of Right (1821).pdf
+- parts: §§4–7 (esp. §5R), §§148–151. **Loci VERIFIED at Stage 2** (Nisbet/Wood: §5R fury p. 38; §149 p. 192; §151 p. 195). NB the file formerly at "Hegel - Philosophy of Right (1821).pdf" was MISFILED (actually Carré 2017, now renamed `Carre - Does the Rabble Resist Hegels Philosophy of Right (2017).pdf`); the real edition was copied in from the Bachelor zotfile folder.
+- pdf: LIT/Hegel - Elements of the Philosophy of Right (Nisbet-Wood, CUP 1991).pdf (OCR scan — eyeball quotes against print before submission)
 
 ### Malabou, _The Future of Hegel_ (2004)
 - bibkey: @malabouFutureHegel2004
@@ -178,8 +178,8 @@ Stage 1 output. Fixed track from the author-roles block of `abstract-and-plan.md
 - bibkey: @rudaHegelsRabble2013
 - role: background (descent)
 - why: the negatively-instituted-yet-real precedent (collective scar guardrail, §3 fn) and the limit-gesture the paper radicalizes minus the world-history judge (§5) — descent from the user's rabble paper.
-- parts: the rabble-as-negative-existence chapters (already known from prior paper; spot-cite only).
-- pdf: LIT/Ruda - Hegel's Rabble (2013).pdf
+- parts: the rabble-as-negative-existence chapters (already known from prior paper; spot-cite only). **Stage 2: PDF's OCR layer unusable (spurious inter-letter spacing) — bank holds a stub; descent fn cites the user's rabble paper; source a clean copy only if a direct Ruda quote is wanted.**
+- pdf: LIT/Ruda - Hegel's Rabble (2013).pdf (text layer corrupt)
 
 ### Malabou & Butler, "You Be My Body for Me" (2011)
 - bibkey: @malabouYouBeMy2011

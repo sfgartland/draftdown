@@ -131,7 +131,7 @@ def test_document_module_owns_the_section_tree():
 
 def test_package_declares_no_runtime_dependencies():
     """Zero dependencies is a selling point; guard it."""
-    import tomllib
+    tomllib = pytest.importorskip("tomllib")  # Python 3.11+; the floor is 3.10
     from pathlib import Path
 
     pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"

@@ -264,6 +264,23 @@ classification. It changes only when `classify_prose_spans` can produce
 different output for the same input — never for refactors, docstring fixes or
 new APIs. Downstream analysis tools can safely fold it into a cache key.
 
+## Releases and installing
+
+Releases are tags of the form `vMAJOR.MINOR.PATCH`, made from `main` by `scripts/release`. Each is listed in `CHANGELOG.md`. Work happens on `dev`.
+
+To install a tagged release with uv:
+
+```sh
+uv add "draftdown @ git+https://github.com/sfgartland/draftdown@v0.1.0"
+```
+
+To pin a tag in `[tool.uv.sources]` of a `pyproject.toml`:
+
+```toml
+[tool.uv.sources]
+draftdown = { git = "https://github.com/sfgartland/draftdown", tag = "v0.1.0" }
+```
+
 ## Requirements
 
 Python 3.10+. No dependencies. Pandoc is needed only for rendering, and is

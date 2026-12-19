@@ -5,6 +5,10 @@ around it -- editorial notes, revision marks, comments -- so word counts,
 linting and rendering can each treat the two differently.
 """
 
+# __version__ is the release (it equals pyproject.toml). SEMANTIC_VERSION below
+# is a different thing: the counting promise.
+__version__ = "0.1.0"
+
 # SEMANTIC_VERSION is a stability promise to downstream analysis tools
 # (notably Palimpsest, which folds it into its attribution cache key).
 # Bump it ONLY when classify_prose_spans can produce different output for

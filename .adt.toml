@@ -1,0 +1,7 @@
+[notes]
+# Agent notes (adt-notes; principle repo-architecture/14): specs, plans, notes and handoffs under `root`,
+# decisions in `decisions`, follow-ups in root/followups.md. `sync` writes the block in `target`.
+root = "docs"
+decisions = "docs/decisions"
+stale_days = 14
+target = "CLAUDE.md"

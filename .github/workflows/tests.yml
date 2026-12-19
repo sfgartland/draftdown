@@ -16,4 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - name: pandoc (the Lua filter tests run it)
+        run: sudo apt-get update && sudo apt-get install -y pandoc
       - run: uv run --python ${{ matrix.python }} --with pytest --with hypothesis pytest -q
